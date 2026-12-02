@@ -18,7 +18,7 @@ K.badge=(t,k='')=>`<span class="badge ${k}">${t}</span>`;
 const STK={publicado:'ok',aprobada:'ok',activo:'ok',vigente:'ok',enviado:'ok',confirmada:'ok',completo:'ok',success:'ok',borrador:'',pendiente:'warn','en revisión':'warn',por_vencer:'warn','por vencer':'warn',retry:'warn',nuevo:'info',rechazada:'error',vencido:'error',failed:'error',error:'error',cancelada:'error','cambios solicitados':'warn'};
 K.st=t=>K.badge(t,STK[String(t).toLowerCase()]||'');
 /** Botón de acción: navega (go), muestra toast o abre modal. */
-K.btn=(label,o={})=>`<button class="btn ${o.cls||'btn-outline'} ${o.sm?'btn-sm':''}" ${o.go?`data-go="${o.go}"`:''} ${o.toast?`data-toast="${o.toast}"`:''} ${o.modal?`data-modal="${o.modal}"`:''} ${o.write?'data-write':''} ${o.aria?`aria-label="${o.aria}"`:''}>${label}</button>`;
+K.btn=(label,o={})=>`<button class="btn ${o.cls||'btn-outline'} ${o.sm?'btn-sm':''}" ${o.go?`data-go="${o.go}"`:''} ${o.toast?`data-toast="${o.toast}"`:''} ${o.modal?`data-modal="${o.modal}"`:''} ${o.write?'data-write':''} ${o.q?`data-q="${o.q}"`:''} ${o.done?`data-done="${o.done}"`:''} ${o.aria?`aria-label="${o.aria}"`:''}>${label}</button>`;
 /** Tarjeta KPI: items [{v,l,d?,go?,warn?}] */
 K.kpis=items=>`<div class="mx-kpis">${items.map(i=>`<${i.go?`a href="${go(i.go)}"`:'div'} class="mx-kpi card ${i.warn?'warn':''}"><span class="mx-kpi-l">${i.l}</span><strong>${i.v}</strong>${i.d?`<small class="${i.warn?'neg':'pos'}">${i.d}</small>`:''}${i.spark?K.spark(i.spark):''}</${i.go?'a':'div'}>`).join('')}</div>`;
 /** Sparkline SVG (valores numéricos). */
@@ -87,6 +87,7 @@ K.validate=root=>{let ok=true;$$('.mx-field',root).forEach(f=>{const i=$('[data-
 /** Tabs con paneles. tabs:[{k,l,html,badge?}] */
 K.tabs=(id,tabs,active)=>{const a=active||tabs[0].k;return `<div class="mx-tabs" data-tabs="${id}"><div class="mx-tabbar" role="tablist">${tabs.map(t=>`<button role="tab" class="${t.k===a?'active':''}" data-tab="${t.k}" aria-selected="${t.k===a}">${t.l}${t.badge?` <span class="mx-tb ${t.badge==='!'?'err':''}">${t.badge}</span>`:''}</button>`).join('')}</div>${tabs.map(t=>`<div class="mx-panel" role="tabpanel" data-panel="${t.k}" ${t.k===a?'':'hidden'}>${t.html}</div>`).join('')}</div>`};
 K.mountTabs=()=>{};
+K.reg('delx',{title:'¿Eliminar elemento?',body:'<p>Si está en uso, se quitará de donde se utilice. La acción queda registrada en Auditoría.</p>',actions:[{l:'Cancelar'},{l:'Eliminar',cls:'btn-primary',toast:'Elemento eliminado'}]});
 /* ------------------ DataTable ------------------ */
 K.T={};
 /** DataTable: cfg {id,cols:[{k,l,r?(row)=>html,s?}],rows,size,search:[keys],filters:[{k,l,opts}],bulk:[{l,toast}],actions:(row)=>html,rowGo:(row)=>id,empty}. Filtros, orden, paginación y selección múltiple funcionan en cliente. */
@@ -109,7 +110,7 @@ document.addEventListener('change',e=>{const w=e.target.closest('[data-table]');
 /* ------------------ Delegación global de clics ------------------ */
 document.addEventListener('click',e=>{const t=e.target;let n;
  if((n=t.closest('[data-burger]'))){document.body.classList.toggle('mx-menu');return}
- if(t.closest('[data-close]')){K.close();return}
+ if((n=t.closest('[data-close]'))){if(n.dataset.toast&&window.toast)toast(n.dataset.toast);K.close();return}
  const w=t.closest('[data-table]');
  if(w&&!t.closest('a')){const c=K.T[w.dataset.table];
   if((n=t.closest('[data-tp]'))){c.page+=+n.dataset.tp;drawT(w);return}
