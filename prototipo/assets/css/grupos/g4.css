@@ -1,1 +1,16 @@
-/* Grupo 4: estilos propios del grupo; usar tokens de tokens.css */
+/* Grupo 4 · Portal del propietario. Complementa el kit .mx- de g3.css. */
+.mx-alert{display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5);background:var(--move-pink);border-color:var(--move-pink-border)}.mx-alert span{flex:1;min-width:200px}
+.mx-form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--space-4)}
+.mx-wh{font:600 var(--text-xl)/1.2 var(--font-display);margin:0 0 var(--space-3)}
+.mx-wiz-f{display:flex;gap:var(--space-2);justify-content:space-between;margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--border);flex-wrap:wrap}
+.mx-minimap{height:280px;border-radius:var(--radius);border:1px solid var(--border);background:var(--muted)}
+.mx-chips{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-2)}.mx-chips .chip.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.mx-drop{display:grid;gap:var(--space-2);justify-items:center;padding:var(--space-8);border:2px dashed var(--input);border-radius:var(--radius);text-align:center;background:var(--muted)}
+.mx-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--space-2);margin-top:var(--space-3)}.mx-ph img{aspect-ratio:1;object-fit:cover;border-radius:10px}
+.mx-lock-note{padding:var(--space-3) var(--space-4);background:var(--secondary);border-radius:var(--radius);font-size:var(--text-sm)}
+.mx-note{padding:var(--space-4);margin:var(--space-3) 0;background:var(--muted);font-size:var(--text-sm)}
+.mx-sum{padding:var(--space-4)}.mx-sum h3{font:600 var(--text-lg)/1.3 var(--font-display);margin:0}
+.mx-obs{border-left:4px solid var(--move-red);padding:var(--space-2) var(--space-4);background:var(--move-pink);border-radius:0 var(--radius) var(--radius) 0}.mx-obs ol{margin:var(--space-2) 0;padding-left:var(--space-5)}
+.mx-dl{display:grid;grid-template-columns:130px 1fr;gap:var(--space-2) var(--space-4);margin:0}.mx-dl dt{color:var(--muted-foreground);font-size:var(--text-sm)}.mx-dl dd{margin:0;font-weight:500}
+.mx-opt{cursor:pointer}.mx-opt input{width:18px;height:18px;accent-color:var(--move-red)}
+@media(max-width:640px){.mx-dl{grid-template-columns:1fr}}
