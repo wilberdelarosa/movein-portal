@@ -1,0 +1,3 @@
+/** Bottom sheet móvil con tres posiciones accesibles. */
+window.MIMobileSheet={bind(el){if(!el)return;const heights=['25vh','58vh','calc(100dvh - 90px)'];let n=0;const set=()=>{el.style.height=heights[n];el.dataset.height=n};el.querySelector('.sheet-handle-button')?.addEventListener('click',()=>{n=(n+1)%3;set()});el.addEventListener('touchstart',e=>el.dataset.touchY=e.touches[0].clientY,{passive:true});el.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientY-(+el.dataset.touchY||0);if(Math.abs(d)>35){n=Math.max(0,Math.min(2,n+(d<0?1:-1)));set()}},{passive:true})}};
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.sheet:not(#bottom-sheet)').forEach(el=>window.MIMobileSheet.bind(el)));

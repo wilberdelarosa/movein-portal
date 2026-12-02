@@ -1,0 +1,2 @@
+/** Pines, clusters y vista previa del mapa MOVE IN. */
+window.MIMapPins={button(p,klass=''){return `<button class="pin-label mi-price-pin ${klass}" data-pin="${p.id}">${money(p)}</button>`},preview(p){return `<article class="mi-pin-preview"><img src="../${MIListingCard.photo(p,0)}"><div><b>${p.titulo}</b><small>${p.zona}</small><strong>${money(p)}</strong><a href="MX-SCR-107.html?id=${p.id}">Ver propiedad</a></div></article>`}};

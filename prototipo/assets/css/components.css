@@ -32,3 +32,6 @@ html.capture-mode,html.capture-mode body{scroll-behavior:auto!important}html.cap
 @media(max-width:767px){.brand-nav{padding:0 14px;gap:12px;height:58px}.nav-links{display:none}.navright a:not(:first-child){display:none}.brand-logo{height:24px}}
 .scope-note{margin:16px 32px;padding:14px 18px;border:1px solid #FFDEDE;background:#FFF0F0;border-radius:12px;font-size:.85rem;line-height:1.5}.scope-note ul{margin:6px 0 0 18px;padding:0}.adminmain .scope-note{margin:12px 0}
 .adminmain h1{font-size:1.6rem;line-height:1.25}
+/* Notas de alcance contractual solo bajo activación explícita de consulta. */
+.scope-note,.lofi-scope{display:none!important}
+html.show-scope-notes .scope-note,html.show-scope-notes .lofi-scope{display:block!important}
