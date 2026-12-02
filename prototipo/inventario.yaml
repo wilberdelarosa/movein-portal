@@ -1,0 +1,3907 @@
+[
+  {
+    "id": "MX-SCR-001",
+    "nombre": "Splash / carga inicial PWA (logo animado, progreso)",
+    "grupo": "0 · Sistema",
+    "ruta": "/splash-carga-inicial-pwa-logo-animado-progreso",
+    "rol": "visitante",
+    "proposito": "Splash / carga inicial PWA (logo animado, progreso)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-04"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-002",
+    "nombre": "Skeletons globales (catálogo de patrones de carga)",
+    "grupo": "0 · Sistema",
+    "ruta": "/skeletons-globales-cat-logo-de-patrones-de-carga",
+    "rol": "visitante",
+    "proposito": "Skeletons globales (catálogo de patrones de carga)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-003",
+    "nombre": "Error 404",
+    "grupo": "0 · Sistema",
+    "ruta": "/error-404",
+    "rol": "visitante",
+    "proposito": "Error 404",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-004",
+    "nombre": "Error 500",
+    "grupo": "0 · Sistema",
+    "ruta": "/error-500",
+    "rol": "visitante",
+    "proposito": "Error 500",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-005",
+    "nombre": "Sin conexión (offline PWA)",
+    "grupo": "0 · Sistema",
+    "ruta": "/sin-conexi-n-offline-pwa",
+    "rol": "visitante",
+    "proposito": "Sin conexión (offline PWA)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso",
+      "offline"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-006",
+    "nombre": "Mantenimiento",
+    "grupo": "0 · Sistema",
+    "ruta": "/mantenimiento",
+    "rol": "visitante",
+    "proposito": "Mantenimiento",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-007",
+    "nombre": "Banner/hoja de instalación PWA",
+    "grupo": "0 · Sistema",
+    "ruta": "/banner-hoja-de-instalaci-n-pwa",
+    "rol": "visitante",
+    "proposito": "Banner/hoja de instalación PWA",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-08",
+      "LFPDPPP"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-008",
+    "nombre": "Consentimiento de cookies y preferencias",
+    "grupo": "0 · Sistema",
+    "ruta": "/consentimiento-de-cookies-y-preferencias",
+    "rol": "visitante",
+    "proposito": "Consentimiento de cookies y preferencias",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-08",
+      "LFPDPPP"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-009",
+    "nombre": "Selector de idioma, país y moneda (modal) — idioma A1 (P-06); país/moneda OC",
+    "grupo": "0 · Sistema",
+    "ruta": "/selector-de-idioma-pa-s-y-moneda-modal-idioma-a1-p-06-pa-s-moneda-oc",
+    "rol": "visitante",
+    "proposito": "Selector de idioma, país y moneda (modal) — idioma A1 (P-06); país/moneda OC",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-06"
+    ],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-007"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-101",
+    "nombre": "Inicio (hero con buscador, destacados, zonas, CTA publicar propiedad)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/inicio-hero-con-buscador-destacados-zonas-cta-publicar-propiedad",
+    "rol": "visitante",
+    "proposito": "Inicio (hero con buscador, destacados, zonas, CTA publicar propiedad)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-102",
+    "nombre": "Explorar en el mapa · mapa a pantalla completa + carrusel inferior (referencia del cliente 1/5)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/explorar-en-el-mapa-mapa-a-pantalla-completa-carrusel-inferior-referencia-del-cliente-1-5",
+    "rol": "visitante",
+    "proposito": "Explorar en el mapa · mapa a pantalla completa + carrusel inferior (referencia del cliente 1/5)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MapCluster",
+      "DrawArea",
+      "MapListToggle",
+      "BottomSheet",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso",
+      "offline"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado",
+      "Buscar en esta zona",
+      "Dibujar área",
+      "Alternar mapa/lista"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-03"
+    ],
+    "alcance": "A1|OC",
+    "referencia_cliente": 1,
+    "pendientes": [
+      "MX-PEN-004",
+      "MX-PEN-005",
+      "MX-PEN-006",
+      "MX-PEN-007",
+      "MX-PEN-009"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-103",
+    "nombre": "Resultados lista + mapa dividido (escritorio 60/40)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/resultados-lista-mapa-dividido-escritorio-60-40",
+    "rol": "visitante",
+    "proposito": "Resultados lista + mapa dividido (escritorio 60/40)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MapCluster",
+      "DrawArea",
+      "MapListToggle",
+      "BottomSheet"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso",
+      "offline"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado",
+      "Buscar en esta zona",
+      "Dibujar área",
+      "Alternar mapa/lista"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-01",
+      "P-03"
+    ],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-007",
+      "MX-PEN-009"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-104",
+    "nombre": "Resultados en móvil: mapa con bottom sheet arrastrable y conmutador Mapa/Lista",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/resultados-en-m-vil-mapa-con-bottom-sheet-arrastrable-y-conmutador-mapa-lista",
+    "rol": "visitante",
+    "proposito": "Resultados en móvil: mapa con bottom sheet arrastrable y conmutador Mapa/Lista",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MapCluster",
+      "DrawArea",
+      "MapListToggle",
+      "BottomSheet"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso",
+      "offline"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado",
+      "Buscar en esta zona",
+      "Dibujar área",
+      "Alternar mapa/lista"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-007",
+      "MX-PEN-009"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-105",
+    "nombre": "Panel/modal «Más filtros» (precio con histograma, tipo, recámaras, baños, m², mascotas, amenidades, operación venta/renta, disponibilidad)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/panel-modal-m-s-filtros-precio-con-histograma-tipo-rec-maras-ba-os-m-mascotas-amenidades-operaci-n-venta-renta-disponibilidad",
+    "rol": "visitante",
+    "proposito": "Panel/modal «Más filtros» (precio con histograma, tipo, recámaras, baños, m², mascotas, amenidades, operación venta/renta, disponibilidad)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-106",
+    "nombre": "Sin resultados / sugerencias de ampliar zona",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/sin-resultados-sugerencias-de-ampliar-zona",
+    "rol": "visitante",
+    "proposito": "Sin resultados / sugerencias de ampliar zona",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-107",
+    "nombre": "Ficha de propiedad escritorio (galería, precio, verificación, tabs: Descripción, Características, Ubicación, Amenidades, Planos, Tour virtual, Documentos públicos, Vecindario; panel sticky)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/ficha-de-propiedad-escritorio-galer-a-precio-verificaci-n-tabs-descripci-n-caracter-sticas-ubicaci-n-amenidades-planos-tour-virtual-documentos-p-blicos-vecindario-panel-sticky",
+    "rol": "visitante",
+    "proposito": "Ficha de propiedad escritorio (galería, precio, verificación, tabs: Descripción, Características, Ubicación, Amenidades, Planos, Tour virtual, Documentos públicos, Vecindario; panel sticky)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-02"
+    ],
+    "alcance": "A1|OC",
+    "referencia_cliente": 2,
+    "pendientes": [
+      "MX-PEN-004",
+      "MX-PEN-005",
+      "MX-PEN-007"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-108",
+    "nombre": "Ficha de propiedad móvil (galería a ancho completo, barra inferior fija de contacto)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/ficha-de-propiedad-m-vil-galer-a-a-ancho-completo-barra-inferior-fija-de-contacto",
+    "rol": "visitante",
+    "proposito": "Ficha de propiedad móvil (galería a ancho completo, barra inferior fija de contacto)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1|OC",
+    "referencia_cliente": 2,
+    "pendientes": [
+      "MX-PEN-004",
+      "MX-PEN-005",
+      "MX-PEN-007"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-109",
+    "nombre": "Galería a pantalla completa / lightbox + vista de planos",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/galer-a-a-pantalla-completa-lightbox-vista-de-planos",
+    "rol": "visitante",
+    "proposito": "Galería a pantalla completa / lightbox + vista de planos",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-110",
+    "nombre": "Tour virtual 360 / video YouTube (modal)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/tour-virtual-360-video-youtube-modal",
+    "rol": "visitante",
+    "proposito": "Tour virtual 360 / video YouTube (modal)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-111",
+    "nombre": "Todas las amenidades (modal agrupado por categoría)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/todas-las-amenidades-modal-agrupado-por-categor-a",
+    "rol": "visitante",
+    "proposito": "Todas las amenidades (modal agrupado por categoría)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-112",
+    "nombre": "Formulario de interés (contacto → lead HubSpot) con consentimiento no premarcado",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/formulario-de-inter-s-contacto-lead-hubspot-con-consentimiento-no-premarcado",
+    "rol": "visitante",
+    "proposito": "Formulario de interés (contacto → lead HubSpot) con consentimiento no premarcado",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "H-01"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-113",
+    "nombre": "Agendar visita (calendario + franjas + datos + confirmación)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/agendar-visita-calendario-franjas-datos-confirmaci-n",
+    "rol": "visitante",
+    "proposito": "Agendar visita (calendario + franjas + datos + confirmación)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-02",
+      "H-01"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-114",
+    "nombre": "Confirmación de envío / visita solicitada",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/confirmaci-n-de-env-o-visita-solicitada",
+    "rol": "visitante",
+    "proposito": "Confirmación de envío / visita solicitada",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-115",
+    "nombre": "Comparar propiedades (2–4 lado a lado, diferencias resaltadas)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/comparar-propiedades-2-4-lado-a-lado-diferencias-resaltadas",
+    "rol": "visitante",
+    "proposito": "Comparar propiedades (2–4 lado a lado, diferencias resaltadas)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-008"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-116",
+    "nombre": "Favoritos sin cuenta (PWA, localStorage)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/favoritos-sin-cuenta-pwa-localstorage",
+    "rol": "visitante",
+    "proposito": "Favoritos sin cuenta (PWA, localStorage)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso",
+      "offline"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-04"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-117",
+    "nombre": "Página de zona (landing SEO con mapa y propiedades)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/p-gina-de-zona-landing-seo-con-mapa-y-propiedades",
+    "rol": "visitante",
+    "proposito": "Página de zona (landing SEO con mapa y propiedades)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-05",
+      "P-08"
+    ],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-011"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-118",
+    "nombre": "Listado por país/zonas (índice)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/listado-por-pa-s-zonas-ndice",
+    "rol": "visitante",
+    "proposito": "Listado por país/zonas (índice)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-05"
+    ],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-007"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-119",
+    "nombre": "Publica tu propiedad (landing para propietarios, explica el proceso de moderación)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/publica-tu-propiedad-landing-para-propietarios-explica-el-proceso-de-moderaci-n",
+    "rol": "visitante",
+    "proposito": "Publica tu propiedad (landing para propietarios, explica el proceso de moderación)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "P-07"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-120",
+    "nombre": "Sobre MOVE IN",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/sobre-move-in",
+    "rol": "visitante",
+    "proposito": "Sobre MOVE IN",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-121",
+    "nombre": "Contacto general",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/contacto-general",
+    "rol": "visitante",
+    "proposito": "Contacto general",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-122",
+    "nombre": "Preguntas frecuentes",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/preguntas-frecuentes",
+    "rol": "visitante",
+    "proposito": "Preguntas frecuentes",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-012"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-123",
+    "nombre": "Aviso de privacidad (integral)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/aviso-de-privacidad-integral",
+    "rol": "visitante",
+    "proposito": "Aviso de privacidad (integral)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "LFPDPPP"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-124",
+    "nombre": "Términos y condiciones",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/t-rminos-y-condiciones",
+    "rol": "visitante",
+    "proposito": "Términos y condiciones",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "LFPDPPP"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-125",
+    "nombre": "Derechos ARCO (formulario de solicitud)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/derechos-arco-formulario-de-solicitud",
+    "rol": "visitante",
+    "proposito": "Derechos ARCO (formulario de solicitud)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [
+      "LFPDPPP"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-126",
+    "nombre": "Modo Inversionista (vista de rentabilidad/filtros de inversión)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/modo-inversionista-vista-de-rentabilidad-filtros-de-inversi-n",
+    "rol": "visitante",
+    "proposito": "Modo Inversionista (vista de rentabilidad/filtros de inversión)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-004",
+      "MX-PEN-005",
+      "MX-PEN-006",
+      "MX-PEN-007",
+      "MX-PEN-011"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-127",
+    "nombre": "Verificación de propiedad (qué significa el check y el MOVE IN SCORE, 10 factores)",
+    "grupo": "1 · Público (web + PWA)",
+    "ruta": "/verificaci-n-de-propiedad-qu-significa-el-check-y-el-move-in-score-10-factores",
+    "rol": "visitante",
+    "proposito": "Verificación de propiedad (qué significa el check y el MOVE IN SCORE, 10 factores)",
+    "componentes": [
+      "Navbar pública",
+      "Button",
+      "Card",
+      "SearchBar",
+      "PropertyCard",
+      "FilterChips",
+      "MapPricePin",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "CountryCurrencySelector"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Propiedad"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-004",
+      "MX-PEN-005"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-201",
+    "nombre": "Iniciar sesión (correo+contraseña / enlace mágico)",
+    "grupo": "2 · Autenticación (cuentas)",
+    "ruta": "/iniciar-sesi-n-correo-contrase-a-enlace-m-gico",
+    "rol": "usuario",
+    "proposito": "Iniciar sesión (correo+contraseña / enlace mágico",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-202",
+    "nombre": "Registro de cliente",
+    "grupo": "2 · Autenticación (cuentas)",
+    "ruta": "/registro-de-cliente",
+    "rol": "usuario",
+    "proposito": "Registro de cliente",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-203",
+    "nombre": "Recuperar contraseña",
+    "grupo": "2 · Autenticación (cuentas)",
+    "ruta": "/recuperar-contrase-a",
+    "rol": "usuario",
+    "proposito": "Recuperar contraseña",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-204",
+    "nombre": "Restablecer contraseña",
+    "grupo": "2 · Autenticación (cuentas)",
+    "ruta": "/restablecer-contrase-a",
+    "rol": "usuario",
+    "proposito": "Restablecer contraseña",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-205",
+    "nombre": "Verificación de correo / 2FA para backoffice",
+    "grupo": "2 · Autenticación (cuentas)",
+    "ruta": "/verificaci-n-de-correo-2fa-para-backoffice",
+    "rol": "usuario",
+    "proposito": "Verificación de correo / 2FA para backoffice",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-013"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-206",
+    "nombre": "Invitación aceptada (alta de usuario interno o propietario)",
+    "grupo": "2 · Autenticación (cuentas)",
+    "ruta": "/invitaci-n-aceptada-alta-de-usuario-interno-o-propietario",
+    "rol": "usuario",
+    "proposito": "Invitación aceptada (alta de usuario interno o propietario)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [
+      "P-07"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-301",
+    "nombre": "Dashboard del cliente",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/dashboard-del-cliente",
+    "rol": "cliente",
+    "proposito": "Dashboard del cliente",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-302",
+    "nombre": "Propiedades guardadas (cuadrícula, tabs Todas/Comprar/Rentar; referencia 3/5)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/propiedades-guardadas-cuadr-cula-tabs-todas-comprar-rentar-referencia-3-5",
+    "rol": "cliente",
+    "proposito": "Propiedades guardadas (cuadrícula, tabs Todas/Comprar/Rentar; referencia 3/5)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1|OC",
+    "referencia_cliente": 3,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-303",
+    "nombre": "Mis colecciones (lista)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/mis-colecciones-lista",
+    "rol": "cliente",
+    "proposito": "Mis colecciones (lista)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-304",
+    "nombre": "Detalle de colección (compartir)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/detalle-de-colecci-n-compartir",
+    "rol": "cliente",
+    "proposito": "Detalle de colección (compartir)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-305",
+    "nombre": "Búsquedas guardadas y alertas",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/b-squedas-guardadas-y-alertas",
+    "rol": "cliente",
+    "proposito": "Búsquedas guardadas y alertas",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-306",
+    "nombre": "Visitas y citas (próximas, pasadas, reprogramar/cancelar)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/visitas-y-citas-pr-ximas-pasadas-reprogramar-cancelar",
+    "rol": "cliente",
+    "proposito": "Visitas y citas (próximas, pasadas, reprogramar/cancelar)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-307",
+    "nombre": "Mi Journey (7 etapas; referencia 4/5)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/mi-journey-7-etapas-referencia-4-5",
+    "rol": "cliente",
+    "proposito": "Mi Journey (7 etapas; referencia 4/5)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": 4,
+    "pendientes": [
+      "MX-PEN-001",
+      "MX-PEN-003"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-308",
+    "nombre": "Mensajes con Concierge (3 columnas, tarjeta de propiedad en chat; referencia 5/5)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/mensajes-con-concierge-3-columnas-tarjeta-de-propiedad-en-chat-referencia-5-5",
+    "rol": "cliente",
+    "proposito": "Mensajes con Concierge (3 columnas, tarjeta de propiedad en chat; referencia 5/5)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": 5,
+    "pendientes": [
+      "MX-PEN-001",
+      "MX-PEN-002"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-309",
+    "nombre": "Conversación móvil",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/conversaci-n-m-vil",
+    "rol": "cliente",
+    "proposito": "Conversación móvil",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001",
+      "MX-PEN-002"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-310",
+    "nombre": "Documentos del cliente",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/documentos-del-cliente",
+    "rol": "cliente",
+    "proposito": "Documentos del cliente",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-311",
+    "nombre": "Notificaciones",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/notificaciones",
+    "rol": "cliente",
+    "proposito": "Notificaciones",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-312",
+    "nombre": "Mi perfil",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/mi-perfil",
+    "rol": "cliente",
+    "proposito": "Mi perfil",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-313",
+    "nombre": "Configuración (idioma, moneda, notificaciones, privacidad, eliminar cuenta)",
+    "grupo": "3 · Área de cliente (comprador/arrendatario con cuenta)",
+    "ruta": "/configuraci-n-idioma-moneda-notificaciones-privacidad-eliminar-cuenta",
+    "rol": "cliente",
+    "proposito": "Configuración (idioma, moneda, notificaciones, privacidad, eliminar cuenta)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-001"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-401",
+    "nombre": "Dashboard del propietario (solicitudes, estados, avisos de mandato)",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/dashboard-del-propietario-solicitudes-estados-avisos-de-mandato",
+    "rol": "propietario",
+    "proposito": "Dashboard del propietario (solicitudes, estados, avisos de mandato)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-402",
+    "nombre": "Nueva solicitud de publicación — asistente por pasos (datos, ubicación con pin, características, medios, documentos privados, mandato y vigencia, revisión y envío)",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/nueva-solicitud-de-publicaci-n-asistente-por-pasos-datos-ubicaci-n-con-pin-caracter-sticas-medios-documentos-privados-mandato-y-vigencia-revisi-n-y-env-o",
+    "rol": "propietario",
+    "proposito": "Nueva solicitud de publicación — asistente por pasos (datos, ubicación con pin, características, medios, documentos privados, mandato y vigencia, revisión y envío)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-403",
+    "nombre": "Detalle de solicitud (estado, historial, observaciones del moderador, responder)",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/detalle-de-solicitud-estado-historial-observaciones-del-moderador-responder",
+    "rol": "propietario",
+    "proposito": "Detalle de solicitud (estado, historial, observaciones del moderador, responder)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-404",
+    "nombre": "Mis propiedades publicadas (estado, vigencia del mandato, desempeño básico)",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/mis-propiedades-publicadas-estado-vigencia-del-mandato-desempe-o-b-sico",
+    "rol": "propietario",
+    "proposito": "Mis propiedades publicadas (estado, vigencia del mandato, desempeño básico",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1|OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-014"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-405",
+    "nombre": "Renovar mandato / mandato por vencer",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/renovar-mandato-mandato-por-vencer",
+    "rol": "propietario",
+    "proposito": "Renovar mandato / mandato por vencer",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-406",
+    "nombre": "Documentos privados",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/documentos-privados",
+    "rol": "propietario",
+    "proposito": "Documentos privados",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-407",
+    "nombre": "Perfil del propietario",
+    "grupo": "4 · Portal del propietario (externo, limitado)",
+    "ruta": "/perfil-del-propietario",
+    "rol": "propietario",
+    "proposito": "Perfil del propietario",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Solicitud",
+      "Cuenta"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-501",
+    "nombre": "Dashboard del asesor (leads asignados, visitas del día, pendientes)",
+    "grupo": "5 · Asesor / agente / Concierge (backoffice con rol asesor)",
+    "ruta": "/dashboard-del-asesor-leads-asignados-visitas-del-d-a-pendientes",
+    "rol": "asesor / concierge",
+    "proposito": "Dashboard del asesor (leads asignados, visitas del día, pendientes)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-502",
+    "nombre": "Agenda de visitas (calendario día/semana, confirmar, reprogramar)",
+    "grupo": "5 · Asesor / agente / Concierge (backoffice con rol asesor)",
+    "ruta": "/agenda-de-visitas-calendario-d-a-semana-confirmar-reprogramar",
+    "rol": "asesor / concierge",
+    "proposito": "Agenda de visitas (calendario día/semana, confirmar, reprogramar)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-503",
+    "nombre": "Bandeja de leads asignados (solo lectura del estado de sincronización)",
+    "grupo": "5 · Asesor / agente / Concierge (backoffice con rol asesor)",
+    "ruta": "/bandeja-de-leads-asignados-solo-lectura-del-estado-de-sincronizaci-n",
+    "rol": "asesor / concierge",
+    "proposito": "Bandeja de leads asignados (solo lectura del estado de sincronización)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [
+      "H-01"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-504",
+    "nombre": "Bandeja de mensajes del Concierge",
+    "grupo": "5 · Asesor / agente / Concierge (backoffice con rol asesor)",
+    "ruta": "/bandeja-de-mensajes-del-concierge",
+    "rol": "asesor / concierge",
+    "proposito": "Bandeja de mensajes del Concierge",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-002"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-505",
+    "nombre": "Perfil público del asesor/Concierge",
+    "grupo": "5 · Asesor / agente / Concierge (backoffice con rol asesor)",
+    "ruta": "/perfil-p-blico-del-asesor-concierge",
+    "rol": "asesor / concierge",
+    "proposito": "Perfil público del asesor/Concierge",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-002"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-601",
+    "nombre": "Dashboard (KPIs: propiedades publicadas, en borrador, solicitudes pendientes, leads 7 días, errores de sincronización)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/dashboard-kpis-propiedades-publicadas-en-borrador-solicitudes-pendientes-leads-7-d-as-errores-de-sincronizaci-n",
+    "rol": "administrador / editor",
+    "proposito": "Dashboard (KPIs: propiedades publicadas, en borrador, solicitudes pendientes, leads 7 días, errores de sincronización)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-602",
+    "nombre": "Propiedades · lista (DataTable con filtros, estado, idioma completado, acciones masivas)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/propiedades-lista-datatable-con-filtros-estado-idioma-completado-acciones-masivas",
+    "rol": "administrador / editor",
+    "proposito": "Propiedades · lista (DataTable con filtros, estado, idioma completado, acciones masivas)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-603",
+    "nombre": "Propiedad · crear/editar (pestañas: General, Precio y operación, Ubicación con mapa/pin, Características, Amenidades, Medios, Video/360, Planos, Disponibilidad con fecha, Traducciones ES/EN/L3, SEO, Publicación borrador/publicado, Historial)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/propiedad-crear-editar-pesta-as-general-precio-y-operaci-n-ubicaci-n-con-mapa-pin-caracter-sticas-amenidades-medios-video-360-planos-disponibilidad-con-fecha-traducciones-es-en-l3-seo-publicaci-n-borrador-publicado-historial",
+    "rol": "administrador / editor",
+    "proposito": "Propiedad · crear/editar (pestañas: General, Precio y operación, Ubicación con mapa/pin, Características, Amenidades, Medios, Video/360, Planos, Disponibilidad con fecha, Traducciones ES/EN/L3, SEO, Publicación borrador/publicado, Historial)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-604",
+    "nombre": "Biblioteca de medios (subida múltiple, reordenar, recorte, alt por idioma)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/biblioteca-de-medios-subida-m-ltiple-reordenar-recorte-alt-por-idioma",
+    "rol": "administrador / editor",
+    "proposito": "Biblioteca de medios (subida múltiple, reordenar, recorte, alt por idioma)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-605",
+    "nombre": "Disponibilidad y estados (calendario/lista de fechas de disponibilidad, rentada hasta…)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/disponibilidad-y-estados-calendario-lista-de-fechas-de-disponibilidad-rentada-hasta",
+    "rol": "administrador / editor",
+    "proposito": "Disponibilidad y estados (calendario/lista de fechas de disponibilidad, rentada hasta…)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-606",
+    "nombre": "Catálogo de amenidades (CRUD, icono, categoría, traducciones)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/cat-logo-de-amenidades-crud-icono-categor-a-traducciones",
+    "rol": "administrador / editor",
+    "proposito": "Catálogo de amenidades (CRUD, icono, categoría, traducciones)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-607",
+    "nombre": "Zonas (CRUD con polígono/centro en mapa)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/zonas-crud-con-pol-gono-centro-en-mapa",
+    "rol": "administrador / editor",
+    "proposito": "Zonas (CRUD con polígono/centro en mapa)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [
+      "P-05"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-608",
+    "nombre": "Países y monedas (P-05 países; monedas OC)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/pa-ses-y-monedas-p-05-pa-ses-monedas-oc",
+    "rol": "administrador / editor",
+    "proposito": "Países y monedas (P-05 países; monedas OC)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "CountryCurrencySelector",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [
+      "P-05"
+    ],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-007"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-609",
+    "nombre": "Tipos de propiedad y catálogos (tipos, operaciones, estados)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/tipos-de-propiedad-y-cat-logos-tipos-operaciones-estados",
+    "rol": "administrador / editor",
+    "proposito": "Tipos de propiedad y catálogos (tipos, operaciones, estados)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "CountryCurrencySelector",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-610",
+    "nombre": "Moderación · cola de solicitudes de propietarios",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/moderaci-n-cola-de-solicitudes-de-propietarios",
+    "rol": "administrador / editor",
+    "proposito": "Moderación · cola de solicitudes de propietarios",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-611",
+    "nombre": "Moderación · revisión de solicitud (comparar con datos, documentos privados, aprobar/rechazar/pedir cambios)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/moderaci-n-revisi-n-de-solicitud-comparar-con-datos-documentos-privados-aprobar-rechazar-pedir-cambios",
+    "rol": "administrador / editor",
+    "proposito": "Moderación · revisión de solicitud (comparar con datos, documentos privados, aprobar/rechazar/pedir cambios)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-612",
+    "nombre": "Mandatos (vigencias, por vencer, vencidos → despublicación automática)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/mandatos-vigencias-por-vencer-vencidos-despublicaci-n-autom-tica",
+    "rol": "administrador / editor",
+    "proposito": "Mandatos (vigencias, por vencer, vencidos → despublicación automática)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-613",
+    "nombre": "Propietarios (lista y ficha)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/propietarios-lista-y-ficha",
+    "rol": "administrador / editor",
+    "proposito": "Propietarios (lista y ficha)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-614",
+    "nombre": "Leads (lista, detalle con nota de contexto, estado de envío a HubSpot)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/leads-lista-detalle-con-nota-de-contexto-estado-de-env-o-a-hubspot",
+    "rol": "administrador / editor",
+    "proposito": "Leads (lista, detalle con nota de contexto, estado de envío a HubSpot)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-615",
+    "nombre": "Visitas (lista/calendario, asignación a asesor)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/visitas-lista-calendario-asignaci-n-a-asesor",
+    "rol": "administrador / editor",
+    "proposito": "Visitas (lista/calendario, asignación a asesor)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-616",
+    "nombre": "Integración HubSpot · panel de sincronización (cola outbox, errores, reintentar, reintentar todo, registro)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/integraci-n-hubspot-panel-de-sincronizaci-n-cola-outbox-errores-reintentar-reintentar-todo-registro",
+    "rol": "administrador / editor",
+    "proposito": "Integración HubSpot · panel de sincronización (cola outbox, errores, reintentar, reintentar todo, registro)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-617",
+    "nombre": "Integración HubSpot · configuración (estado de conexión app privada, pipeline/etapa, mapeo de propiedades, rotación de token — sin mostrar el token)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/integraci-n-hubspot-configuraci-n-estado-de-conexi-n-app-privada-pipeline-etapa-mapeo-de-propiedades-rotaci-n-de-token-sin-mostrar-el-token",
+    "rol": "administrador / editor",
+    "proposito": "Integración HubSpot · configuración (estado de conexión app privada, pipeline/etapa, mapeo de propiedades, rotación de token — sin mostrar el token)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-618",
+    "nombre": "Usuarios internos (lista)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/usuarios-internos-lista",
+    "rol": "administrador / editor",
+    "proposito": "Usuarios internos (lista)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-619",
+    "nombre": "Usuario · crear/editar (rol, zonas asignadas)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/usuario-crear-editar-rol-zonas-asignadas",
+    "rol": "administrador / editor",
+    "proposito": "Usuario · crear/editar (rol, zonas asignadas)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-620",
+    "nombre": "Roles y permisos (matriz)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/roles-y-permisos-matriz",
+    "rol": "administrador / editor",
+    "proposito": "Roles y permisos (matriz)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-621",
+    "nombre": "Páginas de contenido (Sobre, FAQ, legales) — editor por bloques multi-idioma",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/p-ginas-de-contenido-sobre-faq-legales-editor-por-bloques-multi-idioma",
+    "rol": "administrador / editor",
+    "proposito": "Páginas de contenido (Sobre, FAQ, legales) — editor por bloques multi-idioma",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-622",
+    "nombre": "Navegación y pie (menús)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/navegaci-n-y-pie-men-s",
+    "rol": "administrador / editor",
+    "proposito": "Navegación y pie (menús)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-623",
+    "nombre": "SEO global y redirecciones",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/seo-global-y-redirecciones",
+    "rol": "administrador / editor",
+    "proposito": "SEO global y redirecciones",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-624",
+    "nombre": "Idiomas (activar, completitud)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/idiomas-activar-completitud",
+    "rol": "administrador / editor",
+    "proposito": "Idiomas (activar, completitud)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-625",
+    "nombre": "Configuración general (marca, contacto, WhatsApp, horario, analítica GA4/Search Console)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/configuraci-n-general-marca-contacto-whatsapp-horario-anal-tica-ga4-search-console",
+    "rol": "administrador / editor",
+    "proposito": "Configuración general (marca, contacto, WhatsApp, horario, analítica GA4/Search Console)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-626",
+    "nombre": "Exportación de datos (propiedades, clientes/leads, operaciones → CSV/Excel) — continuidad acordada en contrapropuesta",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/exportaci-n-de-datos-propiedades-clientes-leads-operaciones-csv-excel-continuidad-acordada-en-contrapropuesta",
+    "rol": "administrador / editor",
+    "proposito": "Exportación de datos (propiedades, clientes/leads, operaciones → CSV/Excel) — continuidad acordada en contrapropuesta",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-627",
+    "nombre": "Auditoría (registro de acciones)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/auditor-a-registro-de-acciones",
+    "rol": "administrador / editor",
+    "proposito": "Auditoría (registro de acciones)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-628",
+    "nombre": "Privacidad · solicitudes ARCO y consentimientos",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/privacidad-solicitudes-arco-y-consentimientos",
+    "rol": "administrador / editor",
+    "proposito": "Privacidad · solicitudes ARCO y consentimientos",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-629",
+    "nombre": "Verificación y MOVE IN SCORE (checklist de verificación, factores)",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/verificaci-n-y-move-in-score-checklist-de-verificaci-n-factores",
+    "rol": "administrador / editor",
+    "proposito": "Verificación y MOVE IN SCORE (checklist de verificación, factores)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "MoveInSelectBadge",
+      "MoveInScore",
+      "VerificationCheck",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-004",
+      "MX-PEN-005"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-630",
+    "nombre": "Concierge · asignación y plantillas de mensajes",
+    "grupo": "6 · Backoffice / CMS Studio (administrador y editor)",
+    "ruta": "/concierge-asignaci-n-y-plantillas-de-mensajes",
+    "rol": "administrador / editor",
+    "proposito": "Concierge · asignación y plantillas de mensajes",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button",
+      "DataTable",
+      "StatusBadge",
+      "Tabs",
+      "Dialog",
+      "Sidebar CMS"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-002"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  },
+  {
+    "id": "MX-SCR-701",
+    "nombre": "Confirmación de interés al interesado",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/confirmaci-n-de-inter-s-al-interesado",
+    "rol": "interesado / equipo",
+    "proposito": "Confirmación de interés al interesado",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-702",
+    "nombre": "Confirmación de visita",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/confirmaci-n-de-visita",
+    "rol": "interesado / equipo",
+    "proposito": "Confirmación de visita",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-703",
+    "nombre": "Aviso interno de nuevo lead",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/aviso-interno-de-nuevo-lead",
+    "rol": "interesado / equipo",
+    "proposito": "Aviso interno de nuevo lead",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-704",
+    "nombre": "Solicitud de propietario recibida / aprobada / rechazada / cambios solicitados",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/solicitud-de-propietario-recibida-aprobada-rechazada-cambios-solicitados",
+    "rol": "interesado / equipo",
+    "proposito": "Solicitud de propietario recibida / aprobada / rechazada / cambios solicitados",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-705",
+    "nombre": "Mandato por vencer / vencido",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/mandato-por-vencer-vencido",
+    "rol": "interesado / equipo",
+    "proposito": "Mandato por vencer / vencido",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-706",
+    "nombre": "Recuperar contraseña / invitación",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/recuperar-contrase-a-invitaci-n",
+    "rol": "interesado / equipo",
+    "proposito": "Recuperar contraseña / invitación",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "A1",
+    "referencia_cliente": null,
+    "pendientes": [],
+    "referenciaFueraAnexoI": false
+  },
+  {
+    "id": "MX-SCR-707",
+    "nombre": "Alerta de búsqueda guardada (OC)",
+    "grupo": "7 · Correos y notificaciones (vista HTML, 3 idiomas)",
+    "ruta": "/alerta-de-b-squeda-guardada-oc",
+    "rol": "interesado / equipo",
+    "proposito": "Alerta de búsqueda guardada (OC)",
+    "componentes": [
+      "Sidebar",
+      "Topbar",
+      "Card",
+      "Button"
+    ],
+    "estados": [
+      "normal",
+      "carga",
+      "vacio",
+      "error",
+      "sinpermiso"
+    ],
+    "acciones": [
+      "Navegar",
+      "Consultar estado"
+    ],
+    "entidades": [
+      "Operación"
+    ],
+    "requisitos": [],
+    "alcance": "OC",
+    "referencia_cliente": null,
+    "pendientes": [
+      "MX-PEN-010"
+    ],
+    "referenciaFueraAnexoI": true,
+    "etiquetaPEN": "Referencia del cliente · fuera del Anexo I · PEN · requiere Orden de Cambio (Cláusula 4.3) o confirmación"
+  }
+]

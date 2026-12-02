@@ -1,0 +1,1 @@
+(()=>{const q=new URLSearchParams(location.search),root=document.documentElement;if(q.get('captura')==='1')root.classList.add('capture-mode');if(q.get('lofi')==='1')root.classList.add('lofi');const state=q.get('estado');if(state)root.dataset.captureState=state})();

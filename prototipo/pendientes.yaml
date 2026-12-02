@@ -1,0 +1,90 @@
+{
+  "modulo_propuesto": "M07 · Área de cliente y Concierge (SUPUESTO)",
+  "estado": "No se modifica la cotización. Cada pendiente requiere confirmación/Orden de Cambio.",
+  "pendientes": [
+    {
+      "id": "MX-PEN-001",
+      "requisito": "NUEVO",
+      "modulo": "M07 propuesto · SUPUESTO",
+      "detalle": "Área de cliente con cuenta, dashboard, colecciones, búsquedas guardadas, visitas/citas, documentos, configuración y perfil. Referencia visual del cliente · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-002",
+      "requisito": "NUEVO",
+      "modulo": "M07 propuesto · SUPUESTO",
+      "detalle": "Property Concierge con mensajería/chat, llamadas y video. Referencia visual del cliente · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-003",
+      "requisito": "NUEVO",
+      "modulo": "M07 propuesto · SUPUESTO",
+      "detalle": "Mi Journey de siete etapas hasta Closing y MOVE IN Care. Referencia visual del cliente · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-004",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "MOVE IN Score de 10 factores. Referencia visual del cliente · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-005",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "MOVE IN Select y verificación de propiedad. Referencia visual del cliente · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-006",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "Modo Inversionista y búsqueda con Fechas/Huéspedes; confirmar compatibilidad con renta de largo plazo. Referencia visual del cliente · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-007",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "Multi-país y multi-moneda MXN/USD/DOP: países y monedas en V1, fuente de tipo de cambio y si el precio se captura en ambas monedas por definir. CMS países P-05 como gancho. Requiere confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-008",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "Comparar inmuebles. Derivado de referencia/benchmark · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-009",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "Dibujar área de búsqueda en mapa. Derivado de benchmark · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-010",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "Historial y bajadas de precio/alertas. Derivado de benchmark · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-011",
+      "requisito": "NUEVO",
+      "modulo": "M01/M02 propuesto · SUPUESTO",
+      "detalle": "Estadísticas de mercado / precio por m². Derivado de benchmark · fuera del Anexo I → requiere Orden de Cambio (Cláusula 4.3) o confirmación · PEN."
+    },
+    {
+      "id": "MX-PEN-012",
+      "requisito": "NUEVO",
+      "modulo": "M01 propuesto · SUPUESTO",
+      "detalle": "Preguntas frecuentes incluidas en el maestro como SUPUESTO; confirmar edición/publicación en CMS."
+    },
+    {
+      "id": "MX-PEN-013",
+      "requisito": "NUEVO",
+      "modulo": "M07 / seguridad · SUPUESTO",
+      "detalle": "Verificación de correo / 2FA para backoffice; confirmar si se incluye."
+    },
+    {
+      "id": "MX-PEN-014",
+      "requisito": "NUEVO",
+      "modulo": "M07 propuesto · SUPUESTO",
+      "detalle": "Métricas de desempeño básico de propiedades del propietario; confirmar alcance."
+    }
+  ]
+}
