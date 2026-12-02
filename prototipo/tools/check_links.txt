@@ -1,6 +1,6 @@
-Referencias locales verificadas: 4271
+Referencias locales verificadas: 4283
 HTML comprobados con CSS: 112
 Pantallas inventariadas: 104
-Propiedades ficticias: 52
+Propiedades ficticias: 62
 Errores: 0
 OK · enlaces, estilos, CSS, fuentes, esquema, IDs y JSON válidos

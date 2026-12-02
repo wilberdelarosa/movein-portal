@@ -73,7 +73,7 @@ K.shell=(kind,o)=>{
  const off=st==='offline'?`<div class="mx-offline-b" role="status">⌁ Sin conexión · mostrando datos guardados. Los cambios se enviarán al reconectar.</div>`:'';
  const head=o.noHead?'':`<div class="mx-head"><div><p class="eyebrow">${K.NAV[kind].label}${o.crumbs?' · '+o.crumbs:''}</p><h1>${title}</h1><p class="muted mx-sub">${K.SUB[sc.id]||o.sub||sc.nombre}</p></div><div class="mx-actions">${st==='normal'||st==='offline'?(o.actions||''):''}</div></div>`;
  const intro=(st==='normal'||st==='offline')&&K.INTRO[sc.id]?`<p class="mx-intro">${K.INTRO[sc.id]}</p>`:'';
- $('#app').innerHTML=`${topbar(kind)}<div class="mx-shell mx-${kind}">${sidebar(kind,active)}<div class="mx-veil" data-burger></div><main class="mx-main ${st==='offline'?'mx-offline':''}" id="main">${off}${head}${intro}${/[?&]alcance=1/.test(location.search)&&typeof scopeNotes==='function'?scopeNotes(sc):''}${body}</main></div>`;
+ $('#app').innerHTML=`${topbar(kind)}<div class="mx-shell mx-${kind}">${sidebar(kind,active)}<div class="mx-veil" data-burger></div><main class="mx-main ${st==='offline'?'mx-offline':''}" id="main">${off}${head}${intro}${new URLSearchParams(location.search).get('notas')==='1'&&typeof scopeNotes==='function'?scopeNotes(sc):''}${body}</main></div>`;
  K.mountTables();K.mountTabs();if((st==='normal'||st==='offline')&&o.after)o.after();
 };
 /* ------------------ Modales y drawers ------------------ */
