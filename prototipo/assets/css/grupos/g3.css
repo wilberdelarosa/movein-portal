@@ -116,3 +116,47 @@ body.mx-lock{overflow:hidden}
  .mx-modal.side .mx-dialog{border-radius:18px 18px 0 0;height:auto}
  .mx-row .btn{flex:1}.mx-bubble{max-width:90%}.mx-bars{height:130px}
 }
+
+/* ===== Ronda C · corrección r1 (kit compartido g3–g6) ===== */
+/* Accesibilidad: contraste de texto rojo, foco visible y objetivos táctiles */
+.mx-main .req,.mx-main .neg,.mx-main .mx-err,.mx-empty-i{color:var(--move-red-text)}
+.mx-main a:not(.btn):not(.mx-pc-img):not(.mx-kpi):not(.mx-notif){text-decoration:underline;text-underline-offset:3px}
+.mx-main :is(a,button,input,select,textarea,summary):focus-visible,.mx-top :is(a,button):focus-visible,.mx-side a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.mx-intro{margin:0 0 var(--space-5);padding:var(--space-3) var(--space-4);background:var(--secondary);border-left:4px solid var(--primary);border-radius:0 var(--radius) var(--radius) 0;font-size:var(--text-sm);max-width:90ch}
+.mx-h2.mx-grp{margin:var(--space-5) 0 var(--space-2);font-size:var(--text-base);color:var(--muted-foreground)}
+/* piezas nuevas del cliente */
+.mx-next{display:flex;gap:var(--space-4);align-items:center;justify-content:space-between;flex-wrap:wrap;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5);background:var(--move-pink);border-color:var(--move-pink-border)}.mx-next p{margin:2px 0 0}
+.mx-saved-t{display:block;color:var(--move-red-text);font-weight:600;font-size:var(--text-xs);margin-bottom:2px}
+.mx-crit{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mx-crit .chip{cursor:default}.mx-crit .mx-freq{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.mx-when{margin:0 0 2px;font:700 var(--text-lg)/1.2 var(--font-display)}
+.mx-share{display:flex;gap:var(--space-4);justify-content:space-between;align-items:center;flex-wrap:wrap;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5)}.mx-share-n{display:block;font:700 var(--text-xl)/1.2 var(--font-display)}
+.mx-ctx summary{cursor:pointer;font:600 var(--text-sm)/1 var(--font-display);margin-bottom:var(--space-3);padding:6px 0}
+.mx-chat3{grid-template-columns:270px minmax(0,1fr) 230px}
+/* tabs desplazables con indicio visual de desbordamiento */
+.mx-tabbar{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);scroll-padding:0 40px}
+.mx-tabbar:hover,.mx-tabbar:focus-within{-webkit-mask-image:none;mask-image:none}
+.mx-tabbar button,.mx-tabbar.link a{min-height:44px}
+.mx-sticky{position:sticky;top:64px;z-index:5;background:var(--background);padding:8px 0}
+.mx-thread-solo{height:calc(100dvh - 190px);min-height:420px}
+.mx-composer{position:sticky;bottom:0;background:var(--background);padding-bottom:max(var(--space-3),env(safe-area-inset-bottom))}
+.mx-alt{margin-top:var(--space-3);font-size:var(--text-sm)}.mx-alt summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:1100px){.mx-chat3{grid-template-columns:260px minmax(0,1fr)}}
+@media(max-width:900px){
+ .mx-top .mx-role,.mx-top .navright>a.btn-ghost:not([aria-label]){display:none}
+ .mx-top .language-toggle{display:none}
+ .mx-burger,.mx-top .avatar,.mx-top .navright .btn{min-width:44px;min-height:44px}
+ .mx-tools{flex-direction:column;align-items:stretch}.mx-tools>*{width:100%;max-width:none}
+ .mx-bulk{position:sticky;bottom:var(--space-3);flex-wrap:wrap}
+}
+@media(max-width:640px){
+ .mx-kpis>:last-child:nth-child(odd){grid-column:1/-1}
+ .btn-sm{min-height:44px;padding-left:var(--space-4);padding-right:var(--space-4)}
+ .mx-pc-a .btn,.mx-rowact .btn{flex:1 1 auto}
+ .mx-actions{flex-direction:column}.mx-actions .btn,.mx-actions .mx-seg{width:100%}
+ .mx-seg a{flex:1;text-align:center;min-height:44px;display:grid;place-items:center}
+ .mx-form2{grid-template-columns:1fr}
+ .mx-lib,.mx-ph-lg{grid-template-columns:1fr 1fr}.mx-media figcaption div .btn{flex:1 1 40%}
+ .mx-cal{gap:2px}.mx-cal button{padding:6px 0;font-size:var(--text-xs)}.mx-cal button small{display:block;font-size:9px}
+ .mx-dl{grid-template-columns:1fr}
+ .mx-twrap{overflow-x:auto}
+}
