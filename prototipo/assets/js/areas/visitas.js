@@ -1,3 +1,4 @@
+;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('visitas')<0)window.MXP={};})(); // compuerta ronda F: no borrar
 // Área «visitas»: sobrescribe pantallas registrándolas en window.MXP['MX-SCR-NNN'] (se carga después de grupos/).
 // 112 interés · 113 agendar visita · 114 confirmación · 306 visitas del cliente · 502 agenda del asesor · 615 visitas en CMS.
 window.MXP = window.MXP || {};
@@ -445,3 +446,5 @@ window.MXP = window.MXP || {};
     });
   };
 })();
+
+;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar

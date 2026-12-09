@@ -1,3 +1,4 @@
+;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('concierge')<0)window.MXP={};})(); // compuerta ronda F: no borrar
 // Área «concierge»: sobrescribe pantallas registrándolas en window.MXP['MX-SCR-NNN'] (se carga después de grupos/).
 // Ronda F · 308 Mensajes (ref. 5) · 309 Conversación móvil · 504 Bandeja del Concierge · 505 Perfil público · 630 Concierge CMS
 window.MXP = window.MXP || {};
@@ -368,3 +369,5 @@ window.MXP = window.MXP || {};
   MXP['MX-SCR-309'] = () => clientPage(true);
   window.__cn = { ic, mny, propById, foto, K, esc, byId: () => CUR, bind, pop, closeMenus, stateBody, avatar, propCard, threadHTML, composer, listItem, drawList, drawHead, drawThread, select, openSheet, closeSheet, E, setCur: o => { CUR = o; }, AG, PV, PA, PM, PS, resolveProp, panelClient, initials };
 })();
+
+;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar

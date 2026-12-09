@@ -1,3 +1,4 @@
+;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('ficha')<0)window.MXP={};})(); // compuerta ronda F: no borrar
 // Área «ficha»: sobrescribe pantallas registrándolas en window.MXP['MX-SCR-NNN'] (se carga después de grupos/).
 // Ronda F · ficha de propiedad: 107 escritorio · 108 móvil · 109 galería/lightbox · 110 tour 360 · 111 amenidades · 115 comparar · 116 favoritos · 127 verificación.
 window.MXP = window.MXP || {};
@@ -203,3 +204,5 @@ window.MXP = window.MXP || {};
   window.FI = { ic, icFill, star, checkBadge, esc, say, Q, all, inv, fiProp, fiEstado, fiMoney, priceLabel, priceSuffix, photo, nPhotos, place, scoreWord, favs, isFav, setFav, cmp, setCmp, url, hash, factores, amenInfo, amenList, amenGroups, cercanos, similares, documentos, mapSvg, planSvg, scoreTile, scoreStrip, factsHtml, factCells, amenRow, conciergeCard, locCard, stateBlock, skelDesk, skelMob, offBanner, notes, nav, foot, mount, modal, closeModal, shareModal, go, spec, cur, PHONE };
   window.FI_ACT = window.FI_ACT || {};
 })();
+
+;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar

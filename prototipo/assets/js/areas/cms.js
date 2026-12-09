@@ -1,3 +1,4 @@
+;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('cms')<0)window.MXP={};})(); // compuerta ronda F: no borrar
 // Área «cms» · CMS Studio (backoffice). Kit propio (window.CMSK, prefijo cms) + pantallas MX-SCR-601..609, 614, 616..629.
 // Autónomo: no depende de window.MXK. Se carga después de grupos/ y sobrescribe window.MXP[...].
 window.MXP = window.MXP || {};
@@ -117,3 +118,5 @@ K.reg('usermenu',{drawer:1,title:'Tu cuenta',body:`<div class="cms-uc"><span cla
 K.reg('reqacc',{title:'Solicitar acceso',size:'sm',body:K.field('Motivo',K.area('mot','',{req:1,min:10,rows:3}),{req:1,hint:'Se enviará a las personas con rol Administrador.'}),actions:[{l:'Cancelar'},{l:'Enviar solicitud',cls:'btn-primary',toast:'Solicitud de acceso enviada'}]});
 K.reg('rowmenu',a=>({title:'Acciones',size:'sm',body:`<ul class="cms-menu"><li><button data-toast="Duplicado como borrador">⧉ Duplicar</button></li><li><button data-toast="Enlace copiado">🔗 Copiar enlace</button></li><li><button data-toast="Archivada">▭ Archivar</button></li><li><button class="dng" data-rowdel="${esc(a||'elemento')}">🗑 Eliminar</button></li></ul>`,actions:[{l:'Cerrar'}]}));
 })();
+
+;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar

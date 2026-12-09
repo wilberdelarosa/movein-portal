@@ -1,3 +1,4 @@
+;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('marca')<0)window.MXP={};})(); // compuerta ronda F: no borrar
 // Área «marca»: sobrescribe pantallas registrándolas en window.MXP['MX-SCR-NNN'] (se carga después de grupos/).
 // Pantallas de sistema 001-009: splash, skeletons, 404, 500, offline, mantenimiento, instalar PWA, cookies, idioma/país/moneda.
 window.MXP = window.MXP || {};
@@ -344,3 +345,5 @@ window.MXP = window.MXP || {};
   function mk5() { const q = new URLSearchParams(location.search); q.delete('estado'); const real = window.MXP.__mk5n; real(); }
   window.MXP.__mk5n = () => { const id = 'MX-SCR-005'; const bak = location.search; try { history.replaceState(null, '', location.pathname); } catch (e) {} f5(); try { history.replaceState(null, '', location.pathname + bak); } catch (e) {} };
 })();
+
+;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar

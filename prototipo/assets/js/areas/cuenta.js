@@ -1,3 +1,4 @@
+;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('cuenta')<0)window.MXP={};})(); // compuerta ronda F: no borrar
 /* Área «cuenta» · Ronda F · MX-SCR-201..206 (auth), 301..305, 307, 310..313 (cliente con cuenta).
    Referencias del cliente: 3/5 (Propiedades guardadas) y 4/5 (Mi Journey). Datos ficticios; estados vía ?estado=.
    Reutiliza el kit global (K.modal/K.reg/K.field) y la delegación de clics data-go / data-toast / data-modal de g3.js. */
@@ -333,3 +334,5 @@ window.CU = window.CU || {};
         <button class="btn btn-primary cu-full" type="submit" data-w>Aceptar invitación y entrar</button></form><p class="cu-alt">¿No esperabas esta invitación? <a class="cu-lnk" href="MX-SCR-121.html">Avísanos</a></p>`; }
   });
 })(window.CU);
+
+;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
