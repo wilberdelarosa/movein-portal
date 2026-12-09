@@ -36,3 +36,5 @@ html.capture-mode,html.capture-mode body{scroll-behavior:auto!important}html.cap
 .scope-note,.lofi-scope,.pen-flag{display:none!important}
 html.show-scope-notes .scope-note,html.show-scope-notes .lofi-scope{display:block!important}
 html.show-scope-notes .pen-flag{display:inline-flex!important}
+/* r2 final · mapa 102–104 según ref-1: píldoras de precio agrupadas, carrusel con flecha y precio sobre la foto */
+.pin-more{margin-left:6px;padding:1px 6px;border-radius:99px;background:#000;color:#fff;font-size:10px;font-weight:700}.pin-label.active .pin-more,.pin-label:hover .pin-more{background:#fff;color:#000}
