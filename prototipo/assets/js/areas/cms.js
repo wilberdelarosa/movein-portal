@@ -119,4 +119,39 @@ K.reg('reqacc',{title:'Solicitar acceso',size:'sm',body:K.field('Motivo',K.area(
 K.reg('rowmenu',a=>({title:'Acciones',size:'sm',body:`<ul class="cms-menu"><li><button data-toast="Duplicado como borrador">⧉ Duplicar</button></li><li><button data-toast="Enlace copiado">🔗 Copiar enlace</button></li><li><button data-toast="Archivada">▭ Archivar</button></li><li><button class="dng" data-rowdel="${esc(a||'elemento')}">🗑 Eliminar</button></li></ul>`,actions:[{l:'Cerrar'}]}));
 })();
 
+/* ===== 601 · 602 ===== */
+(function(){
+const K=window.CMSK,{btn,card,kpi,st,esc,rows,prop,money,foto,fecha,href}=K;
+const SH=o=>K.shell(Object.assign({id:'MX-SCR-'+o.n},o));
+const nuevaP=btn('＋ Nueva propiedad',{cls:'btn-primary',go:'603',q:'?nuevo=1'});
+K.nuevaP=nuevaP;
+window.MXP['MX-SCR-601']=()=>SH({n:'601',title:'Dashboard',sub:'Resumen operativo de hoy · 9 de diciembre de 2026',skeleton:'dash',actions:btn('Exportar resumen',{modal:'dashexp'})+nuevaP,
+ empty:{i:'▦',t:'Sin datos todavía',d:'Crea la primera propiedad para empezar a ver métricas.',cta:nuevaP},
+ body:()=>`<div class="cms-kpis">${[
+  {l:'Propiedades publicadas',v:18,go:'602',d:'+2 esta semana',spark:[12,13,14,14,16,17,18]},
+  {l:'En borrador',v:6,go:'602'},
+  {l:'Solicitudes pendientes',v:4,go:'610',warn:1,d:'1 con más de 3 días'},
+  {l:'Leads · 7 días',v:28,go:'614',d:'+9% vs. semana previa',spark:[3,5,4,6,7,5,8]},
+  {l:'Errores de sincronización',v:2,go:'616',warn:1,d:'HubSpot · reintentar'}].map(kpi).join('')}</div>
+ <div class="cms-g2"><div>
+  ${card('Leads por día · últimos 7',K.bars([3,5,4,6,7,5,8],['mié','jue','vie','sáb','dom','lun','mar']),{act:btn('Ver leads',{sm:1,go:'614'})})}
+  ${card('Cola de moderación',K.table({id:'dq',size:4,ph:'Buscar solicitud…',cols:[{k:'i',l:'Folio'},{k:'t',l:'Propiedad'},{k:'z',l:'Zona'},{k:'e',l:'Estado',r:r=>st(r.e)}],rows:rows(6,i=>({i:'SOL-'+(2041-i),t:['Departamento','Casa','Penthouse','Loft','Casa','Departamento'][i]+' en '+prop(i*3).zona,z:prop(i*3).zona,e:['Pendiente','Pendiente','En revisión','Pendiente','En revisión','Pendiente'][i]})),actions:r=>btn('Revisar',{sm:1,go:'611'})}),{cls:'flush',act:btn('Ver cola completa',{sm:1,go:'610'})})}
+ </div><div>
+  ${card('Atención requerida',`<div class="cms-li"><span class="cms-ni">⚠</span><div><b>2 eventos de HubSpot fallidos</b><p>Último intento hace 14 min</p></div>${btn('Revisar',{sm:1,go:'616'})}</div><div class="cms-li"><span class="cms-ni">⏳</span><div><b>3 mandatos vencen esta semana</b><p>Se despublicarán automáticamente</p></div>${btn('Ver',{sm:1,go:'612'})}</div><div class="cms-li"><span class="cms-ni">🌐</span><div><b>12 propiedades sin traducción EN</b><p>Completitud del idioma: 78%</p></div>${btn('Idiomas',{sm:1,go:'624'})}</div>`)}
+  ${card('Actividad reciente',`<ul class="cms-feed">${[['Editor','publicó MI-1004','hace 12 min'],['Moderador','aprobó SOL-2037','hace 1 h'],['Administrador','cambió el rol de una persona usuaria','hace 3 h'],['Sistema','sincronizó 24 leads con HubSpot','hace 4 h']].map(a=>`<li><span class="cms-av">${a[0][0]}</span><div><b>${a[0]} ${a[1]}</b><small class="cms-mut">${a[2]}</small></div></li>`).join('')}</ul>`,{act:btn('Auditoría',{sm:1,go:'627'})})}
+ </div></div>`});
+K.reg('dashexp',{title:'Exportar resumen',size:'sm',body:K.field('Formato',K.select('fmt',['CSV','Excel (.xlsx)','PDF']))+K.field('Periodo',K.select('per',['Últimos 7 días','Últimos 30 días','Este trimestre'])),actions:[{l:'Cancelar'},{l:'Exportar',cls:'btn-primary',toast:'Exportación generada · descarga iniciada'}]});
+/* 602 */
+const EST=['Publicado','Publicado','Borrador','Publicado','En revisión','Publicado','Archivado','Publicado','Borrador','Publicado'];
+const IDI=['ES ✓ EN ✓ L3 ✓','ES ✓ EN ✓ L3 —','ES ✓ EN — L3 —'];
+K.propRows=n=>rows(n,i=>{const p=prop(i);return {i,id:p.id,t:p.titulo,z:p.zona,pais:p.paisNombre||'México',o:p.tipo==='venta'?'Venta':'Renta',pr:money(p),e:EST[i%10],l:IDI[i%3],u:fecha(-i)}});
+window.MXP['MX-SCR-602']=()=>SH({n:'602',title:'Propiedades',sub:'Gestiona el catálogo: estado, idiomas y publicación.',skeleton:'table',actions:btn('Exportar',{go:'626'})+nuevaP,
+ empty:{i:'⌂',t:'Todavía no hay propiedades',d:'Crea la primera para publicarla en el sitio.',cta:nuevaP},
+ body:()=>K.table({id:'props',size:8,ph:'Buscar por título, ID o zona…',search:['id','t','z'],
+  filters:[{k:'e',l:'Estado',opts:['Publicado','Borrador','En revisión','Archivado']},{k:'o',l:'Operación',opts:['Venta','Renta']},{k:'pais',l:'País',opts:['México','República Dominicana']},{k:'l',l:'Idiomas',opts:IDI}],
+  bulk:[{l:'Publicar',toast:'{n} propiedades publicadas'},{l:'Pasar a borrador',toast:'{n} propiedades en borrador'},{l:'Archivar',toast:'{n} propiedades archivadas'},{l:'Exportar',toast:'Exportando {n} filas…'}],
+  cols:[{k:'t',l:'Propiedad',r:r=>`<div class="cms-thumb"><img src="${foto(prop(r.i),0)}" alt="" loading="lazy"><div><b>${esc(r.t)}</b><small>${r.id} · ${esc(r.z)}</small></div></div>`},{k:'o',l:'Operación'},{k:'pr',l:'Precio'},{k:'e',l:'Estado',r:r=>st(r.e)},{k:'l',l:'Idiomas'},{k:'u',l:'Actualizado'}],
+  rows:K.propRows(26),
+  actions:r=>btn('Editar',{sm:1,go:'603',q:'?id='+r.id})+btn('Ver',{sm:1,go:'107'})+btn('⋯',{sm:1,modal:'rowmenu',arg:r.id,aria:'Más acciones'})})});
+})();
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
