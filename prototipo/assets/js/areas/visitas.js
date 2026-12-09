@@ -388,8 +388,7 @@ window.MXP = window.MXP || {};
     draw();
     K.reg('viBlk', { title: 'Bloquear horario', body: K.field('Fecha', '<input class="input" type="date" data-req value="2026-12-03">', { req: 1 }) + K.field('Hora', '<select name="h">' + hrs.map(h => `<option>${h}</option>`).join('') + '</select>') + K.field('Motivo', '<select name="m"><option>Comida</option><option>Capacitación</option><option>Personal</option></select>'), actions: [{ l: 'Cancelar' }, { l: 'Bloquear', cls: 'btn-primary', validate: 1, toast: 'Horario bloqueado · ya no se ofrece a clientes' }] });
     if (K.state() !== 'normal' && K.state() !== 'offline') return;
-    const main = $('#main');
-    main.addEventListener('click', e => {
+    $('#app').addEventListener('click', e => { // #main se vuelve a pintar en cada draw(): se delega en #app
       let b;
       if ((b = e.target.closest('[data-nav5]'))) { const n = +b.dataset.nav5; S.off = n === 0 ? 0 : S.off + n; draw(); return; }
       if ((b = e.target.closest('[data-ok]'))) { const v = D.find(x => x.id === b.dataset.ok); v.e = 'Confirmada'; toast('Visita confirmada · cliente notificado'); draw(); return; }
