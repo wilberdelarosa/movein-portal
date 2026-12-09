@@ -205,4 +205,113 @@ window.MXP = window.MXP || {};
   window.FI_ACT = window.FI_ACT || {};
 })();
 
+/* ===== Parte 2 · ficha 107 / 108 ===== */
+(function () {
+  'use strict';
+  const F = window.FI, { ic, esc, fiMoney, photo, nPhotos } = F;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const TABS = [['descripcion', 'Descripción'], ['caracteristicas', 'Características'], ['ubicacion', 'Ubicación'], ['amenidades', 'Amenidades'], ['planos', 'Planos'], ['tour', 'Tour virtual'], ['documentos', 'Documentos'], ['vecindario', 'Vecindario']];
+  let heroI = 0;
+
+  /* tarjeta compacta reutilizable (similares, favoritos) */
+  F.card = function (p, o = {}) {
+    const on = F.isFav(p.id), badge = p.select ? 'MOVE IN SELECT' : p.precioAnterior ? 'Bajó de precio' : '';
+    return `<article class="fi-pcard" data-id="${p.id}"><div class="fi-pimg"><a href="MX-SCR-107.html?id=${p.id}" aria-label="Ver ${esc(p.titulo)}"><img src="${photo(p, 0)}" alt="${esc(p.titulo)}" loading="lazy"></a>${badge ? `<span class="fi-pbadge">${badge}</span>` : ''}<button class="fi-pheart ${on ? 'on' : ''}" data-fi="${o.heart || 'card-heart'}" data-id="${p.id}" aria-label="${on ? 'Quitar de favoritos' : 'Guardar en favoritos'}" aria-pressed="${on}">${ic('heart', 18)}</button>${o.extra || ''}</div>
+      <a class="fi-pbody" href="MX-SCR-107.html?id=${p.id}"><b class="fi-pprice">${fiMoney(p)}${F.priceSuffix(p)}</b><span class="fi-ptitle">${esc(p.titulo)}</span><span class="fi-psub">${esc(p.zona)} · ${p.recamaras} hab · ${p.banos} baños · ${p.m2} m²</span><span class="fi-pscore"><i>${p.score}</i> MOVE IN SCORE</span></a></article>`;
+  };
+  F.ACT_card = (e, el) => { const id = el.dataset.id, on = !F.isFav(id); if (!F.setFav(id, on)) return; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); F.say(on ? 'Guardada en este dispositivo' : 'Quitada de tus favoritos'); };
+  window.FI_ACT['card-heart'] = F.ACT_card;
+
+  function gallery(p, mobile) {
+    const n = nPhotos(p), thumbs = n <= 6 ? n : 5;
+    const th = Array.from({ length: thumbs }, (_, i) => `<button class="fi-th ${i === 0 ? 'on' : ''}" data-fi="hero" data-i="${i}" aria-label="Ver foto ${i + 1}"><img src="${photo(p, i)}" alt="" loading="lazy"></button>`).join('') + (n > 6 ? `<button class="fi-th fi-thmore" data-fi="galeria" data-i="5" aria-label="Ver todas las fotos"><img src="${photo(p, 5)}" alt=""><span>+${n - 5}</span></button>` : '');
+    return `<div class="fi-gal"><img id="fi-heroimg" data-fi="galeria" data-i="0" src="${photo(p, 0)}" alt="${esc(p.titulo)}, foto principal">
+      ${p.select ? `<span class="fi-select">MOVE IN SELECT ${ic('shield', 13)}</span>` : ''}
+      <div class="fi-galtr"><button class="fi-pill" data-fi="galeria" data-i="0">${ic('camera', 15)} <span id="fi-count">1 / ${n}</span></button><button class="fi-pill" data-fi="planos">${ic('plan', 15)} Plano</button>${p.recorrido360 ? `<button class="fi-pill" data-fi="tour"><b>360°</b> Tour</button>` : ''}</div>
+      <button class="fi-arr l" data-fi="heroprev" aria-label="Foto anterior">${ic('l', 20)}</button><button class="fi-arr r" data-fi="heronext" aria-label="Foto siguiente">${ic('r', 20)}</button>
+      <div class="fi-thumbs">${th}</div></div>`;
+  }
+  function actionsRow(p) {
+    const on = F.isFav(p.id);
+    return `<div class="fi-acts"><button data-fi="guardar" class="${on ? 'on' : ''}" aria-pressed="${on}">${on ? F.icFill('heart', 22) : ic('heart', 22)}<span class="fi-flab">${on ? 'Guardada' : 'Guardar'}</span></button><button data-fi="compartir">${ic('share', 22)}<span>Compartir</span></button><button data-fi="comparar">${ic('compare', 22)}<span>Comparar</span></button><button data-fi="print">${ic('print', 22)}<span>Imprimir</span></button></div>`;
+  }
+  function descr(p) {
+    const am = (p.amenidades || []).slice(0, 4).join(', ').toLowerCase();
+    const extra = `${p.tipo === 'renta' ? 'Disponible para renta de largo plazo' : 'Lista para visitarse con acompañamiento'}${am ? '. Entre sus comodidades: ' + am : ''}. Tu Property Concierge coordina visitas, documentos y dudas en cada paso. Datos de ejemplo para el prototipo.`;
+    return `<div class="fi-desc" data-more><p>${esc(p.descripcion)}</p><p class="fi-xtra">${esc(extra)}</p><button class="fi-more" data-fi="ver-mas">Ver más ${ic('d', 14)}</button></div>`;
+  }
+  const sec = (id, title, body, cls = '') => `<section class="fi-sec ${cls}" id="fi-s-${id}" aria-labelledby="fi-h-${id}"><h2 id="fi-h-${id}">${title}</h2>${body}</section>`;
+  function tourCard(p) {
+    return p.recorrido360 ? `<div class="fi-tourcard"><img src="${photo(p, 2)}" alt=""><button data-fi="tour" class="fi-playbig" aria-label="Iniciar recorrido 360">${ic('play', 26)}</button><div class="fi-tourtx"><b>Recorrido virtual 360°</b><small>Recorre la propiedad desde donde estés</small></div></div>`
+      : `<div class="fi-tourcard none"><div class="fi-tourtx"><b>Esta propiedad aún no tiene recorrido 360°</b><small>Pídele a tu Property Concierge una videollamada guiada.</small></div><button class="fi-btn fi-line" data-fi="contacto">Solicitar videollamada</button></div>`;
+  }
+  function docs(p) { return `<ul class="fi-docs">${F.documentos(p).map(d => `<li>${ic('doc', 22)}<span><b>${d[0]}</b><small>${d[1]}</small></span><button class="fi-btn fi-line fi-sm" data-fi="doc" data-n="${d[0]}">${ic('dl', 16)} Descargar</button></li>`).join('')}</ul>`; }
+  function vecindario(p) { return `<div class="fi-vec"><ul class="fi-near">${F.cercanos(p).map(c => `<li>${ic(c[0], 20)}<span>${c[1]}</span><b>${c[2]} min</b></li>`).join('')}</ul><div class="fi-bigmap">${F.mapSvg(p, { pins: 1 })}<span class="fi-approx">${ic('info', 14)} Ubicación aproximada · la dirección exacta se comparte al agendar visita</span></div></div>`; }
+  function similaresHtml(p) { const l = F.similares(p, 4); return l.length ? `<section class="fi-sec fi-simil"><h2>Propiedades similares</h2><div class="fi-simgrid">${l.map(x => F.card(x)).join('')}</div></section>` : ''; }
+  const amenSection = p => `${F.amenRow(p, 6)}<button class="fi-btn fi-line fi-allam" data-fi="amenidades">Ver las ${p.amenidades.length} amenidades</button>`;
+  const planSection = p => `<div class="fi-planwrap"><div class="fi-planprev" data-fi="planos" role="button" tabindex="0" aria-label="Abrir el plano">${F.planSvg(p)}</div><div class="fi-planinfo"><b>Plano de distribución</b><p>${p.recamaras} habitación(es), ${p.banos} baño(s) y ${p.m2} m² construidos.</p><button class="fi-btn fi-line" data-fi="planos">${ic('plan', 17)} Ver plano completo</button></div></div>`;
+
+  /* ---------- 107 · escritorio ---------- */
+  function desktop(p, st) {
+    const aside = `<aside class="fi-aside"><section class="fi-card fi-price"><div class="fi-pricetop"><div><b class="fi-bigprice">${fiMoney(p)}${F.priceSuffix(p)}</b><small>${F.priceLabel(p)}${p.moneda === 'USD' && p.precioDOP ? ' · RD$' + Number(p.precioDOP).toLocaleString('es-DO') + ' aprox.' : ''}</small></div>${F.scoreTile(p)}</div>
+      <div class="fi-two"><button class="fi-btn fi-black" data-fi="visita">${ic('cal', 18)} Agendar visita</button><button class="fi-btn fi-line" data-fi="contacto">${ic('headset', 18)} Contactar concierge</button></div>${actionsRow(p)}</section>${F.conciergeCard(p)}${F.locCard(p)}</aside>`;
+    const main = `<div class="fi-main">${gallery(p)}
+      <div class="fi-title"><div><h1>${esc(p.titulo)} ${p.verificada ? F.checkBadge(22) : ''}</h1><p>${ic('pin', 16)} ${esc(F.place(p))}</p></div><div class="fi-two fi-titlecta"><button class="fi-btn fi-black" data-fi="visita">${ic('cal', 17)} Agendar visita</button><button class="fi-btn fi-line" data-fi="contacto">${ic('headset', 17)} Contactar concierge</button></div></div>
+      <nav class="fi-tabs" role="tablist" aria-label="Secciones de la ficha">${TABS.map((t, i) => `<button class="fi-tab ${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-fi="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</nav>
+      <div class="fi-two2" id="fi-s-descripcion">${`<section class="fi-sec"><h2>Descripción</h2>${descr(p)}</section>`}<section class="fi-card fi-chars" id="fi-s-caracteristicas"><h2>Características principales</h2>${F.factsHtml(p)}${F.scoreStrip(p)}</section></div>
+      ${sec('amenidades', 'Amenidades destacadas', amenSection(p))}
+      ${sec('ubicacion', 'Ubicación', `<p class="fi-lead">${esc(F.place(p))} · <a class="fi-link" href="MX-SCR-117.html?zona=${encodeURIComponent(p.zona)}">Ver la zona</a></p><div class="fi-bigmap">${F.mapSvg(p)}<span class="fi-approx">${ic('info', 14)} Ubicación ${esc(p.calidadUbicacion || 'aproximada')} · la dirección exacta se comparte al agendar visita</span></div>`)}
+      ${sec('planos', 'Planos', planSection(p))}${sec('tour', 'Tour virtual', tourCard(p))}${sec('documentos', 'Documentos públicos', docs(p))}${sec('vecindario', 'Vecindario', vecindario(p))}${similaresHtml(p)}</div>`;
+    return `${F.nav()}${st === 'offline' ? F.offBanner() : ''}<div class="fi-wrap fi-notes">${F.notes('MX-SCR-107')}</div><main class="fi-wrap"><a class="fi-back" href="MX-SCR-103.html" data-fi="resultados">${ic('back', 16)} Volver a resultados</a><div class="fi-grid">${main}${aside}</div></main>${F.foot()}`;
+  }
+
+  /* ---------- 108 · móvil ---------- */
+  function mobile(p, st) {
+    const n = nPhotos(p), on = F.isFav(p.id);
+    const track = Array.from({ length: n }, (_, i) => `<img src="${photo(p, i)}" alt="Foto ${i + 1} de ${n} · ${esc(p.titulo)}" ${i ? 'loading="lazy"' : ''} data-fi="galeria" data-i="${i}">`).join('');
+    const body = `<div class="fi-mhero"><div class="fi-mtrack" id="fi-mtrack">${track}</div>
+      <div class="fi-mbar"><button class="fi-roundb" data-fi="resultados" aria-label="Volver">${ic('back', 20)}</button><span><button class="fi-roundb" data-fi="compartir" aria-label="Compartir">${ic('share', 20)}</button><button class="fi-roundb ${on ? 'on' : ''}" data-fi="guardar" aria-pressed="${on}" aria-label="Guardar">${on ? F.icFill('heart', 20) : ic('heart', 20)}</button></span></div>
+      ${p.select ? `<span class="fi-select">MOVE IN SELECT ${ic('shield', 12)}</span>` : ''}<div class="fi-mchips"><span class="fi-pill" id="fi-count">${ic('camera', 14)} 1 / ${n}</span><button class="fi-pill" data-fi="planos">${ic('plan', 14)} Plano</button>${p.recorrido360 ? `<button class="fi-pill" data-fi="tour"><b>360°</b></button>` : ''}</div></div>
+      <div class="fi-mhead"><div class="fi-mprice"><div><b>${fiMoney(p)}${F.priceSuffix(p)}</b><small>${F.priceLabel(p)}</small></div>${F.scoreTile(p)}</div>
+        <h1>${esc(p.titulo)} ${p.verificada ? F.checkBadge(20) : ''}</h1><p>${ic('pin', 15)} ${esc(F.place(p))}</p></div>
+      <nav class="fi-tabs fi-mtabs" role="tablist" aria-label="Secciones">${TABS.map((t, i) => `<button class="fi-tab ${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-fi="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</nav>
+      <div class="fi-mbody">${F.notes('MX-SCR-108')}
+        <section class="fi-sec" id="fi-s-descripcion"><h2>Descripción</h2>${descr(p)}</section>
+        <section class="fi-sec" id="fi-s-caracteristicas"><h2>Características principales</h2>${F.factsHtml(p)}${F.scoreStrip(p)}</section>
+        ${sec('ubicacion', 'Ubicación', `<div class="fi-bigmap">${F.mapSvg(p)}<span class="fi-approx">${ic('info', 13)} Ubicación ${esc(p.calidadUbicacion || 'aproximada')}</span></div>`)}
+        ${sec('amenidades', 'Amenidades destacadas', amenSection(p))}${sec('planos', 'Planos', planSection(p))}${sec('tour', 'Tour virtual', tourCard(p))}
+        ${F.conciergeCard(p, true)}${sec('documentos', 'Documentos públicos', docs(p))}${sec('vecindario', 'Vecindario', vecindario(p))}${similaresHtml(p)}</div>
+      <div class="fi-bottom" role="region" aria-label="Contacto"><button class="fi-roundb line" data-fi="whatsapp" aria-label="WhatsApp">${ic('wa', 22)}</button><button class="fi-btn fi-line" data-fi="contacto">Contactar</button><button class="fi-btn fi-black" data-fi="visita">${ic('cal', 17)} Agendar visita</button></div>`;
+    return `<div class="fi-phone">${st === 'offline' ? F.offBanner() : ''}${body}</div>`;
+  }
+  function topbar() { return `<header class="fi-mtop"><button class="fi-roundb" data-fi="resultados" aria-label="Volver">${ic('back', 20)}</button><b>Ficha de propiedad</b><span></span></header>`; }
+
+  function render(forceMobile) {
+    const p = F.fiProp(), st = F.fiEstado(), isM = forceMobile || window.innerWidth < 900;
+    document.body.classList.toggle('fi-offline-on', st === 'offline'); document.body.classList.toggle('fi-isM', isM);
+    if (!p) return F.mount('<p>No hay datos.</p>');
+    if (st === 'carga') return F.mount(isM ? `<div class="fi-phone">${topbar()}${F.skelMob()}</div>` : F.nav() + F.skelDesk());
+    if (['vacio', 'error', 'sinpermiso'].includes(st)) return F.mount(isM ? `<div class="fi-phone">${topbar()}${F.stateBlock(st)}</div>` : F.nav() + F.stateBlock(st));
+    F.mount(isM ? mobile(p, st) : desktop(p, st)); heroI = 0; bindM();
+  }
+  function bindM() {
+    const t = document.getElementById('fi-mtrack'); if (t) t.addEventListener('scroll', () => { const i = Math.round(t.scrollLeft / t.clientWidth), c = document.getElementById('fi-count'); if (c) c.innerHTML = `${ic('camera', 14)} ${i + 1} / ${nPhotos(F.fiProp())}`; }, { passive: true });
+    const tabs = $$('.fi-tab'); if (!tabs.length) return;
+    const secs = TABS.map(x => document.getElementById('fi-s-' + x[0])).filter(Boolean);
+    const spy = () => { let cur = secs[0]; secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s; }); tabs.forEach(b => { const on = cur && b.dataset.t === cur.id.slice(5); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); };
+    window.addEventListener('scroll', spy, { passive: true });
+  }
+  window.FICHA = {
+    render, hero(d, i) {
+      const p = F.fiProp(), n = nPhotos(p); heroI = i != null ? i : (heroI + d + n) % n;
+      const im = document.getElementById('fi-heroimg'); if (im) { im.src = photo(p, heroI); im.dataset.i = heroI; }
+      const c = document.getElementById('fi-count'); if (c) c.textContent = `${heroI + 1} / ${n}`;
+      $$('.fi-th').forEach((b, k) => b.classList.toggle('on', k === heroI));
+    }
+  };
+  let w = window.innerWidth; window.addEventListener('resize', () => { if (document.body.dataset.screen !== 'MX-SCR-107') return; if ((w < 900) !== (window.innerWidth < 900)) { w = window.innerWidth; render(false); } });
+  window.MXP['MX-SCR-107'] = () => render(false);
+  window.MXP['MX-SCR-108'] = () => render(true);
+})();
+/* ===== fin Parte 2 =====*/
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
