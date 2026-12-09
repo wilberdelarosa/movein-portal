@@ -28,3 +28,4 @@
  .mx-fab{display:inline-flex;position:fixed;z-index:30;left:var(--space-4);right:var(--space-4);bottom:max(var(--space-4),env(safe-area-inset-bottom));justify-content:center;min-height:48px;box-shadow:var(--shadow-lg)}
  .mx-seq{grid-template-columns:1fr}
 }
+@media(max-width:767px){.mx-field input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:40px}}

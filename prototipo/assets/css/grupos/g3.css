@@ -178,3 +178,4 @@ body.mx-lock{overflow:hidden}
 .mx-ctx{overflow:auto;max-height:100%}
 .mx-score{top:40px}.mx-pc-i .mx-saved-t{display:block;padding-right:0}
 @media(max-width:700px){.mx-chat3{grid-template-columns:1fr;height:auto}.mx-convs{flex-direction:row;overflow-x:auto}.mx-conv{min-width:220px}.mx-thread{height:70vh}.mx-ctx{display:none}}
+@media(max-width:700px){.mx-convs input{flex:0 0 200px;min-width:200px;min-height:40px}}
