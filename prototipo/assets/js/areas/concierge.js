@@ -234,7 +234,7 @@ window.MXP = window.MXP || {};
   };
   const scrollEnd = () => { const m = $('[data-cn-msgs]'); if (m) m.scrollTop = m.scrollHeight; };
   const drawThread = () => { const c = byId(CUR.cur), m = $('[data-cn-msgs]'); if (m) { m.innerHTML = threadHTML(c); scrollEnd(); } };
-  const drawHead = () => { const c = byId(CUR.cur), h = $('[data-cn-head]'); if (h && CUR.head) h.innerHTML = CUR.head(c); const p = $('[data-cn-panel]'); if (p && CUR.panel) p.innerHTML = CUR.panel(c); };
+  const drawHead = () => { const c = byId(CUR.cur), h = $('[data-cn-head]'); if (h && CUR.head) h.innerHTML = CUR.head(c); if (CUR.panel) $$('[data-cn-panel]').forEach(p => { p.innerHTML = CUR.panel(c); }); };
   const select = id => {
     const c = byId(id); CUR.cur = c.id;
     if (c.unread) { c.unread = 0; }
@@ -368,6 +368,138 @@ window.MXP = window.MXP || {};
   MXP['MX-SCR-308'] = () => clientPage(false);
   MXP['MX-SCR-309'] = () => clientPage(true);
   window.__cn = { ic, mny, propById, foto, K, esc, byId: () => CUR, bind, pop, closeMenus, stateBody, avatar, propCard, threadHTML, composer, listItem, drawList, drawHead, drawThread, select, openSheet, closeSheet, E, setCur: o => { CUR = o; }, AG, PV, PA, PM, PS, resolveProp, panelClient, initials };
+})();
+
+
+/* ================= Parte 2 · 504 Bandeja · 505 Perfil público · 630 CMS ================= */
+(function () {
+  const X = window.__cn; if (!X) return;
+  const { ic, mny, foto, K, esc, avatar, propCard, composer, stateBody, resolveProp, AG, initials, E } = X;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const P = () => window.MOVEIN_PROPERTIES || [];
+  const stOf = K.state;
+
+  /* ---------- 504 · Bandeja del Concierge ---------- */
+  const agHead = c => `<button class="cn-ib flat cn-back" data-cn="back" aria-label="Volver a la bandeja">${ic('back', 22)}</button>${avatar({ n: c.n, cli: 1 }, 'lg')}<div class="cn-hn"><h2>${esc(c.n)}</h2><p class="cn-muted">${esc(c.r)} · <span class="${c.st === 'sin' ? 'cn-late' : ''}">${esc(c.sla)}</span></p></div><div class="cn-hb"><button class="btn btn-primary btn-sm cn-hide-m" data-go="MX-SCR-502">${ic('cal', 16)} Agendar visita</button><button class="cn-ib" data-cn="info" aria-label="Ver contexto del cliente">${ic('info', 20)}</button><button class="cn-ib" data-cn="more" aria-haspopup="menu" aria-label="Más acciones">${ic('dots', 20)}</button></div>`;
+  const agMore = c => `<div class="cn-fm" role="none"><button role="menuitem" data-cn="mn" data-v="lead">${ic('user', 17)} Ver en Leads</button><button role="menuitem" data-cn="mn" data-v="transfer">${ic('swap', 17)} Transferir a otro asesor</button><button role="menuitem" data-cn="mn" data-v="close">${ic('archive', 17)} Cerrar conversación</button><button role="menuitem" data-cn="mn" data-v="flag">${ic('shield', 17)} Marcar para revisión</button></div>`;
+  const agMenu = (v, c) => {
+    if (v === 'lead') location.href = 'MX-SCR-503.html';
+    else if (v === 'transfer') K.modal('cn-transfer');
+    else if (v === 'close') K.modal('cn-close');
+    else if (v === 'flag') toast('Conversación marcada para revisión del Coordinador');
+  };
+  const agPanel = c => { const p = resolveProp(c.prop);
+    return `<div class="cn-panel"><h3 class="cn-ph">Contexto del lead</h3>
+    <dl class="cn-dl"><dt>Perfil</dt><dd>${esc(c.r)}</dd><dt>Presupuesto</dt><dd>${esc(c.budget)}</dd><dt>Etapa del Journey</dt><dd>${K.badge(c.etapa, 'info')}</dd><dt>Idioma</dt><dd>${esc(c.idioma)}</dd><dt>Consentimiento</dt><dd>Otorgado (no premarcado)</dd><dt>HubSpot</dt><dd>${K.badge('● Enviado', 'ok')}</dd><dt>Contacto</dt><dd>contacto@ejemplo.com<br>+52 55 0000 0000</dd></dl>
+    <h4 class="cn-ph2">Propiedad de interés</h4>${propCard(p)}
+    <h4 class="cn-ph2">Nota interna</h4><textarea class="cn-note" rows="3" aria-label="Nota interna" placeholder="Solo visible para tu equipo">Prefiere visitas por la mañana.</textarea><button class="btn btn-outline btn-sm" data-cn="saveNote">Guardar nota</button>
+    <div class="cn-pa"><a class="cn-cta pri" href="MX-SCR-502.html">${ic('cal', 18)} Agendar visita</a><a class="cn-cta" href="MX-SCR-503.html">Ver en Leads</a><button class="cn-cta" data-cn="transfer">${ic('swap', 18)} Transferir a otro asesor</button></div></div>`; };
+
+  MXP['MX-SCR-504'] = () => {
+    const st = stOf(), off = st === 'offline', ok = st === 'normal' || off, sc = K.sc();
+    const convs = AG(); convs.forEach(c => { c.cli = 1; });
+    X.setCur({ convs, cur: convs[0].id, q: '', filter: 'all', tab: 'abierta', head: agHead, panel: agPanel, moreMenu: agMore, onMenu: agMenu });
+    E.mode = 'agent'; E.solo = false;
+    const c0 = convs[0];
+    K.reg('cn-tpl', { title: 'Plantillas de mensaje', body: ['Saludo inicial', 'Confirmación de visita', 'Seguimiento posvisita', 'Solicitud de documentos'].map((t, i) => `<button class="cn-att" data-cn="tplins" data-t="${['Hola, gracias por tu interés en la propiedad. ¿Te gustaría agendar una visita?', 'Tu visita queda confirmada para el jueves a las 10:00. Te comparto la ubicación exacta.', '¿Cómo te fue en la visita? Cuéntame qué te pareció y qué dudas tienes.', 'Para avanzar necesito tu identificación oficial y comprobante de domicilio.'][i]}"><span><b>${t}</b><small>Insertar y editar antes de enviar</small></span></button>`).join(''), actions: [{ l: 'Cerrar' }] });
+    K.reg('cn-close', { title: '¿Cerrar esta conversación?', body: '<p>Pasará a «Cerradas». Si el cliente escribe de nuevo, se reabre automáticamente y vuelve a tu bandeja.</p><button class="btn btn-primary" data-cn="doclose">Cerrar conversación</button>', actions: [{ l: 'Cancelar' }] });
+    K.reg('cn-transfer', { title: 'Transferir a otro asesor', body: K.field('Asesor', K.select('a', ['Showing Specialist · Zona Punta Cana', 'Closing Coordinator', 'Property Concierge · CDMX'])) + K.field('Motivo', '<textarea rows="3" placeholder="Contexto para quien recibe la conversación"></textarea>'), actions: [{ l: 'Cancelar' }, { l: 'Transferir', cls: 'btn-primary', toast: 'Conversación transferida · el cliente fue notificado' }] });
+    const un = convs.reduce((a, c) => a + c.unread, 0), sin = convs.filter(c => c.st === 'sin').length;
+    const tabs = [['abierta', 'Abiertas'], ['sin', 'Sin responder'], ['cerrada', 'Cerradas']];
+    const sheet = `<div class="cn-sheet" aria-hidden="true"><div class="cn-sheet-bg" data-cn="closesheet"></div><div class="cn-sheet-p" role="dialog" aria-modal="true" aria-label="Contexto del cliente"><span class="cn-grab" aria-hidden="true"></span><button class="cn-ib sm cn-sheet-x" data-cn="closesheet" aria-label="Cerrar contexto">${ic('x', 18)}</button><div data-cn-panel>${agPanel(c0)}</div></div></div>`;
+    const body = () => `<div class="cn-kp"><div class="cn-card"><span>Sin responder</span><b data-k>${sin}</b></div><div class="cn-card"><span>Primera respuesta (mediana)</span><b>14 min</b></div><div class="cn-card"><span>SLA cumplido · 7 días</span><b>96 %</b></div></div>
+    <div class="cn-3col cn-ag" ${off ? 'data-off' : ''}><section class="cn-card cn-listc" aria-label="Bandeja"><div class="cn-tb" role="tablist" aria-label="Estado de la conversación">${tabs.map(([k, l]) => `<button role="tab" data-cn="tab" data-v="${k}" class="${k === 'abierta' ? 'active' : ''}" aria-selected="${k === 'abierta'}">${l} <i class="cn-tc" data-cn-tabcount="${k}"></i></button>`).join('')}</div><label class="cn-search sm">${ic('search', 16)}<input data-cn-search type="search" placeholder="Buscar por lead o mensaje" aria-label="Buscar en la bandeja"></label><div class="cn-list" data-cn-list></div></section>
+    <section class="cn-card cn-thread ${off ? 'cn-offline' : ''}" aria-label="Conversación"><header class="cn-th" data-cn-head>${agHead(c0)}</header><div class="cn-msgs" data-cn-msgs tabindex="0" aria-label="Mensajes" aria-live="polite">${X.threadHTML(c0)}</div>${composer({ tpl: 1, ph: 'Responde al cliente…' })}<p class="cn-wa">Las respuestas quedan registradas en el historial del lead.</p></section>
+    <aside class="cn-card cn-side3" data-cn-panel aria-label="Contexto del cliente">${agPanel(c0)}</aside></div>${sheet}`;
+    K.shell('agent', {
+      skeleton: 'detail', title: 'Mensajes', noPad: 1, actions: K.btn('Plantillas', { modal: 'cn-tpl' }) + K.btn(`${un} sin leer`, { cls: 'btn-outline', toast: 'Mostrando conversaciones sin leer' }),
+      empty: { i: '💬', t: 'Bandeja vacía', d: 'No hay conversaciones abiertas. Cuando un cliente escriba, aparecerá aquí.', cta: K.btn('Ver leads', { go: 'MX-SCR-503', cls: 'btn-primary' }) },
+      body: body
+    });
+    if (ok) { X.bind(); X.drawList(); const m = $('[data-cn-msgs]'); if (m) m.scrollTop = m.scrollHeight; }
+  };
+
+  /* ---------- 505 · Perfil público del asesor ---------- */
+  const PF = { n: 'Laura Pérez', h: 'Property Concierge · Cap Cana y Punta Cana', b: 'Te acompaño desde la búsqueda hasta la entrega de llaves. Me especializo en propiedades de lujo frente al mar y en campos de golf; respondo en menos de 2 horas en horario hábil.', z: 'Cap Cana, Punta Cana, Vista Cana', i: 'ES · EN' };
+  const rev = [['Comprador · Ciudad de México', 'Laura entendió lo que buscábamos desde el primer día. Nos acompañó en cada visita y en la firma.', 5], ['Inversionista · Texas', 'Muy clara con los números de rendimiento por renta vacacional. Respuestas siempre rápidas.', 5], ['Arrendatario · Punta Cana', 'Encontró un departamento cerca de la marina en una semana. Excelente trato.', 4]];
+  const stars = n => `<span class="cn-stars" role="img" aria-label="${n} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}">${ic('star', 14)}</i>`).join('')}</span>`;
+  const pubView = () => {
+    const ps = [X.PV(), X.PA(), X.PS()];
+    return `<div class="cn-pub"><div class="cn-pubm"><section class="cn-card cn-hero"><div class="cn-cover" aria-hidden="true"></div><div class="cn-hero-b">${avatar({ n: PF.n, on: 1 }, 'xl')}<div><h2 data-pv="n">${esc(PF.n)}</h2><p class="cn-muted" data-pv="h">${esc(PF.h)}</p><p class="cn-rate">${ic('star', 14)} <b>4.9</b> <span class="cn-muted">(128 reseñas)</span></p><p class="cn-badges">${K.badge('Verificado', 'ok')} ${K.badge('Idiomas: <span data-pv="i">' + PF.i + '</span>', 'info')} ${K.badge('MOVE IN Select')}</p></div></div><div class="cn-stats"><div><b>214</b><span>visitas acompañadas</span></div><div><b>&lt; 2 h</b><span>tiempo de respuesta</span></div><div><b>38</b><span>operaciones cerradas</span></div><div><b>6 años</b><span>de experiencia</span></div></div></section>
+    <section class="cn-card cn-blk"><h3>Sobre mí</h3><p data-pv="b">${esc(PF.b)}</p><h4>Zonas que atiendo</h4><p class="cn-chips" data-pv="zc">${PF.z.split(',').map(z => `<span>${esc(z.trim())}</span>`).join('')}</p></section>
+    <section class="cn-card cn-blk"><div class="cn-bh"><h3>Propiedades que atiendo</h3><a class="cn-more" href="MX-SCR-103.html">Ver todas ${ic('chev', 14)}</a></div><div class="cn-pg">${ps.map(p => `<a class="cn-pcard" href="MX-SCR-107.html?id=${p.id}"><img src="${foto(p)}" alt="Foto de ${esc(p.tipoInmueble.toLowerCase())} en ${esc(p.zona)}" loading="lazy"><b>${esc(p.titulo)}</b><span class="cn-muted">${esc(p.zona)}</span><span class="cn-price">${mny(p)}</span></a>`).join('')}</div></section>
+    <section class="cn-card cn-blk"><h3>Reseñas de clientes</h3><div class="cn-rv">${rev.map(r => `<figure><div>${stars(r[2])}</div><blockquote>“${r[1]}”</blockquote><figcaption class="cn-muted">${r[0]}</figcaption></figure>`).join('')}</div></section></div>
+    <aside class="cn-card cn-contact"><h3>Contacta a ${esc(PF.n.split(' ')[0])}</h3><p class="cn-muted cn-sm">Responde en menos de 2 horas en horario hábil.</p><a class="cn-cta pri" href="MX-SCR-308.html">${ic('chat', 18)} Enviar mensaje</a><a class="cn-cta" href="MX-SCR-113.html">${ic('cal', 18)} Agendar visita</a><button class="cn-cta" data-toast="Abriendo WhatsApp (ejemplo)">${ic('wa', 18)} WhatsApp</button><ul class="cn-hr"><li>${ic('clock', 18)}<span>Lunes a Viernes<small>9:00 AM - 6:00 PM</small></span></li><li><i></i><span>Sábado<small>10:00 AM - 2:00 PM</small></span></li></ul></aside></div>`;
+  };
+  const editView = () => `<form class="cn-ed" data-cn-pf novalidate><section class="cn-card cn-blk"><h3>Editar perfil público</h3><p class="cn-muted cn-sm">Los cambios se ven en la vista previa de la derecha antes de guardar.</p>
+    ${K.field('Nombre público', K.input('n', PF.n, { req: 1 }), { req: 1 })}${K.field('Título profesional', K.input('h', PF.h, { req: 1 }), { req: 1 })}${K.field('Presentación', `<textarea name="b" rows="5" data-req data-min="30">${esc(PF.b)}</textarea>`, { req: 1, hint: 'Mínimo 30 caracteres. Aparece en las fichas de propiedad.' })}${K.field('Zonas (separadas por coma)', K.input('z', PF.z))}${K.field('Idiomas', K.select('i', ['ES · EN', 'ES', 'EN']))}
+    <label class="cn-chk"><input type="checkbox" checked> Mostrar mi perfil en las fichas de propiedad</label><label class="cn-chk"><input type="checkbox" checked> Permitir contacto por WhatsApp</label>
+    <div class="cn-fa"><button class="btn btn-primary" data-write>Guardar perfil</button><button type="button" class="btn btn-outline" data-cn2="tabpub">Cancelar</button></div></section>
+    <aside class="cn-card cn-blk cn-prevc" aria-label="Vista previa"><h3>Vista previa en la ficha</h3><div class="cn-mini">${avatar({ n: PF.n, on: 1 }, 'md')}<div><b data-pv="n">${esc(PF.n)}</b><small class="cn-muted" data-pv="h">${esc(PF.h)}</small><span class="cn-rate">${ic('star', 13)} <b>4.9</b> <span class="cn-muted">(128)</span></span></div></div><p class="cn-sm" data-pv="b">${esc(PF.b)}</p><span class="cn-cta pri" aria-hidden="true">Enviar mensaje</span></aside></form>`;
+  MXP['MX-SCR-505'] = () => {
+    K.shell('agent', {
+      skeleton: 'detail', title: 'Perfil público', actions: K.btn('Ver como cliente', { go: 'MX-SCR-107', toast: '' }) + K.btn('Copiar enlace', { toast: 'Enlace del perfil copiado' }),
+      empty: { i: '👤', t: 'Aún no tienes perfil público', d: 'Completa tu presentación para aparecer en las fichas de propiedad.', cta: K.btn('Crear perfil', { cls: 'btn-primary', toast: 'Perfil creado' }) },
+      body: () => K.tabs('cnp', [{ k: 'pub', l: 'Vista pública', html: pubView() }, { k: 'ed', l: 'Editar perfil', html: editView() }])
+    });
+  };
+  document.addEventListener('input', e => {
+    const f = e.target.closest('[data-cn-pf]'); if (!f) return; const n = e.target.name; if (!n) return; const v = e.target.value;
+    PF[n] = v;
+    if (n === 'z') $$('[data-pv="zc"]').forEach(x => { x.innerHTML = v.split(',').filter(t => t.trim()).map(t => `<span>${esc(t.trim())}</span>`).join(''); });
+    else $$(`[data-pv="${n}"]`).forEach(x => { x.textContent = v; });
+  });
+  document.addEventListener('change', e => { if (e.target.closest('[data-cn-pf]') && e.target.name === 'i') $$('[data-pv="i"]').forEach(x => { x.textContent = e.target.value; }); });
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('[data-cn-pf]'); if (!f) return; e.preventDefault();
+    if (f.closest('.mx-offline')) return toast('Sin conexión · cambios en cola');
+    if (K.validate(f)) toast('Perfil actualizado · ya se ve en las fichas de propiedad');
+  });
+  document.addEventListener('click', e => { if (e.target.closest('[data-cn2="tabpub"]')) { const b = $('[data-tab="pub"]'); if (b) b.click(); } });
+
+  /* ---------- 630 · Concierge en CMS ---------- */
+  const TEAM = [
+    { n: 'Laura Pérez', r: 'Property Concierge', z: 'Cap Cana · Punta Cana', i: 'ES · EN', c: 14, m: 20, s: 'Disponible' },
+    { n: 'Miguel Torres', r: 'Showing Specialist', z: 'Punta Cana · Vista Cana', i: 'ES · EN', c: 18, m: 20, s: 'Disponible' },
+    { n: 'Ana Rodríguez', r: 'Closing Coordinator', z: 'Todas', i: 'ES', c: 9, m: 15, s: 'Ausente hasta el lunes' },
+    { n: 'Concierge CDMX 1', r: 'Property Concierge', z: 'Polanco · Condesa · Roma', i: 'ES', c: 17, m: 18, s: 'Disponible' }
+  ];
+  const TPL = [
+    ['Saludo inicial', 'Hola {{nombre}}, gracias por tu interés en {{propiedad}}. Soy tu Property Concierge y puedo ayudarte con visitas y dudas.', 'ES · EN', 412],
+    ['Confirmación de visita', 'Hola {{nombre}}, tu visita a {{propiedad}} queda confirmada para {{fecha}}. Te compartimos la ubicación exacta.', 'ES · EN', 268],
+    ['Seguimiento posvisita', 'Hola {{nombre}}, ¿cómo te fue en la visita a {{propiedad}}? Cuéntame qué te pareció y qué dudas tienes.', 'ES · EN', 190],
+    ['Solicitud de documentos', 'Hola {{nombre}}, para avanzar con {{propiedad}} necesitamos tu identificación oficial y comprobante de domicilio.', 'ES', 96]
+  ];
+  const ZN = ['Polanco', 'Condesa', 'Cap Cana', 'Punta Cana', 'Vista Cana', 'Roma Norte', 'Santa Fe', 'Juan Dolio'];
+  const prevTpl = t => esc(t).replace(/\{\{nombre\}\}/g, 'Carlos').replace(/\{\{propiedad\}\}/g, 'Villa con vista al mar').replace(/\{\{fecha\}\}/g, 'el jueves 10 a las 10:00');
+  const tplModal = i => { const t = i == null ? ['', 'Hola {{nombre}}, ', 'ES', 0] : TPL[i]; return { title: i == null ? 'Nueva plantilla' : 'Editar plantilla', side: 1, body: `<form data-cn-tpf>${K.field('Nombre', K.input('n', t[0], { req: 1 }), { req: 1 })}${K.field('Idioma', K.select('l', ['ES · EN', 'ES', 'EN'], t[2]))}${K.field('Mensaje', `<textarea name="m" rows="5" data-req data-min="10" data-cn-tpm>${esc(t[1])}</textarea>`, { req: 1 })}<p class="cn-sm"><b>Insertar variable</b></p><div class="cn-chips" role="group" aria-label="Variables">${['{{nombre}}', '{{propiedad}}', '{{fecha}}'].map(v => `<button type="button" class="chip" data-cn2="var" data-v="${v}">${v}</button>`).join('')}</div><h4 class="cn-ph2">Vista previa</h4><div class="cn-bub cn-pv" data-cn-tpv>${prevTpl(t[1])}</div></form>`, actions: [{ l: 'Cancelar' }, { l: 'Guardar plantilla', cls: 'btn-primary', validate: 1, toast: 'Plantilla guardada' }] }; };
+  const rules = () => ({ title: 'Reglas de asignación automática', body: `<p class="cn-sm cn-muted">Se aplican en este orden. Un cliente nuevo se asigna al primer Concierge que cumpla todas.</p>${K.field('1 · Zona de interés', K.select('r1', ['Coincide con la zona del Concierge', 'Cualquier zona']))}${K.field('2 · Idioma', K.select('r2', ['Coincide con el idioma del cliente', 'Cualquier idioma']))}${K.field('3 · Carga de trabajo', K.select('r3', ['Menor carga activa', 'Rotación por turnos']))}`, actions: [{ l: 'Cancelar' }, { l: 'Guardar reglas', cls: 'btn-primary', toast: 'Reglas actualizadas' }] });
+  const schedule = i => ({ title: 'Horario · ' + TEAM[i].n, body: `${K.field('Lunes a viernes', K.select('a', ['9:00 – 18:00', '8:00 – 16:00', '10:00 – 19:00']))}${K.field('Sábado', K.select('b', ['10:00 – 14:00', 'Sin atención']))}${K.field('Disponibilidad', K.select('c', ['Disponible', 'Ausente · reasignar chats nuevos']))}`, actions: [{ l: 'Cancelar' }, { l: 'Guardar', cls: 'btn-primary', toast: 'Horario actualizado' }] });
+  K.reg('cn-rea', { title: 'Reasignar Concierge', body: K.field('Nuevo Concierge', K.select('c', TEAM.map(t => t.n))) + K.field('Motivo', K.select('m', ['Cambio de zona', 'Carga de trabajo', 'Idioma', 'Solicitud del cliente'])) + '<p class="cn-sm cn-muted">El cliente recibe un aviso y conserva todo su historial de mensajes.</p>', actions: [{ l: 'Cancelar' }, { l: 'Reasignar', cls: 'btn-primary', toast: 'Concierge reasignado · cliente notificado' }] });
+  K.reg('cn-rules', rules);
+
+  MXP['MX-SCR-630'] = () => {
+    const { table, rows, badge, st } = K;
+    const asg = table({ id: 'cnasg', size: 6, rows: rows(10, i => ({ c: 'Cliente L-' + (1042 - i * 3), z: ZN[i % ZN.length], l: ['ES', 'ES · EN', 'EN'][i % 3], a: i % 5 === 4 ? 'Sin asignar' : TEAM[i % 4].n, n: i % 5 === 4 ? 'En espera' : 'Activo', f: K.fecha(-i) })), search: ['c', 'z'], ph: 'Buscar cliente o zona…', filters: [{ k: 'a', l: 'Concierge', opts: [...TEAM.map(t => t.n), 'Sin asignar'] }, { k: 'n', l: 'Estado', opts: ['Activo', 'En espera'] }], bulk: [{ l: 'Asignación automática' }, { l: 'Reasignar' }], cols: [{ k: 'c', l: 'Cliente' }, { k: 'z', l: 'Zona' }, { k: 'l', l: 'Idioma' }, { k: 'a', l: 'Concierge', r: r => r.a === 'Sin asignar' ? badge('Sin asignar', 'warn') : esc(r.a) }, { k: 'n', l: 'Estado', r: r => st(r.n === 'Activo' ? 'activo' : 'pendiente') }, { k: 'f', l: 'Último mensaje' }], actions: r => K.btn('Reasignar', { sm: 1, modal: 'cn-rea' }) + K.btn('Ver chat', { sm: 1, go: 'MX-SCR-504' }) });
+    const asgHtml = `<section class="card cn-auto"><div><h3>Asignación automática</h3><p class="cn-muted cn-sm">Los clientes nuevos se asignan por zona, idioma y menor carga activa. Hoy: 23 asignados automáticamente, 2 manuales.</p></div><div class="cn-autoa"><label class="cn-sw"><input type="checkbox" checked data-cn2="auto" aria-label="Asignación automática"><span></span><b>Activada</b></label>${K.btn('Editar reglas', { modal: 'cn-rules' })}</div></section>${asg}`;
+    const tplHtml = `<div class="cn-tg">${TPL.map((t, i) => `<article class="card mx-card cn-tc2"><div class="mx-card-h"><h2>${esc(t[0])}</h2>${badge(t[2], 'info')}</div><p class="cn-tp">${prevTpl(t[1])}</p><div class="cn-tf"><small class="cn-muted">${t[3]} usos este mes</small><span>${K.btn('Editar', { sm: 1 }).replace('<button', `<button data-cn2="tpl" data-i="${i}"`)}${K.btn('Duplicar', { sm: 1, toast: 'Plantilla duplicada' })}</span></div></article>`).join('')}</div>`;
+    const teamHtml = `<div class="cn-tm">${TEAM.map((t, i) => `<article class="card cn-mb"><div class="cn-mbh">${avatar({ n: t.n, on: 1 }, 'md')}<div><b>${esc(t.n)}</b><small class="cn-muted">${esc(t.r)}</small></div>${badge(t.s.startsWith('Disp') ? 'Disponible' : 'Ausente', t.s.startsWith('Disp') ? 'ok' : 'warn')}</div><dl class="cn-dl"><dt>Zonas</dt><dd>${esc(t.z)}</dd><dt>Idiomas</dt><dd>${t.i}</dd><dt>Estado</dt><dd>${esc(t.s)}</dd></dl><div class="cn-cap"><span>Carga activa <b>${t.c}/${t.m}</b></span><div class="cn-bar" role="img" aria-label="${t.c} de ${t.m} conversaciones"><i style="width:${Math.round(t.c / t.m * 100)}%" class="${t.c / t.m > .85 ? 'hi' : ''}"></i></div></div><div class="cn-mba">${K.btn('Editar horario', { sm: 1 }).replace('<button', `<button data-cn2="sch" data-i="${i}"`)}${K.btn('Ver bandeja', { sm: 1, go: 'MX-SCR-504' })}</div></article>`).join('')}</div>`;
+    const slaHtml = `<form class="card cn-sla-f" data-cn-slaf novalidate><h3>Tiempos de respuesta (SLA)</h3>${K.field('Primera respuesta', K.select('a', ['30 minutos', '1 hora', '2 horas', '4 horas'], '2 horas'), { hint: 'Si se supera, la conversación se marca en rojo en la bandeja.' })}${K.field('Escalar al Coordinador después de', K.select('b', ['4 horas', '8 horas', '24 horas'], '4 horas'))}${K.field('Mensaje fuera de horario', '<textarea name="o" rows="3" data-req data-min="10">Gracias por escribirnos. Tu Concierge te responderá en el siguiente horario de atención.</textarea>', { req: 1 })}<div class="cn-fa"><button class="btn btn-primary" data-write>Guardar SLA</button></div></form>`;
+    K.shell('admin', {
+      skeleton: 'table', title: 'Concierge', actions: K.btn('＋ Nueva plantilla', { cls: 'btn-primary' }).replace('<button', '<button data-cn2="tpl" data-i=""'),
+      empty: { i: '💬', t: 'Aún no hay Concierges', d: 'Agrega a tu primer Concierge para empezar a asignar clientes.', cta: K.btn('Agregar Concierge', { cls: 'btn-primary', toast: 'Invitación enviada (ejemplo)' }) },
+      body: () => K.tabs('cn630', [{ k: 'a', l: 'Asignación', html: asgHtml, badge: '2' }, { k: 'p', l: 'Plantillas', html: tplHtml }, { k: 'e', l: 'Equipo', html: teamHtml }, { k: 's', l: 'SLA', html: slaHtml }])
+    });
+  };
+  document.addEventListener('click', e => {
+    const n = e.target.closest('[data-cn2]'); if (!n) return; const a = n.dataset.cn2;
+    if (a === 'tpl') K.modal(tplModal(n.dataset.i === '' ? null : +n.dataset.i));
+    else if (a === 'sch') K.modal(schedule(+n.dataset.i));
+    else if (a === 'var') { const t = $('[data-cn-tpm]'); if (!t) return; const s = t.selectionStart || t.value.length; t.value = t.value.slice(0, s) + n.dataset.v + t.value.slice(t.selectionEnd || s); t.focus(); t.dispatchEvent(new Event('input', { bubbles: true })); }
+    else if (a === 'auto') toast(n.checked ? 'Asignación automática activada' : 'Asignación automática desactivada · asigna manualmente');
+  });
+  document.addEventListener('input', e => { if (e.target.matches('[data-cn-tpm]')) { const v = $('[data-cn-tpv]'); if (v) v.innerHTML = prevTpl(e.target.value); } });
+  document.addEventListener('submit', e => { const f = e.target.closest('[data-cn-slaf]'); if (!f) return; e.preventDefault(); if (f.closest('.mx-offline')) return toast('Sin conexión · cambios en cola'); if (K.validate(f)) toast('SLA actualizado'); });
 })();
 
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
