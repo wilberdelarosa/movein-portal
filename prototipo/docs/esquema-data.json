@@ -1,0 +1,7320 @@
+{
+ "MX-SCR-001": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Splash de carga · MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Todavía no hay nada que mostrar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-009",
+   "MX-SCR-101"
+  ],
+  "sal_menu": [],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Navbar pública"
+  ]
+ },
+ "MX-SCR-002": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Skeletons globales",
+    "skel": true
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay patrones para mostrar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-101"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-102",
+   "MX-SCR-103",
+   "MX-SCR-107",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-307",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "Navbar pública",
+   "Switch"
+  ]
+ },
+ "MX-SCR-003": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Esta página no está disponible",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No encontramos propiedades sugeridas",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Input",
+   "Navbar pública",
+   "Pin precio de mapa"
+  ]
+ },
+ "MX-SCR-004": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Tuvimos un problema temporal",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Todavía no hay nada que mostrar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-101",
+   "MX-SCR-120"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Navbar pública"
+  ]
+ },
+ "MX-SCR-005": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Sin conexión por ahora",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no guardas propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Sin conexión (offline PWA)",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-006"
+  ],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-116"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Navbar pública"
+  ]
+ },
+ "MX-SCR-006": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Estamos mejorando MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Todavía no hay nada que mostrar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-005",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Input",
+   "Navbar pública",
+   "Sidebar"
+  ]
+ },
+ "MX-SCR-007": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Lleva MOVE IN contigo",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "La instalación no está disponible aquí",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-101"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Alert",
+   "Bottom sheet móvil",
+   "Button",
+   "Card",
+   "Modal/Dialog",
+   "Navbar pública",
+   "Tabs"
+  ]
+ },
+ "MX-SCR-008": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Tu privacidad, tu decisión",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay cookies para configurar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos guardar tus preferencias",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Accordion",
+   "Alert",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Modal/Dialog",
+   "Navbar pública",
+   "Switch"
+  ]
+ },
+ "MX-SCR-009": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Idioma, país y moneda",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay países disponibles",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Idioma, país y moneda",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Idioma, país y moneda",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-001"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Modal/Dialog",
+   "Navbar pública"
+  ]
+ },
+ "MX-SCR-101": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Encuentra un lugar que se sienta tuyo.",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-001",
+   "MX-SCR-002",
+   "MX-SCR-003",
+   "MX-SCR-004",
+   "MX-SCR-007",
+   "MX-SCR-102",
+   "MX-SCR-103",
+   "MX-SCR-104"
+  ],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-117",
+   "MX-SCR-119"
+  ],
+  "sal_menu": [
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-102": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Explora el mapa",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-305"
+  ],
+  "sal_nav": [
+   "MX-SCR-101",
+   "MX-SCR-105"
+  ],
+  "sal_menu": [
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-201"
+  ],
+  "modales": [],
+  "comps": [
+   "Bottom sheet móvil",
+   "BottomSheet",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "CountryCurrencySelector",
+   "DrawArea",
+   "FilterChips",
+   "Input",
+   "MapCluster",
+   "MapListToggle",
+   "MapPricePin",
+   "Mapa",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-103": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Propiedades en Punta Cana",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-003",
+   "MX-SCR-101",
+   "MX-SCR-105",
+   "MX-SCR-106",
+   "MX-SCR-107",
+   "MX-SCR-108",
+   "MX-SCR-116",
+   "MX-SCR-117",
+   "MX-SCR-120",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
+  ],
+  "sal_nav": [
+   "MX-SCR-101",
+   "MX-SCR-105"
+  ],
+  "sal_menu": [
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-201"
+  ],
+  "modales": [],
+  "comps": [
+   "BottomSheet",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "DrawArea",
+   "FilterChips",
+   "Input",
+   "MapCluster",
+   "MapListToggle",
+   "MapPricePin",
+   "Mapa",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-104": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mapa de propiedades",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-101",
+   "MX-SCR-105"
+  ],
+  "sal_menu": [
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-201"
+  ],
+  "modales": [],
+  "comps": [
+   "Bottom sheet móvil",
+   "BottomSheet",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "DrawArea",
+   "FilterChips",
+   "Input",
+   "MapCluster",
+   "MapListToggle",
+   "MapPricePin",
+   "Mapa",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-105": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Más filtros",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-102",
+   "MX-SCR-103",
+   "MX-SCR-104",
+   "MX-SCR-106"
+  ],
+  "sal_nav": [
+   "MX-SCR-103"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Checkbox",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-106": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "No encontramos coincidencias por ahora.",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-105"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-107": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Estudio con terraza frente al campo de golf",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-003",
+   "MX-SCR-005",
+   "MX-SCR-109",
+   "MX-SCR-110",
+   "MX-SCR-112",
+   "MX-SCR-113",
+   "MX-SCR-114",
+   "MX-SCR-119",
+   "MX-SCR-127",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-504",
+   "MX-SCR-701"
+  ],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-111",
+   "MX-SCR-117",
+   "MX-SCR-127"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "Galería + Lightbox",
+   "MapPricePin",
+   "Mapa",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "Tabs",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-108": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Estudio con terraza frente al campo de golf",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-111",
+   "MX-SCR-117",
+   "MX-SCR-127"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "Galería + Lightbox",
+   "MapPricePin",
+   "Mapa",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "Tabs",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-109": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Galería a pantalla completa / lightbox + vista de planos · MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-110": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Conoce cada rincón",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-111": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Amenidades",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-107",
+   "MX-SCR-108"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-112": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Cuéntanos qué te interesa",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Esta propiedad ya no está disponible",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar el formulario",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta solicitud",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Cuéntanos qué te interesa",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-113",
+   "MX-SCR-123",
+   "MX-SCR-125"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-107",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Chips de filtro",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "Panel sticky contacto",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "Sidebar"
+  ]
+ },
+ "MX-SCR-113": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Elige cuándo quieres conocerla",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Esta propiedad ya no está disponible",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar el formulario",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta solicitud",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Elige cuándo quieres conocerla",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-112",
+   "MX-SCR-307",
+   "MX-SCR-702"
+  ],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-107",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Empty state",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "Panel sticky contacto",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "Sidebar"
+  ]
+ },
+ "MX-SCR-114": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Listo, recibimos tu solicitud de visita",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Esta propiedad ya no está disponible",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar el formulario",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta solicitud",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Tu solicitud de visita está en cola",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-306",
+   "MX-SCR-308"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-115": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Compara propiedades",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "MapPricePin",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-116": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Favoritos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-005"
+  ],
+  "sal_nav": [
+   "MX-SCR-103"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Chips de filtro",
+   "DataTable",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-117": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Roma Norte",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-101",
+   "MX-SCR-107",
+   "MX-SCR-108",
+   "MX-SCR-118"
+  ],
+  "sal_nav": [
+   "MX-SCR-103"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-118": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Explora por ciudad y colonia",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-117"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-119": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Publica tu propiedad con respaldo de MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Todavía no hay nada aquí",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta información",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-101"
+  ],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-401",
+   "MX-SCR-402",
+   "MX-SCR-403"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Accordion",
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-120": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "El camino a tu próximo hogar, con más claridad.",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-004"
+  ],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-121"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-121": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Hablemos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-120",
+   "MX-SCR-205",
+   "MX-SCR-206"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Checkbox",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-122": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Preguntas frecuentes",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Accordion",
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-123": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Aviso de privacidad",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-006",
+   "MX-SCR-112",
+   "MX-SCR-113",
+   "MX-SCR-202",
+   "MX-SCR-206",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
+  ],
+  "sal_nav": [
+   "MX-SCR-125"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-124": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Términos y condiciones",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-202",
+   "MX-SCR-206"
+  ],
+  "sal_nav": [
+   "MX-SCR-125"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-125": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Solicitud de derechos ARCO",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-112",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-628"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Checkbox",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select"
+  ]
+ },
+ "MX-SCR-126": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Explora propiedades con potencial",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-127": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "¿Qué significa una propiedad verificada?",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay propiedades",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar esta vista",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Sección no disponible",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-107",
+   "MX-SCR-108"
+  ],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-201",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "MapPricePin",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-201": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Inicia sesión",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Tus favoritas, tus visitas y tu Concierge, en un solo lugar.",
+    "skel": true
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "Inicia sesión",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Inicia sesión",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Acceso restringido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Inicia sesión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-202",
+   "MX-SCR-203",
+   "MX-SCR-204",
+   "MX-SCR-205"
+  ],
+  "sal_nav": [
+   "MX-SCR-202",
+   "MX-SCR-203",
+   "MX-SCR-301"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "Input",
+   "Sidebar",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-202": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Crea tu cuenta",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Guarda propiedades, agenda visitas y sigue tu Journey.",
+    "skel": true
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "Crea tu cuenta",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Crea tu cuenta",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Acceso restringido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Crea tu cuenta",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-201"
+  ],
+  "sal_nav": [
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-201"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "Input",
+   "Sidebar",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-203": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Recupera tu contraseña",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Recuperar tu acceso toma un minuto.",
+    "skel": true
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "Recupera tu contraseña",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Recupera tu contraseña",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Acceso restringido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Recupera tu contraseña",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-201"
+  ],
+  "sal_nav": [
+   "MX-SCR-201",
+   "MX-SCR-204"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Input",
+   "Sidebar",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-204": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Crea una contraseña nueva",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Elige una contraseña segura y listo.",
+    "skel": true
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "Crea una contraseña nueva",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "El enlace venció",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Acceso restringido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Crea una contraseña nueva",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-203"
+  ],
+  "sal_nav": [
+   "MX-SCR-201"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Input",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-205": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Verifica tu identidad",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Un paso más para proteger tu cuenta.",
+    "skel": true
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "Verifica tu identidad",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Verifica tu identidad",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Acceso restringido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Verifica tu identidad",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-121",
+   "MX-SCR-201"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Input",
+   "Sidebar",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-206": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Te invitaron a MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Te invitaron a formar parte de MOVE IN.",
+    "skel": true
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "Te invitaron a MOVE IN",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Esta invitación venció",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Acceso restringido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Te invitaron a MOVE IN",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-124"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-121",
+   "MX-SCR-123",
+   "MX-SCR-125"
+  ],
+  "modales": [],
+  "comps": [
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Input",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-301": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Dashboard del cliente",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-201"
+  ],
+  "sal_nav": [
+   "MX-SCR-302",
+   "MX-SCR-307",
+   "MX-SCR-308"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-302": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Propiedades guardadas (cuadrícula, tabs Todas/Comprar/Rentar; referencia 3/5)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-301"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Galería + Lightbox",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Tabs",
+   "Tarjeta de propiedad",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-303": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mis colecciones (lista)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-304"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Galería + Lightbox",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Tarjeta de propiedad",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-304": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Detalle de colección (compartir)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-303"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Galería + Lightbox",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Tarjeta de propiedad",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-305": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Búsquedas guardadas y alertas",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-707"
+  ],
+  "sal_nav": [
+   "MX-SCR-102"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-306": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Visitas y citas (próximas, pasadas, reprogramar/cancelar) · MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "error": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "offline": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-114"
+  ],
+  "sal_nav": [],
+  "sal_menu": [],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-307": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mi Journey (7 etapas; referencia 4/5)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-301"
+  ],
+  "sal_nav": [
+   "MX-SCR-113",
+   "MX-SCR-308"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Journey 7 etapas",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Timeline actividad",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-308": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mensajes con Concierge (3 columnas, tarjeta de propiedad en chat; referencia 5/5)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-114",
+   "MX-SCR-301",
+   "MX-SCR-307",
+   "MX-SCR-505"
+  ],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-113",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Burbujas de chat",
+   "Button",
+   "Card",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Tarjeta Concierge",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-309": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Conversación móvil",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-113",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Burbujas de chat",
+   "Button",
+   "Card",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Tarjeta Concierge",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-310": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Documentos del cliente",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-311": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Notificaciones",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-312": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mi perfil",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-313": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Configuración (idioma, moneda, notificaciones, privacidad, eliminar cuenta)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-401": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Hola, Propietaria A",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Hola, Propietaria A",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Hola, Propietaria A",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Hola, Propietaria A",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Hola, Propietaria A",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Hola, Propietaria A",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-119"
+  ],
+  "sal_nav": [
+   "MX-SCR-403",
+   "MX-SCR-404",
+   "MX-SCR-405"
+  ],
+  "sal_menu": [
+   "MX-SCR-119",
+   "MX-SCR-402",
+   "MX-SCR-404",
+   "MX-SCR-405",
+   "MX-SCR-406",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Alert",
+   "Badge",
+   "Button",
+   "Card",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-402": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Nueva solicitud de publicación — asistente por pasos (datos, ubicación con pin, caracterís",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-119"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-401",
+   "MX-SCR-403",
+   "MX-SCR-404",
+   "MX-SCR-405",
+   "MX-SCR-406",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Input",
+   "Mapa",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "Select",
+   "Sidebar",
+   "Stepper solicitud",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-403": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Detalle de solicitud (estado, historial, observaciones del moderador, responder)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-119",
+   "MX-SCR-401"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-401",
+   "MX-SCR-402",
+   "MX-SCR-404",
+   "MX-SCR-405",
+   "MX-SCR-406",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-404": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mis propiedades publicadas (estado, vigencia del mandato, desempeño básico)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-401"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-401",
+   "MX-SCR-402",
+   "MX-SCR-403",
+   "MX-SCR-405",
+   "MX-SCR-406",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-405": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Renovar mandato / mandato por vencer",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-401"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-401",
+   "MX-SCR-402",
+   "MX-SCR-403",
+   "MX-SCR-404",
+   "MX-SCR-406",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-406": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Documentos privados",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-401",
+   "MX-SCR-402",
+   "MX-SCR-403",
+   "MX-SCR-404",
+   "MX-SCR-405",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-407": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Perfil del propietario",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-401",
+   "MX-SCR-402",
+   "MX-SCR-403",
+   "MX-SCR-404",
+   "MX-SCR-405",
+   "MX-SCR-406"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-501": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Dashboard del asesor (leads asignados, visitas del día, pendientes)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-502"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-502",
+   "MX-SCR-503",
+   "MX-SCR-504",
+   "MX-SCR-505"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-502": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Agenda de visitas (calendario día/semana, confirmar, reprogramar) · MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "error": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "offline": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-501"
+  ],
+  "sal_nav": [],
+  "sal_menu": [],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-503": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Bandeja de leads asignados (solo lectura del estado de sincronización)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-501",
+   "MX-SCR-502",
+   "MX-SCR-504",
+   "MX-SCR-505"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-504": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Bandeja de mensajes del Concierge",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-113",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-304",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-309",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Burbujas de chat",
+   "Button",
+   "Card",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Tarjeta Concierge",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-505": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Perfil público del asesor/Concierge",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-308"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-501",
+   "MX-SCR-502",
+   "MX-SCR-503",
+   "MX-SCR-504"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-601": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Dashboard (KPIs: propiedades publicadas, en borrador, solicitudes pendientes, leads 7 días",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-616"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-602": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Propiedades · lista (DataTable con filtros, estado, idioma completado, acciones masivas)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-603": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Propiedad · crear/editar (pestañas: General, Precio y operación, Ubicación con mapa/pin, C",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-604": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Biblioteca de medios (subida múltiple, reordenar, recorte, alt por idioma)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-605": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Disponibilidad y estados (calendario/lista de fechas de disponibilidad, rentada hasta…)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-606": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Catálogo de amenidades (CRUD, icono, categoría, traducciones)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-607": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Zonas (CRUD con polígono/centro en mapa)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Mapa",
+   "Navbar pública",
+   "Pin precio de mapa",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-608": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Países y monedas (P-05 países; monedas OC)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "CountryCurrencySelector",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-609": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos (tipos, operaciones, estados)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-610": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Moderación · cola de solicitudes de propietarios",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-611": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Moderación · revisión de solicitud (comparar con datos, documentos privados, aprobar/recha",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-612": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mandatos (vigencias, por vencer, vencidos → despublicación automática)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-613": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Propietarios (lista y ficha)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-614": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Leads (lista, detalle con nota de contexto, estado de envío a HubSpot)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-615": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Visitas (lista/calendario, asignación a asesor) · MOVE IN",
+    "skel": false
+   },
+   "carga": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "vacio": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "error": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   },
+   "offline": {
+    "ok": false,
+    "nota": "(sin título)",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-616": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Integración HubSpot · panel de sincronización (cola outbox, errores, reintentar, reintenta",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-601"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-617": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Integración HubSpot · configuración (estado de conexión app privada, pipeline/etapa, mapeo",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-618": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Usuarios internos (lista)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-619": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Usuario · crear/editar (rol, zonas asignadas)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-620": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Roles y permisos (matriz)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-621": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Páginas de contenido (Sobre, FAQ, legales) — editor por bloques multi-idioma",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-622": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Navegación y pie (menús)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-623": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "SEO global y redirecciones",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-624": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Idiomas (activar, completitud)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-625": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Configuración general (marca, contacto, WhatsApp, horario, analítica GA4/Search Console)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-626": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Exportación de datos (propiedades, clientes/leads, operaciones → CSV/Excel) — continuidad ",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-627": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Auditoría (registro de acciones)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-628": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Privacidad · solicitudes ARCO y consentimientos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-125"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-629": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Verificación y MOVE IN SCORE (checklist de verificación, factores)",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-630"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "MoveInScore",
+   "MoveInSelectBadge",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar",
+   "VerificationCheck"
+  ]
+ },
+ "MX-SCR-630": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Concierge · asignación y plantillas de mensajes",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Preparando la pantalla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay resultados todavía",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo completar la solicitud",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Estás sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-701": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Confirmación de interés",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-702": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Confirmación de visita",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-113",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-703": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Aviso interno de nuevo lead",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-704": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Actualización de solicitud de publicación",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-705": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Aviso de vigencia de mandato",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-706": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Recuperación de acceso e invitación",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-123"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-707": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Alerta de búsqueda guardada",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Cargando plantilla",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Plantilla sin contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No se pudo cargar la plantilla",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta vista",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Vista sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-123",
+   "MX-SCR-305"
+  ],
+  "sal_menu": [
+   "MX-SCR-101"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "Select",
+   "Sidebar",
+   "Topbar"
+  ]
+ }
+}
