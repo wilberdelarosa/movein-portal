@@ -7,7 +7,8 @@
   window.FOTOS_REALES=REAL;
   window.fotoDe=function(p,i){
     i=i||0; if(!p) return '';
-    var r=REAL&&p.fotosInternas&&p.fotosInternas.length?p.fotosInternas:null;
+    /* Modo interno: reales primero y se completa con libres, para que un listing con 1-2 fotos reales no repita la misma en todos los tiles. */
+    var r=REAL&&p.fotosInternas&&p.fotosInternas.length?p.fotosInternas.concat((p.fotosLibres||p.fotos||[]).slice(p.fotosInternas.length)):null;
     var a=r||p.fotos||[];
     return a.length?a[((i%a.length)+a.length)%a.length]:(p.imagen||'');
   };

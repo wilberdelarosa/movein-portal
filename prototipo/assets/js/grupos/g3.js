@@ -6,7 +6,7 @@ window.MXK = window.MXK || {};
 (function(K){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const P=()=>window.MOVEIN_PROPERTIES||[];
-const mon=p=>new Intl.NumberFormat('es-MX',{style:'currency',currency:p.moneda||'MXN',maximumFractionDigits:0}).format(p.precio);
+const mon=p=>typeof money==='function'?money(p):new Intl.NumberFormat('es-MX',{style:'currency',currency:p.moneda||'MXN',maximumFractionDigits:0}).format(p.precio);
 const lg=(c='color')=>`<img class="brand-logo" src="../assets/logo/MOVE-IN-redondeado-${c}.svg" alt="MOVE IN">`;
 K.$=$;K.$$=$$;K.P=P;K.money=mon;
 /** Estado de la pantalla según ?estado= (normal|carga|vacio|error|sinpermiso|offline). */
