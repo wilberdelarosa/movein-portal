@@ -31,7 +31,7 @@ window.MXP = window.MXP || {};
     wifi: 'M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0M12 19.5h.01', sofa: 'M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2',
     key: 'M8 14a4 4 0 1 1 3.5-6H21v3h-2v2h-3v-2h-4.5A4 4 0 0 1 8 14z', users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M17 4a3.5 3.5 0 0 1 0 7M18 14c3 .5 4 3 4 6',
     info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
-    plus: 'M12 5v14M5 12h14', min: 'M5 12h14', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', rot: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5', map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+    search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', plus: 'M12 5v14M5 12h14', min: 'M5 12h14', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', rot: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5', map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
     school: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', hosp: 'M4 4h16v16H4zM12 8v8M8 12h8', alert: 'M12 4l9 16H3zM12 10v4M12 17h.01', wave: 'M3 12c2 0 2-2 4.5-2S10 12 12 12s2.5-2 4.5-2S19 12 21 12M3 17c2 0 2-2 4.5-2S10 17 12 17s2.5-2 4.5-2S19 17 21 17',
     cloud: 'M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.5-1A4.5 4.5 0 0 1 17 18z', wifioff: 'M3 3l18 18M3 9a14 14 0 0 1 5-3M16 6.5A14 14 0 0 1 21 9M6 12.5a9 9 0 0 1 3-1.8M14 10.8a9 9 0 0 1 4 1.7M9 16a4.5 4.5 0 0 1 6 0', pano: 'M3 8c6-3 12-3 18 0v8c-6-3-12-3-18 0zM8 9v7M16 9v7'
   };
@@ -45,7 +45,7 @@ window.MXP = window.MXP || {};
   const inv = id => (window.MOVEIN_INVENTORY || []).find(s => s.id === id) || { id, nombre: 'Pantalla', pendientes: [], alcance: 'A1' };
   function fiProp() {
     const id = Q().get('id'), list = all();
-    return list.find(p => p.id === id) || list.find(p => p.id === 'MI-DO-042') || list.find(p => p.select && p.verificada) || list[0];
+    return list.find(p => p.id === id) || list.find(p => p.id === 'MI-DO-045') || list.find(p => p.select && p.verificada) || list[0];
   }
   function fiEstado() {
     const e = (Q().get('estado') || 'normal').toLowerCase().replace(/_/g, '-');
@@ -286,8 +286,8 @@ window.MXP = window.MXP || {};
   }
   function topbar() { return `<header class="fi-mtop"><button class="fi-roundb" data-fi="resultados" aria-label="Volver">${ic('back', 20)}</button><b>Ficha de propiedad</b><span></span></header>`; }
 
-  function render(forceMobile) {
-    const p = F.fiProp(), st = F.fiEstado(), isM = forceMobile || window.innerWidth < 900;
+  function render(forceMobile, ignoreSt) {
+    const p = F.fiProp(), st = ignoreSt ? 'normal' : F.fiEstado(), isM = forceMobile || window.innerWidth < 900;
     document.body.classList.toggle('fi-offline-on', st === 'offline'); document.body.classList.toggle('fi-isM', isM);
     if (!p) return F.mount('<p>No hay datos.</p>');
     if (st === 'carga') return F.mount(isM ? `<div class="fi-phone">${topbar()}${F.skelMob()}</div>` : F.nav() + F.skelDesk());
@@ -311,7 +311,134 @@ window.MXP = window.MXP || {};
   };
   let w = window.innerWidth; window.addEventListener('resize', () => { if (document.body.dataset.screen !== 'MX-SCR-107') return; if ((w < 900) !== (window.innerWidth < 900)) { w = window.innerWidth; render(false); } });
   window.MXP['MX-SCR-107'] = () => render(false);
+  window.FICHA.back = (ign) => render(false, ign);
   window.MXP['MX-SCR-108'] = () => render(true);
 })();
 /* ===== fin Parte 2 =====*/
+/* ===== Parte 3 · 109 galería · 110 tour 360 · 111 amenidades ===== */
+(function () {
+  'use strict';
+  const F = window.FI, { ic, esc, photo, nPhotos } = F;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const closeTo = () => { const p = F.fiProp(); F.go(`MX-SCR-107.html?id=${p.id}`); };
+  window.FI_ACT['cerrar-pagina'] = closeTo;
+  const SCENES = ['Sala y comedor', 'Cocina', 'Terraza', 'Habitación principal', 'Piscina', 'Fachada'];
+  const sceneName = i => SCENES[i % SCENES.length];
+
+  /* ---- 109 · lightbox ---- */
+  function lightbox() {
+    const p = F.fiProp(), st = F.fiEstado(), n = nPhotos(p), q = F.Q();
+    let i = Math.min(n - 1, Math.max(0, +q.get('i') || 0)), vista = q.get('vista') === 'planos' ? 'planos' : 'fotos', zoom = 1;
+    const on = F.isFav(p.id);
+    const head = `<header class="fi-lbh"><button class="fi-lbx" data-fi="cerrar-pagina" aria-label="Cerrar galería">${ic('x', 20)}</button><div class="fi-lbt"><b>${esc(p.titulo)}</b><small id="fi-lbc"></small></div>
+      <div class="fi-lbtabs" role="tablist"><button role="tab" data-v="fotos">${ic('camera', 16)} Fotos (${n})</button><button role="tab" data-v="planos">${ic('plan', 16)} Planos</button></div>
+      <div class="fi-lbr"><button class="fi-lbx" data-fi="compartir" aria-label="Compartir">${ic('share', 18)}</button><button class="fi-lbx ${on ? 'on' : ''}" data-fi="guardar" aria-pressed="${on}" aria-label="Guardar">${ic('heart', 18)}</button></div></header>`;
+    let inner;
+    if (st === 'carga') inner = `<div class="fi-lbstage"><div class="sk fi-lbsk"></div></div><div class="fi-lbstrip">${Array(6).fill('<div class="sk"></div>').join('')}</div>`;
+    else if (st === 'vacio') inner = lbState('camera', 'Esta propiedad aún no tiene fotos', 'El equipo MOVE IN está programando la sesión fotográfica. Mientras tanto, tu Property Concierge puede compartirte imágenes de referencia.', `<button class="fi-btn fi-line fi-onlight" data-fi="contacto">Pedir fotos al concierge</button>`);
+    else if (st === 'error') inner = lbState('alert', 'No pudimos cargar las fotos', 'Revisa tu conexión e inténtalo de nuevo.', `<button class="fi-btn fi-line fi-onlight" data-fi="reintentar">Reintentar</button>`);
+    else if (st === 'sinpermiso') inner = lbState('lock', 'Galería no disponible', 'Las fotos de esta ficha en borrador solo las ve el propietario y el equipo MOVE IN.', `<a class="fi-btn fi-line fi-onlight" href="MX-SCR-201.html">Iniciar sesión</a>`);
+    else inner = `<div id="fi-lbbody"></div>`;
+    F.mount(`<div class="fi-lb ${st === 'offline' ? 'off' : ''}" id="fi-lb">${head}${st === 'offline' ? `<div class="fi-offline dark">${ic('wifioff', 16)}<span>Sin conexión · solo ves las fotos ya descargadas</span><button data-fi="reintentar">Reintentar</button></div>` : ''}${inner}</div>`);
+    document.body.classList.add('fi-lbbody');
+    if (inner === '<div id="fi-lbbody"></div>') draw();
+    function lbState(i2, t, d, a) { return `<div class="fi-lbstate"><div class="fi-stateic dark">${ic(i2, 32)}</div><h1>${t}</h1><p>${d}</p>${a}</div>`; }
+    function draw() {
+      $$('.fi-lbtabs button').forEach(b => { const o = b.dataset.v === vista; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); });
+      const c = $('#fi-lbc'); const box = $('#fi-lbbody'); if (!box) return;
+      if (vista === 'fotos') {
+        c.textContent = `${i + 1} de ${n} · ${sceneName(i)}`;
+        box.innerHTML = `<div class="fi-lbstage"><button class="fi-lbarr l" data-v2="-1" aria-label="Foto anterior">${ic('l', 24)}</button><img id="fi-lbimg" src="${photo(p, i)}" alt="${esc(sceneName(i))} · ${esc(p.titulo)}"><button class="fi-lbarr r" data-v2="1" aria-label="Foto siguiente">${ic('r', 24)}</button></div>
+          <div class="fi-lbstrip" role="list">${Array.from({ length: n }, (_, k) => `<button class="${k === i ? 'on' : ''}" data-k="${k}" aria-label="Foto ${k + 1}"><img src="${photo(p, k)}" alt=""></button>`).join('')}</div>`;
+      } else {
+        c.textContent = 'Plano de distribución · ilustrativo';
+        box.innerHTML = `<div class="fi-lbplan"><div class="fi-planbox" id="fi-planbox"><div class="fi-planzoom" style="transform:scale(${zoom})">${F.planSvg(p)}</div>
+          <div class="fi-zoomctl"><button data-z="1" aria-label="Acercar">${ic('plus', 18)}</button><button data-z="-1" aria-label="Alejar">${ic('min', 18)}</button></div></div>
+          <aside class="fi-planside"><h2>Distribución</h2><ul><li><span>${ic('bed', 18)} Habitaciones</span><b>${p.recamaras}</b></li><li><span>${ic('bath', 18)} Baños</span><b>${p.banos}</b></li><li><span>${ic('area', 18)} Construcción</span><b>${p.m2} m²</b></li><li><span>${ic('land', 18)} Terreno</span><b>${p.terrenoM2 ? p.terrenoM2 + ' m²' : '—'}</b></li><li><span>${ic('car', 18)} Parqueos</span><b>${p.parqueos || '—'}</b></li></ul>
+          <p class="fi-note">Plano ilustrativo, no a escala. Las medidas definitivas constan en la ficha técnica.</p><button class="fi-btn fi-line fi-onlight fi-w" data-fi="doc" data-n="Plano de distribución">${ic('dl', 17)} Descargar plano (PDF)</button></aside></div>`;
+      }
+    }
+    const nav = d => { i = (i + d + n) % n; draw(); };
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-v],[data-v2],[data-k],[data-z]'); if (!t || !$('#fi-lb')) return;
+      if (t.dataset.v) { vista = t.dataset.v; draw(); } else if (t.dataset.v2) nav(+t.dataset.v2); else if (t.dataset.k) { i = +t.dataset.k; draw(); } else if (t.dataset.z) { zoom = Math.max(1, Math.min(2.5, zoom + .5 * +t.dataset.z)); const z = $('.fi-planzoom'); if (z) z.style.transform = `scale(${zoom})`; }
+    });
+    document.addEventListener('keydown', e => { if (!$('#fi-lbbody') || vista !== 'fotos') return; if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); if (e.key === 'Escape') closeTo(); });
+  }
+
+  /* ---- modal autónomo sobre la ficha (110, 111) ---- */
+  function standalone(html, cls) {
+    F.closeModal(); const m = document.createElement('div'); m.className = 'fi-modal fi-standalone ' + cls; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="fi-backdrop" data-fi="cerrar-pagina"></div><div class="fi-mpanel">${html}</div>`; document.body.append(m);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTo(); });
+  }
+  const mh = (t, sub) => `<header class="fi-mh"><div><h2>${t}</h2>${sub ? `<small>${sub}</small>` : ''}</div><button class="fi-x" data-fi="cerrar-pagina" aria-label="Cerrar">${ic('x', 20)}</button></header>`;
+  function pState(st, titulo) {
+    const T = { vacio: ['pano', titulo[0], titulo[1]], error: ['alert', 'No pudimos cargar el contenido', 'Revisa tu conexión e inténtalo de nuevo.'], sinpermiso: ['lock', 'Contenido no disponible', 'Esta ficha aún es un borrador y solo la ve el equipo MOVE IN.'], offline: ['wifioff', 'Sin conexión', 'Este contenido necesita internet. Vuelve a intentarlo cuando recuperes la red.'] }[st];
+    return `<div class="fi-pstate"><div class="fi-stateic">${ic(T[0], 30)}</div><h3>${T[1]}</h3><p>${T[2]}</p><div class="fi-stateact">${st === 'vacio' ? `<button class="fi-btn fi-black" data-fi="contacto">Pedir videollamada</button>` : `<button class="fi-btn fi-black" data-fi="reintentar">Reintentar</button>`}<button class="fi-btn fi-line" data-fi="cerrar-pagina">Volver a la ficha</button></div></div>`;
+  }
+
+  /* ---- 110 · tour 360 / video ---- */
+  function tour() {
+    const base = F.Q().get('id') ? null : F.all().find(x => x.id === 'MI-DO-045');
+    if (base) { const u = new URLSearchParams(location.search); u.set('id', base.id); history.replaceState(null, '', '?' + u); }
+    const p = F.fiProp(), st = F.fiEstado(); window.FICHA.back(true);
+    let scene = 0, tab = (F.Q().get('vista') === 'video') ? 'video' : '360', rot = false, zoom = 1, x = 0;
+    const has360 = p.recorrido360 !== false;
+    if (st === 'carga') return standalone(mh('Tour virtual', esc(p.titulo)) + `<div class="sk" style="height:420px;border-radius:14px"></div><div style="display:flex;gap:10px;margin-top:14px">${Array(5).fill('<div class="sk" style="height:60px;flex:1"></div>').join('')}</div>`, 'fi-tourm');
+    if (['error', 'sinpermiso', 'offline'].includes(st) || st === 'vacio' || !has360) return standalone(mh('Tour virtual', esc(p.titulo)) + pState(st === 'normal' ? 'vacio' : st, ['Esta propiedad aún no tiene recorrido 360°', 'Puedes pedirle a tu Property Concierge una videollamada guiada o consultar las fotos y el plano.']), 'fi-tourm');
+    standalone(`${mh('Tour virtual', esc(p.titulo))}<div class="fi-tourtabs" role="tablist"><button role="tab" data-t="360">${ic('pano', 17)} Recorrido 360°</button><button role="tab" data-t="video">${ic('play', 17)} Video</button></div><div id="fi-tbody"></div>`, 'fi-tourm');
+    const body = $('#fi-tbody');
+    function draw() {
+      $$('.fi-tourtabs button').forEach(b => { const o = b.dataset.t === tab; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); });
+      if (tab === 'video') {
+        body.innerHTML = `<div class="fi-video"><img src="${photo(p, 1)}" alt=""><button class="fi-playbig" data-fi="vid-play" aria-label="Reproducir video">${ic('play', 28)}</button><span class="fi-vidbadge">${ic('play', 13)} Video de la propiedad · 2:14</span></div><p class="fi-vidnote">${p.videoYoutube ? 'El video se reproduce desde YouTube.' : 'Video de demostración: aquí se incrusta el enlace de YouTube que carga el propietario o el equipo MOVE IN.'}</p>`; return;
+      }
+      body.innerHTML = `<div class="fi-pano" id="fi-pano" tabindex="0" aria-label="Visor 360. Arrastra para mirar alrededor"><div class="fi-panoimg" id="fi-panoimg" style="background-image:url('${photo(p, scene)}')"></div>
+        <span class="fi-panohint">${ic('rot', 16)} Arrastra para mirar alrededor</span><span class="fi-scene">${esc(sceneName(scene))}</span>
+        ${[[24, 62, 1], [68, 56, 2]].map((h, k) => `<button class="fi-hot" style="left:${h[0]}%;top:${h[1]}%" data-s="${(scene + h[2]) % 6}" aria-label="Ir a ${esc(sceneName(scene + h[2]))}"><i>${ic('r', 18)}</i><em>${esc(sceneName(scene + h[2]))}</em></button>`).join('')}
+        <div class="fi-pctl"><button data-c="auto" class="${rot ? 'on' : ''}" aria-label="Giro automático">${ic('rot', 18)}</button><button data-c="in" aria-label="Acercar">${ic('plus', 18)}</button><button data-c="out" aria-label="Alejar">${ic('min', 18)}</button><button data-c="full" aria-label="Pantalla completa">${ic('full', 18)}</button></div></div>
+        <div class="fi-scenes">${SCENES.map((s, k) => `<button class="${k === scene ? 'on' : ''}" data-s="${k}"><img src="${photo(p, k)}" alt=""><span>${s}</span></button>`).join('')}</div>`;
+      pan();
+    }
+    function pan() {
+      const el = $('#fi-pano'), im = $('#fi-panoimg'); if (!el) return; let down = false, sx = 0, ox = x;
+      const set = () => { im.style.transform = `translateX(${x}px) scale(${zoom})`; };
+      const lim = () => { const m = el.clientWidth * (1.4 * zoom - 1) / 2; x = Math.max(-m, Math.min(m, x)); };
+      set(); el.onpointerdown = e => { down = true; sx = e.clientX; ox = x; el.setPointerCapture(e.pointerId); el.classList.add('drag'); $('.fi-panohint') && ($('.fi-panohint').style.opacity = 0); };
+      el.onpointermove = e => { if (!down) return; x = ox + (e.clientX - sx); lim(); set(); }; el.onpointerup = el.onpointercancel = () => { down = false; el.classList.remove('drag'); };
+      el.onkeydown = e => { if (e.key === 'ArrowLeft') { x += 40; lim(); set(); } if (e.key === 'ArrowRight') { x -= 40; lim(); set(); } };
+      clearInterval(window.__fiRot); if (rot) { let d = -1; window.__fiRot = setInterval(() => { x += d * 1.2; const m = el.clientWidth * (1.4 * zoom - 1) / 2; if (Math.abs(x) >= m) d *= -1; set(); }, 30); }
+    }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-t],[data-s],[data-c]'); if (!t || !$('#fi-tbody')) return;
+      if (t.dataset.t) { tab = t.dataset.t; draw(); } else if (t.dataset.s != null) { scene = +t.dataset.s; x = 0; draw(); } else if (t.dataset.c) {
+        const c = t.dataset.c; if (c === 'auto') { rot = !rot; draw(); } else if (c === 'in' || c === 'out') { zoom = Math.max(1, Math.min(1.8, zoom + (c === 'in' ? .2 : -.2))); pan(); } else if (c === 'full') { const el = $('#fi-pano'); el.classList.toggle('fs'); }
+      }
+    });
+    window.FI_ACT['vid-play'] = () => F.say('Reproduciendo video de la propiedad (demostración)');
+    draw();
+  }
+
+  /* ---- 111 · amenidades ---- */
+  function amen() {
+    const p = F.fiProp(), st = F.fiEstado(); window.FICHA.back(true);
+    const list = F.amenList(p);
+    if (st === 'carga') return standalone(mh('Lo que ofrece este lugar') + Array(5).fill('<div class="sk" style="height:44px;margin:10px 0"></div>').join(''), 'fi-amm');
+    if (['error', 'sinpermiso', 'offline'].includes(st) || st === 'vacio' || !list.length) return standalone(mh('Amenidades') + pState(st === 'normal' ? 'vacio' : st, ['Aún no hay amenidades registradas', 'El propietario no ha cargado la lista completa. Tu Property Concierge puede confirmarte qué incluye.']).replace('pano', 'pool'), 'fi-amm');
+    const render = qv => {
+      const g = {}; list.filter(a => !qv || a.n.toLowerCase().includes(qv.toLowerCase())).forEach(a => (g[a.c] = g[a.c] || []).push(a));
+      const ks = Object.keys(g); if (!ks.length) return `<p class="fi-noam">${ic('info', 18)} Ninguna amenidad coincide con «${esc(qv)}».</p>`;
+      return ks.map(k => `<section class="fi-amgrp"><h3>${k}</h3><ul>${g[k].map(a => `<li>${ic(a.i, 24)}<span>${esc(a.n)}</span></li>`).join('')}</ul></section>`).join('');
+    };
+    standalone(`${mh('Lo que ofrece este lugar', `${list.length} amenidades · ${esc(p.titulo)}`)}<label class="fi-amsearch">${ic('search', 18)}<input id="fi-amq" type="search" placeholder="Buscar amenidad" aria-label="Buscar amenidad"></label><div id="fi-amlist">${render('')}</div>
+      <footer class="fi-amfoot"><div><b>¿Falta algo que te importa?</b><small>Tu Property Concierge lo confirma con el propietario.</small></div><button class="fi-btn fi-black" data-fi="visita">${ic('cal', 17)} Agendar visita</button></footer>`, 'fi-amm');
+    $('#fi-amq').addEventListener('input', e => { $('#fi-amlist').innerHTML = render(e.target.value.trim()); });
+  }
+
+  window.MXP['MX-SCR-109'] = lightbox;
+  window.MXP['MX-SCR-110'] = tour;
+  window.MXP['MX-SCR-111'] = amen;
+})();
+/* ===== fin Parte 3 =====*/
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
