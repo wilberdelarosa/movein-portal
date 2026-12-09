@@ -162,3 +162,7 @@ body.mx-lock{overflow:hidden}
 }
 .mx-intro-movil{display:none}@media(max-width:640px){.mx-intro-movil{display:block}}
 @media(max-width:767px){.mx-2col{grid-template-columns:minmax(0,1fr)}.mx-2col>*{min-width:0}}
+/* r2 final · 603: indicio de desplazamiento más visible en las pestañas y «Ver sitio» en una línea */
+.mx-tabbar{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+.mx-tabbar:hover,.mx-tabbar:focus-within{-webkit-mask-image:none;mask-image:none}
+.navright .btn{white-space:nowrap}
