@@ -592,4 +592,156 @@ window.CU = window.CU || {};
     });
   };
 })(window.CU);
+
+/* =====================================================================
+   310 Documentos · 311 Notificaciones · 312 Mi perfil · 313 Configuración
+   ===================================================================== */
+(function (C) {
+  const { $, $$, ic, esc, say } = C;
+  const estBadge = e => `<span class="badge ${{ 'Verificado': 'ok', 'En revisión': 'warn', 'Rechazado': 'error', 'Compartido': 'info' }[e] || ''}">${e}</span>`;
+
+  /* ---------- 310 · Documentos ---------- */
+  const DOCS = [
+    { id: 'd1', n: 'Identificación oficial (frente y reverso).pdf', t: 'Identificación', f: '28 nov 2026', s: '1.2 MB', e: 'Verificado', k: 'priv' },
+    { id: 'd2', n: 'Comprobante de domicilio · noviembre.pdf', t: 'Domicilio', f: '28 nov 2026', s: '640 KB', e: 'Verificado', k: 'priv' },
+    { id: 'd3', n: 'Estados de cuenta (3 meses).pdf', t: 'Ingresos', f: '3 dic 2026', s: '2.8 MB', e: 'En revisión', k: 'priv' },
+    { id: 'd4', n: 'Constancia de situación fiscal.pdf', t: 'Fiscal', f: '5 dic 2026', s: '410 KB', e: 'Rechazado', k: 'priv', why: 'La constancia tiene más de 3 meses; sube una vigente.' },
+    { id: 'd5', n: 'Ficha técnica · Penthouse con piscina privada.pdf', t: 'Propiedad', f: '6 dic 2026', s: '3.4 MB', e: 'Compartido', k: 'comp' },
+    { id: 'd6', n: 'Plano de la unidad 402.pdf', t: 'Propiedad', f: '8 dic 2026', s: '1.9 MB', e: 'Compartido', k: 'comp' },
+    { id: 'd7', n: 'Modelo de carta oferta.docx', t: 'Oferta', f: '8 dic 2026', s: '86 KB', e: 'Compartido', k: 'comp' }
+  ];
+  const REQ = [['Identificación oficial', 1], ['Comprobante de domicilio', 1], ['Comprobante de ingresos', 0, 'En revisión'], ['Constancia fiscal', 0, 'Falta vigente'], ['Carta de pre-aprobación (opcional)', 0, 'Opcional']];
+  MXP['MX-SCR-310'] = () => {
+    let list = DOCS.map(d => ({ ...d })), tab = 'priv', qs = '', ty = '';
+    const draw = () => {
+      const a = list.filter(d => d.k === tab && (!ty || d.t === ty) && (!qs || d.n.toLowerCase().includes(qs.toLowerCase())));
+      $('#cu-dl').innerHTML = a.length ? `<div class="cu-dt" role="table" aria-label="Documentos">${a.map(d => `<div class="cu-dr" role="row" data-d="${d.id}"><span class="cu-dic ${d.e === 'Rechazado' ? 'bad' : ''}">${ic('doc')}</span><div class="cu-dn"><b>${esc(d.n)}</b><small>${d.t} · ${d.s} · ${d.f}</small>${d.why ? `<em>${ic('alert')}${esc(d.why)}</em>` : ''}</div>${estBadge(d.e)}<div class="cu-dact"><button class="btn btn-ghost btn-sm" data-view aria-label="Ver ${esc(d.n)}">${ic('eye')}</button><button class="btn btn-ghost btn-sm" data-dl aria-label="Descargar ${esc(d.n)}">${ic('download')}</button>${d.k === 'priv' ? `<button class="btn btn-ghost btn-sm" data-rm aria-label="Eliminar ${esc(d.n)}" data-w>${ic('trash')}</button>` : ''}</div></div>`).join('')}</div>`
+        : C.empty('doc', qs || ty ? 'No encontramos documentos con ese filtro' : (tab === 'priv' ? 'Aún no subes documentos' : 'Tu Concierge aún no comparte archivos'), tab === 'priv' ? 'Sube tu identificación y comprobantes para avanzar más rápido cuando hagas una oferta.' : 'Cuando tu Concierge te envíe planos, fichas o contratos, aparecerán aquí.', tab === 'priv' ? `<button class="btn btn-primary" data-up>${ic('upload')}Subir documento</button>` : '');
+      $$('.cu-tabs [data-t]').forEach(b => { const on = b.dataset.t === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    };
+    const upDlg = () => C.dialog({
+      title: 'Subir documento', ok: 'Subir',
+      body: `<div class="cu-drop" id="cu-drop" tabindex="0">${ic('upload')}<b>Arrastra tu archivo aquí</b><small>PDF, JPG o PNG · máximo 10 MB</small><button class="btn btn-outline btn-sm" type="button" data-pick>Elegir archivo</button><input type="file" hidden accept=".pdf,.jpg,.jpeg,.png"><span class="cu-fn" id="cu-fn"></span></div>
+      <div class="cu-f"><label for="f-dt">Tipo de documento</label><div class="cu-inp"><select id="f-dt" name="dt" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px">${['Identificación', 'Domicilio', 'Ingresos', 'Fiscal', 'Otro'].map(x => `<option>${x}</option>`).join('')}</select></div></div><p class="cu-hint">${ic('lock')} Solo tú y tu Concierge asignado pueden ver este archivo. Se almacena cifrado.</p>`,
+      validate: false,
+      onOk: m => { const fn = $('#cu-fn', m).textContent || 'Documento de ejemplo.pdf'; list.unshift({ id: 'u' + Date.now(), n: fn, t: $('[name=dt]', m).value, f: 'hoy', s: '1.0 MB', e: 'En revisión', k: 'priv' }); tab = 'priv'; draw(); say('Documento subido · lo revisaremos en 24 h'); }
+    });
+    C.shell({
+      title: 'Documentos', sub: 'Tus documentos privados y los que tu Concierge comparte contigo.', skeleton: 'list', actions: `<button class="btn btn-primary" data-up data-w>${ic('upload')}Subir documento</button>`,
+      empty: { i: 'doc', t: 'Aún no tienes documentos', d: 'Sube tu identificación y comprobantes para avanzar más rápido cuando hagas una oferta. Solo tú y tu Concierge pueden verlos.', cta: `<button class="btn btn-primary" onclick="location.search=''">Ver demostración con datos</button>` },
+      body: () => `<p class="cu-intro">${ic('lock')}<span><b>Privados:</b> solo tú y tu Concierge asignado. <b>Compartidos:</b> archivos que tu Concierge te envía; solo puedes verlos y descargarlos.</span></p>
+      <div class="cu-req"><div class="cu-req-h"><b>Para tu oferta</b><span>2 de 4 requeridos completos</span></div><div class="cu-prog"><i style="width:50%"></i></div><ul>${REQ.map(r => `<li class="${r[1] ? 'ok' : ''}">${ic(r[1] ? 'check2' : 'clock')}<span>${r[0]}</span>${r[1] ? '' : `<small>${r[2]}</small>`}</li>`).join('')}</ul></div>
+      <div class="cu-bar"><div class="cu-tabs" role="tablist"><button role="tab" data-t="priv" class="on" aria-selected="true">Privados (4)</button><button role="tab" data-t="comp" aria-selected="false">Compartidos (3)</button></div>
+      <div class="cu-ctl"><label class="cu-sort"><span>Tipo:</span><select data-ty aria-label="Filtrar por tipo"><option value="">Todos</option>${['Identificación', 'Domicilio', 'Ingresos', 'Fiscal', 'Propiedad', 'Oferta'].map(x => `<option>${x}</option>`).join('')}</select></label><div class="cu-search">${ic('search')}<input type="search" placeholder="Buscar documento" aria-label="Buscar documento" data-q></div></div></div><div id="cu-dl"></div>`,
+      after: () => {
+        draw(); const main = $('.cu-main');
+        main.addEventListener('click', e => {
+          let n; const row = e.target.closest('[data-d]'), d = row && list.find(x => x.id === row.dataset.d);
+          if ((n = e.target.closest('[data-t]'))) { tab = n.dataset.t; draw(); }
+          else if (e.target.closest('[data-up]')) { upDlg(); setTimeout(() => { const dz = $('#cu-drop'); if (!dz) return; const fi = $('input[type=file]', dz), show = f => { $('#cu-fn').textContent = f ? f.name : ''; }; $('[data-pick]', dz).onclick = () => fi.click(); fi.onchange = () => show(fi.files[0]); dz.ondragover = ev => { ev.preventDefault(); dz.classList.add('over'); }; dz.ondragleave = () => dz.classList.remove('over'); dz.ondrop = ev => { ev.preventDefault(); dz.classList.remove('over'); show(ev.dataTransfer.files[0]); }; }, 0); }
+          else if (d && e.target.closest('[data-view]')) say(`Abrimos «${d.n}» en el visor`);
+          else if (d && e.target.closest('[data-dl]')) say(`Descargando «${d.n}»`);
+          else if (d && e.target.closest('[data-rm]')) C.dialog({ title: '¿Eliminar documento?', body: `<p>Se eliminará <b>${esc(d.n)}</b> de forma permanente. Tu Concierge dejará de verlo.</p>`, ok: 'Eliminar', danger: 1, validate: false, onOk: () => { list = list.filter(x => x.id !== d.id); draw(); say('Documento eliminado'); } });
+        });
+        main.addEventListener('change', e => { if (e.target.matches('[data-ty]')) { ty = e.target.value; draw(); } });
+        main.addEventListener('input', e => { if (e.target.matches('[data-q]')) { qs = e.target.value; draw(); } });
+      }
+    });
+  };
+
+  /* ---------- 311 · Notificaciones ---------- */
+  const NOT = [
+    { id: 'n1', g: 'Hoy', k: 'msg', i: 'chat', t: 'Tu Property Concierge te escribió', d: 'Te comparto el plano de la unidad 402 y los costos de mantenimiento.', h: 'hace 12 min', u: 1, go: 'MX-SCR-308' },
+    { id: 'n2', g: 'Hoy', k: 'alt', i: 'search', t: '3 propiedades nuevas en tu búsqueda', d: 'Casas en Punta Cana hasta US$450,000.', h: 'hace 1 h', u: 1, go: 'MX-SCR-305' },
+    { id: 'n3', g: 'Hoy', k: 'vis', i: 'calendar', t: 'Tu visita es en 2 días', d: 'Penthouse con piscina privada · vie 11 dic, 10:00 AM.', h: 'hace 3 h', u: 1, go: 'MX-SCR-306' },
+    { id: 'n4', g: 'Ayer', k: 'vis', i: 'check2', t: 'Visita confirmada', d: 'Tu Concierge confirmó el horario con el propietario.', h: 'ayer, 17:40', u: 0, go: 'MX-SCR-306' },
+    { id: 'n5', g: 'Ayer', k: 'alt', i: 'tag', t: 'Bajó de precio una propiedad guardada', d: 'Luz de mañana en Polanco · −8 % respecto al precio anterior.', h: 'ayer, 09:15', u: 0, go: 'MX-SCR-107.html?id=MI-1001' },
+    { id: 'n6', g: 'Esta semana', k: 'msg', i: 'docok', t: 'Documento verificado', d: 'Tu identificación oficial fue verificada por el equipo.', h: 'lun 7 dic', u: 0, go: 'MX-SCR-310' },
+    { id: 'n7', g: 'Esta semana', k: 'alt', i: 'sparkle', t: 'Nuevo en MOVE IN Select', d: 'Descubre propiedades verificadas en Punta Cana.', h: 'dom 6 dic', u: 0, go: 'MX-SCR-102' }
+  ];
+  MXP['MX-SCR-311'] = () => {
+    let list = NOT.map(n => ({ ...n })), tab = 'all';
+    const sync = () => { const n = list.filter(x => x.u).length; localStorage.setItem('cu-unread', n); const b = $('.cu-bell'); if (b) { const d = $('i', b); if (n && !d) b.insertAdjacentHTML('beforeend', '<i></i>'); if (!n && d) d.remove(); b.setAttribute('aria-label', 'Notificaciones' + (n ? ', ' + n + ' sin leer' : '')); } return n; };
+    const draw = () => {
+      const un = sync(), f = list.filter(n => tab === 'all' || (tab === 'un' ? n.u : n.k === tab));
+      const tabs = [['all', 'Todas'], ['un', `Sin leer${un ? ' (' + un + ')' : ''}`], ['msg', 'Mensajes'], ['vis', 'Visitas'], ['alt', 'Alertas']];
+      $('#cu-nt').innerHTML = `<div class="cu-bar"><div class="cu-tabs" role="tablist">${tabs.map(t => `<button role="tab" data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div><div class="cu-ctl"><button class="btn btn-outline btn-sm" data-all ${un ? '' : 'disabled'} data-w>${ic('check')}Marcar todas como leídas</button></div></div>` +
+        (f.length ? ['Hoy', 'Ayer', 'Esta semana'].map(g => { const a = f.filter(n => n.g === g); return a.length ? `<h2 class="cu-grp">${g}</h2><ul class="cu-nl-list">${a.map(n => `<li class="cu-n ${n.u ? 'un' : ''}" data-n="${n.id}"><a class="cu-n-main" href="${n.go.includes('.') ? n.go : n.go + '.html'}"><span class="cu-n-i">${ic(n.i)}</span><span class="cu-n-t"><b>${n.t}</b><small>${n.d}</small></span><time>${n.h}</time>${n.u ? '<i class="cu-un" aria-label="Sin leer"></i>' : ''}</a><button class="btn btn-ghost btn-sm" data-tg aria-label="${n.u ? 'Marcar como leída' : 'Marcar como no leída'}" title="${n.u ? 'Marcar como leída' : 'Marcar como no leída'}" data-w>${ic(n.u ? 'check' : 'dots')}</button></li>`).join('')}</ul>` : ''; }).join('') : C.empty('bell', tab === 'un' ? 'Estás al día' : 'No hay notificaciones aquí', tab === 'un' ? 'No tienes notificaciones sin leer.' : 'Cuando haya novedades de tu Concierge, visitas o alertas, las verás en esta lista.', ''));
+    };
+    C.shell({
+      title: 'Notificaciones', sub: 'Avisos de mensajes, visitas y alertas.', skeleton: 'list', active: 'MX-SCR-311',
+      actions: C.btn('Configurar avisos', { go: 'MX-SCR-313', ic: 'sliders' }),
+      empty: { i: 'bell', t: 'Aún no tienes notificaciones', d: 'Cuando haya novedades de tu Concierge, tus visitas o tus alertas de búsqueda, las verás aquí.', cta: C.btn('Configurar avisos', { cls: 'btn-primary', go: 'MX-SCR-313' }) },
+      body: () => `<p class="cu-intro">${ic('info')}<span>Las notificaciones sin leer aparecen primero, agrupadas por fecha.</span></p><div id="cu-nt"></div>`,
+      after: () => {
+        draw();
+        $('#cu-nt').addEventListener('click', e => {
+          let n; if ((n = e.target.closest('[data-t]'))) { tab = n.dataset.t; draw(); }
+          else if (e.target.closest('[data-all]')) { list.forEach(x => x.u = 0); draw(); say('Marcaste todo como leído'); }
+          else if ((n = e.target.closest('[data-tg]'))) { const x = list.find(y => y.id === n.closest('[data-n]').dataset.n); x.u = x.u ? 0 : 1; draw(); }
+          else if ((n = e.target.closest('.cu-n-main'))) { const x = list.find(y => y.id === n.closest('[data-n]').dataset.n); x.u = 0; sync(); }
+        });
+      }
+    });
+  };
+
+  /* ---------- 312 · Mi perfil ---------- */
+  MXP['MX-SCR-312'] = () => {
+    const chip = (a, on) => a.map(x => `<button type="button" class="${on.includes(x) ? 'on' : ''}" data-chip>${x}</button>`).join('');
+    C.shell({
+      title: 'Mi perfil', sub: 'Tus datos de contacto y preferencias de búsqueda.', skeleton: 'form',
+      empty: { i: 'user', t: 'Completa tu perfil', d: 'Agrega tus datos y preferencias para recibir mejores recomendaciones de tu Concierge.', cta: `<button class="btn btn-primary" onclick="location.search=''">Completar perfil</button>` },
+      body: () => `<p class="cu-intro">${ic('info')}<span>Los datos mostrados son de ejemplo; se guardan solo al pulsar «Guardar cambios».</span></p>
+      <form id="cu-pf" novalidate class="cu-pgrid"><aside class="cu-pside"><div class="cu-bigav" aria-hidden="true">CE</div><b>Cliente de Ejemplo</b><small>Miembro desde nov 2026</small><button class="btn btn-outline btn-sm" type="button" data-toast="Elige una foto de tu equipo (demostración)" data-w>${ic('camera')}Cambiar foto</button>
+        <ul class="cu-ver"><li class="ok">${ic('check2')}Correo verificado</li><li>${ic('clock')}Teléfono sin verificar <button class="cu-link" type="button" data-toast="Enviamos un código por SMS al +52 55 0000 0000" data-w>Verificar</button></li><li class="ok">${ic('check2')}Identidad en revisión</li></ul></aside>
+      <div class="cu-pmain"><section class="cu-jcard"><h2>Datos personales</h2><div class="cu-2f">${C.fld('Nombre', 'nombre', { req: 1, min: 2, val: 'Cliente' })}${C.fld('Apellido', 'apellido', { req: 1, min: 2, val: 'de Ejemplo' })}</div>
+        ${C.fld('Correo electrónico', 'email', { type: 'email', kind: 'email', req: 1, val: 'contacto@ejemplo.com', ic: 'mail' })}${C.fld('Teléfono', 'tel', { type: 'tel', kind: 'tel', val: '+52 55 0000 0000', ic: 'phone', hint: 'Solo para coordinar visitas.' })}
+        <div class="cu-f"><label for="f-pais">País de residencia</label><div class="cu-inp"><select id="f-pais" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px"><option>México</option><option>República Dominicana</option><option>Estados Unidos</option><option>Otro</option></select></div></div></section>
+      <section class="cu-jcard"><h2>Preferencias de búsqueda</h2><div class="cu-f"><label>Operación</label><div class="cu-pills" data-multi>${chip(['Comprar', 'Rentar', 'Invertir'], ['Comprar'])}</div></div>
+        <div class="cu-f"><label>Tipo de inmueble</label><div class="cu-pills" data-multi>${chip(['Casa', 'Departamento', 'Villa', 'Terreno'], ['Casa', 'Villa'])}</div></div>
+        <div class="cu-f"><label>Zonas de interés</label><div class="cu-pills" data-multi>${chip(['Punta Cana', 'Bávaro', 'Polanco', 'Condesa', 'Santo Domingo'], ['Punta Cana', 'Bávaro'])}</div></div>
+        <div class="cu-2f">${C.fld('Presupuesto mínimo (USD)', 'pmin', { val: '150,000', ac: 'off' })}${C.fld('Presupuesto máximo (USD)', 'pmax', { val: '450,000' })}</div>
+        <div class="cu-f"><label>Recámaras mínimas</label><div class="cu-pills" data-single>${['1', '2', '3', '4+'].map(x => `<button type="button" class="${x === '3' ? 'on' : ''}" data-chip>${x}</button>`).join('')}</div></div></section>
+      <section class="cu-jcard"><h2>Cómo prefieres que te contacte tu Concierge</h2><div class="cu-pills" data-single>${['WhatsApp', 'Correo', 'Llamada'].map(x => `<button type="button" class="${x === 'WhatsApp' ? 'on' : ''}" data-chip>${x}</button>`).join('')}</div><p class="cu-hint" style="margin-top:10px">Horario preferido: lunes a viernes, 9:00–18:00 (hora local).</p></section></div>
+      <div class="cu-savebar" id="cu-sb" hidden><span>Tienes cambios sin guardar</span><button class="btn btn-outline" type="button" data-discard>Descartar</button><button class="btn btn-primary" type="submit" data-w>Guardar cambios</button></div></form>`,
+      after: () => {
+        const f = $('#cu-pf'), sb = $('#cu-sb'), dirty = () => { sb.hidden = false; };
+        f.addEventListener('input', dirty);
+        f.addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const box = b.parentElement; if (box.hasAttribute('data-single')) $$('[data-chip]', box).forEach(x => x.classList.toggle('on', x === b)); else b.classList.toggle('on'); dirty(); });
+        f.addEventListener('click', e => { if (e.target.closest('[data-discard]')) location.reload(); });
+        f.addEventListener('submit', e => { e.preventDefault(); if (!C.validate(f)) return; sb.hidden = true; say('Perfil actualizado'); });
+      }
+    });
+  };
+
+  /* ---------- 313 · Configuración ---------- */
+  MXP['MX-SCR-313'] = () => {
+    const sw = (n, on, l) => `<label class="cu-sw"><input type="checkbox" role="switch" ${on ? 'checked' : ''} data-set="${n}" aria-label="${l}"><i></i></label>`;
+    const cat = [['Mensajes de tu Concierge', [1, 1, 1]], ['Visitas y citas', [1, 1, 1]], ['Alertas de búsquedas guardadas', [1, 0, 1]], ['Cambios de precio', [1, 1, 0]], ['Novedades y ofertas de MOVE IN', [0, 0, 0]]];
+    const sel = (id, opts, v) => `<div class="cu-f"><label for="${id}">${opts[0]}</label><div class="cu-inp"><select id="${id}" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px">${opts[1].map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></div></div>`;
+    const secs = [['idioma', 'Idioma y moneda'], ['avisos', 'Notificaciones'], ['priv', 'Privacidad'], ['seg', 'Seguridad'], ['baja', 'Eliminar cuenta']];
+    C.shell({
+      title: 'Configuración', sub: 'Idioma, moneda, notificaciones, privacidad y seguridad de tu cuenta.', skeleton: 'form',
+      empty: { i: 'sliders', t: 'No hay ajustes para mostrar', d: 'Recarga la página o vuelve más tarde.', cta: `<button class="btn btn-primary" onclick="location.search=''">Reintentar</button>` },
+      body: () => `<div class="cu-cfg"><nav class="cu-subnav" aria-label="Secciones">${secs.map((s, i) => `<a href="#${s[0]}" class="${i ? '' : 'on'}" data-sec>${s[1]}</a>`).join('')}</nav><div class="cu-cfg-m">
+      <section class="cu-jcard" id="idioma"><h2>Idioma y moneda</h2><div class="cu-2f">${sel('f-lang', ['Idioma de la interfaz', ['Español', 'English']], (localStorage.getItem('movein-language') === 'en') ? 'English' : 'Español')}${sel('f-cur', ['Moneda para precios de Punta Cana', ['USD', 'DOP']], localStorage.getItem('movein-currency') || 'USD')}</div><p class="cu-hint">Las propiedades en México siempre se muestran en MXN. El tipo de cambio es de referencia.</p><button class="btn btn-primary btn-sm" data-save-lang data-w>Guardar idioma y moneda</button></section>
+      <section class="cu-jcard" id="avisos"><h2>Notificaciones</h2><div class="cu-matrix" role="table"><div class="cu-mh" role="row"><span></span><b>Correo</b><b>Push</b><b>WhatsApp</b></div>${cat.map((c, i) => `<div class="cu-mr" role="row"><span>${c[0]}</span>${c[1].map((v, j) => `<span data-l="${['Correo', 'Push', 'WhatsApp'][j]}">${sw('n' + i + j, v, c[0] + ' por ' + ['correo', 'push', 'WhatsApp'][j])}</span>`).join('')}</div>`).join('')}</div></section>
+      <section class="cu-jcard" id="priv"><h2>Privacidad</h2><ul class="cu-prefs"><li><span><b>Compartir mi actividad con mi Concierge</b><small>Le permite recomendarte mejor según lo que guardas y visitas.</small></span>${sw('p1', 1, 'Compartir actividad')}</li><li><span><b>Recomendaciones personalizadas</b><small>Usamos tus búsquedas para sugerirte propiedades.</small></span>${sw('p2', 1, 'Recomendaciones')}</li><li><span><b>Marketing por correo</b><small>Novedades y promociones; puedes darte de baja cuando quieras.</small></span>${sw('p3', 0, 'Marketing')}</li></ul>
+        <div class="cu-btnrow"><button class="btn btn-outline" data-toast="Preparamos tu archivo; te avisaremos por correo cuando esté listo" data-w>${ic('download')}Descargar mis datos</button><a class="btn btn-outline" href="MX-SCR-125.html">Ejercer derechos ARCO</a><a class="btn btn-ghost" href="MX-SCR-123.html">Aviso de privacidad</a></div></section>
+      <section class="cu-jcard" id="seg"><h2>Seguridad</h2><ul class="cu-prefs"><li><span><b>Contraseña</b><small>Cambiada hace 3 meses</small></span><button class="btn btn-outline btn-sm" data-pw data-w>Cambiar contraseña</button></li><li><span><b>Verificación en dos pasos</b><small>Pide un código al iniciar sesión en equipos nuevos.</small></span>${sw('s2', 1, 'Verificación en dos pasos')}</li></ul>
+        <h3 class="cu-h3">Sesiones activas</h3><ul class="cu-ses"><li><span class="cu-sum-i b">${ic('globe')}</span><span><b>Este equipo · Chrome en Windows</b><small>Ciudad de México · activa ahora</small></span><span class="badge ok">Actual</span></li><li><span class="cu-sum-i r">${ic('phone')}</span><span><b>iPhone · app MOVE IN</b><small>Punta Cana · hace 2 días</small></span><button class="btn btn-ghost btn-sm" data-toast="Sesión cerrada en iPhone" data-w>Cerrar sesión</button></li></ul></section>
+      <section class="cu-jcard cu-danger-z" id="baja"><h2>Eliminar cuenta</h2><p>Se eliminarán tu perfil, guardadas, colecciones, documentos y conversaciones. Tienes 30 días para arrepentirte iniciando sesión. Esta acción no se puede deshacer pasado ese plazo.</p><button class="btn cu-danger" data-del data-w>Eliminar mi cuenta</button></section></div></div>`,
+      after: () => {
+        const main = $('.cu-main');
+        main.addEventListener('change', e => { if (e.target.matches('[data-set]')) say('Preferencia guardada'); });
+        main.addEventListener('click', e => {
+          if (e.target.closest('[data-save-lang]')) { const l = $('#f-lang').value === 'English' ? 'en' : 'es'; localStorage.setItem('movein-language', l); localStorage.setItem('movein-currency', $('#f-cur').value); say('Idioma y moneda guardados'); }
+          else if (e.target.closest('[data-pw]')) C.dialog({ title: 'Cambiar contraseña', ok: 'Actualizar contraseña', body: `<form novalidate onsubmit="return false">${C.fld('Contraseña actual', 'cur', { type: 'password', req: 1, pw: 1 })}${C.fld('Contraseña nueva', 'password', { type: 'password', req: 1, pw: 1, strength: 1 })}${C.meter()}${C.fld('Confirma la contraseña nueva', 'pw2', { type: 'password', req: 1, pw: 1, match: '#f-password' })}</form>`, onOk: () => say('Contraseña actualizada · cerramos tus otras sesiones') });
+          else if (e.target.closest('[data-del]')) { const m = C.dialog({ title: '¿Eliminar tu cuenta?', danger: 1, ok: 'Eliminar definitivamente', okOff: 1, validate: false, body: `<p>Para confirmar, escribe <b>ELIMINAR</b>. Tus datos se borrarán en 30 días.</p><div class="cu-f"><label for="f-conf">Confirmación</label><div class="cu-inp"><input id="f-conf" autocomplete="off" placeholder="ELIMINAR" style="padding-left:14px"></div></div>`, onOk: () => { say('Solicitud registrada · tu cuenta se eliminará en 30 días'); setTimeout(() => location.href = 'MX-SCR-101.html', 1400); } }); $('#f-conf', m).addEventListener('input', ev => { $('[data-ok]', m).disabled = ev.target.value.trim() !== 'ELIMINAR'; }); }
+          else if (e.target.closest('[data-sec]')) { $$('[data-sec]').forEach(a => a.classList.toggle('on', a === e.target.closest('[data-sec]'))); }
+        });
+      }
+    });
+  };
+})(window.CU);
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
