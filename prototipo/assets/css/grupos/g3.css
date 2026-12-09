@@ -161,3 +161,4 @@ body.mx-lock{overflow:hidden}
  .mx-twrap{overflow-x:auto}
 }
 .mx-intro-movil{display:none}@media(max-width:640px){.mx-intro-movil{display:block}}
+@media(max-width:767px){.mx-2col{grid-template-columns:minmax(0,1fr)}.mx-2col>*{min-width:0}}

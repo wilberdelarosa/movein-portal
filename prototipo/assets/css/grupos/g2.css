@@ -5,3 +5,4 @@
 @media(max-width:767px){.g2-brand{min-height:72px;padding:14px 20px}.g2-brand-copy{display:none}.g2-brand>small{display:none}.g2-panel{min-height:calc(100vh - 72px);padding:14px 20px 34px}.g2-form-wrap{margin:18px auto}.g2-form-wrap h1{font-size:1.8rem}.g2-code{gap:5px}.g2-code input{font-size:1.1rem}}
 
 .g2-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g2-form-wrap input,.g2-form-wrap label,.g2-panel>*{min-width:0}.g2-check a{margin-left:3px}
+.g2-code{grid-template-columns:repeat(6,minmax(0,1fr));max-width:100%}.g2-code input{width:100%;box-sizing:border-box;min-width:0}
