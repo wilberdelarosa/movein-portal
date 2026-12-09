@@ -1,5 +1,369 @@
 ;(function(){window.__MXP_REAL=window.MXP=window.MXP||{};if(!/[?&]areas=wip/.test(location.search)&&(window.MXP_AREAS_ACTIVAS||[]).indexOf('explorar')<0)window.MXP={};})(); // compuerta ronda F: no borrar
-// Área «explorar»: sobrescribe pantallas registrándolas en window.MXP['MX-SCR-NNN'] (se carga después de grupos/).
-window.MXP = window.MXP || {};
+/* Área «explorar» · pantallas 101–106, 117, 118, 126 (Ronda F).
+   Cada pantalla se registra en window.MXP['MX-SCR-NNN'] (sobrescribe grupos/). Prefijo de área: xp / x*.
+   Mercado por defecto: Punta Cana (USD). Con ?pais=MX usa México (MXN). Fotos vía window.fotoDe. */
+(function(){
+'use strict';
+window.MXP=window.MXP||{};
+var Q=function(){return new URLSearchParams(location.search)};
+var $q=function(s,r){return (r||document).querySelector(s)};
+var $$q=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var say=function(m){if(typeof window.toast==='function')window.toast(m);else{var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}};
+window.xpSay=say;
 
+/* ---------- Iconos (trazo, 24x24) ---------- */
+var IC={
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+heart:'<path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.4 4.5 6.7 4.5c2 0 3.8 1.2 5.3 3 1.5-1.8 3.3-3 5.3-3 3.3 0 5.2 3.2 4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/>',
+pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+dollar:'<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.4-1-1.5-1.6-2.8-1.6-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.3-1.3 2.1-3 2.1-1.4 0-2.6-.6-3-1.7M12 6v1.6M12 16.4V18"/>',
+home:'<path d="M3.5 11 12 4l8.5 7M6 9.8V20h12V9.8M10 20v-5h4v5"/>',
+bed:'<path d="M3 18V7M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5M6.5 11.5h.01"/>',
+sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+chart:'<path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+locate:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+draw:'<path d="M5 5h3M16 5h3M5 19h3M16 19h3M5 8v8M19 8v8M8 5h8M8 19h8"/><path d="M5 5h1M18 5h1M5 19h1M18 19h1"/>',
+down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+diamond:'<path d="M12 3 21 12l-9 9-9-9z"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+map:'<path d="m9 4 6 2 5-2v14l-5 2-6-2-5 2V6z"/><path d="M9 4v14M15 6v14"/>',
+shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15 10"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/>',
+star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+dots:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>',
+bath:'<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+area:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+sea:'<path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19M3 11c2 0 2-1.5 4.5-1.5S10 11 12 11s2.5-1.5 4.5-1.5S19 11 21 11"/>',
+golf:'<path d="M9 21V4l8 3.5L9 11M5 21h8"/>',
+plane:'<path d="m3 13 18-8-6 16-3-6.5z"/>',
+building:'<path d="M5 21V4h9v17M14 9h5v12M9 8h1M9 12h1M9 16h1M17 13h.01M17 17h.01M3 21h18"/>',
+villa:'<path d="M3 20V11l9-6 9 6v9zM9 20v-5h6v5"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 19.5h.01"/>',
+refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 5v4h4M4 13a8 8 0 0 0 14 4l2-2M20 19v-4h-4"/>',
+trend:'<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',
+calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.2 6.5-5.2s5.7 1.7 6.5 5.2M16 4.8a3.5 3.5 0 0 1 0 6.4M18 15c2 .6 3.3 2.2 3.8 5"/>',
+phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'
+};
+function ic(n,s){s=s||18;return '<svg class="xp-i" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
+window.xpIc=ic;
+
+/* ---------- Mercado, datos y formato ---------- */
+var MARKETS={
+DO:{code:'DO',nombre:'República Dominicana',ciudad:'Punta Cana',moneda:'USD',latMax:18.88,lonMin:-69.2,ppd:3400,lat0:18.38,lon1:-67.95},
+MX:{code:'MX',nombre:'México',ciudad:'Ciudad de México',moneda:'MXN',latMax:19.56,lonMin:-99.45,ppd:7000,lat0:19.24,lon1:-98.98}
+};
+function mkt(){var p=Q().get('pais');return MARKETS[p==='MX'?'MX':'DO']}
+function allItems(m){m=m||mkt();return (window.MOVEIN_PROPERTIES||[]).filter(function(p){return p.publicado&&p.pais===m.code})}
+function usd(p){return p.moneda==='DOP'?p.precio/59:(p.moneda==='MXN'?p.precio/18:p.precio)}
+function compact(n){if(n>=1e6)return (Math.round(n/1e4)/100).toString().replace(/\.0+$/,'')+'M';if(n>=1e4)return Math.round(n/1e3)+'K';return Math.round(n).toLocaleString('en-US')}
+function priceFull(p){var m=p.moneda||'MXN';return '$'+Number(p.precio).toLocaleString(m==='MXN'?'es-MX':'en-US',{maximumFractionDigits:0})+' '+m}
+function priceShort(p){return '$'+compact(p.precio)+' '+(p.moneda||'MXN')}
+function fmtUSD(n){return mkt().code==='MX'?'$'+Math.round(n*18).toLocaleString('es-MX')+' MXN':'$'+Math.round(n).toLocaleString('en-US')+' USD'}
+function sfx(p){return p.tipo==='renta'?'/mes':'en total'}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function foto(p,i){var f=window.fotoDe?window.fotoDe(p,i||0):((p.fotos&&p.fotos[i||0])||p.imagen);return '../'+f}
+function fmt1(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function baths(p){return String(p.banos).replace('.',',')}
+function zoneList(m){var o={};allItems(m).forEach(function(p){(o[p.zona]=o[p.zona]||[]).push(p)});return o}
+function median(a){a=a.slice().sort(function(x,y){return x-y});var n=a.length;if(!n)return 0;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2}
+function inv(p){var h=hash(p.id),y=5.2+(h%48)/10,oc=60+(h>>3)%26,ap=3.5+((h>>5)%55)/10,u=usd(p);return {yield:y,occ:oc,apr:ap,rentaAnual:u*y/100,rentaMes:u*y/1200,noches:Math.round(oc*3.65),ticket:u}}
+function xSt(){var s=Q().get('estado')||'normal';if(s==='sin-permisos'||s==='sinpermiso'||s==='sin_permisos')s='sinpermiso';return ['normal','carga','vacio','error','sinpermiso','offline'].indexOf(s)<0?'normal':s}
+function sci(id){return (window.MOVEIN_INVENTORY||[]).filter(function(s){return s.id===id})[0]||{id:id,pendientes:[]}}
+
+/* ---------- Filtros (URL + memoria) ---------- */
+var PT=['Apartamento','Departamento','Villa','Casa','Penthouse','Town house'];
+function F0(){var q=Q(),csv=function(k){return q.get(k)?q.get(k).split(',').filter(Boolean):[]};
+ return {q:q.get('q')||'',op:q.get('tipo')||'',pmin:+q.get('pmin')||0,pmax:+(q.get('pmax')||q.get('precioMax'))||0,tipos:csv('tipoinmueble'),hab:+q.get('recamaras')||0,ban:+q.get('banos')||0,m2:+q.get('m2')||0,
+ mascotas:q.has('mascotas'),amen:csv('amen'),select:q.get('select')==='1',verif:q.get('verificada')==='1',ya:q.get('disp')==='ya',zona:q.get('zona')||'',ymin:+q.get('ymin')||0}}
+function Fq(F){var o=[];var a=function(k,v){if(v)o.push(k+'='+encodeURIComponent(v))};
+ a('q',F.q);a('tipo',F.op);a('pmin',F.pmin);a('pmax',F.pmax);a('tipoinmueble',F.tipos.join(','));a('recamaras',F.hab);a('banos',F.ban);a('m2',F.m2);if(F.mascotas)o.push('mascotas=1');a('amen',F.amen.join(','));if(F.select)o.push('select=1');if(F.verif)o.push('verificada=1');if(F.ya)o.push('disp=ya');a('zona',F.zona);a('ymin',F.ymin);
+ var p=Q().get('pais');if(p)o.push('pais='+p);return o.join('&')}
+function Fapply(items,F){var q=(F.q||'').toLowerCase().trim();
+ return items.filter(function(p){var u=usd(p);
+  if(q&&(p.zona+' '+p.titulo+' '+p.tipoInmueble).toLowerCase().indexOf(q)<0)return false;
+  if(F.zona&&p.zona!==F.zona)return false;
+  if(F.op&&p.tipo!==F.op)return false;
+  if(F.pmin&&u<F.pmin)return false;if(F.pmax&&u>F.pmax)return false;
+  if(F.tipos.length&&F.tipos.indexOf(p.tipoInmueble)<0)return false;
+  if(F.hab&&p.recamaras<F.hab)return false;if(F.ban&&p.banos<F.ban)return false;if(F.m2&&p.m2<F.m2)return false;
+  if(F.mascotas&&!p.mascotas)return false;
+  if(F.amen.length&&!F.amen.every(function(a){return p.amenidades.indexOf(a)>=0}))return false;
+  if(F.select&&!p.select)return false;if(F.verif&&!p.verificada)return false;if(F.ya&&p.estado!=='disponible')return false;
+  if(F.ymin&&p.tipo==='venta'&&inv(p).yield<F.ymin)return false;
+  return true})}
+function sortItems(items,how){var a=items.slice();
+ if(how==='precio-asc')a.sort(function(x,y){return usd(x)-usd(y)});
+ else if(how==='precio-desc')a.sort(function(x,y){return usd(y)-usd(x)});
+ else if(how==='score')a.sort(function(x,y){return (y.score||0)-(x.score||0)});
+ else if(how==='rent')a.sort(function(x,y){return inv(y).yield-inv(x).yield});
+ else a.sort(function(x,y){return ((y.select?20:0)+(y.score||0)+(y.nuevo?3:0))-((x.select?20:0)+(x.score||0)+(x.nuevo?3:0))});
+ return a}
+function activeChips(F,m){var c=[];
+ if(F.q)c.push(['q','“'+F.q+'”']);if(F.zona)c.push(['zona',F.zona]);if(F.op)c.push(['op',F.op==='venta'?'Comprar':'Rentar']);
+ if(F.pmin||F.pmax)c.push(['precio',(F.pmin?fmtUSD(F.pmin):'Desde $0')+(F.pmax?' – '+fmtUSD(F.pmax):'+')]);
+ F.tipos.forEach(function(t){c.push(['tipo:'+t,t])});if(F.hab)c.push(['hab',F.hab+'+ habitaciones']);if(F.ban)c.push(['ban',F.ban+'+ baños']);if(F.m2)c.push(['m2','Desde '+F.m2+' m²']);
+ if(F.mascotas)c.push(['mascotas','Acepta mascotas']);F.amen.forEach(function(a){c.push(['amen:'+a,a])});if(F.select)c.push(['select','MOVE IN Select']);if(F.verif)c.push(['verif','Verificadas']);if(F.ya)c.push(['ya','Disponible ya']);if(F.ymin)c.push(['ymin','Rentab. ≥ '+F.ymin+'%']);
+ return c}
+function Fremove(F,k){var G=JSON.parse(JSON.stringify(F));
+ if(k==='q')G.q='';else if(k==='zona')G.zona='';else if(k==='op')G.op='';else if(k==='precio'){G.pmin=0;G.pmax=0}
+ else if(k.indexOf('tipo:')===0)G.tipos=G.tipos.filter(function(t){return t!==k.slice(5)});else if(k==='hab')G.hab=0;else if(k==='ban')G.ban=0;else if(k==='m2')G.m2=0;
+ else if(k==='mascotas')G.mascotas=false;else if(k.indexOf('amen:')===0)G.amen=G.amen.filter(function(t){return t!==k.slice(5)});else if(k==='select')G.select=false;else if(k==='verif')G.verif=false;else if(k==='ya')G.ya=false;else if(k==='ymin')G.ymin=0;
+ return G}
+
+/* ---------- Navegación de marca (reutilizada en todas mis pantallas) ---------- */
+function xNav(o){o=o||{};var m=mkt();
+ return '<header class="xp-nav '+(o.float?'is-float':'is-solid')+'"><a class="xp-logo" href="MX-SCR-101.html" aria-label="MOVE IN · Inicio"><img src="../assets/logo/MOVE-IN-redondeado-color.svg" alt="MOVE IN"></a>'+
+ '<nav class="xp-links" aria-label="Principal"><a href="MX-SCR-103.html?tipo=venta'+(m.code==='MX'?'&pais=MX':'')+'">Comprar</a><a href="MX-SCR-103.html?tipo=renta'+(m.code==='MX'?'&pais=MX':'')+'">Rentar</a><a href="MX-SCR-119.html">Vender</a><a href="MX-SCR-119.html">Publicar propiedad</a></nav>'+
+ '<div class="xp-nav-r"><a class="xp-nav-i" href="MX-SCR-116.html">'+ic('heart',18)+'<span>Guardadas</span></a><a class="xp-nav-i" href="MX-SCR-308.html">'+ic('chat',18)+'<span>Mensajes</span></a>'+
+ '<button class="xp-avatar" aria-haspopup="menu" aria-expanded="false" data-xp-menu aria-label="Abrir menú de cuenta"><span class="xp-av">V</span>'+ic('down',14)+'</button></div></header>'}
+function xMenuInit(){var b=$q('[data-xp-menu]');if(!b)return;
+ b.onclick=function(e){e.stopPropagation();var ex=$q('.xp-menu');if(ex){ex.remove();b.setAttribute('aria-expanded','false');return}
+  var d=document.createElement('div');d.className='xp-menu';d.setAttribute('role','menu');
+  d.innerHTML='<a role="menuitem" href="MX-SCR-312.html"><b>Mi perfil</b></a><a role="menuitem" href="MX-SCR-307.html">Mi Journey</a><a role="menuitem" href="MX-SCR-305.html">Búsquedas guardadas</a><a role="menuitem" href="MX-SCR-116.html">Propiedades guardadas</a><hr><a role="menuitem" href="MX-SCR-201.html">Iniciar sesión</a><a role="menuitem" href="MX-SCR-202.html">Crear cuenta</a>';
+  b.parentNode.appendChild(d);b.setAttribute('aria-expanded','true')};
+ document.addEventListener('click',function(){var ex=$q('.xp-menu');if(ex){ex.remove();b.setAttribute('aria-expanded','false')}})}
+function xFooter(){return '<footer class="xp-footer"><img src="../assets/logo/MOVE-IN-redondeado-color.svg" alt="MOVE IN"><span>© MOVE IN · Datos de ejemplo, listados ficticios.</span><span><a href="MX-SCR-123.html">Privacidad</a><a href="MX-SCR-124.html">Términos</a><a href="MX-SCR-125.html">ARCO</a><a href="MX-SCR-122.html">Preguntas frecuentes</a></span></footer>'}
+function xNotes(id){if(Q().get('notas')!=='1'||typeof window.scopeNotes!=='function')return '';return '<div class="xp-notes">'+window.scopeNotes(sci(id))+'</div>'}
+
+/* ---------- Tarjeta de propiedad ---------- */
+function favOn(id){return JSON.parse(localStorage.getItem('mi-favs')||'[]').indexOf(id)>=0}
+window.xpFav=function(id,b){if(typeof window.toggleFav==='function')window.toggleFav(id,null);var on=favOn(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Quitar de guardadas':'Guardar propiedad');say(on?'Guardada en tus propiedades':'Quitada de guardadas')};
+window.xpSlide=function(b,d){var c=b.closest('.xp-card'),im=c.querySelector('img'),id=c.dataset.id,p=(window.MOVEIN_PROPERTIES||[]).filter(function(x){return x.id===id})[0];if(!p)return;var n=((+im.dataset.i||0)+d+4)%4;im.dataset.i=n;im.src=foto(p,n);$$q('.xp-dots i',c).forEach(function(e,k){e.classList.toggle('on',k===n)})};
+function badge(p){if(p.select)return '<span class="xp-badge sel">'+ic('diamond',11)+' MOVE IN SELECT '+ic('diamond',11)+'</span>';if(p.nuevo)return '<span class="xp-badge">'+ic('diamond',11)+' NUEVO</span>';if(p.bajadaPrecioPct)return '<span class="xp-badge">Bajó '+p.bajadaPrecioPct+'%</span>';return ''}
+function xCard(p,o){o=o||{};var v=o.v||'map',on=favOn(p.id);
+ var score='<div class="xp-score" title="MOVE IN Score"><small>MOVE IN<br>SCORE</small><b>'+(p.score||90)+'</b></div>';
+ var yl=o.yield?inv(p):null;
+ return '<article class="xp-card v-'+v+(o.sel?' is-sel':'')+'" data-id="'+p.id+'" tabindex="0" role="link" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'" onclick="location.href=\'MX-SCR-107.html?id='+p.id+'\'" onkeydown="if(event.key===\'Enter\')location.href=\'MX-SCR-107.html?id='+p.id+'\'">'+
+ '<div class="xp-ph"><img src="'+foto(p,0)+'" data-i="0" alt="Foto de referencia: '+esc(p.tipoInmueble)+' en '+esc(p.zona)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
+ badge(p)+'<button class="xp-heart'+(on?' on':'')+'" aria-pressed="'+on+'" aria-label="'+(on?'Quitar de guardadas':'Guardar propiedad')+'" onclick="event.stopPropagation();xpFav(\''+p.id+'\',this)">'+ic('heart',20)+'</button>'+
+ (v!=='map'?'<button class="xp-arr l" aria-label="Foto anterior" onclick="event.stopPropagation();xpSlide(this,-1)">'+ic('left',14)+'</button><button class="xp-arr r" aria-label="Foto siguiente" onclick="event.stopPropagation();xpSlide(this,1)">'+ic('right',14)+'</button><span class="xp-dots"><i class="on"></i><i></i><i></i><i></i></span>':'')+
+ (v==='map'?'<div class="xp-ov"><b>'+priceFull(p)+'</b><span>'+sfx(p)+'</span></div><button class="xp-more" aria-label="Más opciones" onclick="event.stopPropagation();xpCardMenu(this,\''+p.id+'\')">'+ic('dots',22)+'</button>':'')+
+ '</div><div class="xp-cb"><div class="xp-cb-l"><h3>'+esc(p.titulo)+'</h3>'+
+ (v!=='map'?'<div class="xp-price"><b>'+priceFull(p)+'</b> <span>'+(p.tipo==='renta'?'/mes':'')+'</span></div>':'')+
+ '<p class="xp-sp">'+p.recamaras+' hab <i>·</i> '+baths(p)+' baños <i>·</i> '+p.m2+' m²</p>'+
+ '<p class="xp-loc">'+ic('pin',15)+' '+esc(p.zona)+', '+(p.pais==='DO'?'Punta Cana':'CDMX')+'</p>'+
+ (yl&&p.tipo==='venta'?'<p class="xp-yl">'+ic('trend',14)+' <b>'+fmt1(yl.yield)+'%</b> rentab. bruta · '+fmtUSD(yl.rentaMes)+'/mes</p>':'')+
+ '</div>'+score+'</div></article>'}
+window.xpCardMenu=function(b,id){xPop(b,'<button class="xp-pi" onclick="location.href=\'MX-SCR-107.html?id='+id+'\'">Ver ficha</button><button class="xp-pi" onclick="location.href=\'MX-SCR-115.html?id='+id+'\'">Comparar</button><button class="xp-pi" onclick="xpSay(\'Enlace copiado\')">Compartir</button><button class="xp-pi" onclick="xpSay(\'Te mostraremos menos propiedades como esta\')">No me interesa</button>','top')};
+function skelCards(n,v){var o='';for(var i=0;i<n;i++)o+='<div class="xp-card v-'+(v||'map')+' xp-sk" aria-hidden="true"><div class="xp-ph"></div><div class="xp-cb"><div><i class="xp-l w70"></i><i class="xp-l w50"></i><i class="xp-l w60"></i></div></div></div>';return o}
+
+/* ---------- Popover genérico ---------- */
+var popEl=null;
+function xPopClose(){if(popEl){popEl.remove();popEl=null}}
+function xPop(anchor,html,place){xPopClose();var d=document.createElement('div');d.className='xp-pop';d.setAttribute('role','dialog');d.innerHTML=html;document.body.appendChild(d);popEl=d;
+ var r=anchor.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2)),y=place==='top'?r.top-h-8:r.bottom+8;if(y<8)y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+ d.style.left=x+'px';d.style.top=y+'px';d.addEventListener('click',function(e){e.stopPropagation()});return d}
+document.addEventListener('click',xPopClose);document.addEventListener('keydown',function(e){if(e.key==='Escape')xPopClose()});
+
+/* ---------- Mapa estilizado (sin red: se dibuja en SVG; pines-precio posicionados por lat/lon) ---------- */
+var COAST=[[18.88,-68.47],[18.80,-68.462],[18.75,-68.432],[18.71,-68.402],[18.68,-68.397],[18.65,-68.392],[18.62,-68.383],[18.60,-68.376],[18.575,-68.352],[18.555,-68.346],[18.535,-68.347],[18.51,-68.352],[18.48,-68.358],[18.45,-68.356],[18.42,-68.358],[18.38,-68.362]];
+var LBL_DO=[['BÁVARO',18.705,-68.455,'r'],['CABEZA DE TORO',18.655,-68.43,'r'],['VERÓN',18.635,-68.495,'r'],['HOYO CLARO',18.585,-68.455,'r'],['Higüey',18.69,-68.7,'t'],['Villa Cerro',18.78,-68.7,'t'],['Vallegina',18.75,-68.56,'t'],['Batey la Bomba',18.67,-68.595,'t'],['Jina Jaraguá',18.61,-68.58,'t'],['La Otra Banda',18.82,-68.72,'t'],['Macao',18.83,-68.55,'t'],['Juanillo',18.485,-68.395,'t']];
+var SHIELDS_DO=[['105',18.745,-68.675],['106',18.66,-68.54],['3',18.6,-68.585],['4',18.64,-68.735]];
+function prng(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function mapCfg(m){var cosl=Math.cos((m.latMax+m.lat0)/2*Math.PI/180);return {m:m,cos:cosl,W:Math.round((m.lon1-m.lonMin)*cosl*m.ppd),H:Math.round((m.latMax-m.lat0)*m.ppd)}}
+function proj(c,lat,lon){return [(lon-c.m.lonMin)*c.cos*c.m.ppd,(c.m.latMax-lat)*c.m.ppd]}
+function worldSvg(c,items){var m=c.m,W=c.W,H=c.H,P=function(a){return proj(c,a[0],a[1])},s='';
+ s+='<svg class="xp-svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs><pattern id="xpg" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26H26V0" fill="none" stroke="#e4e8dc" stroke-width="1"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="#edf0e6"/>';
+ var R=prng(m.code==='DO'?7:11),i,x,y;
+ for(i=0;i<90;i++){x=R()*W;y=R()*H;s+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="'+(40+R()*120).toFixed(0)+'" ry="'+(30+R()*80).toFixed(0)+'" fill="'+(R()>.4?'#e1ebd5':'#e8eddd')+'" transform="rotate('+(R()*180).toFixed(0)+' '+x.toFixed(0)+' '+y.toFixed(0)+')"/>'}
+ if(m.code==='DO'){
+  var coast=COAST.map(P),water='M'+coast.map(function(p){return p[0].toFixed(0)+' '+p[1].toFixed(0)}).join(' L')+' L'+W+' '+H+' L'+W+' 0 L'+coast[0][0].toFixed(0)+' 0 Z';
+  [[18.50,-68.405,300,150],[18.535,-68.41,260,140],[18.6,-68.425,240,120],[18.62,-68.45,200,110]].forEach(function(g){var q=proj(c,g[0],g[1]);s+='<ellipse cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" rx="'+g[2]+'" ry="'+g[3]+'" fill="#d5e6c3" transform="rotate(-24 '+q[0].toFixed(0)+' '+q[1].toFixed(0)+')"/>'});
+  s+='<path d="'+water+'" fill="#d6ebf7" stroke="#d6ebf7" stroke-width="64" stroke-linejoin="round"/><path d="'+water+'" fill="#bfdff3"/><path d="M'+coast.map(function(p){return p[0].toFixed(0)+' '+p[1].toFixed(0)}).join(' L')+'" fill="none" stroke="#f7f1de" stroke-width="5" stroke-linejoin="round"/>';
+  var hw=function(pts,w){var d='M'+pts.map(function(a){var q=P(a);return q[0].toFixed(0)+' '+q[1].toFixed(0)}).join(' L');s+='<path d="'+d+'" fill="none" stroke="#d8d6c8" stroke-width="'+(w+3)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'};
+  hw([[18.62,-69.2],[18.64,-68.65],[18.65,-68.55],[18.665,-68.47],[18.685,-68.43]],7);
+  hw([[18.88,-68.56],[18.80,-68.54],[18.72,-68.5],[18.685,-68.43]],6);
+  hw([[18.69,-68.43],[18.65,-68.425],[18.61,-68.41],[18.57,-68.385],[18.54,-68.38],[18.50,-68.395],[18.46,-68.40],[18.40,-68.4]],6);
+  hw([[18.60,-69.0],[18.60,-68.52],[18.598,-68.45],[18.60,-68.41]],5);
+  hw([[18.9,-68.5],[18.76,-68.47],[18.70,-68.43]],4);
+  hw([[18.5,-68.45],[18.52,-68.41],[18.56,-68.385]],3);hw([[18.68,-69.1],[18.67,-68.6],[18.665,-68.5]],3);hw([[18.72,-69.2],[18.74,-68.6],[18.75,-68.5]],3);
+  for(i=0;i<130;i++){var lat=18.4+R()*.45,lon=-69.1+R()*.65,a=P([lat,lon]),b=a[0]+(R()-.5)*160,d=a[1]+(R()-.5)*160;
+   s+='<path d="M'+a[0].toFixed(0)+' '+a[1].toFixed(0)+' L'+b.toFixed(0)+' '+d.toFixed(0)+'" stroke="#fff" stroke-width="2" opacity=".9"/>'}
+ }else{
+  s+='<rect width="'+W+'" height="'+H+'" fill="url(#xpg)" opacity=".7"/>';
+  [[19.42,-99.19,260,170,'#d3e5c0'],[19.34,-99.09,200,120,'#d9e8c9']].forEach(function(g){var q=proj(c,g[0],g[1]);s+='<ellipse cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" rx="'+g[2]+'" ry="'+g[3]+'" fill="'+g[4]+'"/>'});
+  var av=function(pts,w){var d='M'+pts.map(function(a){var q=P(a);return q[0].toFixed(0)+' '+q[1].toFixed(0)}).join(' L');s+='<path d="'+d+'" fill="none" stroke="#d8d6c8" stroke-width="'+(w+3)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+w+'" stroke-linecap="round"/>'};
+  av([[19.5,-99.2],[19.40,-99.17],[19.30,-99.16]],9);av([[19.43,-99.32],[19.42,-99.2],[19.41,-99.12]],8);av([[19.5,-99.14],[19.40,-99.15],[19.31,-99.14]],6);av([[19.36,-99.3],[19.37,-99.2],[19.36,-99.12]],6);
+  for(i=0;i<200;i++){var a2=P([19.24+R()*.3,-99.45+R()*.45]);var bb=a2[0]+(R()>.5?1:0)*(R()*220-110),dd=a2[1]+(R()>.5?0:1)*(R()*220-110);s+='<path d="M'+a2[0].toFixed(0)+' '+a2[1].toFixed(0)+' L'+bb.toFixed(0)+' '+dd.toFixed(0)+'" stroke="#fff" stroke-width="2.4" opacity=".95"/>'}
+ }
+ return s+'</svg>'}
+
+function xMap(host,o){o=o||{};var m=o.market||mkt(),c=mapCfg(m),st={s:1,tx:0,ty:0},items=o.items||[],sel=o.selected||null,hov=null,mode=o.mode||'price',draw=false,area=null,ready=false;
+ host.classList.add('xp-map');host.innerHTML='<div class="xp-world" style="width:'+c.W+'px;height:'+c.H+'px">'+worldSvg(c,items)+'</div><div class="xp-lbls"></div><div class="xp-pins"></div><div class="xp-drawbox" hidden></div>';
+ var world=$q('.xp-world',host),lbl=$q('.xp-lbls',host),pins=$q('.xp-pins',host),dbox=$q('.xp-drawbox',host);
+ function vp(){return {w:host.clientWidth||1,h:host.clientHeight||1}}
+ function pad(){var p=o.pad||{};return {t:p.t||0,r:p.r||0,b:p.b||0,l:p.l||0}}
+ function minS(){var v=vp();return Math.max(.3,v.w/c.W,v.h/c.H)}
+ function clamp(){var v=vp(),w=c.W*st.s,h=c.H*st.s;st.tx=Math.min(0,Math.max(v.w-w,st.tx));st.ty=Math.min(0,Math.max(v.h-h,st.ty))}
+ function fit(list){list=list&&list.length?list:items;var v=vp(),p=pad(),aw=v.w-p.l-p.r,ah=v.h-p.t-p.b;if(!list.length){list=null}
+  var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;var pl=list||[{lat:(m.latMax+m.lat0)/2,lon:(m.lon1+m.lonMin)/2}];if(pl.length>8&&!o.fitAll){var best=null,bn=-1;pl.forEach(function(q){var n=pl.filter(function(r){return Math.abs(r.lat-q.lat)<.05&&Math.abs(r.lon-q.lon)<.06}).length;if(n>bn){bn=n;best=q}});pl=pl.filter(function(r){return Math.abs(r.lat-best.lat)<.05&&Math.abs(r.lon-best.lon)<.06})}
+  if(pl.length>8&&!o.fitAll&&false){var xs=pl.map(function(q){return proj(c,q.lat,q.lon)[0]}).sort(function(a,b){return a-b}),ys=pl.map(function(q){return proj(c,q.lat,q.lon)[1]}).sort(function(a,b){return a-b}),k=Math.floor(pl.length*.12);minx=xs[k];maxx=xs[xs.length-1-k];miny=ys[k];maxy=ys[ys.length-1-k]}else pl.forEach(function(q){var a=proj(c,q.lat,q.lon);minx=Math.min(minx,a[0]);maxx=Math.max(maxx,a[0]);miny=Math.min(miny,a[1]);maxy=Math.max(maxy,a[1])});
+  var bw=Math.max(80,maxx-minx),bh=Math.max(80,maxy-miny);st.s=Math.max(minS(),Math.min(1.9,Math.min(aw/(bw*1.18),ah/(bh*1.22))));if(list&&list.length<3)st.s=Math.min(st.s,1.1);if(list&&list.length>8)st.s=Math.max(st.s,o.fitMin||1.3);
+  st.tx=p.l+aw/2-((minx+maxx)/2)*st.s;st.ty=p.t+ah/2-((miny+maxy)/2)*st.s;clamp();draw_()}
+ function pxy(q){var a=proj(c,q.lat,q.lon);return [a[0]*st.s+st.tx,a[1]*st.s+st.ty]}
+ function draw_(){var v=vp();if(v.w<10)return;world.style.transform='translate('+st.tx+'px,'+st.ty+'px) scale('+st.s+')';
+  var L='';if(m.code==='DO'){LBL_DO.forEach(function(q){var a=proj(c,q[1],q[2]),x=a[0]*st.s+st.tx,y=a[1]*st.s+st.ty;if(x>-60&&x<v.w+60&&y>-20&&y<v.h+20)L+='<span class="xp-lb '+q[3]+'" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px">'+q[0]+'</span>'});
+   SHIELDS_DO.forEach(function(q){var a=proj(c,q[1],q[2]),x=a[0]*st.s+st.tx,y=a[1]*st.s+st.ty;if(x>0&&x<v.w&&y>0&&y<v.h)L+='<span class="xp-shield" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px">'+q[0]+'</span>'});
+   var sa=proj(c,18.62,-68.33);L+='<span class="xp-lb sea" style="left:'+(sa[0]*st.s+st.tx).toFixed(0)+'px;top:'+(sa[1]*st.s+st.ty).toFixed(0)+'px">Mar Caribe</span>'}
+  if(st.s>=.7){var zs=zoneList(m);Object.keys(zs).forEach(function(z){var l=zs[z],la=l.reduce(function(a,p){return a+p.lat},0)/l.length,lo=l.reduce(function(a,p){return a+p.lon},0)/l.length,a=pxy({lat:la,lon:lo});if(a[0]>0&&a[0]<v.w&&a[1]>0&&a[1]<v.h)L+='<span class="xp-lb z" style="left:'+a[0].toFixed(0)+'px;top:'+(a[1]+34).toFixed(0)+'px">'+esc(z)+'</span>'})}
+  lbl.innerHTML=L;
+  var list=items.slice().sort(function(a,b){return (a.id===sel?-1:b.id===sel?1:0)||((b.select?1:0)-(a.select?1:0))||((b.score||0)-(a.score||0))}),boxes=[],H='';
+  list.forEach(function(p){var a=pxy(p);if(a[0]<-80||a[0]>v.w+80||a[1]<-60||a[1]>v.h+60)return;if(area&&!inArea(a))return;
+   var txt=mode==='yield'&&p.tipo==='venta'?fmt1(inv(p).yield)+'%':priceShort(p),w=Math.round(txt.length*7.4+22),h=30,bx=a[0]-w/2,by=a[1]-h-10,hit=false,isSel=p.id===sel||p.id===hov;
+   if(!isSel)for(var k=0;k<boxes.length;k++){var b=boxes[k];if(bx<b[0]+b[2]+4&&bx+w+4>b[0]&&by<b[1]+b[3]+4&&by+h+4>b[1]){hit=true;break}}
+   if(hit){H+='<button class="xp-dot" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"></button>';return}
+   boxes.push([bx,by,w,h]);
+   H+='<button class="xp-pin'+(isSel?' is-sel':'')+(mode==='yield'?' y'+(inv(p).yield>=8?' hi':''):'')+(p.select?' is-select':'')+'" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px;z-index:'+(isSel?9:1)+'" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"><span class="xp-pill">'+txt+'</span><i class="xp-pt"></i></button>'});
+  pins.innerHTML=H}
+ function inArea(a){var r=area;return a[0]>=r[0]&&a[0]<=r[2]&&a[1]>=r[1]&&a[1]<=r[3]}
+ function zoomAt(f,cx,cy){var v=vp();cx=cx==null?v.w/2:cx;cy=cy==null?v.h/2:cy;var n=Math.max(minS(),Math.min(3,st.s*f)),k=n/st.s;st.tx=cx-(cx-st.tx)*k;st.ty=cy-(cy-st.ty)*k;st.s=n;clamp();draw_()}
+ var drag=null,moved=false,dstart=null;
+ host.addEventListener('pointerdown',function(e){if(e.target.closest('.xp-pin,.xp-dot,button,a'))return;moved=false;
+  if(draw){var r=host.getBoundingClientRect();dstart=[e.clientX-r.left,e.clientY-r.top];dbox.hidden=false;host.setPointerCapture(e.pointerId);return}
+  drag={x:e.clientX,y:e.clientY,tx:st.tx,ty:st.ty};host.setPointerCapture(e.pointerId);host.classList.add('is-drag')});
+ host.addEventListener('pointermove',function(e){if(dstart){var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;dbox.style.cssText='left:'+Math.min(x,dstart[0])+'px;top:'+Math.min(y,dstart[1])+'px;width:'+Math.abs(x-dstart[0])+'px;height:'+Math.abs(y-dstart[1])+'px';return}
+  if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;st.tx=drag.tx+dx;st.ty=drag.ty+dy;clamp();draw_();if(moved&&o.onMove)o.onMove()});
+ host.addEventListener('pointerup',function(e){if(dstart){var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;var a=[Math.min(x,dstart[0]),Math.min(y,dstart[1]),Math.max(x,dstart[0]),Math.max(y,dstart[1])];dstart=null;dbox.hidden=true;draw=false;host.classList.remove('is-draw');
+   if(a[2]-a[0]>20&&a[3]-a[1]>20){area=a;if(o.onArea)o.onArea(items.filter(function(p){return inArea(pxy(p))}))}draw_();return}
+  drag=null;host.classList.remove('is-drag')});
+ host.addEventListener('wheel',function(e){if(o.noWheel)return;e.preventDefault();var r=host.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top);if(o.onMove)o.onMove()},{passive:false});
+ pins.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(!b)return;sel=b.dataset.id;draw_();if(o.onSelect)o.onSelect(sel,pxy(items.filter(function(p){return p.id===sel})[0]))});
+ pins.addEventListener('mouseover',function(e){var b=e.target.closest('[data-id]');if(b&&o.onHover)o.onHover(b.dataset.id)});
+ if(window.ResizeObserver)new ResizeObserver(function(){if(!ready&&vp().w>10){ready=true;fit()}else draw_()}).observe(host);
+ setTimeout(function(){if(!ready&&vp().w>10){ready=true;fit()}},0);
+ var api={zoom:function(f){zoomAt(f)},fit:fit,redraw:draw_,
+  set:function(list,keep){items=list;if(!keep)area=null;if(sel&&!items.some(function(p){return p.id===sel}))sel=null;draw_()},
+  select:function(id,center){sel=id;if(center){var p=items.filter(function(q){return q.id===id})[0];if(p){var v=vp(),pp=pad(),a=proj(c,p.lat,p.lon);st.tx=pp.l+(v.w-pp.l-pp.r)/2-a[0]*st.s;st.ty=pp.t+(v.h-pp.t-pp.b)/2-a[1]*st.s;clamp()}}draw_()},
+  hover:function(id){hov=id;draw_()},
+  startDraw:function(){draw=!draw;host.classList.toggle('is-draw',draw);return draw},clearArea:function(){area=null;draw_()},hasArea:function(){return !!area},
+  setMode:function(x){mode=x;draw_()},setPad:function(p){o.pad=p},pxy:pxy,sel:function(){return sel}};
+ return api}
+
+/* ---------- Bloques de estado y vacíos ---------- */
+function xBlock(kind,o){o=o||{};var d={
+ vacio:['search','No encontramos propiedades con estos filtros','Amplía la zona o quita algún filtro. También puedes crear una alerta y te avisamos cuando aparezca algo.'],
+ error:['refresh','No pudimos cargar los resultados','Revisa tu conexión e inténtalo de nuevo. Si continúa, escríbenos a contacto@ejemplo.com.'],
+ sinpermiso:['lock','Esta vista requiere una cuenta','Inicia sesión para ver las herramientas de inversión y tus propiedades guardadas.'],
+ offline:['wifi','Sin conexión','Mostramos los últimos resultados guardados en tu dispositivo.']}[kind];
+ var b={vacio:'<a class="xp-btn dark" href="MX-SCR-106.html'+(o.q?'?'+o.q:'')+'">Ver sugerencias</a><button class="xp-btn ghost" data-xp-clear>Quitar filtros</button>',
+ error:'<button class="xp-btn dark" onclick="location.search=location.search.replace(/[?&]estado=[^&]*/,\'\').replace(/^&/,\'?\')">Reintentar</button><a class="xp-btn ghost" href="MX-SCR-101.html">Volver al inicio</a>',
+ sinpermiso:'<a class="xp-btn dark" href="MX-SCR-201.html">Iniciar sesión</a><a class="xp-btn ghost" href="MX-SCR-202.html">Crear cuenta</a>',offline:''}[kind];
+ return '<div class="xp-block" role="status"><span class="xp-bi">'+ic(d[0],26)+'</span><h2>'+d[1]+'</h2><p>'+d[2]+'</p><div class="xp-bb">'+b+'</div></div>'}
+function xOffline(){return '<div class="xp-offline" role="status">'+ic('wifi',16)+' Sin conexión · mostrando los últimos resultados guardados <button onclick="location.reload()">Reintentar</button></div>'}
+
+/* ---------- Chips de filtro con popover ---------- */
+function xChips(F,o){o=o||{};var m=mkt(),np=(F.pmin||F.pmax)?1:0,nt=F.tipos.length,nh=F.hab?1:0,nm=(F.ban?1:0)+(F.m2?1:0)+(F.mascotas?1:0)+F.amen.length+(F.select?1:0)+(F.verif?1:0)+(F.ya?1:0)+(F.op?1:0);
+ var c=function(k,i,l,n,extra){return '<button class="xp-chip'+(n?' on':'')+'" data-chip="'+k+'" aria-haspopup="dialog">'+ic(i,18)+'<span>'+l+'</span>'+(extra||ic('down',14))+'</button>'};
+ return '<div class="xp-chips" role="toolbar" aria-label="Filtros">'+
+ c('precio','dollar',np?(F.pmax?'Hasta '+fmtM(F.pmax):'Desde '+fmtM(F.pmin)):'Rango de precio',np)+
+ c('tipo','home',nt?(nt===1?F.tipos[0]:nt+' tipos'):'Tipo de propiedad',nt)+
+ c('hab','bed',nh?F.hab+'+ habitaciones':'Habitaciones',nh)+
+ c('mas','sliders',nm?'Más filtros · '+nm:'Más filtros',nm)+
+ '<button class="xp-chip inv'+(o.inv?' on':'')+'" data-chip="inv">'+ic('chart',18)+'<span>Inversionista</span></button></div>'}
+function fmtM(n){var m=mkt();return m.code==='MX'?'$'+compact(n*18)+' MXN':'$'+compact(n)+' USD'}
+function goParams(F,id){location.href=id+'?'+Fq(F)}
+function bindChips(root,getF,onChange,o){o=o||{};
+ $$q('[data-chip]',root).forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=b.dataset.chip,F=getF(),G=JSON.parse(JSON.stringify(F));
+  if(k==='mas'){location.href='MX-SCR-105.html?'+Fq(F);return}
+  if(k==='inv'){location.href=(o.inv?'MX-SCR-102.html?':'MX-SCR-126.html?')+Fq(F);return}
+  var h='';
+  if(k==='precio'){var P=mkt().code==='MX'?18:1;h='<div class="xp-pp"><h4>Rango de precio</h4><div class="xp-two"><label>Mínimo<input id="xp-pmin" inputmode="numeric" value="'+(F.pmin?Math.round(F.pmin*P):'')+'" placeholder="0"></label><label>Máximo<input id="xp-pmax" inputmode="numeric" value="'+(F.pmax?Math.round(F.pmax*P):'')+'" placeholder="Sin límite"></label></div><div class="xp-quick">'+[['Hasta 200K',0,200e3],['200K–500K',200e3,500e3],['500K–1M',500e3,1e6],['Más de 1M',1e6,0]].map(function(q){return '<button data-q="'+q[1]+','+q[2]+'">'+q[0]+'</button>'}).join('')+'</div><div class="xp-pf"><button class="xp-link" data-reset>Borrar</button><button class="xp-btn dark sm" data-apply>Aplicar</button></div></div>'}
+  if(k==='tipo')h='<div class="xp-pp"><h4>Tipo de propiedad</h4>'+PT.map(function(t){return '<label class="xp-ck"><input type="checkbox" value="'+t+'"'+(F.tipos.indexOf(t)>=0?' checked':'')+'><span>'+t+'</span></label>'}).join('')+'<div class="xp-pf"><button class="xp-link" data-reset>Borrar</button><button class="xp-btn dark sm" data-apply>Aplicar</button></div></div>';
+  if(k==='hab')h='<div class="xp-pp"><h4>Habitaciones</h4><div class="xp-pills">'+[0,1,2,3,4,5].map(function(n){return '<button data-h="'+n+'" class="'+(F.hab===n?'on':'')+'">'+(n?n+'+':'Todas')+'</button>'}).join('')+'</div><div class="xp-pf"><span></span><button class="xp-btn dark sm" data-apply>Aplicar</button></div></div>';
+  var d=xPop(b,h);
+  var P2=mkt().code==='MX'?18:1;
+  $$q('[data-q]',d).forEach(function(q){q.onclick=function(){var v=q.dataset.q.split(',');$q('#xp-pmin',d).value=+v[0]?+v[0]*P2:'';$q('#xp-pmax',d).value=+v[1]?+v[1]*P2:''}});
+  $$q('[data-h]',d).forEach(function(q){q.onclick=function(){G.hab=+q.dataset.h;$$q('[data-h]',d).forEach(function(z){z.classList.toggle('on',z===q)})}});
+  var r=$q('[data-reset]',d);if(r)r.onclick=function(){if(k==='precio'){G.pmin=0;G.pmax=0}else G.tipos=[];xPopClose();onChange(G)};
+  $q('[data-apply]',d).onclick=function(){if(k==='precio'){G.pmin=Math.round((+$q('#xp-pmin',d).value.replace(/\D/g,'')||0)/P2);G.pmax=Math.round((+$q('#xp-pmax',d).value.replace(/\D/g,'')||0)/P2)}
+   if(k==='tipo')G.tipos=$$q('input:checked',d).map(function(i){return i.value});xPopClose();onChange(G)}}})}
+
+/* ---------- Buscador flotante (zona · fechas · huéspedes) ---------- */
+function xSearch(F,o){o=o||{};return '<form class="xp-search'+(o.compact?' compact':'')+'" role="search" onsubmit="return false"><label class="xp-s-q">'+ic('search',20)+'<input id="xp-q" type="search" autocomplete="off" placeholder="¿Dónde te gustaría vivir o invertir?" value="'+esc(F.zona||F.q)+'" aria-label="Zona o ciudad"></label>'+
+ '<button type="button" class="xp-s-f" data-s="fechas"><b>Fechas</b><span id="xp-sf">Agregar</span></button><button type="button" class="xp-s-f" data-s="huespedes"><b>Huéspedes</b><span id="xp-sh">Agregar</span></button><button class="xp-s-go" aria-label="Buscar">'+ic('search',20)+'</button></form>'}
+function bindSearch(root,getF,onChange,m){var q=$q('#xp-q',root);if(!q)return;
+ function sug(){var zs=zoneList(m),v=q.value.toLowerCase().trim(),ks=Object.keys(zs).filter(function(z){return !v||z.toLowerCase().indexOf(v)>=0}).sort(function(a,b){return zs[b].length-zs[a].length}).slice(0,7);
+  var h='<div class="xp-sug"><h4>'+(v?'Zonas':'Zonas populares')+'</h4>'+ks.map(function(z){return '<button data-z="'+esc(z)+'">'+ic('pin',18)+'<span><b>'+esc(z)+'</b><small>'+zs[z].length+' propiedades · desde '+priceShort(zs[z].slice().sort(function(a,b){return usd(a)-usd(b)})[0])+'</small></span></button>'}).join('')+(ks.length?'':'<p class="xp-mu">Sin zonas con ese nombre. Prueba con “Bávaro” o “Cap Cana”.</p>')+'</div>';
+  var d=xPop(q.parentNode,h);d.style.minWidth='360px';$$q('[data-z]',d).forEach(function(b){b.onclick=function(){var G=JSON.parse(JSON.stringify(getF()));G.zona=b.dataset.z;G.q='';q.value=G.zona;xPopClose();onChange(G,true)}})}
+ q.onfocus=sug;q.oninput=sug;q.onclick=function(e){e.stopPropagation()};
+ q.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var G=JSON.parse(JSON.stringify(getF()));G.q=q.value;G.zona='';xPopClose();onChange(G,true)}};
+ $q('.xp-s-go',root).onclick=function(){var G=JSON.parse(JSON.stringify(getF()));var zn=Object.keys(zoneList(m)).filter(function(z){return z.toLowerCase()===q.value.toLowerCase().trim()})[0];G.zona=zn||'';G.q=zn?'':q.value;xPopClose();onChange(G,true)};
+ $$q('[data-s]',root).forEach(function(b){b.onclick=function(e){e.stopPropagation();var f=b.dataset.s==='fechas';
+  var d=xPop(b,f?'<div class="xp-pp"><h4>Fechas de estancia</h4><div class="xp-two"><label>Llegada<input type="date" id="xp-d1"></label><label>Salida<input type="date" id="xp-d2"></label></div><p class="xp-mu">Para renta corta y modo Inversionista.</p><div class="xp-pf"><button class="xp-link" data-reset>Borrar</button><button class="xp-btn dark sm" data-apply>Aplicar</button></div></div>':'<div class="xp-pp"><h4>Huéspedes</h4><div class="xp-step"><span>Adultos</span><button data-m>−</button><b id="xp-n">2</b><button data-p>+</button></div><div class="xp-pf"><button class="xp-link" data-reset>Borrar</button><button class="xp-btn dark sm" data-apply>Aplicar</button></div></div>');
+  if(!f){var n=2;$q('[data-m]',d).onclick=function(){n=Math.max(1,n-1);$q('#xp-n',d).textContent=n};$q('[data-p]',d).onclick=function(){n=Math.min(16,n+1);$q('#xp-n',d).textContent=n}}
+  $q('[data-reset]',d).onclick=function(){$q(f?'#xp-sf':'#xp-sh').textContent='Agregar';xPopClose()};
+  $q('[data-apply]',d).onclick=function(){$q(f?'#xp-sf':'#xp-sh').textContent=f?(($q('#xp-d1',d).value||'').slice(5)||'Cualquiera'):($q('#xp-n',d).textContent+' personas');xPopClose();say(f?'Fechas aplicadas a la búsqueda':'Huéspedes aplicados')}}})}
+
+/* ---------- Controles del mapa ---------- */
+function xCtl(){return '<div class="xp-ctl"><div class="xp-ctl-g"><button data-z="in" aria-label="Acercar">'+ic('plus',20)+'</button><button data-z="out" aria-label="Alejar">'+ic('minus',20)+'</button></div><button class="xp-ctl-b" data-z="loc" aria-label="Ver todas las propiedades">'+ic('locate',20)+'</button><button class="xp-ctl-b" data-z="draw" aria-label="Dibujar área de búsqueda" aria-pressed="false">'+ic('draw',20)+'</button></div>'}
+function bindCtl(root,map,getList,onArea){$$q('[data-z]',root).forEach(function(b){b.onclick=function(){var k=b.dataset.z;if(k==='in')map.zoom(1.35);else if(k==='out')map.zoom(1/1.35);else if(k==='loc'){map.clearArea();map.fit(getList());onArea&&onArea(null)}else{var on=map.startDraw();b.setAttribute('aria-pressed',on);if(on)say('Dibuja un rectángulo sobre el mapa para acotar la búsqueda')}}})}
+
+/* ---------- Estado compartido de una vista de exploración ---------- */
+function XS(){var s={m:mkt(),F:F0(),st:xSt(),sort:'relevancia',sub:[]};s.base=allItems(s.m);
+ s.list=function(){return s.st==='vacio'?[]:sortItems(Fapply(s.base,s.F),s.sort)};
+ s.set=function(G,fit){s.F=G;try{history.replaceState(null,'','?'+Fq(G)+(Q().get('estado')?'&estado='+Q().get('estado'):'')+(Q().get('notas')?'&notas=1':'')+(Q().get('areas')?'&areas='+Q().get('areas'):''))}catch(e){}s.sub.forEach(function(f){f(fit)})};
+ return s}
+function sortSel(s){return '<label class="xp-sortl">Ordenar por<select class="xp-sort" aria-label="Ordenar resultados"><option value="relevancia">Relevancia</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="score">MOVE IN Score</option>'+(s.inv?'<option value="rent">Rentabilidad</option>':'')+'</select></label>'}
+function bindClear(root,s){$$q('[data-xp-clear]',root).forEach(function(b){b.onclick=function(){s.set(Object.assign(F0(),{q:'',op:'',pmin:0,pmax:0,tipos:[],hab:0,ban:0,m2:0,mascotas:false,amen:[],select:false,verif:false,ya:false,zona:'',ymin:0}),true)}})}
+function tip(h){return '<span class="xp-tip">'+h+'</span>'}
+
+/* ======================= 102 · Explorar en el mapa (referencia 1) ======================= */
+function r102(){var s=XS(),id='MX-SCR-102',app=$q('#app'),st=s.st,view='grid';document.title='Explorar en el mapa · MOVE IN';document.body.classList.add('xp-body');
+ app.innerHTML='<div class="xp-ex" data-st="'+st+'"><div class="xp-mapw" id="xp-map"></div><div class="xp-ui">'+xNav({float:true})+(st==='offline'?xOffline():'')+xSearch(s.F)+xCtl()+'<div class="xp-fill"></div><div class="xp-bot"><div id="xp-chips"></div>'+
+ '<section class="xp-panel" aria-label="Resultados"><button class="xp-grab" aria-label="Expandir o contraer lista" ></button><div class="xp-ph-h"><div><h1 id="xp-count"></h1><p>Mostrando las mejores opciones para ti</p></div><div class="xp-ph-r">'+sortSel(s)+'<div class="xp-vt" role="group" aria-label="Vista"><button class="on" data-v="grid" aria-label="Vista en cuadrícula">'+ic('grid',20)+'</button><button data-v="list" aria-label="Vista en lista">'+ic('list',20)+'</button></div></div></div><div class="xp-railw"><div class="xp-rail" id="xp-rail"></div><button class="xp-rn" aria-label="Ver más propiedades">'+ic('right',20)+'</button></div></section></div></div>'+
+ ((st==='error'||st==='sinpermiso')?'<div class="xp-overlay">'+xBlock(st)+'</div>':'')+'</div>'+xNotes(id)+'<button class="xp-fab-m" hidden></button>';
+ xMenuInit();var host=$q('#xp-map'),panel=$q('.xp-panel'),map=null;
+ function pad(){return {t:150,r:90,l:30,b:panel.offsetHeight+86}}
+ function paint(fit){var L=s.list();$q('#xp-chips').innerHTML=xChips(s.F);bindChips($q('#xp-chips'),function(){return s.F},function(G){s.set(G,true)});
+  $q('#xp-count').textContent=st==='carga'?'Buscando propiedades…':(st==='error'?'Resultados no disponibles':L.length+(L.length===1?' propiedad encontrada':' propiedades encontradas'));
+  var rail=$q('#xp-rail');
+  if(st==='carga')rail.innerHTML=skelCards(4);else if(st==='error'||st==='sinpermiso')rail.innerHTML=skelCards(4).replace(/xp-sk/g,'xp-sk off');else if(!L.length)rail.innerHTML=xBlock('vacio',{q:Fq(s.F)});else rail.innerHTML=L.map(function(p){return xCard(p,{v:'map',sel:p.id===(map&&map.sel())})}).join('');
+  bindClear(panel,s);
+  $$q('.xp-card',rail).forEach(function(c){c.onmouseenter=function(){map&&map.hover(c.dataset.id)};c.onmouseleave=function(){map&&map.hover(null)}});
+  if(map){map.setPad(pad());map.set(st==='carga'||st==='error'||st==='sinpermiso'?[]:L,true);if(fit)map.fit(L)}}
+ s.sub.push(paint);
+ map=xMap(host,{items:[],pad:pad(),onSelect:function(pid){var c=$q('.xp-card[data-id="'+pid+'"]');$$q('.xp-card.is-sel').forEach(function(e){e.classList.remove('is-sel')});if(c){c.classList.add('is-sel');c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}},onHover:function(pid){var c=$q('.xp-card[data-id="'+pid+'"]');if(c)c.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'})},onArea:function(l){if(l)say(l.length+' propiedades en el área dibujada')}});
+ bindCtl($q('.xp-ctl'),map,function(){return s.list()},function(){});
+ bindSearch($q('.xp-search'),function(){return s.F},function(G,fit){s.set(G,fit)},s.m);
+ $q('.xp-sort').onchange=function(){s.sort=this.value;paint(false)};
+ $$q('[data-v]').forEach(function(b){b.onclick=function(){view=b.dataset.v;$$q('[data-v]').forEach(function(z){z.classList.toggle('on',z===b)});panel.classList.toggle('is-list',view==='list');setTimeout(function(){map.setPad(pad());map.redraw()},50)}});
+ $q('.xp-rn').onclick=function(){$q('#xp-rail').scrollBy({left:300,behavior:'smooth'})};
+ $q('.xp-grab').onclick=function(){panel.classList.toggle('is-min');setTimeout(function(){map.setPad(pad());map.fit(s.list())},260)};
+ paint(false);setTimeout(function(){paint(true)},30);window.addEventListener('resize',function(){map.setPad(pad())})}
+MXP['MX-SCR-102']=r102;
+
+/* ======================= 103 · Lista + mapa (60/40) ======================= */
+function r103(){var s=XS(),id='MX-SCR-103',app=$q('#app'),st=s.st,mapOn=true;document.title='Resultados · MOVE IN';document.body.classList.add('xp-body','xp-b103');
+ app.innerHTML='<div class="xp-sp3" data-st="'+st+'">'+xNav()+(st==='offline'?xOffline():'')+'<div class="xp-sub"><div class="xp-sub-in">'+xSearch(s.F,{compact:true})+'<div id="xp-chips"></div></div></div>'+
+ '<div class="xp-split"><section class="xp-res" aria-label="Resultados"><div class="xp-res-h"><div><h1 id="xp-count"></h1><p class="xp-mu" id="xp-sub"></p></div><div class="xp-ph-r">'+sortSel(s)+'<button class="xp-btn ghost sm" id="xp-tm">'+ic('map',16)+' <span>Ocultar mapa</span></button></div></div><div id="xp-ac"></div><div class="xp-grid" id="xp-grid"></div></section>'+
+ '<aside class="xp-mc" aria-label="Mapa"><div id="xp-map" class="xp-mapw"></div>'+xCtl()+'<button class="xp-area" id="xp-area">'+ic('search',16)+' Buscar en esta zona</button><div class="xp-prev" id="xp-prev" hidden></div>'+((st==='error'||st==='sinpermiso')?'<div class="xp-overlay sm">'+xBlock(st)+'</div>':'')+'</aside></div>'+
+ '<button class="xp-fab" id="xp-fab">'+ic('map',18)+' <span>Mapa</span></button></div>'+xNotes(id);
+ xMenuInit();var map;
+ function prev(pid){var p=s.base.filter(function(x){return x.id===pid})[0],b=$q('#xp-prev');if(!p){b.hidden=true;return}b.hidden=false;b.innerHTML='<img src="'+foto(p,0)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.titulo)+'</b><small>'+esc(p.zona)+' · '+p.recamaras+' hab · '+p.m2+' m²</small><strong>'+priceFull(p)+' <em>'+(p.tipo==='renta'?'/mes':'')+'</em></strong></div><a class="xp-btn dark sm" href="MX-SCR-107.html?id='+p.id+'">Ver ficha</a><button class="xp-x" aria-label="Cerrar" id="xp-px">'+ic('x',16)+'</button>';$q('#xp-px').onclick=function(){map.select(null);b.hidden=true}}
+ function paint(fit){var L=s.list(),ch=activeChips(s.F,s.m);$q('#xp-chips').innerHTML=xChips(s.F);bindChips($q('#xp-chips'),function(){return s.F},function(G){s.set(G,true)});
+  $q('#xp-count').textContent=st==='carga'?'Buscando propiedades…':L.length+' propiedades en '+(s.F.zona||s.m.ciudad);$q('#xp-sub').textContent=st==='carga'?'':'Precios en la moneda de cada listado · datos de ejemplo';
+  $q('#xp-ac').innerHTML=ch.length?'<div class="xp-act">'+ch.map(function(c){return '<button data-rm="'+c[0]+'">'+esc(c[1])+' '+ic('x',12)+'</button>'}).join('')+'<button class="xp-link" data-xp-clear>Limpiar todo</button></div>':'';
+  $$q('[data-rm]').forEach(function(b){b.onclick=function(){s.set(Fremove(s.F,b.dataset.rm),true)}});
+  var g=$q('#xp-grid');if(st==='carga')g.innerHTML=skelCards(8,'grid');else if(st==='error'||st==='sinpermiso')g.innerHTML=skelCards(6,'grid');else if(!L.length)g.innerHTML='<div class="xp-span">'+xBlock('vacio',{q:Fq(s.F)})+'</div>';else g.innerHTML=L.map(function(p){return xCard(p,{v:'grid',sel:false})}).join('');
+  bindClear(document,s);$$q('.xp-card',g).forEach(function(c){c.onmouseenter=function(){map.hover(c.dataset.id)};c.onmouseleave=function(){map.hover(null)}});
+  if(map){map.set(st==='carga'||st==='error'||st==='sinpermiso'?[]:L,true);if(fit)map.fit(L)}$q('#xp-area').hidden=true}
+ s.sub.push(paint);
+ map=xMap($q('#xp-map'),{items:[],fitMin:.62,pad:{t:60,r:70,b:60,l:40},onSelect:function(pid){prev(pid);var c=$q('.xp-card[data-id="'+pid+'"]');$$q('.xp-card.is-sel').forEach(function(e){e.classList.remove('is-sel')});if(c){c.classList.add('is-sel');c.scrollIntoView({behavior:'smooth',block:'center'})}},onMove:function(){$q('#xp-area').hidden=false},onArea:function(l){if(l){say(l.length+' propiedades en el área dibujada');$q('#xp-count').textContent=l.length+' propiedades en el área dibujada'}}});
+ bindCtl($q('.xp-ctl'),map,function(){return s.list()},function(){paint(false)});
+ $q('#xp-area').onclick=function(){this.hidden=true;say('Resultados actualizados para esta zona');var c=$q('#xp-count');c.textContent=s.list().length+' propiedades en esta zona del mapa'};
+ bindSearch($q('.xp-search'),function(){return s.F},function(G,fit){s.set(G,fit)},s.m);
+ $q('.xp-sort').onchange=function(){s.sort=this.value;paint(false)};
+ $q('#xp-tm').onclick=function(){mapOn=!mapOn;$q('.xp-sp3').classList.toggle('no-map',!mapOn);this.querySelector('span').textContent=mapOn?'Ocultar mapa':'Mostrar mapa'};
+ $q('#xp-fab').onclick=function(){var w=$q('.xp-sp3'),on=w.classList.toggle('show-map');this.querySelector('span').textContent=on?'Lista':'Mapa';if(on)setTimeout(function(){map.fit(s.list())},50)};
+ paint(false);setTimeout(function(){paint(true)},30)}
+MXP['MX-SCR-103']=r103;
+})();
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
