@@ -1,2 +1,205 @@
 // Área «ficha»: sobrescribe pantallas registrándolas en window.MXP['MX-SCR-NNN'] (se carga después de grupos/).
+// Ronda F · ficha de propiedad: 107 escritorio · 108 móvil · 109 galería/lightbox · 110 tour 360 · 111 amenidades · 115 comparar · 116 favoritos · 127 verificación.
 window.MXP = window.MXP || {};
+(function () {
+  'use strict';
+  const Q = () => new URLSearchParams(location.search);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const say = m => (typeof toast === 'function' ? toast(m) : null);
+  const PHONE = '+52 55 0000 0000';
+
+  /* ---------- Iconos (trazo, 24 px) ---------- */
+  const IC = {
+    bed: 'M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V6h4v3', bath: 'M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2',
+    area: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', land: 'M4 4h16v16H4zM4 12h16M12 4v16', car: 'M5 16v-4l2-5h10l2 5v4M3 16h18M7 16v2M17 16v2M7 12h10',
+    cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', pool: 'M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2.5-1.5 4.5-1.5S19 18 21 18M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8',
+    eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', sun: 'M12 4v2M12 18v2M4 12H2M22 12h-2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+    bbq: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2 2 2 0-3-1-5 1-8z', kitchen: 'M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10',
+    ac: 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7', heart: 'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',
+    share: 'M12 3v12M8 7l4-4 4 4M5 12v8h14v-8', compare: 'M9 4H5v16h4M15 4h4v16h-4M12 3v18', print: 'M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z',
+    wa: 'M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-1-.5-2-1.5-2.5-2.5l.7-1-1-2z', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+    chat: 'M4 5h16v11H9l-5 4z', headset: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 2-3 2-6 2', check: 'M5 12l4 4 10-10',
+    shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5', shield0: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
+    plan: 'M4 4h16v16H4zM4 12h8V4M12 12v8M16 12h4', l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7', d: 'M5 9l7 7 7-7', u: 'M5 15l7-7 7 7', x: 'M5 5l14 14M19 5L5 19', back: 'M19 12H5M11 6l-6 6 6 6',
+    pin: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', play: 'M8 5v14l11-7z',
+    doc: 'M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6', dl: 'M12 4v11M7 11l5 5 5-5M5 20h14', beach: 'M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19M12 4a7 7 0 0 1 7 7H5a7 7 0 0 1 7-7zM12 11v6',
+    golf: 'M9 3v14M9 3l7 3-7 3M5 21c0-2 2-3 4-3s4 1 4 3z', marina: 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 7v14M6 12H4c0 5 3 8 8 8s8-3 8-8h-2M8 12h8', plane: 'M2 14l8-2-4-8 2-1 7 8 6-2c1 0 2 1 1 2l-6 3 2 7-2 1-5-6-6 2z',
+    shop: 'M4 8l1-4h14l1 4M5 8v12h14V8M9 20v-6h6v6', gym: 'M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12', build: 'M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3', tree: 'M12 21v-6M7 15a5 5 0 1 1 1-9 4 4 0 0 1 8 0 5 5 0 1 1 1 9z',
+    paw: 'M7 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM10 7a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 10 7zM14 7a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 14 7zM12 12c-3 0-5 3-5 5 0 2 2 2 5 2s5 0 5-2c0-2-2-5-5-5z',
+    wifi: 'M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0M12 19.5h.01', sofa: 'M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2',
+    key: 'M8 14a4 4 0 1 1 3.5-6H21v3h-2v2h-3v-2h-4.5A4 4 0 0 1 8 14z', users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M17 4a3.5 3.5 0 0 1 0 7M18 14c3 .5 4 3 4 6',
+    info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+    plus: 'M12 5v14M5 12h14', min: 'M5 12h14', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', rot: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5', map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+    school: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', hosp: 'M4 4h16v16H4zM12 8v8M8 12h8', alert: 'M12 4l9 16H3zM12 10v4M12 17h.01', wave: 'M3 12c2 0 2-2 4.5-2S10 12 12 12s2.5-2 4.5-2S19 12 21 12M3 17c2 0 2-2 4.5-2S10 17 12 17s2.5-2 4.5-2S19 17 21 17',
+    cloud: 'M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.5-1A4.5 4.5 0 0 1 17 18z', wifioff: 'M3 3l18 18M3 9a14 14 0 0 1 5-3M16 6.5A14 14 0 0 1 21 9M6 12.5a9 9 0 0 1 3-1.8M14 10.8a9 9 0 0 1 4 1.7M9 16a4.5 4.5 0 0 1 6 0', pano: 'M3 8c6-3 12-3 18 0v8c-6-3-12-3-18 0zM8 9v7M16 9v7'
+  };
+  const ic = (n, s = 20, extra = '') => `<svg class="fi-ic ${extra}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n] || IC.check}"/></svg>`;
+  const icFill = (n, s = 20) => `<svg class="fi-ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+  const star = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2.8l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.3 6.2 20.6l1.3-6.5L2.6 9.6l6.6-.8z"/></svg>`;
+  const checkBadge = (s = 22) => `<svg class="fi-vbadge" width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="Propiedad verificada"><circle cx="12" cy="12" r="11" fill="#FF3131"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  /* ---------- Datos y utilidades ---------- */
+  const all = () => window.MOVEIN_PROPERTIES || [];
+  const inv = id => (window.MOVEIN_INVENTORY || []).find(s => s.id === id) || { id, nombre: 'Pantalla', pendientes: [], alcance: 'A1' };
+  function fiProp() {
+    const id = Q().get('id'), list = all();
+    return list.find(p => p.id === id) || list.find(p => p.id === 'MI-DO-042') || list.find(p => p.select && p.verificada) || list[0];
+  }
+  function fiEstado() {
+    const e = (Q().get('estado') || 'normal').toLowerCase().replace(/_/g, '-');
+    return { 'sin-permisos': 'sinpermiso', sinpermisos: 'sinpermiso', 'sin-permiso': 'sinpermiso', sinpermiso: 'sinpermiso', carga: 'carga', vacio: 'vacio', error: 'error', offline: 'offline' }[e] || 'normal';
+  }
+  const cur = p => (p.moneda === 'MXN' ? 'MXN' : p.moneda === 'DOP' ? 'DOP' : 'USD');
+  function fiMoney(p, v) {
+    const c = cur(p), n = v == null ? p.precio : v;
+    const num = new Intl.NumberFormat(c === 'MXN' ? 'es-MX' : c === 'DOP' ? 'es-DO' : 'en-US', { maximumFractionDigits: 0 }).format(n);
+    return c === 'USD' ? 'US$' + num : c === 'DOP' ? 'RD$' + num : '$' + num + ' MXN';
+  }
+  const priceLabel = p => (p.tipo === 'renta' ? 'Renta mensual' : 'Precio de venta');
+  const priceSuffix = p => (p.tipo === 'renta' ? '<small>/mes</small>' : '');
+  const photo = (p, i) => '../' + (window.fotoDe ? window.fotoDe(p, i) : (p.fotos && p.fotos[i]) || p.imagen);
+  const nPhotos = p => Math.max(1, (p.fotos || []).length);
+  const place = p => `${p.zona}${p.colonia && p.colonia !== p.zona ? ', ' + p.colonia : ''}, ${p.paisNombre || (p.pais === 'DO' ? 'República Dominicana' : 'México')}`;
+  const scoreWord = s => (s >= 90 ? 'Excelente' : s >= 80 ? 'Muy bueno' : 'Bueno');
+  const spec = (p, k) => ({ rec: p.recamaras, ban: p.banos, m2: p.m2, ter: p.terrenoM2, par: p.parqueos, ano: p.entrega || p.anoConstruccion })[k];
+  const favs = () => { try { return JSON.parse(localStorage.getItem('mi-favs') || '[]'); } catch (e) { return []; } };
+  const isFav = id => favs().includes(id);
+  function setFav(id, on) {
+    try { let f = favs().filter(x => x !== id); if (on) f.push(id); localStorage.setItem('mi-favs', JSON.stringify(f)); return true; } catch (e) { say('Tu navegador no permite guardar favoritos'); return false; }
+  }
+  const cmp = () => { try { return JSON.parse(localStorage.getItem('movein-compare') || '[]'); } catch (e) { return []; } };
+  const setCmp = a => { try { localStorage.setItem('movein-compare', JSON.stringify(a.slice(0, 4))); } catch (e) { } };
+  const url = (scr, p, extra = '') => `${scr}.html?${p ? 'id=' + p.id : ''}${extra ? (p ? '&' : '') + extra : ''}`.replace(/\?$/, '');
+  const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+  /* MOVE IN SCORE · 10 factores (valores ilustrativos derivados del score de la propiedad) */
+  const FACTORES = [['Documentación legal', 'Título, gravámenes y mandato revisados', 3], ['Titularidad y propietario', 'Identidad y facultades de quien publica', -2], ['Estado físico', 'Visita y registro fotográfico del equipo', 1], ['Precio frente al mercado', 'Comparado con propiedades similares de la zona', -4], ['Ubicación', 'Entorno, accesos y servicios cercanos', 2], ['Servicios y mantenimiento', 'Cuotas, agua, energía y administración', 0], ['Calidad de la información', 'Fotos, planos y datos completos', 4], ['Disponibilidad confirmada', 'Estatus validado con el propietario', -3], ['Respuesta del propietario', 'Tiempos de respuesta a visitas y ofertas', 1], ['Potencial de uso e inversión', 'Renta, plusvalía y liquidez de la zona', -2]];
+  const factores = p => FACTORES.map(f => ({ n: f[0], d: f[1], v: Math.max(60, Math.min(100, (p.score || 90) + f[2])) }));
+
+  /* Amenidades: icono + categoría a partir del texto */
+  const AMEN = [[/piscina|jacuzzi|plunge|laguna/i, 'pool', 'Exterior y recreación'], [/playa|club de playa/i, 'beach', 'Playa, golf y marina'], [/golf/i, 'golf', 'Playa, golf y marina'], [/marina|muelle|kayak|yate/i, 'marina', 'Playa, golf y marina'],
+  [/seguridad|vigilancia/i, 'shield', 'Seguridad y accesos'], [/gimnasio|pádel|padel/i, 'gym', 'Bienestar y deporte'], [/parqueo|estacionamiento|valet/i, 'car', 'Edificio y servicios'], [/bbq|parrilla/i, 'bbq', 'Exterior y recreación'], [/cocina/i, 'kitchen', 'Interior y confort'],
+  [/aire acond/i, 'ac', 'Interior y confort'], [/mascota/i, 'paw', 'Exterior y recreación'], [/ascensor|elevador/i, 'build', 'Edificio y servicios'], [/concierge|conserjer|gesti[oó]n hotel/i, 'headset', 'Edificio y servicios'], [/coworking|biblioteca|teatro|casa club|club social|lavander[ií]a/i, 'build', 'Edificio y servicios'],
+  [/smart/i, 'wifi', 'Interior y confort'], [/amueblado|sala|acabados|cuarto de servicio/i, 'sofa', 'Interior y confort'], [/vista|frente al mar/i, 'eye', 'Vistas'], [/terraza|deck|azotea|rooftop|roof|cine/i, 'sun', 'Exterior y recreación'], [/jard[ií]n|verdes|senderos|parque|minigolf/i, 'tree', 'Exterior y recreación'],
+  [/comercios|plaza|restaurantes|gastronom|mercado/i, 'shop', 'Comercio y gastronomía']];
+  const amenInfo = n => { const r = AMEN.find(a => a[0].test(n)); return { n, i: r ? r[1] : 'check', c: r ? r[2] : 'Otras comodidades' }; };
+  const amenList = p => (p.amenidades || []).map(amenInfo);
+  const amenGroups = p => { const g = {}; amenList(p).forEach(a => (g[a.c] = g[a.c] || []).push(a)); return g; };
+
+  function cercanos(p) {
+    const h = hash(p.zona);
+    if (p.pais === 'DO') return [['beach', 'Playa más cercana', 3 + h % 5], ['golf', 'Club de golf', 4 + h % 4], ['marina', 'Marina', 6 + h % 4], ['plane', 'Aeropuerto internacional (PUJ)', 10 + h % 14], ['shop', 'Supermercado y comercios', 5 + h % 6], ['hosp', 'Clínica / hospital', 9 + h % 9]];
+    return [['tree', 'Parque más cercano', 3 + h % 4], ['build', 'Estación de metro', 5 + h % 5], ['shop', 'Supermercado', 4 + h % 5], ['school', 'Escuelas', 6 + h % 5], ['hosp', 'Hospital', 9 + h % 8], ['kitchen', 'Restaurantes', 3 + h % 4]];
+  }
+  const similares = (p, n = 3) => all().filter(x => x.id !== p.id && x.pais === p.pais && x.publicado !== false && x.tipo === p.tipo).sort((a, b) => Math.abs(a.precio - p.precio) - Math.abs(b.precio - p.precio)).slice(0, n);
+  const documentos = p => [['Ficha técnica', 'PDF · 1.2 MB'], ['Plano de distribución', 'PDF · 640 KB'], p.tipo === 'venta' ? ['Condiciones de compra', 'PDF · 310 KB'] : ['Condiciones de renta', 'PDF · 280 KB'], ['Reglamento de la comunidad', 'PDF · 410 KB']];
+
+  /* ---------- Mapa y plano ilustrativos (SVG, sin dependencias de red) ---------- */
+  function mapSvg(p, opt = {}) {
+    const h = hash(p.id), sea = p.pais === 'DO', rot = h % 3;
+    const pts = opt.pins ? cercanos(p).slice(0, 4).map((c, i) => { const a = (i * 1.7 + h % 5) * 1.1; return [50 + Math.cos(a) * (22 + i * 5), 50 + Math.sin(a) * (20 + i * 4), c[0], c[1]]; }) : [];
+    return `<svg class="fi-mapsvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de ubicación aproximada de ${esc(p.zona)}"><rect width="400" height="260" fill="#eef0ea"/>
+      ${sea ? `<path d="M${rot ? 0 : 230} 0H400V260H${rot === 1 ? 120 : 190}C${rot === 2 ? 300 : 210} 200 ${rot ? 150 : 270} 150 ${rot ? 120 : 300} 90S ${rot ? 60 : 250} 30 ${rot ? 0 : 230} 0z" fill="#cfe4f1"/>` : `<path d="M20 190c60-30 90 10 150-20s90-40 160-10v100H20z" fill="#e0ead9"/>`}
+      <path d="M-10 70C80 90 140 60 230 110S340 130 420 100" stroke="#fff" stroke-width="9" fill="none"/><path d="M110-10C130 70 90 150 150 270" stroke="#fff" stroke-width="7" fill="none"/><path d="M-10 190C100 170 200 210 420 180" stroke="#fff" stroke-width="5" fill="none"/><path d="M260-10C250 60 300 130 280 270" stroke="#fff" stroke-width="4" fill="none"/>
+      <rect x="150" y="125" width="60" height="38" rx="10" fill="#d6e6cf"/><rect x="40" y="95" width="48" height="30" rx="9" fill="#d6e6cf"/>
+      ${pts.map(q => `<g transform="translate(${q[0] * 4},${q[1] * 2.6})"><circle r="11" fill="#fff" stroke="#d8d8d8"/><g transform="translate(-7,-7) scale(.58)" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[q[2]]}"/></g></g>`).join('')}
+      <g transform="translate(200,118)"><ellipse cx="0" cy="22" rx="10" ry="4" fill="#0003"/><path d="M0 22C-16 6-20-2-20-11a20 20 0 0 1 40 0c0 9-4 17-20 33z" fill="#FF3131" stroke="#fff" stroke-width="3"/><circle cy="-10" r="7" fill="#fff"/></g></svg>`;
+  }
+  function planSvg(p) {
+    const b = Math.min(4, Math.max(1, p.recamaras || 2)), w = 620 / b;
+    let s = `<svg class="fi-plansvg" viewBox="0 0 700 460" role="img" aria-label="Plano de distribución ilustrativo de ${esc(p.titulo)}"><rect x="30" y="30" width="640" height="400" fill="#fff" stroke="#111" stroke-width="5"/>`;
+    for (let i = 0; i < b; i++) {
+      s += `<rect x="${40 + i * w}" y="40" width="${w - 10}" height="150" fill="${i ? '#fafafa' : '#fff0f0'}" stroke="#111" stroke-width="2"/><text x="${40 + i * w + (w - 10) / 2}" y="112" text-anchor="middle" font-size="15" font-weight="600" font-family="Inter,sans-serif">${i ? 'Habitación ' + (i + 1) : 'Habitación principal'}</text><text x="${40 + i * w + (w - 10) / 2}" y="134" text-anchor="middle" font-size="12" fill="#666" font-family="Inter,sans-serif">${(3.2 + (i ? 0 : .8)).toFixed(1)} × 4.0 m</text>`;
+    }
+    s += `<rect x="40" y="200" width="300" height="220" fill="#fff" stroke="#111" stroke-width="2"/><text x="190" y="305" text-anchor="middle" font-size="16" font-weight="600" font-family="Inter,sans-serif">Sala · comedor</text><text x="190" y="328" text-anchor="middle" font-size="12" fill="#666" font-family="Inter,sans-serif">7.5 × 5.5 m</text>
+      <rect x="350" y="200" width="150" height="110" fill="#fff" stroke="#111" stroke-width="2"/><text x="425" y="260" text-anchor="middle" font-size="15" font-weight="600" font-family="Inter,sans-serif">Cocina</text>
+      <rect x="350" y="320" width="150" height="100" fill="#fafafa" stroke="#111" stroke-width="2"/><text x="425" y="366" text-anchor="middle" font-size="15" font-weight="600" font-family="Inter,sans-serif">Baños (${p.banos})</text>
+      <rect x="510" y="200" width="150" height="220" fill="#eef6fb" stroke="#111" stroke-width="2" stroke-dasharray="7 5"/><text x="585" y="305" text-anchor="middle" font-size="15" font-weight="600" font-family="Inter,sans-serif">Terraza</text><text x="585" y="326" text-anchor="middle" font-size="12" fill="#666" font-family="Inter,sans-serif">${Math.round((p.m2 || 100) * .18)} m²</text>
+      <path d="M60 18h40M60 12v12M100 12v12" stroke="#FF3131" stroke-width="2"/><text x="112" y="23" font-size="12" fill="#D91A1A" font-weight="600" font-family="Inter,sans-serif">Plano ilustrativo · ${p.m2} m² construidos</text></svg>`;
+    return s;
+  }
+
+  /* ---------- Piezas reutilizables ---------- */
+  function scoreTile(p) { const s = p.score || 90; return `<button class="fi-scoretile" data-fi="score" aria-label="MOVE IN SCORE ${s}, ${scoreWord(s)}. Ver cómo se calcula"><b>${s}</b><i></i><span>MOVE IN SCORE</span><em>${scoreWord(s)}</em></button>`; }
+  function scoreStrip(p) { const s = p.score || 90; return `<button class="fi-scorestrip" data-fi="score" aria-label="Ver los 10 factores del MOVE IN SCORE"><span class="fi-ss-n"><small>MOVE IN SCORE</small><b>${s}</b></span><span class="fi-ss-t"><b>${scoreWord(s)}</b><small>Basado en 10 factores</small></span><span class="fi-ss-bar"><i style="width:${s}%"></i></span></button>`; }
+  const factCells = p => [['bed', p.recamaras, 'Habitaciones'], ['bath', p.banos, 'Baños'], ['area', p.m2 + ' m²', 'Construcción'], ['land', p.terrenoM2 ? p.terrenoM2 + ' m²' : '—', 'Terreno'], ['car', p.parqueos || '—', 'Parqueos'], ['cal', p.entrega ? 'Entrega ' + p.entrega : p.anoConstruccion || '—', p.entrega ? 'Preventa' : 'Año de construcción']];
+  const factsHtml = p => `<div class="fi-facts">${factCells(p).map(f => `<div>${ic(f[0], 22)}<span><b>${f[1]}</b><small>${f[2]}</small></span></div>`).join('')}</div>`;
+  function amenRow(p, n = 6) {
+    const l = amenList(p), vis = l.slice(0, n);
+    return `<div class="fi-amrow">${vis.map(a => `<span class="fi-am">${ic(a.i, 22)}<em>${esc(a.n)}</em></span>`).join('')}<button class="fi-amnext" data-fi="amenidades" aria-label="Ver las ${l.length} amenidades">${ic('r', 18)}</button></div>`;
+  }
+  function conciergeCard(p, compact) {
+    return `<section class="fi-card fi-concierge ${compact ? 'compact' : ''}" aria-label="Property Concierge"><header><h3>Tu Property Concierge</h3><span class="fi-online"><i></i>En línea</span></header>
+      <div class="fi-cwho"><span class="fi-avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe3e3"/><circle cx="32" cy="25" r="11" fill="#fff"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20z" fill="#fff"/><path d="M20 25c0-9 5-14 12-14s12 5 12 14c-3-6-7-8-12-8s-9 2-12 8z" fill="#2a1a1a"/></svg><b>${ic('check', 10)}</b></span>
+        <div><strong>Concierge asignado</strong><small>Property Concierge · ${esc(p.zona)}</small><span class="fi-rate">${star(14)} <b>4.9</b> <small>(128 reseñas)</small></span></div></div>
+      <div class="fi-cmsg"><p>Estoy aquí para ayudarte en cada paso del proceso.</p><p>¿Tienes alguna pregunta sobre esta propiedad?</p>
+        <button class="fi-btn fi-black fi-w" data-fi="whatsapp">${ic('wa', 18)} Escríbeme por WhatsApp</button>
+        <div class="fi-two"><button class="fi-btn fi-line" data-fi="llamar">${ic('phone', 17)} Llamar</button><button class="fi-btn fi-line" data-fi="mensaje">${ic('chat', 17)} Enviar mensaje</button></div></div>
+      <p class="fi-resp"><i></i> Tiempo de respuesta: <b>En minutos</b></p></section>`;
+  }
+  function locCard(p) {
+    return `<section class="fi-card fi-loc" aria-label="Ubicación"><h3>Ubicación</h3><div class="fi-locgrid"><ul>${cercanos(p).slice(0, 4).map(c => `<li>${ic(c[0], 18)}<span>${c[1]}</span><b>${c[2]} min</b></li>`).join('')}</ul><div class="fi-minimap">${mapSvg(p)}</div></div><a class="fi-link" href="javascript:void 0" data-fi="vecindario">Ver lugares cercanos</a></section>`;
+  }
+
+  /* ---------- Estados no normales ---------- */
+  function stateBlock(st, o = {}) {
+    const T = {
+      carga: [null, 'Cargando', ''], vacio: [o.vacioIc || 'map', o.vacioT || 'Esta propiedad ya no está disponible', o.vacioD || 'Pudo venderse, rentarse o salir de publicación. Mira propiedades parecidas en la misma zona.'],
+      error: ['alert', 'No pudimos cargar la información', 'Revisa tu conexión e inténtalo de nuevo. Si el problema continúa, escríbenos y lo resolvemos.'],
+      sinpermiso: ['lock', o.permT || 'Esta ficha aún no es pública', o.permD || 'Es un borrador en revisión y solo lo ven el propietario y el equipo MOVE IN. Inicia sesión si tienes acceso.']
+    }[st];
+    const acts = st === 'error' ? `<button class="fi-btn fi-black" data-fi="reintentar">Reintentar</button><a class="fi-btn fi-line" href="MX-SCR-121.html">Contactar a MOVE IN</a>` : st === 'sinpermiso' ? `<a class="fi-btn fi-black" href="MX-SCR-201.html">Iniciar sesión</a><a class="fi-btn fi-line" href="MX-SCR-103.html">Explorar propiedades</a>` : `<a class="fi-btn fi-black" href="MX-SCR-103.html">${o.vacioCta || 'Explorar propiedades'}</a><a class="fi-btn fi-line" href="MX-SCR-106.html">Ampliar la zona de búsqueda</a>`;
+    return `<main class="fi-state" role="status"><div class="fi-stateic">${ic(T[0], 34)}</div><h1>${T[1]}</h1><p>${T[2]}</p><div class="fi-stateact">${acts}</div></main>`;
+  }
+  const skelDesk = () => `<main class="fi-wrap fi-skel" aria-busy="true" aria-label="Cargando la ficha"><div class="fi-grid"><div><div class="sk" style="height:392px;border-radius:18px"></div><div class="sk" style="height:34px;width:40%;margin:22px 0 10px"></div><div class="sk" style="height:16px;width:30%"></div><div class="sk" style="height:44px;margin:28px 0"></div><div class="fi-two2"><div class="sk" style="height:200px"></div><div class="sk" style="height:200px"></div></div></div><aside><div class="sk" style="height:210px;border-radius:16px"></div><div class="sk" style="height:300px;border-radius:16px;margin-top:18px"></div></aside></div></main>`;
+  const skelMob = () => `<main class="fi-skel" aria-busy="true"><div class="sk" style="height:300px"></div><div style="padding:18px"><div class="sk" style="height:30px;width:60%"></div><div class="sk" style="height:16px;width:40%;margin:12px 0 22px"></div><div class="sk" style="height:90px"></div><div class="sk" style="height:140px;margin-top:16px"></div></div></main>`;
+  const offBanner = () => `<div class="fi-offline" role="status">${ic('wifioff', 18)}<span><b>Sin conexión.</b> Mostrando la última versión guardada. Agendar y contactar se reactivan al volver la red.</span><button data-fi="reintentar">Reintentar</button></div>`;
+  const notes = id => (typeof scopeNotes === 'function' ? scopeNotes(inv(id)) : '');
+  const nav = () => (typeof publicNav === 'function' ? publicNav() : '');
+  const foot = () => (typeof footer === 'function' ? footer() : '');
+  const mount = html => { document.getElementById('app').innerHTML = html; document.body.classList.add('fi-body'); };
+
+  /* ---------- Modales ---------- */
+  function modal(html, cls = '', onClose) {
+    closeModal();
+    const m = document.createElement('div'); m.className = 'fi-modal ' + cls; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="fi-backdrop" data-fi="cerrar-modal"></div><div class="fi-mpanel">${html}</div>`; document.body.append(m);
+    m._onClose = onClose; const f = m.querySelector('button,a,input'); if (f) f.focus();
+  }
+  function closeModal() { const m = document.querySelector('.fi-modal:not(.fi-standalone)'); if (m) { m.remove(); } }
+  function shareModal(p) {
+    modal(`<header class="fi-mh"><h2>Compartir propiedad</h2><button class="fi-x" data-fi="cerrar-modal" aria-label="Cerrar">${ic('x', 20)}</button></header>
+      <div class="fi-sharecard"><img src="${photo(p, 0)}" alt=""><div><b>${esc(p.titulo)}</b><small>${esc(p.zona)} · ${fiMoney(p)}</small></div></div>
+      <div class="fi-sharegrid"><button data-fi="copiar">${ic('doc', 22)}<span>Copiar enlace</span></button><button data-fi="wa-share">${ic('wa', 22)}<span>WhatsApp</span></button><button data-fi="mail-share">${ic('chat', 22)}<span>Correo</span></button><button data-fi="print">${ic('print', 22)}<span>Imprimir</span></button></div>
+      <label class="fi-linkbox"><input readonly value="https://ejemplo.movein.demo/propiedad/${p.id}"></label>`, 'fi-sm');
+  }
+
+  /* ---------- Acciones globales (delegación) ---------- */
+  function go(u) { if (document.documentElement.classList.contains('capture-mode')) { /* en captura se navega igual */ } location.href = u; }
+  const P = () => fiProp();
+  const ACT = {
+    visita: () => go(url('MX-SCR-113', P())), contacto: () => go(url('MX-SCR-112', P())), mensaje: () => go('MX-SCR-308.html'),
+    whatsapp: () => say(`Abriendo WhatsApp con tu Property Concierge · ${PHONE}`), llamar: () => say(`Llamando a ${PHONE} · demostración`),
+    score: () => go(url('MX-SCR-127', P())), galeria: (e, el) => go(url('MX-SCR-109', P(), 'i=' + (el.dataset.i || 0))), planos: () => go(url('MX-SCR-109', P(), 'vista=planos')),
+    tour: () => go(url('MX-SCR-110', P())), amenidades: () => go(url('MX-SCR-111', P())), resultados: () => go('MX-SCR-103.html' + (P().pais === 'DO' ? '?pais=DO' : '')),
+    vecindario: () => { const t = document.getElementById('fi-s-vecindario'); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    reintentar: () => { const u = Q(); u.delete('estado'); location.search = u.toString(); }, 'cerrar-modal': () => closeModal(), print: () => { closeModal(); say('Preparando la versión para imprimir…'); },
+    copiar: () => say('Enlace copiado'), 'wa-share': () => say('Compartiendo por WhatsApp…'), 'mail-share': () => say('Abriendo tu correo con el enlace…'),
+    compartir: () => shareModal(P()), doc: (e, el) => say(`Descargando «${el.dataset.n}» (demostración)`), similar: (e, el) => go(url('MX-SCR-107', { id: el.dataset.id })),
+    'ver-mas': (e, el) => { const b = el.closest('[data-more]'); const on = b.classList.toggle('open'); el.innerHTML = on ? `Ver menos ${ic('u', 14)}` : `Ver más ${ic('d', 14)}`; },
+    guardar: (e, el) => { const p = P(), on = !isFav(p.id); if (!setFav(p.id, on)) return; $$('[data-fi="guardar"]').forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const t = b.querySelector('.fi-flab'); if (t) t.textContent = on ? 'Guardada' : 'Guardar'; b.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none'); }); say(on ? 'Guardada en este dispositivo · sin cuenta' : 'Quitada de tus favoritos'); },
+    comparar: () => { const p = P(), a = cmp(); if (!a.includes(p.id)) a.push(p.id); if (a.length < 2) { const s = similares(p, 1)[0]; if (s) a.push(s.id); } setCmp(a); say('Agregada a comparar'); setTimeout(() => go('MX-SCR-115.html'), 350); },
+    tab: (e, el) => { const t = document.getElementById('fi-s-' + el.dataset.t); if (!t) return; $$('.fi-tab').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    'heroprev': () => FICHA.hero(-1), 'heronext': () => FICHA.hero(1), 'hero': (e, el) => FICHA.hero(0, +el.dataset.i)
+  };
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-fi]'); if (!el) return; const a = el.dataset.fi;
+    if (document.body.classList.contains('fi-offline-on') && ['visita', 'contacto', 'whatsapp', 'llamar', 'mensaje'].includes(a)) { say('Sin conexión: esta acción se reactiva al volver la red'); return; }
+    const f = (window.FI_ACT && window.FI_ACT[a]) || ACT[a]; if (f) { e.preventDefault(); f(e, el); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  window.FI = { ic, icFill, star, checkBadge, esc, say, Q, all, inv, fiProp, fiEstado, fiMoney, priceLabel, priceSuffix, photo, nPhotos, place, scoreWord, favs, isFav, setFav, cmp, setCmp, url, hash, factores, amenInfo, amenList, amenGroups, cercanos, similares, documentos, mapSvg, planSvg, scoreTile, scoreStrip, factsHtml, factCells, amenRow, conciergeCard, locCard, stateBlock, skelDesk, skelMob, offBanner, notes, nav, foot, mount, modal, closeModal, shareModal, go, spec, cur, PHONE };
+  window.FI_ACT = window.FI_ACT || {};
+})();
