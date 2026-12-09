@@ -1,1 +1,58 @@
-/* Área «esquema»: estilos propios; usar variables de tokens.css */
+/* Área «esquema»: página esquema.html (layout, navegación, componentes y estados por pantalla). Usa tokens.css. */
+.esq-page{background:#fafafa;font-family:Inter,system-ui,sans-serif;color:#000}
+.esq-wrap{max-width:1360px;margin:0 auto;padding:32px 32px 80px}
+.esq-page h1,.esq-page h2,.esq-page h3{font-family:Montserrat,Inter,sans-serif}
+.esq-page h1{font-size:2.2rem;font-weight:700;margin:6px 0 10px}
+.esq-lead{color:#5e5e5e;max-width:900px;line-height:1.55}
+.esq-warn{background:#fff6e5;border:1px solid #f1d9a8;border-radius:10px;padding:10px 14px;font-size:.85rem;color:#8c5c15}
+.esq-legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.esq-legend>*{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #e7e7e7}
+.esq-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;background:#fafafa;padding:12px 0;border-bottom:1px solid #e7e7e7}
+.esq-tools input,.esq-tools select{width:auto;min-width:220px;height:42px;border:1px solid #d8d8d8;border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.esq-chk{display:inline-flex;gap:6px;align-items:center;font-size:.85rem}
+.esq-index{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px;font-size:.78rem}
+.esq-index a{display:inline-block;padding:4px 8px;border-radius:8px;background:#fff;border:1px solid #e7e7e7;color:#000;text-decoration:none;font-weight:500}
+.esq-index a:hover{border-color:#ff3131;color:#d91a1a}
+.esq-list{display:grid;gap:22px}
+.esq-card{background:#fff;border:1px solid #e7e7e7;border-radius:16px;box-shadow:0 4px 18px #0000000d;overflow:hidden;scroll-margin-top:80px}
+.esq-ch{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid #f0f0f0}
+.esq-ch h3{margin:2px 0 4px;font-size:1.15rem;font-weight:600}
+.esq-sid{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:#d91a1a;text-decoration:none}
+.esq-meta{margin:0;font-size:.82rem;color:#5e5e5e}
+.esq-open{display:flex;gap:8px;flex:0 0 auto}
+.esq-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:20px 22px}
+.esq-diags{display:grid;grid-template-columns:3fr 1fr;gap:14px;align-items:start}
+.esq-diags figure{margin:0}
+.esq-diags figcaption{font-size:.72rem;color:#5e5e5e;margin-top:6px}
+.esq-diag{position:relative;width:100%;background:#f6f6f6;border:1px solid #e7e7e7;border-radius:10px;overflow:hidden}
+.esq-box{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1.5px solid;border-radius:6px;font-style:normal;overflow:hidden;padding:2px;box-sizing:border-box}
+.esq-box em{font-style:normal;font-weight:600;font-size:.7rem}
+.esq-box span{font-size:.6rem;color:#5e5e5e;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esq-diag-m .esq-box span{display:none}
+.esq-r-header{background:#000000e0;border-color:#000;color:#fff}.esq-r-header span{color:#ddd}
+.esq-r-sidebar{background:#fff0f0;border-color:#ffdede;color:#000}
+.esq-r-contenido{background:#ffffffcc;border-color:#cfcfcf;border-style:dashed;color:#000}
+.esq-r-panel{background:#ff3131;border-color:#d91a1a;color:#fff}.esq-r-panel span{color:#ffe}
+.esq-r-footer{background:#e9e9e9;border-color:#cfcfcf;color:#000}
+.esq-r-bottom{background:#222;border-color:#000;color:#fff}
+.esq-info h4{font-family:Montserrat,Inter,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;color:#000}
+.esq-info h4:first-child{margin-top:0}
+.esq-info dl{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;margin:0;font-size:.85rem}
+.esq-info dt{color:#5e5e5e}.esq-info dd{margin:0}
+.esq-id{display:inline-block;margin:0 4px 4px 0;padding:2px 7px;border-radius:6px;background:#f5f5f5;color:#000;text-decoration:none;font-size:.75rem;font-weight:500}
+.esq-id:hover{background:#000;color:#fff}
+.esq-comps{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.esq-comp{padding:4px 10px;border-radius:999px;border:1px solid #e7e7e7;font-size:.75rem;color:#000;text-decoration:none;background:#fff}
+.esq-comp:hover{border-color:#ff3131}
+.esq-tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:.68rem;font-weight:600;margin-left:4px}
+.esq-t-nav{background:#eef3f7;color:#365e7a}.esq-t-externo{background:#f5f5f5;color:#5e5e5e}.esq-t-pen{background:#fff0f0;color:#d91a1a}.esq-t-form{background:#eef6f1;color:#236849}.esq-t-toast{background:#fff6e5;color:#8c5c15}.esq-t-otro{background:#f5f5f5;color:#555}
+.esq-states{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.esq-states li{font-size:.75rem;padding:3px 9px;border-radius:999px}
+.esq-st-ok{background:#eef6f1;color:#236849}.esq-st-no{background:#fff0f0;color:#d91a1a}
+.esq-states a{color:inherit;text-decoration:none}
+.esq-tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+.esq-tbl th,.esq-tbl td{border-bottom:1px solid #f0f0f0;padding:6px 8px;text-align:left}
+.esq-muted{color:#9a9a9a}
+.esq-ref{background:#000;color:#fff;border-radius:6px;padding:1px 7px;font-size:.68rem;font-weight:600}
+@media(max-width:900px){.esq-body{grid-template-columns:1fr}.esq-diags{grid-template-columns:2fr 1fr}.esq-ch{flex-direction:column}.esq-tools input,.esq-tools select{min-width:0;width:100%}}
+.esq-chk input{width:18px!important;height:18px!important;min-width:0!important;margin:0}
