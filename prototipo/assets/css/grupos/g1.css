@@ -52,3 +52,15 @@
 .g1-full-map .g1-inline-search select{display:none}
 .g1-full-map .g1-inline-search{align-items:center}
 }
+/* r2 final · 107: ubicación con lugares cercanos, columna lateral fija (precio + Concierge) */
+.g1-loc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}.g1-loc .g1-detail-map{min-height:230px;height:100%}
+.g1-nearby{list-style:none;margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:16px;display:grid;align-content:start;gap:2px}.g1-nearby li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.9rem}.g1-nearby li:last-child{border:0}.g1-nearby-h{font:700 1rem var(--font-display);border-bottom:0!important}
+img.g1-conc-av{object-fit:cover;background:#f4d4d4}
+@media(min-width:768px){
+.g1-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.g1-side .g1-contact{padding:16px;gap:8px}.g1-side .g1-contact>p,.g1-side .g1-contact>a[href^=tel],.g1-side .g1-contact>small{display:none}
+.g1-concierge{padding:14px;gap:8px}.g1-concierge>p{display:none}
+}
+@media(max-width:767px){.g1-loc{grid-template-columns:1fr}}
+@media(min-width:1000px){.g1-gallery{height:340px}.g1-detail-layout{padding-top:18px}}
+@media(min-width:1000px){.g1-gallery{height:310px}.g1-side .g1-contact{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.g1-side .g1-contact .g1-price,.g1-side .g1-contact .muted{grid-column:1/-1}.g1-side .g1-contact .btn{padding-inline:8px;font-size:.85rem}}
