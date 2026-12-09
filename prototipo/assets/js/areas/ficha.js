@@ -441,4 +441,134 @@ window.MXP = window.MXP || {};
   window.MXP['MX-SCR-111'] = amen;
 })();
 /* ===== fin Parte 3 =====*/
+/* ===== Parte 4 · 115 comparar · 116 favoritos · 127 verificación ===== */
+(function () {
+  'use strict';
+  const F = window.FI, { ic, esc, fiMoney, photo } = F;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const byId = id => F.all().find(p => p.id === id);
+  const page = (inner, scr) => F.mount(`${F.nav()}${F.Q().get('estado') === 'offline' ? F.offBanner() : ''}<div class="fi-wrap fi-notes">${F.notes(scr)}</div>${inner}${F.foot()}`);
+  const stBlock = (st, o) => F.stateBlock(st, o);
+
+  /* ---------- 115 · comparar ---------- */
+  const TAGS = [['Piscina', /piscina|jacuzzi|plunge/i], ['Golf', /golf/i], ['Playa o club de playa', /playa/i], ['Marina o muelle', /marina|muelle/i], ['Seguridad 24 h', /seguridad|vigilancia/i], ['Gimnasio', /gimnasio/i], ['Terraza o azotea', /terraza|azotea|rooftop|roof|deck/i], ['Vista al mar', /mar\b|frente al mar/i], ['Amueblado', /amueblado/i], ['Acepta mascotas', /mascota/i]];
+  const has = (p, re) => (p.amenidades || []).some(a => re.test(a)) || (re.test('mascota') && p.mascotas);
+  function rows(items) {
+    const same = new Set(items.map(F.cur)).size === 1, yes = '✓', no = '—';
+    return [
+      ['Precio y condiciones', [
+        ['Precio', p => `<b>${fiMoney(p)}</b>${F.priceSuffix(p)}`, p => p.precio, same ? 'min' : null],
+        ['Precio por m²', p => fiMoney(p, Math.round(p.precio / p.m2)), p => Math.round(p.precio / p.m2), same ? 'min' : null],
+        ['Mantenimiento mensual', p => p.mantenimiento ? fiMoney(p, p.mantenimiento) : 'No indicado', p => p.mantenimiento || 0, same ? 'min' : null],
+        ['Operación', p => (p.tipo === 'renta' ? 'Renta' : 'Venta'), p => p.tipo]]],
+      ['Espacios', [
+        ['Habitaciones', p => p.recamaras, p => p.recamaras, 'max'], ['Baños', p => p.banos, p => p.banos, 'max'], ['Construcción', p => p.m2 + ' m²', p => p.m2, 'max'],
+        ['Terreno', p => p.terrenoM2 ? p.terrenoM2 + ' m²' : no, p => p.terrenoM2 || 0, 'max'], ['Parqueos', p => p.parqueos || no, p => p.parqueos || 0, 'max'], ['Año / entrega', p => p.entrega ? 'Entrega ' + p.entrega : (p.anoConstruccion || no), p => p.entrega || p.anoConstruccion]]],
+      ['Confianza', [
+        ['MOVE IN SCORE', p => `<span class="fi-cscore"><i>${p.score}</i> ${F.scoreWord(p.score)}</span>`, p => p.score, 'max'], ['Propiedad verificada', p => (p.verificada ? `<span class="fi-yes">${ic('check', 16)} Sí</span>` : 'En revisión'), p => !!p.verificada],
+        ['MOVE IN SELECT', p => (p.select ? `<span class="fi-yes">${ic('check', 16)} Sí</span>` : no), p => !!p.select], ['Recorrido 360°', p => (p.recorrido360 ? `<span class="fi-yes">${ic('check', 16)} Sí</span>` : no), p => !!p.recorrido360]]],
+      ['Amenidades', [['Total de amenidades', p => (p.amenidades || []).length, p => (p.amenidades || []).length, 'max'], ...TAGS.map(t => [t[0], p => (has(p, t[1]) ? `<span class="fi-yes">${ic('check', 16)}</span>` : no), p => has(p, t[1])])]],
+      ['Ubicación', [['Zona', p => esc(p.zona), p => p.zona], ['Tiempo a la playa o al parque', p => F.cercanos(p)[0][2] + ' min', p => F.cercanos(p)[0][2], 'min']]]
+    ];
+  }
+  function compare() {
+    const st = F.fiEstado(), q = F.Q();
+    let ids = (q.get('ids') ? q.get('ids').split(',') : F.cmp()).filter(id => byId(id));
+    if (st === 'carga') return page(`<main class="fi-wrap fi-cmp"><div class="sk" style="height:44px;width:360px;margin:30px 0 20px"></div><div class="fi-cgrid sk-g">${Array(4).fill('<div class="sk" style="height:360px"></div>').join('')}</div></main>`, 'MX-SCR-115');
+    if (st === 'vacio') return page(stBlock('vacio', { vacioT: 'Aún no tienes propiedades para comparar', vacioD: 'Agrega entre 2 y 4 desde cualquier ficha con el botón «Comparar» y verás sus diferencias lado a lado.', vacioIc: 'compare', vacioCta: 'Explorar propiedades' }), 'MX-SCR-115');
+    if (st === 'error') return page(stBlock('error'), 'MX-SCR-115');
+    if (st === 'sinpermiso') return page(stBlock('sinpermiso', { permT: 'No pudimos guardar tu comparación', permD: 'Tu navegador bloquea el almacenamiento local (modo privado). Puedes comparar en esta sesión, pero se perderá al cerrar.' }), 'MX-SCR-115');
+    if (ids.length < 2) { const base = byId(ids[0]) || byId('MI-DO-045'); ids = [base.id, ...F.similares(base, 2).map(x => x.id)].slice(0, 3); }
+    F.setCmp(ids); let only = false;
+    const draw = () => {
+      const items = F.cmp().map(byId).filter(Boolean), n = items.length, slot = n < 4, cols = n + (slot ? 1 : 0), R = rows(items);
+      const tpl = `grid-template-columns:190px repeat(${cols},minmax(220px,1fr))`;
+      const head = `<div class="fi-crow fi-chead" style="${tpl}"><div class="fi-clab"><b>${n} de 4 propiedades</b><small>Compara precio, espacios, confianza y amenidades</small></div>${items.map(p => `<div class="fi-ccol"><div class="fi-cimg"><a href="MX-SCR-107.html?id=${p.id}"><img src="${photo(p, 0)}" alt=""></a><button class="fi-cx" data-fi="cmp-remove" data-id="${p.id}" aria-label="Quitar ${esc(p.titulo)} de la comparación">${ic('x', 16)}</button>${p.select ? '<span class="fi-pbadge">MOVE IN SELECT</span>' : ''}</div><b class="fi-cprice">${fiMoney(p)}${F.priceSuffix(p)}</b><a class="fi-ctitle" href="MX-SCR-107.html?id=${p.id}">${esc(p.titulo)}</a><small>${esc(F.place(p))}</small><a class="fi-btn fi-line fi-sm" href="MX-SCR-107.html?id=${p.id}">Ver ficha</a></div>`).join('')}${slot ? `<div class="fi-ccol fi-cslot"><button data-fi="cmp-add" aria-label="Agregar propiedad a la comparación"><span>${ic('plus', 26)}</span><b>Agregar propiedad</b><small>Hasta ${4 - n} más</small></button></div>` : ''}</div>`;
+      let body = '', diffCount = 0;
+      R.forEach(([g, list]) => {
+        let out = '';
+        list.forEach(([lab, disp, key, best]) => {
+          const ks = items.map(p => String(key(p))), differs = new Set(ks).size > 1; if (differs) diffCount++;
+          if (only && !differs) return;
+          let bestV = null; if (differs && best) { const nums = items.map(key).map(Number); bestV = best === 'max' ? Math.max(...nums) : Math.min(...nums); }
+          out += `<div class="fi-crow ${differs ? 'diff' : ''}" style="${tpl}"><div class="fi-clab">${lab}${differs ? '<i class="fi-dot" title="Difiere"></i>' : ''}</div>${items.map(p => `<div class="fi-ccell ${bestV != null && Number(key(p)) === bestV ? 'best' : ''}">${disp(p)}${bestV != null && Number(key(p)) === bestV ? '<em>Mejor</em>' : ''}</div>`).join('')}${slot ? '<div class="fi-ccell empty"></div>' : ''}</div>`;
+        });
+        if (out) body += `<div class="fi-cgroup" style="${tpl}"><h3>${g}</h3></div>${out}`;
+      });
+      $('#fi-cbox').innerHTML = `<div class="fi-cscroll"><div class="fi-ctable" style="min-width:${190 + cols * 220}px">${head}${body || '<p class="fi-nodiff">Las propiedades seleccionadas son idénticas en todo lo comparado.</p>'}</div></div>`;
+      $('#fi-diffn').textContent = `${diffCount} diferencias encontradas`;
+    };
+    page(`<main class="fi-wrap fi-cmp"><div class="fi-chd"><div><h1>Comparar propiedades</h1><p>Entre 2 y 4 propiedades lado a lado, con las diferencias resaltadas. <b id="fi-diffn"></b></p></div>
+      <div class="fi-cbar"><label class="fi-switch"><input type="checkbox" id="fi-only"><i></i> Solo diferencias</label><button class="fi-btn fi-line" data-fi="cmp-share">${ic('share', 17)} Compartir</button><button class="fi-btn fi-line" data-fi="cmp-clear">${ic('trash', 17)} Limpiar</button></div></div>
+      <div id="fi-cbox"></div><p class="fi-legend"><span><i class="fi-dot"></i> Dato que difiere</span><span><em>Mejor</em> Mejor valor entre las comparables (no se compara el precio si las monedas son distintas)</span></p>
+      <div class="fi-cfoot"><a class="fi-btn fi-black" href="MX-SCR-113.html?id=${F.cmp()[0]}">${ic('cal', 17)} Agendar visita a la primera</a><a class="fi-btn fi-line" href="MX-SCR-116.html">${ic('heart', 17)} Ver mis favoritos</a></div></main>`, 'MX-SCR-115');
+    draw();
+    $('#fi-only').addEventListener('change', e => { only = e.target.checked; draw(); });
+    const A = window.FI_ACT;
+    A['cmp-remove'] = (e, el) => { const a = F.cmp().filter(x => x !== el.dataset.id); F.setCmp(a); if (a.length < 1) return F.go('MX-SCR-115.html?estado=vacio'); draw(); F.say('Quitada de la comparación'); };
+    A['cmp-clear'] = () => { F.setCmp([]); F.go('MX-SCR-115.html?estado=vacio'); };
+    A['cmp-share'] = () => F.shareModal(byId(F.cmp()[0]));
+    A['cmp-add'] = () => {
+      const cur = F.cmp(), base = byId(cur[0]), fv = F.favs(), pool = F.all().filter(p => p.pais === base.pais && !cur.includes(p.id)).sort((a, b) => fv.includes(b.id) - fv.includes(a.id) || Math.abs(a.precio - base.precio) - Math.abs(b.precio - base.precio)).slice(0, 12);
+      F.modal(`<header class="fi-mh"><div><h2>Agregar a la comparación</h2><small>${cur.length} de 4 seleccionadas</small></div><button class="fi-x" data-fi="cerrar-modal" aria-label="Cerrar">${ic('x', 20)}</button></header><ul class="fi-pick">${pool.map(p => `<li><button data-fi="cmp-pick" data-id="${p.id}"><img src="${photo(p, 0)}" alt=""><span><b>${esc(p.titulo)}</b><small>${esc(p.zona)} · ${fiMoney(p)}${fv.includes(p.id) ? ' · Favorita' : ''}</small></span>${ic('plus', 20)}</button></li>`).join('')}</ul>`);
+    };
+    A['cmp-pick'] = (e, el) => { const a = F.cmp(); if (a.length < 4) a.push(el.dataset.id); F.setCmp(a); F.closeModal(); draw(); F.say('Agregada a la comparación'); };
+  }
+
+  /* ---------- 116 · favoritos sin cuenta ---------- */
+  function favoritos() {
+    const st = F.fiEstado(); let tipo = 'todo', sort = 'rec', sel = new Set(), hideBanner = false, undo = null;
+    const get = () => (st === 'vacio' ? [] : F.favs().map(byId).filter(Boolean));
+    const skel = `<main class="fi-wrap fi-fav"><div class="sk" style="height:44px;width:300px;margin:34px 0 22px"></div><div class="fi-favgrid">${Array(8).fill('<div><div class="sk" style="aspect-ratio:4/3;border-radius:14px"></div><div class="sk" style="height:18px;margin-top:12px;width:60%"></div><div class="sk" style="height:14px;margin-top:8px"></div></div>').join('')}</div></main>`;
+    if (st === 'carga') return page(skel, 'MX-SCR-116');
+    if (st === 'error') return page(stBlock('error', {}), 'MX-SCR-116');
+    if (st === 'sinpermiso') return page(`<main class="fi-state"><div class="fi-stateic">${ic('lock', 34)}</div><h1>No podemos guardar favoritos en este navegador</h1><p>Parece que el almacenamiento local está bloqueado (por ejemplo, en modo privado). Activa el almacenamiento del sitio o crea una cuenta gratuita para guardarlos en tu perfil.</p><div class="fi-stateact"><a class="fi-btn fi-black" href="MX-SCR-202.html">Crear cuenta gratuita</a><a class="fi-btn fi-line" href="MX-SCR-103.html">Seguir explorando</a></div></main>`, 'MX-SCR-116');
+    const draw = () => {
+      let items = get(), all = items.length; if (tipo !== 'todo') items = items.filter(p => p.tipo === tipo);
+      if (sort === 'precio') items = items.slice().sort((a, b) => a.precio - b.precio); if (sort === 'score') items = items.slice().sort((a, b) => b.score - a.score);
+      const total = get().length, v = get().filter(p => p.tipo === 'venta').length, r = total - v;
+      const tabs = [['todo', `Todas (${total})`], ['venta', `Comprar (${v})`], ['renta', `Rentar (${r})`]];
+      const empty = !total ? `<div class="fi-favempty"><div class="fi-stateic">${ic('heart', 34)}</div><h2>Todavía no guardas ninguna propiedad</h2><p>Toca el corazón en cualquier propiedad para guardarla aquí. Se queda en este dispositivo y puedes verla sin conexión.</p><div class="fi-stateact"><a class="fi-btn fi-black" href="MX-SCR-103.html">Explorar propiedades</a><a class="fi-btn fi-line" href="MX-SCR-101.html">Ir al inicio</a></div></div>` : '';
+      $('#fi-favbox').innerHTML = !total ? empty : `${undo ? `<div class="fi-undo" role="status">${ic('check', 16)} Quitaste «${esc(undo.titulo)}» <button data-fi="fav-undo">Deshacer</button></div>` : ''}<div class="fi-favtools"><div class="fi-ftabs" role="tablist">${tabs.map(t => `<button role="tab" class="${tipo === t[0] ? 'on' : ''}" aria-selected="${tipo === t[0]}" data-fi="fav-tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><label class="fi-sort">Ordenar<select id="fi-sort"><option value="rec" ${sort === 'rec' ? 'selected' : ''}>Guardadas recientemente</option><option value="precio" ${sort === 'precio' ? 'selected' : ''}>Precio: menor a mayor</option><option value="score" ${sort === 'score' ? 'selected' : ''}>MOVE IN SCORE</option></select></label></div>
+        ${items.length ? `<div class="fi-favgrid">${items.map(p => F.card(p, { heart: 'fav-remove', extra: `<label class="fi-pick-c" title="Seleccionar para comparar"><input type="checkbox" data-id="${p.id}" ${sel.has(p.id) ? 'checked' : ''} aria-label="Comparar ${esc(p.titulo)}"><i>${ic('compare', 14)}</i></label>` })).join('')}</div>` : `<p class="fi-nodiff">No tienes favoritas de este tipo.</p>`}`;
+      $$('.fi-pheart').forEach(b => { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); });
+      const bar = $('#fi-selbar'); bar.hidden = !sel.size; bar.innerHTML = `<b>${sel.size} seleccionada${sel.size === 1 ? '' : 's'}</b><span>${sel.size < 2 ? 'Elige al menos 2 para comparar' : 'Máximo 4'}</span><button class="fi-btn fi-black" data-fi="fav-cmp" ${sel.size < 2 ? 'disabled' : ''}>${ic('compare', 17)} Comparar</button><button class="fi-btn fi-line" data-fi="fav-clearsel">Cancelar</button>`;
+      const s = $('#fi-sort'); if (s) s.onchange = () => { sort = s.value; draw(); };
+      $$('.fi-pick-c input').forEach(c => c.onchange = () => { if (c.checked && sel.size >= 4) { c.checked = false; return F.say('Puedes comparar hasta 4 propiedades'); } c.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id); draw(); });
+    };
+    page(`<main class="fi-wrap fi-fav"><div class="fi-favhd"><div><h1>Tus favoritos</h1><p>${ic('lock', 15)} Guardadas en este dispositivo · no necesitas cuenta · disponibles sin conexión</p></div><a class="fi-btn fi-line" href="MX-SCR-103.html">${ic('search', 17)} Seguir explorando</a></div>
+      <aside class="fi-sync" id="fi-sync" role="note"><span class="fi-syncic">${ic('users', 22)}</span><div><b>Lleva tus favoritos a todos tus dispositivos</b><small>Crea una cuenta gratuita para sincronizarlos y hablar con un Property Concierge sobre tus propiedades guardadas.</small></div><a class="fi-btn fi-black" href="MX-SCR-202.html">Crear cuenta</a><a class="fi-btn fi-line" href="MX-SCR-201.html">Ya tengo cuenta</a><button class="fi-x" data-fi="fav-hide" aria-label="Ocultar aviso">${ic('x', 16)}</button></aside>
+      <div id="fi-favbox"></div></main><div class="fi-selbar" id="fi-selbar" hidden></div>`, 'MX-SCR-116');
+    draw();
+    const A = window.FI_ACT;
+    A['fav-tab'] = (e, el) => { tipo = el.dataset.t; draw(); };
+    A['fav-hide'] = () => { $('#fi-sync').remove(); };
+    A['fav-remove'] = (e, el) => { const p = byId(el.dataset.id); undo = p; sel.delete(p.id); F.setFav(p.id, false); draw(); };
+    A['fav-undo'] = () => { if (undo) { F.setFav(undo.id, true); undo = null; draw(); F.say('Favorita restaurada'); } };
+    A['fav-cmp'] = () => { F.setCmp([...sel]); F.go('MX-SCR-115.html'); }; A['fav-clearsel'] = () => { sel.clear(); draw(); };
+  }
+
+  /* ---------- 127 · verificación ---------- */
+  function ring(s, size = 150) { const r = 56, c = 2 * Math.PI * r; return `<div class="fi-ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#eee" stroke-width="12"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="#FF3131" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * s / 100} ${c}" transform="rotate(-90 70 70)"/></svg><div><b>${s}</b><small>MOVE IN SCORE</small></div></div>`; }
+  function verif() {
+    const st = F.fiEstado(), p = F.fiProp();
+    if (st === 'carga') return page(`<main class="fi-wrap fi-ver"><div class="sk" style="height:44px;width:60%;margin:40px 0 16px"></div><div class="sk" style="height:18px;width:50%"></div><div class="fi-ver3" style="margin-top:34px">${Array(3).fill('<div class="sk" style="height:220px"></div>').join('')}</div><div class="sk" style="height:420px;margin-top:30px"></div></main>`, 'MX-SCR-127');
+    if (['vacio', 'error', 'sinpermiso'].includes(st)) return page(stBlock(st, { vacioT: 'Aún no hay verificación para esta propiedad', vacioD: 'El equipo MOVE IN todavía no revisa este expediente. Cuando termine, verás aquí el check y el MOVE IN SCORE con sus 10 factores.', vacioIc: 'shield', vacioCta: 'Explorar propiedades verificadas' }), 'MX-SCR-127');
+    const fa = F.factores(p), s = p.score;
+    page(`<main class="fi-wrap fi-ver"><a class="fi-back" href="MX-SCR-107.html?id=${p.id}">${ic('back', 16)} Volver a la ficha</a>
+      <section class="fi-vhero"><div><span class="fi-eyebrow">Confianza MOVE IN</span><h1>Qué significa el check y el MOVE IN SCORE</h1><p>Antes de publicar, el equipo revisa cada propiedad. Estas dos señales te muestran, de un vistazo, qué tan completo y confiable es el expediente que respalda la publicación.</p><div class="fi-two fi-vcta"><a class="fi-btn fi-black" href="MX-SCR-107.html?id=${p.id}">Ver la propiedad</a><a class="fi-btn fi-line" href="MX-SCR-112.html?id=${p.id}">Preguntar al concierge</a></div></div>
+        <div class="fi-vsample"><img src="${photo(p, 0)}" alt=""><div><b>${esc(p.titulo)}</b> ${p.verificada ? F.checkBadge(18) : ''}<small>${esc(p.zona)} · ${fiMoney(p)}</small><span class="${p.verificada ? 'ok' : 'wait'}">${p.verificada ? 'Verificada por MOVE IN' : 'Verificación en proceso'}</span></div>${ring(s, 112)}</div></section>
+      <section class="fi-ver3" aria-label="Distintivos"><article class="fi-vcard">${F.checkBadge(40)}<h3>Propiedad verificada</h3><p>El equipo revisó el expediente: identidad de quien publica, mandato vigente y datos clave.</p><ul><li>${ic('check', 16)} Mandato y titularidad revisados</li><li>${ic('check', 16)} Disponibilidad confirmada</li><li>${ic('check', 16)} Fotos y datos coherentes</li></ul></article>
+        <article class="fi-vcard sel"><span class="fi-selbadge">MOVE IN SELECT ${ic('shield', 15)}</span><h3>MOVE IN Select</h3><p>Selección curada: propiedades verificadas con visita del equipo y estándar de presentación superior.</p><ul><li>${ic('check', 16)} Visita y registro fotográfico propio</li><li>${ic('check', 16)} Score de 90 o más</li><li>${ic('check', 16)} Acompañamiento prioritario</li></ul></article>
+        <article class="fi-vcard"><span class="fi-nobadge">${ic('clock', 22)}</span><h3>Sin check todavía</h3><p>La publicación sigue en revisión o aún falta documentación. Puedes verla, pero te lo indicamos con claridad.</p><ul><li>${ic('info', 16)} Datos informados por el propietario</li><li>${ic('info', 16)} Pendiente de revisión documental</li></ul></article></section>
+      <section class="fi-sec fi-steps"><h2>Cómo se revisa una propiedad</h2><ol>${[['Solicitud', 'El propietario o asesor envía la propiedad con sus documentos.'], ['Revisión documental', 'Mandato, titularidad y datos básicos.'], ['Visita del equipo', 'Estado físico, medidas y fotografías.'], ['Publicación y seguimiento', 'Se publica con su distintivo y se reevalúa periódicamente.']].map((x, i) => `<li><span>${i + 1}</span><b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ol></section>
+      <section class="fi-sec fi-score"><h2>MOVE IN SCORE · 10 factores</h2><div class="fi-scoregrid"><aside class="fi-card fi-scoreside">${ring(s, 170)}<b>${F.scoreWord(s)}</b><small>Ejemplo con ${esc(p.titulo)}</small><div class="fi-scale"><span><i style="background:#FF3131"></i> 90–100 Excelente</span><span><i style="background:#ff8a8a"></i> 80–89 Muy bueno</span><span><i style="background:#ddd"></i> Menos de 80 Bueno</span></div></aside>
+        <ul class="fi-factors">${fa.map(f => `<li><div><b>${f.n}</b><small>${f.d}</small></div><span class="fi-fbar"><i style="width:${f.v}%"></i></span><strong>${f.v}</strong></li>`).join('')}</ul></div></section>
+      <section class="fi-notice">${ic('info', 22)}<div><b>Lo que el MOVE IN SCORE no es</b><p>No es un avalúo ni una garantía legal, y no sustituye la revisión de tu notario o abogado. Es una referencia visual del estado del expediente. Los factores, su peso y el método de cálculo son ilustrativos y están pendientes de definición con el cliente.</p></div></section>
+      <section class="fi-sec fi-faq"><h2>Preguntas frecuentes</h2>${[['¿El check significa que la propiedad no tiene riesgos?', 'No. Indica que el expediente fue revisado por el equipo. Antes de cerrar cualquier operación, tu notario o abogado hace su propia revisión.'], ['¿Cada cuánto se actualiza el score?', 'Se recalcula cuando cambian los documentos, el precio o la disponibilidad, y al menos cada seis meses.'], ['¿Puedo pedir más detalle de un factor?', 'Sí. Tu Property Concierge te explica cada factor y los documentos que lo respaldan.'], ['¿Quién decide qué es MOVE IN Select?', 'Un comité interno, con base en la visita del equipo y el estándar de presentación.']].map(q => `<details><summary>${q[0]}${ic('d', 18)}</summary><p>${q[1]}</p></details>`).join('')}</section>
+      <section class="fi-vend"><div><h2>¿Tienes dudas sobre esta propiedad?</h2><p>Tu Property Concierge responde en minutos.</p></div><a class="fi-btn fi-black" href="MX-SCR-308.html">${ic('chat', 17)} Hablar con el concierge</a><a class="fi-btn fi-line" href="MX-SCR-113.html?id=${p.id}">${ic('cal', 17)} Agendar visita</a></section></main>`, 'MX-SCR-127');
+  }
+  window.MXP['MX-SCR-115'] = compare; window.MXP['MX-SCR-116'] = favoritos; window.MXP['MX-SCR-127'] = verif;
+})();
+/* ===== fin Parte 4 =====*/
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
