@@ -215,7 +215,7 @@ MXP['MX-SCR-308']=()=>{
 MXP['MX-SCR-309']=()=>{
  SH({skeleton:'detail',title:'Conversación',sub:'',crumbs:'<a href="MX-SCR-308.html">Mensajes</a>',noHead:true,active:'MX-SCR-308',
  empty:{i:'💬',t:'Escribe tu primer mensaje',d:'Tu Concierge responde en menos de 2 horas.'},
- body:()=>`<section class="card mx-thread mx-thread-solo"><div class="mx-thread-h"><a href="MX-SCR-308.html" class="btn btn-ghost btn-sm" aria-label="Volver">‹</a><span class="mx-av">C</span><div><b>Concierge</b><small class="ok">● En línea</small></div><button class="btn btn-ghost btn-sm" data-toast="Llamada (ejemplo)" aria-label="Llamar">📞</button></div><div class="mx-msgs">${thread()}</div>${composer()}</section>`})};
+ body:()=>`<h1 class="g1-sr">Conversación con tu Concierge</h1><section class="card mx-thread mx-thread-solo"><div class="mx-thread-h"><a href="MX-SCR-308.html" class="btn btn-ghost btn-sm" aria-label="Volver">‹</a><span class="mx-av">C</span><div><b>Concierge</b><small class="ok">● En línea</small></div><button class="btn btn-ghost btn-sm" data-toast="Llamada (ejemplo)" aria-label="Llamar">📞</button></div><div class="mx-msgs">${thread()}</div>${composer()}</section>`})};
 
 MXP['MX-SCR-310']=()=>{
  const R=rows(8,i=>({n:['Identificación oficial','Comprobante de domicilio','Carta de intención','Contrato de reserva','Comprobante de ingresos','Plano unidad 402','Reglamento de condominio','Aviso de privacidad'][i],c:['Mis documentos','Mis documentos','Operación','Operación','Mis documentos','Compartido por Concierge','Compartido por Concierge','Legal'][i],v:i<5?'Solo tú y tu Concierge':'Compartido contigo (solo lectura)',e:['Verificado','Verificado','Pendiente','En revisión','Verificado','Nuevo','Nuevo','Vigente'][i],f:fecha(-i*3)}));
