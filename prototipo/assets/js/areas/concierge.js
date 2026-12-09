@@ -209,7 +209,7 @@ window.MXP = window.MXP || {};
   const byId = id => CUR.convs.find(c => c.id === id) || CUR.convs[0];
   const listItem = c => {
     const last = c.msgs.filter(m => !m.day).slice(-1)[0];
-    const pv = last ? (last.x ? last.x.replace(/<br>/g, ' ').replace(/&[a-z]+;/g, '') : last.file ? 'Archivo adjunto' : 'Propiedad compartida') : c.pv;
+    const pv = last && c.sent ? (last.x ? last.x.replace(/<br>/g, ' ').replace(/&[a-z]+;/g, '') : last.file ? 'Archivo adjunto' : 'Propiedad compartida') : c.pv;
     const tail = c.unread ? `<i class="cn-cnt" aria-label="${c.unread} mensajes sin leer">${c.unread}</i>` : (c.docs ? `<i class="cn-dc" aria-label="Documentos recibidos">${ic('check', 11)}</i>` : '');
     const sla = c.sla ? `<small class="cn-sla ${c.st === 'sin' ? 'warn' : ''}">${c.sla}</small>` : `<small class="cn-role">${esc(c.r)}</small>`;
     return `<button class="cn-conv ${c.id === CUR.cur ? 'active' : ''}" data-cn="conv" data-v="${c.id}" aria-current="${c.id === CUR.cur}">${avatar(c)}<span class="cn-cbody"><span class="cn-crow"><b>${esc(c.n)}</b><time>${c.t}</time></span>${sla}${E.mode === 'agent' ? `<small class="cn-role">${esc(c.r)}</small>` : ''}<span class="cn-prev">${esc(c.n === 'x' ? '' : last && last.f === 'out' ? 'Tú: ' + pv : pv)}</span></span>${tail}</button>`;
@@ -242,7 +242,7 @@ window.MXP = window.MXP || {};
     const root = $('.cn-3col'); if (root) { root.classList.add('is-thread'); }
     try { history.replaceState(null, '', location.pathname + (location.search ? location.search.replace(/[?&]c=[^&]*/g, '') : '') + (location.search ? '&' : '?') + 'c=' + c.id); } catch (e) {}
   };
-  const addMsg = (c, m) => { c.msgs.push(m); const box = $('[data-cn-msgs]'); if (box && byId(CUR.cur) === c) { $$('.cn-typing', box).forEach(n => n.remove()); box.insertAdjacentHTML('beforeend', msgHTML(m)); scrollEnd(); } drawList(); };
+  const addMsg = (c, m) => { c.msgs.push(m); if (m.f === 'out') c.sent = 1; const box = $('[data-cn-msgs]'); if (box && byId(CUR.cur) === c) { $$('.cn-typing', box).forEach(n => n.remove()); box.insertAdjacentHTML('beforeend', msgHTML(m)); scrollEnd(); } drawList(); };
   const send = (txt, extra = {}) => {
     const c = byId(CUR.cur), off = K.state() === 'offline';
     addMsg(c, { f: 'out', t: nowT(), x: esc(txt), ok: off ? 'q' : 1, ...extra });
