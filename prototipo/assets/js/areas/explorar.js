@@ -108,7 +108,7 @@ function sortItems(items,how){var a=items.slice();
  return a}
 function activeChips(F,m){var c=[];
  if(F.q)c.push(['q','“'+F.q+'”']);if(F.zona)c.push(['zona',F.zona]);if(F.op)c.push(['op',F.op==='venta'?'Comprar':'Rentar']);
- if(F.pmin||F.pmax)c.push(['precio',(F.pmin?fmtUSD(F.pmin):'Desde $0')+(F.pmax?' – '+fmtUSD(F.pmax):'+')]);
+ if(F.pmin||F.pmax)c.push(['precio',(F.pmin&&F.pmax?fmtUSD(F.pmin)+' – '+fmtUSD(F.pmax):F.pmin?'Desde '+fmtUSD(F.pmin):'Hasta '+fmtUSD(F.pmax))]);
  F.tipos.forEach(function(t){c.push(['tipo:'+t,t])});if(F.hab)c.push(['hab',F.hab+'+ habitaciones']);if(F.ban)c.push(['ban',F.ban+'+ baños']);if(F.m2)c.push(['m2','Desde '+F.m2+' m²']);
  if(F.mascotas)c.push(['mascotas','Acepta mascotas']);F.amen.forEach(function(a){c.push(['amen:'+a,a])});if(F.select)c.push(['select','MOVE IN Select']);if(F.verif)c.push(['verif','Verificadas']);if(F.ya)c.push(['ya','Disponible ya']);if(F.ymin)c.push(['ymin','Rentab. ≥ '+F.ymin+'%']);
  return c}
@@ -365,5 +365,106 @@ function r103(){var s=XS(),id='MX-SCR-103',app=$q('#app'),st=s.st,mapOn=true;doc
  $q('#xp-fab').onclick=function(){var w=$q('.xp-sp3'),on=w.classList.toggle('show-map');this.querySelector('span').textContent=on?'Lista':'Mapa';if(on)setTimeout(function(){map.fit(s.list())},50)};
  paint(false);setTimeout(function(){paint(true)},30)}
 MXP['MX-SCR-103']=r103;
+
+/* ======================= 104 · Móvil: mapa + bottom sheet ======================= */
+function r104(){var s=XS(),st=s.st,app=$q('#app'),snap='half',map,sel=null;document.title='Explorar · móvil · MOVE IN';document.body.classList.add('xp-body','xp-b104');
+ var tabs=[['Explorar','search','MX-SCR-104.html',1],['Guardadas','heart','MX-SCR-116.html'],['Mensajes','chat','MX-SCR-308.html'],['Mi Journey','trend','MX-SCR-307.html'],['Perfil','user','MX-SCR-312.html']];
+ app.innerHTML='<div class="xp-stage"><div class="xp-phone" data-st="'+st+'"><div class="xp-mapw" id="xp-map"></div>'+
+ '<div class="xp-m-top">'+(st==='offline'?xOffline():'')+'<div class="xp-m-bar">'+xSearch(s.F,{compact:true}).replace('</form>','<a class="xp-m-fl" href="MX-SCR-105.html?'+Fq(s.F)+'" aria-label="Más filtros">'+ic('sliders',20)+'</a></form>')+'</div><div id="xp-chips"></div></div>'+
+ '<div class="xp-ctl">'+'<div class="xp-ctl-g"><button data-z="in" aria-label="Acercar">'+ic('plus',20)+'</button><button data-z="out" aria-label="Alejar">'+ic('minus',20)+'</button></div><button class="xp-ctl-b" data-z="loc" aria-label="Ver todas">'+ic('locate',20)+'</button><button class="xp-ctl-b" data-z="draw" aria-label="Dibujar área" aria-pressed="false">'+ic('draw',20)+'</button></div>'+
+ '<div class="xp-prev" id="xp-prev" hidden></div><button class="xp-ml" id="xp-ml">'+ic('list',16)+' <span>Lista</span></button>'+
+ '<section class="xp-sheet" id="xp-sheet" aria-label="Resultados"><div class="xp-sh-h" id="xp-sh-h" role="button" tabindex="0" aria-label="Arrastra o toca para cambiar el tamaño de la lista"><i></i><h1 id="xp-count"></h1></div><div class="xp-sh-b"><div class="xp-sh-s">'+sortSel(s)+'<span class="xp-mu" id="xp-sub"></span></div><div class="xp-sl" id="xp-list"></div></div></section>'+
+ '<nav class="xp-tabs" aria-label="Navegación">'+tabs.map(function(t){return '<a href="'+t[2]+'"'+(t[3]?' class="on" aria-current="page"':'')+'>'+ic(t[1],22)+'<span>'+t[0]+'</span></a>'}).join('')+'</nav>'+
+ ((st==='error'||st==='sinpermiso')?'<div class="xp-overlay">'+xBlock(st)+'</div>':'')+'</div></div>'+xNotes('MX-SCR-104');
+ var phone=$q('.xp-phone'),sheet=$q('#xp-sheet'),hh=$q('#xp-sh-h');
+ function dims(){var h=phone.clientHeight;return {peek:98,half:Math.round(h*.46),full:h-64-120,H:h-64-120}}
+ function place(k,anim){var d=dims(),vis=d[k];sheet.style.height=d.full+'px';sheet.style.transition=anim===false?'none':'transform .28s cubic-bezier(.2,.8,.2,1)';sheet.style.transform='translateY('+(d.full-vis)+'px)';snap=k;sheet.dataset.snap=k;$q('#xp-ml').style.bottom=(64+vis+12)+'px';$q('#xp-prev').style.bottom=(64+Math.min(vis,120)+12)+'px';$q('#xp-ml span').textContent=k==='peek'?'Lista':'Mapa';$q('#xp-ml').classList.toggle('hid',false);if(map){map.setPad({t:150,r:10,l:10,b:(k==='peek'?98:d.half)+70})}}
+ function prev(pid){var p=s.base.filter(function(x){return x.id===pid})[0],b=$q('#xp-prev');if(!p){b.hidden=true;return}place('peek');b.hidden=false;b.innerHTML='<img src="'+foto(p,0)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.titulo)+'</b><small>'+esc(p.zona)+' · '+p.recamaras+' hab</small><strong>'+priceFull(p)+'</strong></div><a class="xp-btn dark sm" href="MX-SCR-107.html?id='+p.id+'">Ver</a><button class="xp-x" aria-label="Cerrar" id="xp-px">'+ic('x',16)+'</button>';$q('#xp-px').onclick=function(){map.select(null);b.hidden=true}}
+ function paint(fit){var L=s.list();$q('#xp-chips').innerHTML=xChips(s.F);bindChips($q('#xp-chips'),function(){return s.F},function(G){s.set(G,true)});
+  $q('#xp-count').textContent=st==='carga'?'Buscando…':L.length+(L.length===1?' propiedad':' propiedades')+' · '+(s.F.zona||s.m.ciudad);$q('#xp-sub').textContent='';
+  var l=$q('#xp-list');if(st==='carga')l.innerHTML=skelCards(3,'grid');else if(st==='error'||st==='sinpermiso')l.innerHTML=skelCards(2,'grid').replace(/xp-sk/g,'xp-sk off');else if(!L.length)l.innerHTML=xBlock('vacio',{q:Fq(s.F)});else l.innerHTML=L.map(function(p){return xCard(p,{v:'grid'})}).join('');
+  bindClear(sheet,s);$q('.xp-m-fl').href='MX-SCR-105.html?'+Fq(s.F);
+  if(map){map.set(st==='carga'||st==='error'||st==='sinpermiso'?[]:L,true);if(fit)map.fit(L)}}
+ s.sub.push(paint);
+ map=xMap($q('#xp-map'),{items:[],fitMin:.9,pad:{t:150,r:10,l:10,b:380},onSelect:prev});
+ bindCtl(phone,map,function(){return s.list()},function(){});bindSearch($q('.xp-search'),function(){return s.F},function(G,fit){s.set(G,fit)},s.m);
+ $q('.xp-sort').onchange=function(){s.sort=this.value;paint(false)};
+ $q('#xp-ml').onclick=function(){place(snap==='peek'?'full':'peek')};
+ var drag=null;hh.addEventListener('pointerdown',function(e){var d=dims();drag={y:e.clientY,vis:d[snap],moved:false};hh.setPointerCapture(e.pointerId);sheet.style.transition='none'});
+ hh.addEventListener('pointermove',function(e){if(!drag)return;var d=dims(),dy=e.clientY-drag.y;if(Math.abs(dy)>4)drag.moved=true;var vis=Math.max(d.peek,Math.min(d.full,drag.vis-dy));sheet.style.transform='translateY('+(d.full-vis)+'px)';drag.cur=vis});
+ hh.addEventListener('pointerup',function(){if(!drag)return;var d=dims(),v=drag.cur==null?d[snap]:drag.cur,m=drag.moved;drag=null;if(!m){place(snap==='peek'?'half':snap==='half'?'full':'peek');return}var best='peek';['peek','half','full'].forEach(function(k){if(Math.abs(d[k]-v)<Math.abs(d[best]-v))best=k});place(best)});
+ hh.addEventListener('keydown',function(e){if(e.key==='ArrowUp')place(snap==='peek'?'half':'full');if(e.key==='ArrowDown')place(snap==='full'?'half':'peek')});
+ xMenuInit&&0;place('half',false);paint(false);setTimeout(function(){place('half',false);paint(true)},40);window.addEventListener('resize',function(){place(snap,false)})}
+MXP['MX-SCR-104']=r104;
+
+/* ======================= 105 · Más filtros (modal) ======================= */
+function r105(){var s=XS(),st=s.st;r102p105(s);}
+function r102p105(s){var st=s.st,m=s.m,G=JSON.parse(JSON.stringify(s.F));
+ var saved=Q().get('estado');
+ /* fondo: la pantalla 102 sin estado propio */
+ var keep=location.search;try{history.replaceState(null,'','?'+keep.replace(/^\?/,'').replace(/(^|&)estado=[^&]*/,'').replace(/^&/,''))}catch(e){}
+ r102();try{history.replaceState(null,'','?'+keep.replace(/^\?/,''))}catch(e){}
+ document.title='Más filtros · MOVE IN';
+ var ex=$q('.xp-ex');ex.classList.add('is-bg');
+ var us=s.base.map(usd).sort(function(a,b){return a-b}),lo=Math.floor(us[0]/1e3)*1e3,hi=Math.ceil(us[us.length-1]/1e5)*1e5,N=26,P=m.code==='MX'?18:1;
+ var lg=function(v){return Math.exp(Math.log(lo)+(Math.log(hi)-Math.log(lo))*v/100)},inv_=function(x){return 100*(Math.log(Math.max(x,lo))-Math.log(lo))/(Math.log(hi)-Math.log(lo))},nice=function(x){var st=x>1e6?5e4:x>2e5?1e4:5e3;return Math.round(x/st)*st};
+ var bins=[];for(var i=0;i<N;i++)bins.push(0);us.forEach(function(u){bins[Math.min(N-1,Math.floor(inv_(u)/100*N))]++});var mx=Math.max.apply(null,bins);
+ var amenAll={};s.base.forEach(function(p){p.amenidades.forEach(function(a){amenAll[a]=(amenAll[a]||0)+1})});var amen=Object.keys(amenAll).sort(function(a,b){return amenAll[b]-amenAll[a]}).slice(0,12);
+ var rows='';
+ var sec=function(t,b,d){return '<section class="xp-fs"><h3>'+t+'</h3>'+(d?'<p class="xp-mu">'+d+'</p>':'')+b+'</section>'};
+ var pills=function(k,vals,cur,lab){return '<div class="xp-pills" data-k="'+k+'">'+vals.map(function(v){return '<button data-v="'+v+'" class="'+(cur===v?'on':'')+'">'+lab(v)+'</button>'}).join('')+'</div>'};
+ var tIc={Apartamento:'building',Departamento:'building',Villa:'villa',Casa:'home',Penthouse:'building','Town house':'home'};
+ var body=st==='carga'?'<div class="xp-fs">'+[1,2,3,4,5,6].map(function(){return '<i class="xp-l w70"></i><i class="xp-l w50"></i><i class="xp-l" style="height:46px"></i>'}).join('')+'</div>':
+  (st==='error'||st==='sinpermiso')?'<div class="xp-fs">'+xBlock(st)+'</div>':
+  (st==='offline'?'<div class="xp-offline" style="margin:0 0 12px;width:auto;max-width:none">'+ic('wifi',16)+' Sin conexión · los filtros se aplicarán cuando vuelvas a conectarte</div>':'')+
+  sec('Operación',pills('op',['','venta','renta'],G.op,function(v){return v==='venta'?'Comprar':v==='renta'?'Rentar':'Todas'}))+
+  sec('Rango de precio','<div class="xp-hist" aria-hidden="true">'+bins.map(function(b,i){return '<i data-b="'+i+'" style="height:'+Math.max(6,Math.round(b/mx*100))+'%"></i>'}).join('')+'</div><div class="xp-rng"><input type="range" min="0" max="100" step="1" id="xp-r1" aria-label="Precio mínimo"><input type="range" min="0" max="100" step="1" id="xp-r2" aria-label="Precio máximo"></div><div class="xp-two"><label>Mínimo<input id="xp-pmin" inputmode="numeric" placeholder="'+compact(lo*P)+'"></label><label>Máximo<input id="xp-pmax" inputmode="numeric" placeholder="'+compact(hi*P)+'+"></label></div>','Precios en '+(m.code==='MX'?'MXN':'USD')+' · equivalentes para listados en otra moneda')+
+  sec('Tipo de propiedad','<div class="xp-types">'+PT.map(function(t){return '<button data-t="'+t+'" class="'+(G.tipos.indexOf(t)>=0?'on':'')+'" aria-pressed="'+(G.tipos.indexOf(t)>=0)+'">'+ic(tIc[t]||'home',22)+'<span>'+t+'</span></button>'}).join('')+'</div>')+
+  sec('Habitaciones y baños','<div class="xp-fl">Habitaciones</div>'+pills('hab',[0,1,2,3,4,5],G.hab,function(v){return v?v+'+':'Todas'})+'<div class="xp-fl">Baños</div>'+pills('ban',[0,1,2,3,4],G.ban,function(v){return v?v+'+':'Todos'}))+
+  sec('Superficie construida','<div class="xp-two"><label>Mínimo (m²)<input id="xp-m2" inputmode="numeric" value="'+(G.m2||'')+'" placeholder="Sin mínimo"></label><label>Máximo (m²)<input disabled placeholder="Sin máximo"></label></div>')+
+  sec('Disponibilidad y sellos','<label class="xp-sw"><span><b>Disponible ya</b><small>Oculta propiedades reservadas o en preventa</small></span><input type="checkbox" data-sw="ya"'+(G.ya?' checked':'')+'></label><label class="xp-sw"><span><b>MOVE IN Select</b><small>Selección curada por el equipo</small></span><input type="checkbox" data-sw="select"'+(G.select?' checked':'')+'></label><label class="xp-sw"><span><b>Propiedad verificada</b><small>Documentos y ubicación revisados</small></span><input type="checkbox" data-sw="verif"'+(G.verif?' checked':'')+'></label><label class="xp-sw"><span><b>Acepta mascotas</b><small>Según política del propietario</small></span><input type="checkbox" data-sw="mascotas"'+(G.mascotas?' checked':'')+'></label>')+
+  sec('Amenidades','<div class="xp-am">'+amen.map(function(a){return '<label class="xp-ck"><input type="checkbox" data-am="'+esc(a)+'"'+(G.amen.indexOf(a)>=0?' checked':'')+'><span>'+esc(a)+'</span></label>'}).join('')+'</div>');
+ var bg=document.createElement('div');bg.className='xp-mbg';
+ bg.innerHTML='<div class="xp-modal" role="dialog" aria-modal="true" aria-labelledby="xp-mt"><header><button class="xp-x2" id="xp-close" aria-label="Cerrar">'+ic('x',20)+'</button><h2 id="xp-mt">Más filtros</h2><span></span></header><div class="xp-mb">'+body+'</div><footer><button class="xp-link" id="xp-clr">Limpiar todo</button><button class="xp-btn dark" id="xp-show">Mostrar propiedades</button></footer></div>';
+ document.body.appendChild(bg);document.body.style.overflow='hidden';
+ var cnt=function(){return Fapply(s.base,G).length};
+ function sync(){var n=st==='vacio'?0:cnt();var b=$q('#xp-show');b.textContent=st==='carga'?'Mostrar propiedades':n?'Mostrar '+n+(n===1?' propiedad':' propiedades'):'Sin resultados · ajusta filtros';b.disabled=st==='carga'||st==='error'||st==='sinpermiso';
+  var r1=$q('#xp-r1');if(!r1)return;var a=G.pmin?inv_(G.pmin):0,c=G.pmax?inv_(G.pmax):100;r1.value=a;$q('#xp-r2').value=c;$q('#xp-pmin').value=G.pmin?Math.round(G.pmin*P):'';$q('#xp-pmax').value=G.pmax?Math.round(G.pmax*P):'';
+  $$q('.xp-hist i').forEach(function(e){var i=+e.dataset.b;e.classList.toggle('on',(i+1)/N*100>a&&i/N*100<c)});
+  $q('.xp-rng').style.setProperty('--a',a+'%');$q('.xp-rng').style.setProperty('--b',c+'%')}
+ if(st==='normal'||st==='offline'||st==='vacio'){
+  $$q('.xp-pills').forEach(function(w){$$q('button',w).forEach(function(b){b.onclick=function(){var k=w.dataset.k,v=b.dataset.v;G[k]=(k==='op')?v:+v;$$q('button',w).forEach(function(z){z.classList.toggle('on',z===b)});sync()}})});
+  $$q('[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t,i=G.tipos.indexOf(t);if(i>=0)G.tipos.splice(i,1);else G.tipos.push(t);b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);sync()}});
+  $$q('[data-sw]').forEach(function(b){b.onchange=function(){G[b.dataset.sw]=b.checked;sync()}});$$q('[data-am]').forEach(function(b){b.onchange=function(){var a=b.dataset.am,i=G.amen.indexOf(a);if(b.checked&&i<0)G.amen.push(a);if(!b.checked&&i>=0)G.amen.splice(i,1);sync()}});
+  $q('#xp-m2').oninput=function(){G.m2=+this.value.replace(/\D/g,'')||0;sync()};
+  $q('#xp-r1').oninput=function(){var v=Math.min(+this.value,+$q('#xp-r2').value-2);G.pmin=v<=0?0:nice(lg(v));sync()};$q('#xp-r2').oninput=function(){var v=Math.max(+this.value,+$q('#xp-r1').value+2);G.pmax=v>=100?0:nice(lg(v));sync()};
+  $q('#xp-pmin').onchange=function(){G.pmin=Math.round((+this.value.replace(/\D/g,'')||0)/P);sync()};$q('#xp-pmax').onchange=function(){G.pmax=Math.round((+this.value.replace(/\D/g,'')||0)/P);sync()}}
+ $q('#xp-clr').onclick=function(){G=Object.assign(F0(),{q:G.q,zona:G.zona,op:'',pmin:0,pmax:0,tipos:[],hab:0,ban:0,m2:0,mascotas:false,amen:[],select:false,verif:false,ya:false,ymin:0});$$q('.xp-pills button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='0'||b.dataset.v==='')});$$q('[data-t]').forEach(function(b){b.classList.remove('on')});$$q('.xp-modal input[type=checkbox]').forEach(function(b){b.checked=false});$q('#xp-m2')&&($q('#xp-m2').value='');sync()};
+ $q('#xp-show').onclick=function(){goParams(G,'MX-SCR-103.html')};
+ var close=function(){location.href='MX-SCR-102.html?'+Fq(s.F)};$q('#xp-close').onclick=close;bg.addEventListener('click',function(e){if(e.target===bg)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ sync();var md=$q('.xp-modal');md.tabIndex=-1;md.focus()}
+MXP['MX-SCR-105']=r105;
+
+/* ======================= 106 · Sin resultados ======================= */
+function r106(){var s=XS(),st=s.st,m=s.m,app=$q('#app'),F=s.F;document.title='Sin resultados · MOVE IN';document.body.classList.add('xp-body');
+ var has=Fapply(s.base,F).length>0;if(has||!activeChips(F,m).length){var demo=m.code==='MX'?{zona:'Polanco',tipos:['Villa'],hab:5}:{zona:'Cap Cana',tipos:['Villa'],hab:5,pmax:300000};F=Object.assign(F0(),demo);F.q=''}
+ var chips=activeChips(F,m),alts=[];
+ chips.forEach(function(c){var G=Fremove(F,c[0]),n=Fapply(s.base,G).length;if(n>0)alts.push({k:c[0],l:c[1],n:n,G:G})});alts.sort(function(a,b){return b.n-a.n});
+ var near=Object.keys(zoneList(m)).filter(function(z){return z!==F.zona}).sort(function(a,b){return zoneList(m)[b].length-zoneList(m)[a].length}).slice(0,3);
+ var sim=sortItems(s.base,'score').filter(function(p){return !F.tipos.length||F.tipos.indexOf(p.tipoInmueble)>=0||true}).slice(0,4);
+ var lead=st==='carga'?'<div class="xp-sk-blk"><i class="xp-l w70" style="height:34px"></i><i class="xp-l w50"></i><i class="xp-l w60"></i></div>':
+  (st==='error'||st==='sinpermiso')?xBlock(st):
+  '<span class="xp-bi">'+ic('search',26)+'</span><h1>No encontramos propiedades con estos filtros</h1><p class="xp-lead">Todavía no hay listados que cumplan todo lo que pides en '+esc(F.zona||m.ciudad)+'. Prueba una de estas opciones y te mostramos lo más cercano.</p>';
+ var body=(st==='normal'||st==='vacio'||st==='offline')?
+  '<div class="xp-act big">'+chips.map(function(c){return '<button data-rm="'+c[0]+'" aria-label="Quitar filtro '+esc(c[1])+'">'+esc(c[1])+' '+ic('x',14)+'</button>'}).join('')+'</div>'+
+  '<h2 class="xp-h2">Cómo ampliar tu búsqueda</h2><div class="xp-alts">'+alts.map(function(a){return '<a class="xp-alt" href="MX-SCR-103.html?'+Fq(a.G)+'"><span class="xp-alti">'+ic('plus',18)+'</span><span><b>Quitar «'+esc(a.l)+'»</b><small>'+a.n+(a.n===1?' propiedad disponible':' propiedades disponibles')+'</small></span>'+ic('right',18)+'</a>'}).join('')+
+  near.map(function(z){var G=JSON.parse(JSON.stringify(F));G.zona=z;G.tipos=[];G.hab=0;G.pmax=0;return '<a class="xp-alt" href="MX-SCR-103.html?'+Fq(G)+'"><span class="xp-alti">'+ic('pin',18)+'</span><span><b>Explorar '+esc(z)+'</b><small>'+zoneList(m)[z].length+' propiedades en la zona cercana</small></span>'+ic('right',18)+'</a>'}).join('')+'</div>'+
+  '<div class="xp-cta2"><div><b>¿No quieres perderte la próxima?</b><p>Crea una alerta con estos filtros y te avisamos por correo o notificación cuando entre una propiedad.</p></div><a class="xp-btn dark" href="MX-SCR-305.html">'+ic('bell',16)+' Crear alerta</a><a class="xp-btn ghost" href="MX-SCR-112.html">Hablar con un concierge</a></div>':'';
+ app.innerHTML='<div class="xp-s106" data-st="'+st+'">'+xNav()+(st==='offline'?xOffline():'')+'<div class="xp-sub"><div class="xp-sub-in">'+xSearch(F,{compact:true})+'</div></div><main class="xp-s6"><section class="xp-s6l"><div class="xp-s6h">'+lead+'</div>'+body+'</section><aside class="xp-s6r"><div id="xp-map" class="xp-mapw"></div><div class="xp-ring"><span>'+esc(F.zona||m.ciudad)+'</span></div><div class="xp-mcap">Sin propiedades en esta zona con los filtros actuales</div></aside></main>'+
+ (st==='normal'||st==='vacio'||st==='offline'?'<section class="xp-s6s"><div class="xp-s6sh"><h2 class="xp-h2">Propiedades que podrían gustarte</h2><a class="xp-link" href="MX-SCR-103.html'+(m.code==='MX'?'?pais=MX':'')+'">Ver todas</a></div><div class="xp-sgrid">'+sim.map(function(p){return xCard(p,{v:'grid'})}).join('')+'</div></section>':'')+xFooter()+'</div>'+xNotes('MX-SCR-106');
+ xMenuInit();$$q('[data-rm]').forEach(function(b){b.onclick=function(){goParams(Fremove(F,b.dataset.rm),'MX-SCR-103.html')}});
+ var mp=xMap($q('#xp-map'),{items:[],fitMin:.8});setTimeout(function(){var zi=s.base.filter(function(p){return p.zona===F.zona});mp.fit(zi.length?zi:s.base)},20);
+ bindSearch($q('.xp-search'),function(){return F},function(G){goParams(G,'MX-SCR-103.html')},m)}
+MXP['MX-SCR-106']=r106;
 })();
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
