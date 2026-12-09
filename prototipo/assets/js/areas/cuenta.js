@@ -149,7 +149,7 @@ window.CU = window.CU || {};
     return `<article class="cu-card ${o.row ? 'row' : ''}" data-id="${p.id}" data-tipo="${p.tipo}">
       <div class="cu-card-img"><a href="MX-SCR-107.html?id=${p.id}" aria-label="Ver ${esc(p.titulo)}"><img src="${photos[0]}" data-ph='${JSON.stringify(photos)}' data-i="0" alt="${esc(p.titulo)}" loading="lazy"></a>${sel}${heart}
         <button class="cu-arrow l" data-cu-slide="-1" aria-label="Foto anterior">${ic('left')}</button><button class="cu-arrow r" data-cu-slide="1" aria-label="Foto siguiente">${ic('right')}</button></div>
-      <div class="cu-card-b"><div class="cu-card-t"><a href="MX-SCR-107.html?id=${p.id}"><h3>${esc(p.titulo)}</h3></a><p class="cu-loc">${esc(p.zona)}, ${esc(p.paisNombre || '')}</p><p class="cu-price">${C.money(p)}</p></div>${scoreBox(p.score)}
+      <div class="cu-card-b"><div class="cu-card-t"><a href="MX-SCR-107.html?id=${p.id}"><h3>${esc(p.titulo)}</h3></a><p class="cu-loc">${esc(p.zona)}, ${p.pais === 'DO' ? 'R. Dominicana' : 'México'}</p><p class="cu-price">${C.money(p)}</p></div>${scoreBox(p.score)}
       <div class="cu-facts"><span>${ic('bed')}<b>${p.recamaras}</b></span><span>${ic('bath')}<b>${p.banos}</b></span><span>${ic('area')}<b>${p.m2} m²</b></span></div>${o.extra || ''}</div></article>`;
   };
 
@@ -335,4 +335,114 @@ window.CU = window.CU || {};
   });
 })(window.CU);
 
+
+/* =====================================================================
+   302 · Propiedades guardadas (REFERENCIA 3/5) · 307 · Mi Journey (REFERENCIA 4/5)
+   ===================================================================== */
+(function (C) {
+  const { $, $$, ic, esc, say } = C;
+  const K = () => window.K || window.MXK;
+  C.COLS = [
+    { id: 'c1', n: 'Villas frente al mar', d: 'Casas con vista y acceso a playa en Punta Cana.', ids: ['MI-DO-030', 'MI-DO-029', 'MI-DO-034', 'MI-DO-033'], share: 2, upd: 'hace 2 días' },
+    { id: 'c2', n: 'Para rentar en Ciudad de México', d: 'Opciones amuebladas cerca del trabajo.', ids: ['MI-1002', 'MI-DO-031', 'MI-DO-026'], share: 0, upd: 'hace 5 días' },
+    { id: 'c3', n: 'Inversión Punta Cana', d: 'Unidades con buena renta vacacional.', ids: ['MI-DO-025', 'MI-DO-027', 'MI-DO-028', 'MI-DO-032'], share: 1, upd: 'hace 1 semana' },
+    { id: 'c4', n: 'Favoritas para decidir', d: 'Mis finalistas para comparar con mi Concierge.', ids: ['MI-DO-030', 'MI-1001', 'MI-DO-032'], share: 1, upd: 'ayer' }
+  ];
+  const usd = p => p.moneda === 'USD' ? p.precio : p.moneda === 'DOP' ? p.precio / 59 : p.precio / 18;
+
+  /* Modal: agregar a colección */
+  const kreg = () => {
+    const k = K(); if (!k || k._cuReg) return; k._cuReg = 1;
+    k.reg('cu-addcol', () => ({
+      title: 'Agregar a una colección',
+      body: `<p class="cu-hint" style="margin:0 0 12px">Las colecciones te ayudan a comparar y compartir con quien decide contigo.</p><div class="cu-colpick">${C.COLS.map(c => `<label class="cu-chk"><input type="checkbox" ${c.ids.includes(C._pick) ? 'checked' : ''}> <span><b>${esc(c.n)}</b><small>${c.ids.length} propiedades</small></span></label>`).join('')}</div>`,
+      actions: [{ l: 'Cancelar' }, { l: 'Guardar', cls: 'btn-primary', toast: 'Propiedad agregada a tus colecciones' }, { l: 'Nueva colección', cls: 'btn-ghost', go: 'MX-SCR-303.html' }]
+    }));
+  };
+
+  MXP['MX-SCR-302'] = () => {
+    kreg();
+    let tab = q302('tipo'), sort = 'rec', view = 'grid', shown = 6, ids = C.savedList().map(p => p.id);
+    function q302(k) { const v = new URLSearchParams(location.search).get(k); return v === 'venta' || v === 'renta' ? v : 'todo'; }
+    const items = () => {
+      let a = ids.map(C.prop).filter(Boolean); const all = a;
+      const f = tab === 'todo' ? a : a.filter(p => p.tipo === tab);
+      const s = [...f]; if (sort === 'asc') s.sort((x, y) => usd(x) - usd(y)); else if (sort === 'desc') s.sort((x, y) => usd(y) - usd(x)); else if (sort === 'score') s.sort((x, y) => y.score - x.score);
+      return { all, f: s };
+    };
+    const extra = p => `<div class="cu-card-act"><button class="btn btn-outline btn-sm" data-addcol="${p.id}" data-w>${ic('folder')}Agregar a colección</button><button class="btn btn-ghost btn-sm" data-go="MX-SCR-115" >${ic('swap')}Comparar</button></div>`;
+    const body = () => {
+      const { all, f } = items(), n = { todo: all.length, venta: all.filter(p => p.tipo === 'venta').length, renta: all.filter(p => p.tipo === 'renta').length };
+      const vis = f.slice(0, shown);
+      return `<div class="cu-bar"><div class="cu-tabs" role="tablist" aria-label="Filtrar guardadas">${[['todo', 'Todas'], ['venta', 'Comprar'], ['renta', 'Rentar']].map(([k, l]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-t="${k}">${l} (${n[k]})</button>`).join('')}</div>
+        <div class="cu-ctl"><label class="cu-sort"><span>Ordenar por:</span><select data-sort aria-label="Ordenar"><option value="rec">Más recientes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="score">MOVE IN Score</option></select></label>
+        <div class="cu-view" role="group" aria-label="Vista"><button class="${view === 'grid' ? 'on' : ''}" data-v="grid" aria-label="Cuadrícula" aria-pressed="${view === 'grid'}">${ic('grid')}</button><button class="${view === 'list' ? 'on' : ''}" data-v="list" aria-label="Lista" aria-pressed="${view === 'list'}">${ic('list')}</button></div></div></div>
+        ${all.length === 0 ? C.empty('heart', 'Aún no guardas propiedades', 'Toca el corazón en cualquier ficha para guardarla aquí y compararla después.', C.btn('Explorar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' })) : f.length === 0 ? C.empty('search', 'No hay propiedades en esta pestaña', 'Cambia de pestaña o explora más propiedades para guardar.', C.btn('Explorar', { cls: 'btn-primary', go: 'MX-SCR-103' })) :
+        `<div class="${view === 'grid' ? 'cu-grid' : 'cu-list'}">${vis.map(p => C.card(p, { row: view === 'list', extra: view === 'list' ? extra(p) : '' })).join('')}</div>
+        <div class="cu-more"><span>Mostrando ${vis.length} de ${f.length} propiedades guardadas</span>${vis.length < f.length ? '<button class="btn btn-outline" data-more>Cargar más</button>' : ''}</div>`}`;
+    };
+    C.shell({
+      title: 'Mis propiedades guardadas', skeleton: 'cards', active: 'MX-SCR-302', cls: 'cu-saved',
+      sub: '', empty: { i: 'heart', t: 'Aún no guardas propiedades', d: 'Toca el corazón en cualquier ficha para guardarla aquí y compararla después.', cta: C.btn('Explorar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' }) },
+      body: () => `<div id="cu-saved">${body()}</div>`,
+      after: () => {
+        const root = $('#cu-saved'), draw = () => { root.innerHTML = body(); const s = $('[data-sort]', root); if (s) s.value = sort; };
+        root.addEventListener('click', e => {
+          let n;
+          if ((n = e.target.closest('[data-t]'))) { tab = n.dataset.t; shown = 6; draw(); }
+          else if ((n = e.target.closest('[data-v]'))) { view = n.dataset.v; draw(); }
+          else if (e.target.closest('[data-more]')) { shown += 6; draw(); say('Mostramos más propiedades guardadas'); }
+          else if ((n = e.target.closest('[data-addcol]'))) { C._pick = n.dataset.addcol; K().modal('cu-addcol'); }
+          else if ((n = e.target.closest('[data-cu-heart]'))) {
+            if (document.querySelector('.cu-offmode')) return; const id = n.dataset.cuHeart, p = C.prop(id);
+            ids = ids.filter(x => x !== id); C.setSaved(ids); draw(); say(`Quitaste «${p ? p.titulo : 'la propiedad'}» de tus guardadas`);
+          }
+        });
+        root.addEventListener('change', e => { if (e.target.matches('[data-sort]')) { sort = e.target.value; draw(); } });
+      }
+    });
+  };
+
+  /* ---------- 307 · Mi Journey ---------- */
+  const STG = [
+    { n: 'Búsqueda', ic: 'home', s: 'En progreso', eb: 'ETAPA ACTUAL', t: 'Afina tu búsqueda', d: 'Guarda y compara propiedades. Tu Concierge ajusta las opciones a tu presupuesto y zona.', b: ['Ver guardadas', 'MX-SCR-302'], tip: 'Guarda al menos 5 propiedades para que podamos recomendarte mejor.' },
+    { n: 'Visita', ic: 'calendar', s: 'Próximo paso', eb: 'PRÓXIMO PASO', t: 'Agenda tu visita', d: 'Conoce en persona esta propiedad y recibe asesoría personalizada de tu Property Concierge.', b: ['Agendar visita', 'MX-SCR-113'], tip: 'Las visitas en la mañana suelen tener mejor disponibilidad. Te recomiendo agendar con al menos 24 horas de anticipación.' },
+    { n: 'Decisión', ic: 'check2', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Toma tu decisión', d: 'Compara tus finalistas lado a lado: precio, ubicación, MOVE IN Score y costos de mantenimiento.', b: ['Comparar propiedades', 'MX-SCR-115'], tip: 'Pide a tu Concierge un resumen de pros y contras de cada finalista.' },
+    { n: 'Oferta', ic: 'doc', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Haz tu oferta', d: 'Tu Concierge prepara contigo la oferta y la presenta al propietario o a su representante.', b: ['Hablar con mi Concierge', 'MX-SCR-308'], tip: 'Ten a la mano tu presupuesto máximo y la forma de pago que prefieres.' },
+    { n: 'Documentación', ic: 'docok', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Reúne tu documentación', d: 'Sube tus documentos de forma segura; solo tú y tu Concierge pueden verlos.', b: ['Ver mis documentos', 'MX-SCR-310'], tip: 'Con tu identificación y comprobante de domicilio vigentes avanzas más rápido.' },
+    { n: 'Closing', ic: 'handshake', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Cierre y firma', d: 'Coordinamos la firma, el pago y la entrega de llaves con todas las partes.', b: ['Hablar con mi Concierge', 'MX-SCR-308'], tip: 'Reserva medio día completo para la firma.' },
+    { n: 'MOVE IN Care', ic: 'care', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Acompañamiento MOVE IN Care', d: 'Te ayudamos con servicios, mudanza y mantenimiento después de tu llegada.', b: ['Conocer MOVE IN Care', 'MX-SCR-308'], tip: 'Pregunta por los paquetes de bienvenida para tu primer mes.' }
+  ];
+  const ACT = [
+    ['calendar', 'Visita agendada', 'Penthouse con piscina privada · vie 11 dic, 10:00 AM', 'Hace 2 días', 'MX-SCR-306'],
+    ['heart', 'Propiedad guardada', 'Residencia frente a la laguna · Vista Cana', 'Hace 5 días', 'MX-SCR-302'],
+    ['search', 'Búsqueda guardada', 'Casas en Punta Cana · hasta US$450,000', 'Hace 1 semana', 'MX-SCR-305'],
+    ['chat', 'Mensaje de tu Concierge', 'Te compartió 3 opciones nuevas en Bávaro', 'Hace 1 semana', 'MX-SCR-308'],
+    ['user', 'Cuenta creada', 'Bienvenido a MOVE IN', 'Hace 2 semanas', 'MX-SCR-312']
+  ];
+  MXP['MX-SCR-307'] = () => {
+    const p = C.prop('MI-DO-030') || {}, cur = 1; let sel = cur, more = false;
+    const stepper = () => `<div class="cu-steps" role="tablist" aria-label="Etapas de tu Journey">${STG.map((s, i) => `<button class="cu-step ${i < cur ? 'done' : ''} ${i === 0 ? 'cur' : ''} ${i === cur ? 'next' : ''} ${i === sel ? 'sel' : ''}" role="tab" aria-selected="${i === sel}" data-st="${i}"><span class="cu-dot">${ic(s.ic)}</span><b>${s.n}</b><small class="${i <= cur ? 'hl' : ''}">${s.s}</small></button>`).join('')}</div>`;
+    const nextCard = () => { const s = STG[sel]; return `<section class="cu-jcard"><h2>${sel === cur ? 'Tu siguiente paso' : sel < cur ? 'Etapa actual' : 'Etapa ' + (sel + 1) + ' de 7'}</h2>
+      <div class="cu-next"><a class="cu-next-img" href="MX-SCR-107.html?id=${p.id}"><img src="${C.photo(p, 0)}" alt="${esc(p.titulo || '')}"></a>
+      <div class="cu-next-b"><small class="cu-eb">${s.eb}</small><h3>${s.t}</h3><p>${s.d}</p><p class="cu-pl">${ic('pin')}<span><b>${esc(p.titulo || '')}</b><br>${esc(p.zona || '')}, ${esc(p.paisNombre || '')}</span></p>
+        <button class="btn btn-primary cu-cta" data-go="${s.b[1]}">${ic(sel === 1 ? 'calendar' : 'right')}${s.b[0]}</button><button class="btn btn-outline cu-cta2" data-go="MX-SCR-308">${ic('chat')}Hablar con mi Concierge</button></div></div>
+      <div class="cu-tip"><span class="cu-tip-i">${ic('bulb')}</span><div><b>Consejo de tu Concierge</b><p>${s.tip}</p></div></div></section>`; };
+    const sums = [['search', 'Propiedades vistas', 8, 'MX-SCR-103', 'r'], ['heart', 'Propiedades guardadas', C.savedList().length, 'MX-SCR-302', 'r'], ['calendar', 'Visitas agendadas', 1, 'MX-SCR-306', 'o'], ['docok', 'Ofertas realizadas', 0, 'MX-SCR-308', 'v'], ['key', 'Cierres completados', 0, 'MX-SCR-308', 'b']];
+    const act = () => `<section class="cu-jcard cu-acts"><h2>Actividad reciente</h2><ul class="cu-tl">${ACT.slice(0, more ? 5 : 2).map(a => `<li><span class="cu-tl-i">${ic(a[0])}</span><a href="${a[4]}.html"><b>${a[1]}</b><small>${a[2]}</small></a><time>${a[3]}</time>${ic('right', 'cu-chev')}</li>`).join('')}</ul><button class="cu-link cu-all" data-all>${more ? 'Ver menos' : 'Ver toda la actividad'} ${ic(more ? 'down' : 'down', more ? 'flip' : '')}</button></section>`;
+    C.shell({
+      title: 'Mi Journey', sub: 'Sigue el progreso de tu camino para encontrar tu propiedad ideal.', skeleton: 'journey', cls: 'cu-journey',
+      empty: { i: 'route', t: 'Tu Journey empieza con tu primera búsqueda', d: 'Cuando guardes propiedades y agendes visitas, verás aquí en qué etapa vas y cuál es el siguiente paso.', cta: C.btn('Buscar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' }) },
+      body: () => `<section class="cu-jcard cu-stepcard" id="cu-stepper">${stepper()}</section>
+        <div class="cu-jgrid"><div id="cu-nextw">${nextCard()}</div>
+        <section class="cu-jcard"><h2>Resumen de tu Journey</h2><ul class="cu-sum">${sums.map(s => `<li><a href="${s[3]}.html"><span class="cu-sum-i ${s[4]}">${ic(s[0])}</span><span>${s[1]}</span><b>${s[2]}</b></a></li>`).join('')}</ul>
+        <div class="cu-hands"><span>${ic('shield')}</span><div><b>Estás en buenas manos</b><p>Tu Concierge y nuestro equipo están contigo en cada paso del proceso.</p></div></div></section></div>
+        <div id="cu-actw">${act()}</div>`,
+      after: () => {
+        $('#cu-stepper').addEventListener('click', e => { const n = e.target.closest('[data-st]'); if (!n) return; sel = +n.dataset.st; $('#cu-stepper').innerHTML = stepper(); $('#cu-nextw').innerHTML = nextCard(); });
+        $('#cu-actw').addEventListener('click', e => { if (e.target.closest('[data-all]')) { more = !more; $('#cu-actw').innerHTML = act(); } });
+      }
+    });
+  };
+})(window.CU);
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
