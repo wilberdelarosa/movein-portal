@@ -1,5 +1,5 @@
-Referencias locales verificadas: 4283
-HTML comprobados con CSS: 112
+Referencias locales verificadas: 9930
+HTML comprobados con CSS: 113
 Pantallas inventariadas: 104
 Propiedades ficticias: 62
 Errores: 0

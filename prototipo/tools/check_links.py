@@ -78,25 +78,27 @@ def css_balance_errors(text):
 htmls = {p.resolve(): Links() for p in ROOT.rglob('*.html')}
 for page, parser in htmls.items():
     parser.feed(page.read_text(encoding='utf-8'))
-    if not parser.has_stylesheet:
-        errors.append(f'{page.relative_to(ROOT)} no declara una hoja CSS externa')
-    for i, inline in enumerate(parser.inline_css, 1):
-        for issue in css_balance_errors(inline):
-            errors.append(f'{page.relative_to(ROOT)} inline <style> #{i}: {issue}')
-    for ref in parser.refs:
-        url = urlparse(ref)
-        if url.scheme or ref.startswith(('//', 'data:', 'javascript:')):
-            continue
-        local_path = unquote(url.path)
-        target = (page.parent / local_path).resolve() if local_path else page
-        checked += 1
-        if not target.exists():
-            errors.append(f'{page.relative_to(ROOT)} -> {ref} (no existe)')
-            continue
-        if url.fragment and target.suffix == '.html' and target in htmls:
-            fragment = unquote(url.fragment)
-            if fragment and fragment not in htmls[target].ids:
-                errors.append(f'{page.relative_to(ROOT)} -> {ref} (fragmento #{fragment} no existe en {target.relative_to(ROOT)})')
+# GB-9: primera pasada recoge todos los IDs (incl. esquema.html) antes de validar fragmentos
+for page, parser in htmls.items():
+        if not parser.has_stylesheet:
+            errors.append(f'{page.relative_to(ROOT)} no declara una hoja CSS externa')
+        for i, inline in enumerate(parser.inline_css, 1):
+            for issue in css_balance_errors(inline):
+                errors.append(f'{page.relative_to(ROOT)} inline <style> #{i}: {issue}')
+        for ref in parser.refs:
+            url = urlparse(ref)
+            if url.scheme or ref.startswith(('//', 'data:', 'javascript:')):
+                continue
+            local_path = unquote(url.path)
+            target = (page.parent / local_path).resolve() if local_path else page
+            checked += 1
+            if not target.exists():
+                errors.append(f'{page.relative_to(ROOT)} -> {ref} (no existe)')
+                continue
+            if url.fragment and target.suffix == '.html' and target in htmls:
+                fragment = unquote(url.fragment)
+                if fragment and fragment not in htmls[target].ids:
+                    errors.append(f'{page.relative_to(ROOT)} -> {ref} (fragmento #{fragment} no existe en {target.relative_to(ROOT)})')
 
 for css in ROOT.rglob('*.css'):
     text = css.read_text(encoding='utf-8')
