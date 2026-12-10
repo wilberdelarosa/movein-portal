@@ -3,7 +3,7 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Splash de carga · MOVE IN",
+    "nota": "Splash / carga inicial PWA (logo animado, progreso) · MOVE IN",
     "skel": false
    },
    "carga": {
@@ -13,12 +13,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Todavía no hay nada que mostrar",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "(sin título)",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -28,53 +28,7 @@
    },
    "offline": {
     "ok": true,
-    "nota": "(sin título)",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [
-   "MX-SCR-009",
-   "MX-SCR-101"
-  ],
-  "sal_menu": [],
-  "modales": [],
-  "comps": [
-   "Button",
-   "Card",
-   "Navbar pública"
-  ]
- },
- "MX-SCR-002": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Skeletons globales",
-    "skel": true
-   },
-   "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay patrones para mostrar",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No pudimos completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Sin conexión",
     "skel": false
    }
   },
@@ -84,24 +38,66 @@
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-102",
    "MX-SCR-103",
-   "MX-SCR-107",
    "MX-SCR-116",
    "MX-SCR-119",
+   "MX-SCR-120",
    "MX-SCR-123",
    "MX-SCR-124",
    "MX-SCR-125",
-   "MX-SCR-307",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Avatar de perfil",
    "Button",
    "Card",
-   "Checkbox",
    "Navbar pública",
-   "Switch"
+   "Select"
+  ]
+ },
+ "MX-SCR-002": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Patrones skeleton",
+    "skel": true
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay información que mostrar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la acción",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Navbar pública",
+   "Skeleton"
   ]
  },
  "MX-SCR-003": {
@@ -118,12 +114,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "No encontramos propiedades sugeridas",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos completar la solicitud",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -133,34 +129,29 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Sin conexión",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-107"
+   "MX-SCR-101"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
+   "MX-SCR-120",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Avatar de perfil",
    "Button",
    "Card",
-   "Chips de filtro",
-   "Input",
    "Navbar pública",
-   "Pin precio de mapa"
+   "Select"
   ]
  },
  "MX-SCR-004": {
@@ -177,12 +168,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Todavía no hay nada que mostrar",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos completar la solicitud",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -192,30 +183,29 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Sin conexión",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-101",
-   "MX-SCR-120"
+   "MX-SCR-101"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
+   "MX-SCR-120",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Avatar de perfil",
    "Button",
    "Card",
-   "Navbar pública"
+   "Navbar pública",
+   "Select"
   ]
  },
  "MX-SCR-005": {
@@ -232,12 +222,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no guardas propiedades",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos completar la solicitud",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -247,15 +237,12 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Sin conexión (offline PWA)",
+    "nota": "Sin conexión",
     "skel": false
    }
   },
-  "entra": [
-   "MX-SCR-006"
-  ],
+  "entra": [],
   "sal_nav": [
-   "MX-SCR-107",
    "MX-SCR-116"
   ],
   "sal_menu": [
@@ -263,23 +250,23 @@
    "MX-SCR-103",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
+   "MX-SCR-120",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Avatar de perfil",
    "Button",
    "Card",
-   "Navbar pública"
+   "Navbar pública",
+   "Select"
   ]
  },
  "MX-SCR-006": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Estamos mejorando MOVE IN",
+    "nota": "Estamos realizando mantenimiento",
     "skel": false
    },
    "carga": {
@@ -289,12 +276,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Todavía no hay nada que mostrar",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos completar la solicitud",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -304,28 +291,29 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Sin conexión",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-005",
-   "MX-SCR-123"
+   "MX-SCR-101"
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125"
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Avatar de perfil",
    "Button",
    "Card",
-   "Input",
    "Navbar pública",
-   "Sidebar"
+   "Select"
   ]
  },
  "MX-SCR-007": {
@@ -342,12 +330,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "La instalación no está disponible aquí",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos completar la solicitud",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -357,7 +345,7 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Sin conexión",
     "skel": false
    }
   },
@@ -370,27 +358,23 @@
    "MX-SCR-103",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
+   "MX-SCR-120",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Alert",
-   "Bottom sheet móvil",
+   "Avatar de perfil",
    "Button",
    "Card",
-   "Modal/Dialog",
    "Navbar pública",
-   "Tabs"
+   "Select"
   ]
  },
  "MX-SCR-008": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Tu privacidad, tu decisión",
+    "nota": "Tus preferencias de privacidad",
     "skel": false
    },
    "carga": {
@@ -400,12 +384,12 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay cookies para configurar",
+    "nota": "No hay información que mostrar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos guardar tus preferencias",
+    "nota": "No pudimos completar la acción",
     "skel": false
    },
    "sin-permisos": {
@@ -415,7 +399,64 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Sin conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-123"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "Navbar pública",
+   "Select",
+   "Switch"
+  ]
+ },
+ "MX-SCR-009": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Idioma y región",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "No hay información que mostrar",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos completar la acción",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "No tienes acceso a esta sección",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Sin conexión",
     "skel": false
    }
   },
@@ -426,138 +467,7 @@
    "MX-SCR-103",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
-   "MX-SCR-308"
-  ],
-  "modales": [],
-  "comps": [
-   "Accordion",
-   "Alert",
-   "Badge",
-   "Button",
-   "Card",
-   "Checkbox",
-   "DataTable",
-   "Modal/Dialog",
-   "Navbar pública",
-   "Switch"
-  ]
- },
- "MX-SCR-009": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Idioma, país y moneda",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay países disponibles",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "Idioma, país y moneda",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Idioma, país y moneda",
-    "skel": false
-   }
-  },
-  "entra": [
-   "MX-SCR-001"
-  ],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
-   "MX-SCR-308"
-  ],
-  "modales": [],
-  "comps": [
-   "Button",
-   "Card",
-   "Modal/Dialog",
-   "Navbar pública"
-  ]
- },
- "MX-SCR-101": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Encuentra un lugar que se sienta tuyo.",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No pudimos cargar esta vista",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "Sección no disponible",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [
-   "MX-SCR-001",
-   "MX-SCR-002",
-   "MX-SCR-003",
-   "MX-SCR-004",
-   "MX-SCR-007",
-   "MX-SCR-102",
-   "MX-SCR-103",
-   "MX-SCR-104"
-  ],
-  "sal_nav": [
-   "MX-SCR-103",
-   "MX-SCR-117",
-   "MX-SCR-119"
-  ],
-  "sal_menu": [
-   "MX-SCR-103",
-   "MX-SCR-112",
-   "MX-SCR-116",
-   "MX-SCR-119",
    "MX-SCR-120",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -565,64 +475,135 @@
    "Avatar de perfil",
    "Button",
    "Card",
-   "Chips de filtro",
-   "FilterChips",
-   "MapPricePin",
    "Navbar pública",
+   "Select"
+  ]
+ },
+ "MX-SCR-101": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Encuentra tu lugar en Punta Cana, con alguien a tu lado",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Encuentra tu lugar en Punta Cana, con alguien a tu lado",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Encuentra tu lugar en Punta Cana, con alguien a tu lado",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Encuentra tu lugar en Punta Cana, con alguien a tu lado",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Encuentra tu lugar en Punta Cana, con alguien a tu lado",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Encuentra tu lugar en Punta Cana, con alguien a tu lado",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-001",
+   "MX-SCR-003",
+   "MX-SCR-004",
+   "MX-SCR-006",
+   "MX-SCR-007",
+   "MX-SCR-622"
+  ],
+  "sal_nav": [
+   "MX-SCR-102",
+   "MX-SCR-103",
+   "MX-SCR-117",
+   "MX-SCR-118",
+   "MX-SCR-119",
+   "MX-SCR-126"
+  ],
+  "sal_menu": [
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Badge",
+   "Button",
+   "Card",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Mapa",
+   "Navbar pública",
+   "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Tabs"
   ]
  },
  "MX-SCR-102": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Explora el mapa",
+    "nota": "38 propiedades encontradas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "nota": "Buscando propiedades…",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "0 propiedades encontradas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "Resultados no disponibles",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "38 propiedades encontradas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "38 propiedades encontradas",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-305"
-  ],
-  "sal_nav": [
    "MX-SCR-101",
-   "MX-SCR-105"
+   "MX-SCR-126",
+   "MX-SCR-301",
+   "MX-SCR-311"
   ],
+  "sal_nav": [],
   "sal_menu": [
+   "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
-   "MX-SCR-201"
+   "MX-SCR-119",
+   "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Bottom sheet móvil",
+   "Badge",
    "BottomSheet",
    "Button",
    "Card",
@@ -649,62 +630,61 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Propiedades en Punta Cana",
+    "nota": "38 propiedades en Punta Cana",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "nota": "Buscando propiedades…",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "0 propiedades en Punta Cana",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "38 propiedades en Punta Cana",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "38 propiedades en Punta Cana",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "38 propiedades en Punta Cana",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-003",
    "MX-SCR-101",
-   "MX-SCR-105",
    "MX-SCR-106",
    "MX-SCR-107",
-   "MX-SCR-108",
+   "MX-SCR-110",
+   "MX-SCR-111",
    "MX-SCR-116",
    "MX-SCR-117",
    "MX-SCR-120",
-   "MX-SCR-703",
-   "MX-SCR-704",
-   "MX-SCR-705",
-   "MX-SCR-706",
+   "MX-SCR-121",
+   "MX-SCR-301",
+   "MX-SCR-305",
+   "MX-SCR-307",
+   "MX-SCR-505",
    "MX-SCR-707"
   ],
-  "sal_nav": [
-   "MX-SCR-101",
-   "MX-SCR-105"
-  ],
+  "sal_nav": [],
   "sal_menu": [
-   "MX-SCR-112",
+   "MX-SCR-101",
    "MX-SCR-116",
-   "MX-SCR-201"
+   "MX-SCR-119",
+   "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Badge",
    "BottomSheet",
    "Button",
    "Card",
@@ -727,48 +707,48 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Mapa de propiedades",
+    "nota": "38 propiedades · Punta Cana",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "nota": "Buscando…",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "0 propiedades · Punta Cana",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "38 propiedades · Punta Cana",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "38 propiedades · Punta Cana",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "38 propiedades · Punta Cana",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-101",
    "MX-SCR-105"
   ],
   "sal_menu": [
-   "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
-   "MX-SCR-201"
+   "MX-SCR-307",
+   "MX-SCR-308",
+   "MX-SCR-312"
   ],
   "modales": [],
   "comps": [
+   "Badge",
    "Bottom sheet móvil",
    "BottomSheet",
    "Button",
@@ -785,71 +765,66 @@
    "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Select",
+   "Tabs"
   ]
  },
  "MX-SCR-105": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Más filtros",
+    "nota": "38 propiedades encontradas",
     "skel": false
    },
    "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "ok": false,
+    "nota": "38 propiedades encontradas",
+    "skel": false
    },
    "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
+    "ok": false,
+    "nota": "38 propiedades encontradas",
     "skel": false
    },
    "error": {
-    "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "ok": false,
+    "nota": "38 propiedades encontradas",
     "skel": false
    },
    "sin-permisos": {
-    "ok": true,
-    "nota": "Sección no disponible",
+    "ok": false,
+    "nota": "38 propiedades encontradas",
     "skel": false
    },
    "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "ok": false,
+    "nota": "38 propiedades encontradas",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-102",
-   "MX-SCR-103",
-   "MX-SCR-104",
-   "MX-SCR-106"
+   "MX-SCR-104"
   ],
-  "sal_nav": [
-   "MX-SCR-103"
-  ],
+  "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
-   "Checkbox",
+   "Chips de filtro",
    "FilterChips",
    "Input",
    "MapPricePin",
+   "Mapa",
    "Navbar pública",
+   "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
    "Select"
@@ -859,69 +834,74 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "No encontramos coincidencias por ahora.",
+    "nota": "No encontramos propiedades con estos filtros",
     "skel": false
    },
    "carga": {
     "ok": true,
     "nota": "(sin título)",
-    "skel": true
+    "skel": false
    },
    "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
+    "ok": false,
+    "nota": "No encontramos propiedades con estos filtros",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar los resultados",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Esta vista requiere una cuenta",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "No encontramos propiedades con estos filtros",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-118"
+  ],
   "sal_nav": [
    "MX-SCR-103",
-   "MX-SCR-105"
+   "MX-SCR-112",
+   "MX-SCR-305"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-201",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
-   "Chips de filtro",
    "FilterChips",
+   "Input",
    "MapPricePin",
+   "Mapa",
    "Navbar pública",
+   "Pin precio de mapa",
    "PropertyCard",
-   "SearchBar",
-   "Select"
+   "SearchBar"
   ]
  },
  "MX-SCR-107": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Estudio con terraza frente al campo de golf",
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "carga": {
@@ -931,54 +911,67 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Esta propiedad ya no está disponible",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la información",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Esta ficha aún no es pública",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-003",
-   "MX-SCR-005",
-   "MX-SCR-109",
+   "MX-SCR-108",
    "MX-SCR-110",
+   "MX-SCR-111",
    "MX-SCR-112",
    "MX-SCR-113",
    "MX-SCR-114",
-   "MX-SCR-119",
+   "MX-SCR-115",
+   "MX-SCR-116",
    "MX-SCR-127",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-304",
+   "MX-SCR-306",
+   "MX-SCR-307",
    "MX-SCR-308",
    "MX-SCR-309",
+   "MX-SCR-311",
+   "MX-SCR-404",
    "MX-SCR-504",
-   "MX-SCR-701"
+   "MX-SCR-505",
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-705",
+   "MX-SCR-707"
   ],
   "sal_nav": [
    "MX-SCR-103",
-   "MX-SCR-111",
-   "MX-SCR-117",
-   "MX-SCR-127"
+   "MX-SCR-117"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
-   "MX-SCR-201",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -987,20 +980,17 @@
    "Badge",
    "Button",
    "Card",
-   "Chips de filtro",
    "CountryCurrencySelector",
    "FilterChips",
-   "Galería + Lightbox",
    "MapPricePin",
-   "Mapa",
    "MoveInScore",
    "MoveInSelectBadge",
    "Navbar pública",
-   "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
    "Select",
    "Tabs",
+   "Tarjeta Concierge",
    "VerificationCheck"
   ]
  },
@@ -1008,7 +998,7 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Estudio con terraza frente al campo de golf",
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "carga": {
@@ -1018,62 +1008,46 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Esta propiedad ya no está disponible",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la información",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Esta ficha aún no es pública",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-103",
-   "MX-SCR-111",
-   "MX-SCR-117",
-   "MX-SCR-127"
+   "MX-SCR-107"
   ],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-112",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-201",
-   "MX-SCR-308"
-  ],
+  "sal_menu": [],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
    "Chips de filtro",
    "CountryCurrencySelector",
    "FilterChips",
-   "Galería + Lightbox",
    "MapPricePin",
-   "Mapa",
    "MoveInScore",
    "MoveInSelectBadge",
    "Navbar pública",
-   "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
-   "Select",
    "Tabs",
+   "Tarjeta Concierge",
    "VerificationCheck"
   ]
  },
@@ -1087,107 +1061,98 @@
    "carga": {
     "ok": true,
     "nota": "(sin título)",
-    "skel": true
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Esta propiedad aún no tiene fotos",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar las fotos",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Galería no disponible",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "(sin título)",
     "skel": false
    }
   },
   "entra": [],
-  "sal_nav": [
-   "MX-SCR-107"
-  ],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-112",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-201",
-   "MX-SCR-308"
-  ],
+  "sal_nav": [],
+  "sal_menu": [],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
    "Button",
    "Card",
-   "Chips de filtro",
    "FilterChips",
    "MapPricePin",
    "Navbar pública",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Tabs"
   ]
  },
  "MX-SCR-110": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Conoce cada rincón",
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
+    "skel": false
    },
    "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "error": {
-    "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "sin-permisos": {
-    "ok": true,
-    "nota": "Sección no disponible",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-107"
+   "MX-SCR-103",
+   "MX-SCR-107",
+   "MX-SCR-117"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
-   "MX-SCR-201",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
    "FilterChips",
@@ -1195,60 +1160,65 @@
    "Navbar pública",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Select",
+   "Tabs",
+   "Tarjeta Concierge"
   ]
  },
  "MX-SCR-111": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Amenidades",
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
+    "skel": false
    },
    "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "error": {
-    "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "sin-permisos": {
-    "ok": true,
-    "nota": "Sección no disponible",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    },
    "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "ok": false,
+    "nota": "Villa frente al mar con vista al campo de golf",
     "skel": false
    }
   },
-  "entra": [
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-103",
    "MX-SCR-107",
-   "MX-SCR-108"
+   "MX-SCR-117"
   ],
-  "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
-   "MX-SCR-201",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
    "FilterChips",
@@ -1256,7 +1226,9 @@
    "Navbar pública",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Select",
+   "Tabs",
+   "Tarjeta Concierge"
   ]
  },
  "MX-SCR-112": {
@@ -1292,7 +1264,11 @@
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-106",
+   "MX-SCR-117",
+   "MX-SCR-127"
+  ],
   "sal_nav": [
    "MX-SCR-107",
    "MX-SCR-113",
@@ -1364,8 +1340,13 @@
   },
   "entra": [
    "MX-SCR-112",
+   "MX-SCR-115",
+   "MX-SCR-120",
+   "MX-SCR-127",
+   "MX-SCR-301",
+   "MX-SCR-306",
    "MX-SCR-307",
-   "MX-SCR-702"
+   "MX-SCR-309"
   ],
   "sal_nav": [
    "MX-SCR-107",
@@ -1435,7 +1416,9 @@
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-702"
+  ],
   "sal_nav": [
    "MX-SCR-107",
    "MX-SCR-306",
@@ -1469,53 +1452,64 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Compara propiedades",
+    "nota": "Comparar propiedades",
     "skel": false
    },
    "carga": {
     "ok": true,
     "nota": "(sin título)",
-    "skel": true
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no tienes propiedades para comparar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la información",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "No pudimos guardar tu comparación",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Comparar propiedades",
     "skel": false
    }
   },
-  "entra": [],
-  "sal_nav": [],
+  "entra": [
+   "MX-SCR-304"
+  ],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-113",
+   "MX-SCR-116"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
-   "MX-SCR-201",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "CountryCurrencySelector",
+   "DataTable",
+   "Empty state",
    "FilterChips",
    "MapPricePin",
    "MoveInScore",
@@ -1524,6 +1518,7 @@
    "PropertyCard",
    "SearchBar",
    "Select",
+   "Switch",
    "VerificationCheck"
   ]
  },
@@ -1531,139 +1526,216 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Favoritos",
+    "nota": "Tus favoritos",
     "skel": false
    },
    "carga": {
     "ok": true,
     "nota": "(sin título)",
-    "skel": true
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Tus favoritos",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la información",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "No podemos guardar favoritos en este navegador",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Tus favoritos",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-005"
+   "MX-SCR-005",
+   "MX-SCR-115"
   ],
   "sal_nav": [
-   "MX-SCR-103"
+   "MX-SCR-103",
+   "MX-SCR-107"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-119",
    "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
    "MX-SCR-201",
+   "MX-SCR-202",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
    "Checkbox",
-   "Chips de filtro",
-   "DataTable",
    "FilterChips",
    "MapPricePin",
    "Navbar pública",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Select",
+   "Tabs"
   ]
  },
  "MX-SCR-117": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Roma Norte",
+    "nota": "Propiedades en Cap Cana",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "nota": "Propiedades en Cap Cana",
+    "skel": false
    },
    "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
+    "ok": false,
+    "nota": "Propiedades en Cap Cana",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "Propiedades en Cap Cana",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Propiedades en Cap Cana",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Propiedades en Cap Cana",
     "skel": false
    }
   },
   "entra": [
    "MX-SCR-101",
    "MX-SCR-107",
-   "MX-SCR-108",
+   "MX-SCR-110",
+   "MX-SCR-111",
    "MX-SCR-118"
   ],
   "sal_nav": [
-   "MX-SCR-103"
+   "MX-SCR-103",
+   "MX-SCR-112",
+   "MX-SCR-118",
+   "MX-SCR-305"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
+   "MX-SCR-118",
    "MX-SCR-119",
-   "MX-SCR-120",
+   "MX-SCR-122",
    "MX-SCR-123",
    "MX-SCR-124",
    "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
+   "Accordion",
+   "Badge",
    "Button",
    "Card",
    "FilterChips",
    "MapPricePin",
+   "Mapa",
    "Navbar pública",
+   "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Tabs"
   ]
  },
  "MX-SCR-118": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Explora por ciudad y colonia",
+    "nota": "Explora por país y zona",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Explora por país y zona",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Explora por país y zona",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Explora por país y zona",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Explora por país y zona",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Explora por país y zona",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-101",
+   "MX-SCR-117"
+  ],
+  "sal_nav": [
+   "MX-SCR-106",
+   "MX-SCR-117"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Tabs"
+  ]
+ },
+ "MX-SCR-119": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Tu propiedad, presentada como merece.",
     "skel": false
    },
    "carga": {
@@ -1684,70 +1756,6 @@
    "sin-permisos": {
     "ok": true,
     "nota": "Sección no disponible",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [
-   "MX-SCR-117"
-  ],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-112",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
-   "MX-SCR-201",
-   "MX-SCR-308"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Button",
-   "Card",
-   "CountryCurrencySelector",
-   "FilterChips",
-   "MapPricePin",
-   "Navbar pública",
-   "PropertyCard",
-   "SearchBar",
-   "Select"
-  ]
- },
- "MX-SCR-119": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Publica tu propiedad con respaldo de MOVE IN",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "Todavía no hay nada aquí",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No pudimos cargar esta información",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
     "skel": false
    },
    "offline": {
@@ -1760,26 +1768,23 @@
    "MX-SCR-101"
   ],
   "sal_nav": [
-   "MX-SCR-107",
-   "MX-SCR-401",
-   "MX-SCR-402",
-   "MX-SCR-403"
+   "MX-SCR-402"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
+   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-120",
    "MX-SCR-123",
    "MX-SCR-124",
    "MX-SCR-125",
+   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Accordion",
    "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "FilterChips",
@@ -1804,42 +1809,42 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no hay contenido",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la página",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Necesitas iniciar sesión",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "El camino a tu próximo hogar, con más claridad.",
     "skel": false
    }
   },
-  "entra": [
-   "MX-SCR-004"
-  ],
+  "entra": [],
   "sal_nav": [
    "MX-SCR-103",
-   "MX-SCR-121"
+   "MX-SCR-113",
+   "MX-SCR-121",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-301"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-123",
    "MX-SCR-124",
    "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -1869,42 +1874,47 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no hay contenido",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la página",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Necesitas iniciar sesión",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Hablemos",
     "skel": false
    }
   },
   "entra": [
    "MX-SCR-120",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-124",
    "MX-SCR-205",
    "MX-SCR-206"
   ],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-123"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
+   "MX-SCR-122",
    "MX-SCR-123",
    "MX-SCR-124",
    "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -1919,7 +1929,8 @@
    "Navbar pública",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Select",
+   "Sidebar"
   ]
  },
  "MX-SCR-122": {
@@ -1936,93 +1947,29 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no hay contenido",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la página",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Necesitas iniciar sesión",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-112",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
-   "MX-SCR-201",
-   "MX-SCR-308"
-  ],
-  "modales": [],
-  "comps": [
-   "Accordion",
-   "Avatar de perfil",
-   "Button",
-   "Card",
-   "FilterChips",
-   "MapPricePin",
-   "Navbar pública",
-   "PropertyCard",
-   "SearchBar",
-   "Select"
-  ]
- },
- "MX-SCR-123": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Aviso de privacidad",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "(sin título)",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "Aún no hay propiedades",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No pudimos cargar esta vista",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "Sección no disponible",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Preguntas frecuentes",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-006",
-   "MX-SCR-112",
-   "MX-SCR-113",
-   "MX-SCR-202",
-   "MX-SCR-206",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
    "MX-SCR-701",
    "MX-SCR-702",
    "MX-SCR-703",
@@ -2032,18 +1979,97 @@
    "MX-SCR-707"
   ],
   "sal_nav": [
-   "MX-SCR-125"
+   "MX-SCR-121"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
+   "MX-SCR-116",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-123",
+   "MX-SCR-124",
+   "MX-SCR-125",
+   "MX-SCR-308"
+  ],
+  "modales": [],
+  "comps": [
+   "Accordion",
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "FilterChips",
+   "Input",
+   "MapPricePin",
+   "Navbar pública",
+   "PropertyCard",
+   "SearchBar",
+   "Select",
+   "Tabs"
+  ]
+ },
+ "MX-SCR-123": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Aviso de privacidad integral",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "(sin título)",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Aún no hay contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "No pudimos cargar la página",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Necesitas iniciar sesión",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Aviso de privacidad integral",
+    "skel": false
+   }
+  },
+  "entra": [
    "MX-SCR-112",
+   "MX-SCR-113",
+   "MX-SCR-120",
+   "MX-SCR-121",
+   "MX-SCR-202",
+   "MX-SCR-206",
+   "MX-SCR-313",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
+  ],
+  "sal_nav": [
+   "MX-SCR-008",
+   "MX-SCR-121",
+   "MX-SCR-122"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-124",
    "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -2063,7 +2089,7 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Términos y condiciones",
+    "nota": "Términos y condiciones de uso",
     "skel": false
    },
    "carga": {
@@ -2073,22 +2099,22 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no hay contenido",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la página",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Necesitas iniciar sesión",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Términos y condiciones de uso",
     "skel": false
    }
   },
@@ -2097,18 +2123,17 @@
    "MX-SCR-206"
   ],
   "sal_nav": [
-   "MX-SCR-125"
+   "MX-SCR-121",
+   "MX-SCR-122"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-123",
    "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -2138,42 +2163,39 @@
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no hay contenido",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la página",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Necesitas iniciar sesión",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Solicitud de derechos ARCO",
     "skel": false
    }
   },
   "entra": [
    "MX-SCR-112",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-628"
+   "MX-SCR-313"
   ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
+   "MX-SCR-121",
    "MX-SCR-123",
    "MX-SCR-124",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
@@ -2188,69 +2210,70 @@
    "Navbar pública",
    "PropertyCard",
    "SearchBar",
-   "Select"
+   "Select",
+   "Sidebar"
   ]
  },
  "MX-SCR-126": {
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Explora propiedades con potencial",
+    "nota": "32 propiedades para invertir",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "(sin título)",
-    "skel": true
+    "nota": "Calculando…",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "0 propiedades para invertir",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "32 propiedades para invertir",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "32 propiedades para invertir",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "32 propiedades para invertir",
     "skel": false
    }
   },
-  "entra": [],
-  "sal_nav": [],
+  "entra": [
+   "MX-SCR-101"
+  ],
+  "sal_nav": [
+   "MX-SCR-102"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-123",
-   "MX-SCR-124",
-   "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
+   "Chips de filtro",
    "CountryCurrencySelector",
    "FilterChips",
-   "Input",
    "MapPricePin",
+   "Mapa",
    "MoveInScore",
    "MoveInSelectBadge",
    "Navbar pública",
+   "Pin precio de mapa",
    "PropertyCard",
    "SearchBar",
    "Select",
@@ -2261,58 +2284,58 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "¿Qué significa una propiedad verificada?",
+    "nota": "Qué significa el check y el MOVE IN SCORE",
     "skel": false
    },
    "carga": {
     "ok": true,
     "nota": "(sin título)",
-    "skel": true
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "Aún no hay propiedades",
+    "nota": "Aún no hay verificación para esta propiedad",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No pudimos cargar esta vista",
+    "nota": "No pudimos cargar la información",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Sección no disponible",
+    "nota": "Esta ficha aún no es pública",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Qué significa el check y el MOVE IN SCORE",
     "skel": false
    }
   },
-  "entra": [
-   "MX-SCR-107",
-   "MX-SCR-108"
-  ],
+  "entra": [],
   "sal_nav": [
-   "MX-SCR-107"
+   "MX-SCR-107",
+   "MX-SCR-112",
+   "MX-SCR-113",
+   "MX-SCR-308"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-112",
    "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-123",
    "MX-SCR-124",
    "MX-SCR-125",
-   "MX-SCR-201",
    "MX-SCR-308"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
    "CountryCurrencySelector",
@@ -2539,7 +2562,8 @@
    }
   },
   "entra": [
-   "MX-SCR-203"
+   "MX-SCR-203",
+   "MX-SCR-706"
   ],
   "sal_nav": [
    "MX-SCR-201"
@@ -2675,71 +2699,77 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Dashboard del cliente",
+    "nota": "Hola, bienvenido de nuevo",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Hola, bienvenido de nuevo",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Hola, bienvenido de nuevo",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Hola, bienvenido de nuevo",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Hola, bienvenido de nuevo",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Hola, bienvenido de nuevo",
     "skel": false
    }
   },
   "entra": [
+   "MX-SCR-120",
    "MX-SCR-201"
   ],
   "sal_nav": [
-   "MX-SCR-302",
-   "MX-SCR-307",
-   "MX-SCR-308"
-  ],
-  "sal_menu": [
-   "MX-SCR-101",
+   "MX-SCR-102",
    "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
+   "MX-SCR-107",
+   "MX-SCR-113",
    "MX-SCR-302",
    "MX-SCR-303",
    "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
+   "MX-SCR-308"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -2747,70 +2777,66 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Propiedades guardadas (cuadrícula, tabs Todas/Comprar/Rentar; referencia 3/5)",
+    "nota": "Mis propiedades guardadas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Mis propiedades guardadas",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Mis propiedades guardadas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Mis propiedades guardadas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Mis propiedades guardadas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Mis propiedades guardadas",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-301"
+   "MX-SCR-301",
+   "MX-SCR-307"
   ],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
-   "Galería + Lightbox",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Tabs",
-   "Tarjeta de propiedad",
    "Topbar"
   ]
  },
@@ -2818,69 +2844,65 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Mis colecciones (lista)",
+    "nota": "Mi colección",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Mi colección",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Mi colección",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Mi colección",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Mi colección",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Mi colección",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-301",
+   "MX-SCR-304"
+  ],
   "sal_nav": [
    "MX-SCR-304"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
-   "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
-   "Galería + Lightbox",
-   "Navbar pública",
    "Select",
    "Sidebar",
-   "Tarjeta de propiedad",
    "Topbar"
   ]
  },
@@ -2888,43 +2910,47 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Detalle de colección (compartir)",
+    "nota": "Villas frente al mar",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Villas frente al mar",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Villas frente al mar",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Villas frente al mar",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Villas frente al mar",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Villas frente al mar",
     "skel": false
    }
   },
   "entra": [
+   "MX-SCR-301",
    "MX-SCR-303"
   ],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-115",
+   "MX-SCR-303"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
@@ -2934,23 +2960,19 @@
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
-   "Galería + Lightbox",
-   "Navbar pública",
+   "Input",
    "Select",
    "Sidebar",
-   "Tarjeta de propiedad",
    "Topbar"
   ]
  },
@@ -2958,69 +2980,73 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Búsquedas guardadas y alertas",
+    "nota": "Búsquedas guardadas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Búsquedas guardadas",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Búsquedas guardadas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Búsquedas guardadas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Búsquedas guardadas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Búsquedas guardadas",
     "skel": false
    }
   },
   "entra": [
+   "MX-SCR-106",
+   "MX-SCR-117",
+   "MX-SCR-301",
+   "MX-SCR-311",
    "MX-SCR-707"
   ],
   "sal_nav": [
-   "MX-SCR-102"
+   "MX-SCR-103",
+   "MX-SCR-313"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "Checkbox",
+   "Chips de filtro",
    "Select",
    "Sidebar",
+   "Switch",
    "Topbar"
   ]
  },
@@ -3028,151 +3054,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Visitas y citas (próximas, pasadas, reprogramar/cancelar) · MOVE IN",
-    "skel": false
-   },
-   "carga": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "vacio": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "error": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "offline": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   }
-  },
-  "entra": [
-   "MX-SCR-114"
-  ],
-  "sal_nav": [],
-  "sal_menu": [],
-  "modales": [],
-  "comps": [
-   "Button",
-   "Card",
-   "Sidebar",
-   "Topbar"
-  ]
- },
- "MX-SCR-307": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Mi Journey (7 etapas; referencia 4/5)",
+    "nota": "Visitas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Visitas",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Visitas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Visitas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Visitas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [
-   "MX-SCR-301"
-  ],
-  "sal_nav": [
-   "MX-SCR-113",
-   "MX-SCR-308"
-  ],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-301",
-   "MX-SCR-302",
-   "MX-SCR-303",
-   "MX-SCR-304",
-   "MX-SCR-305",
-   "MX-SCR-306",
-   "MX-SCR-308",
-   "MX-SCR-309",
-   "MX-SCR-310",
-   "MX-SCR-311",
-   "MX-SCR-312",
-   "MX-SCR-313"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "Journey 7 etapas",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Timeline actividad",
-   "Topbar"
-  ]
- },
- "MX-SCR-308": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Mensajes con Concierge (3 columnas, tarjeta de propiedad en chat; referencia 5/5)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Visitas",
     "skel": false
    }
   },
@@ -3180,43 +3087,177 @@
    "MX-SCR-114",
    "MX-SCR-301",
    "MX-SCR-307",
-   "MX-SCR-505"
+   "MX-SCR-311",
+   "MX-SCR-702"
   ],
   "sal_nav": [
-   "MX-SCR-107"
+   "MX-SCR-107",
+   "MX-SCR-113",
+   "MX-SCR-308"
   ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-113",
    "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-305",
-   "MX-SCR-306",
    "MX-SCR-307",
-   "MX-SCR-309",
+   "MX-SCR-308",
    "MX-SCR-310",
    "MX-SCR-311",
    "MX-SCR-312",
    "MX-SCR-313"
   ],
-  "modales": [],
+  "modales": [
+   "viRev"
+  ],
   "comps": [
    "Avatar de perfil",
    "Badge",
-   "Burbujas de chat",
+   "Button",
+   "Card",
+   "Sidebar",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-307": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mi Journey",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Mi Journey",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Mi Journey",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Mi Journey",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Mi Journey",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Mi Journey",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-301"
+  ],
+  "sal_nav": [
+   "MX-SCR-103",
+   "MX-SCR-107",
+   "MX-SCR-113",
+   "MX-SCR-302",
+   "MX-SCR-306",
+   "MX-SCR-308"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-103",
+   "MX-SCR-119",
+   "MX-SCR-120",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-303",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-308",
+   "MX-SCR-310",
+   "MX-SCR-311",
+   "MX-SCR-312",
+   "MX-SCR-313",
+   "MX-SCR-401"
+  ],
+  "modales": [],
+  "comps": [
+   "Button",
+   "Card",
+   "Journey 7 etapas",
+   "Select",
+   "Sidebar",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-308": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mensajes",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Mensajes",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Mensajes",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Mensajes",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Mensajes",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Mensajes",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-114",
+   "MX-SCR-127",
+   "MX-SCR-301",
+   "MX-SCR-306",
+   "MX-SCR-307",
+   "MX-SCR-311"
+  ],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
+  "sal_menu": [
+   "MX-SCR-113",
+   "MX-SCR-301",
+   "MX-SCR-302",
+   "MX-SCR-307",
+   "MX-SCR-312",
+   "MX-SCR-505"
+  ],
+  "modales": [],
+  "comps": [
+   "Bottom sheet móvil",
    "Button",
    "Card",
    "Input",
-   "Navbar pública",
-   "Select",
+   "Modal/Dialog",
    "Sidebar",
-   "Tarjeta Concierge",
+   "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3224,71 +3265,58 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Conversación móvil",
+    "nota": "Property Concierge",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "(sin título)",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Aún no tienes conversaciones",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "No pudimos cargar tus mensajes",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "No tienes acceso a los mensajes",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Property Concierge",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-107"
+   "MX-SCR-107",
+   "MX-SCR-113",
+   "MX-SCR-505"
   ],
   "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-113",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
-   "MX-SCR-303",
-   "MX-SCR-304",
-   "MX-SCR-305",
-   "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-310",
-   "MX-SCR-311",
-   "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-312"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Burbujas de chat",
+   "Bottom sheet móvil",
    "Button",
    "Card",
    "Input",
-   "Navbar pública",
-   "Select",
+   "Modal/Dialog",
    "Sidebar",
-   "Tarjeta Concierge",
+   "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3296,65 +3324,65 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Documentos del cliente",
+    "nota": "Documentos",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Documentos",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Documentos",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Documentos",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Documentos",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Documentos",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-311"
+  ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-311",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "Input",
    "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -3367,61 +3395,64 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Notificaciones",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Notificaciones",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Notificaciones",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Notificaciones",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Notificaciones",
     "skel": false
    }
   },
   "entra": [],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-102",
+   "MX-SCR-107",
+   "MX-SCR-305",
+   "MX-SCR-306",
+   "MX-SCR-308",
+   "MX-SCR-310",
+   "MX-SCR-313"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
-   "Checkbox",
-   "Navbar pública",
    "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -3434,27 +3465,27 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Mi perfil",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Mi perfil",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Mi perfil",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Mi perfil",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Mi perfil",
     "skel": false
    }
   },
@@ -3463,32 +3494,28 @@
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
-   "MX-SCR-313"
+   "MX-SCR-313",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3496,66 +3523,70 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Configuración (idioma, moneda, notificaciones, privacidad, eliminar cuenta)",
+    "nota": "Configuración",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Configuración",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Configuración",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Configuración",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Configuración",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Configuración",
     "skel": false
    }
   },
-  "entra": [],
-  "sal_nav": [],
+  "entra": [
+   "MX-SCR-305",
+   "MX-SCR-311"
+  ],
+  "sal_nav": [
+   "MX-SCR-123",
+   "MX-SCR-125"
+  ],
   "sal_menu": [
    "MX-SCR-101",
    "MX-SCR-103",
-   "MX-SCR-116",
    "MX-SCR-119",
    "MX-SCR-120",
    "MX-SCR-301",
    "MX-SCR-302",
    "MX-SCR-303",
-   "MX-SCR-304",
    "MX-SCR-305",
    "MX-SCR-306",
    "MX-SCR-307",
    "MX-SCR-308",
-   "MX-SCR-309",
    "MX-SCR-310",
    "MX-SCR-311",
-   "MX-SCR-312"
+   "MX-SCR-312",
+   "MX-SCR-401"
   ],
   "modales": [],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
    "Checkbox",
-   "Navbar pública",
    "Select",
    "Sidebar",
+   "Switch",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3563,46 +3594,48 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Hola, Propietaria A",
+    "nota": "Hola, Propietario",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Hola, Propietaria A",
+    "nota": "Hola, Propietario",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "Hola, Propietaria A",
+    "nota": "Hola, Propietario",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "Hola, Propietaria A",
+    "nota": "Hola, Propietario",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "Hola, Propietaria A",
+    "nota": "Hola, Propietario",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Hola, Propietaria A",
+    "nota": "Hola, Propietario",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-119"
+   "MX-SCR-407"
   ],
   "sal_nav": [
+   "MX-SCR-402",
    "MX-SCR-403",
    "MX-SCR-404",
    "MX-SCR-405"
   ],
   "sal_menu": [
-   "MX-SCR-119",
+   "MX-SCR-101",
    "MX-SCR-402",
+   "MX-SCR-403",
    "MX-SCR-404",
    "MX-SCR-405",
    "MX-SCR-406",
@@ -3611,10 +3644,15 @@
   "modales": [],
   "comps": [
    "Alert",
+   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
+   "DataTable",
+   "Input",
+   "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3622,48 +3660,109 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Nueva solicitud de publicación — asistente por pasos (datos, ubicación con pin, caracterís",
+    "nota": "Nueva solicitud",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Nueva solicitud",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Nueva solicitud",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Nueva solicitud",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Nueva solicitud",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Nueva solicitud",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-119"
+   "MX-SCR-119",
+   "MX-SCR-401",
+   "MX-SCR-403",
+   "MX-SCR-404"
   ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-401",
    "MX-SCR-403",
+   "MX-SCR-404",
+   "MX-SCR-405",
+   "MX-SCR-406",
+   "MX-SCR-407"
+  ],
+  "modales": [],
+  "comps": [
+   "Avatar de perfil",
+   "Button",
+   "Card",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Stepper solicitud",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-403": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "SOL-2037 · Casa con jardín",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "SOL-2037 · Casa con jardín",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "SOL-2037 · Casa con jardín",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "SOL-2037 · Casa con jardín",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "SOL-2037 · Casa con jardín",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "SOL-2037 · Casa con jardín",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-401",
+   "MX-SCR-704"
+  ],
+  "sal_nav": [
+   "MX-SCR-402",
+   "MX-SCR-406"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-401",
+   "MX-SCR-402",
    "MX-SCR-404",
    "MX-SCR-405",
    "MX-SCR-406",
@@ -3676,76 +3775,8 @@
    "Button",
    "Card",
    "Input",
-   "Mapa",
-   "Navbar pública",
-   "Pin precio de mapa",
-   "Select",
    "Sidebar",
-   "Stepper solicitud",
-   "Topbar"
-  ]
- },
- "MX-SCR-403": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Detalle de solicitud (estado, historial, observaciones del moderador, responder)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [
-   "MX-SCR-119",
-   "MX-SCR-401"
-  ],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-401",
-   "MX-SCR-402",
-   "MX-SCR-404",
-   "MX-SCR-405",
-   "MX-SCR-406",
-   "MX-SCR-407"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3753,46 +3784,46 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Mis propiedades publicadas (estado, vigencia del mandato, desempeño básico)",
+    "nota": "Publicadas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Publicadas",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Publicadas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Publicadas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Publicadas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Publicadas",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-401"
+   "MX-SCR-401",
+   "MX-SCR-405"
   ],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-402",
+   "MX-SCR-405"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-401",
    "MX-SCR-402",
    "MX-SCR-403",
@@ -3806,9 +3837,11 @@
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "DataTable",
+   "Input",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3816,46 +3849,45 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Renovar mandato / mandato por vencer",
+    "nota": "Renovar mandato",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Renovar mandato",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Renovar mandato",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Renovar mandato",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Renovar mandato",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Renovar mandato",
     "skel": false
    }
   },
   "entra": [
-   "MX-SCR-401"
+   "MX-SCR-401",
+   "MX-SCR-404",
+   "MX-SCR-705"
   ],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-404"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-401",
    "MX-SCR-402",
    "MX-SCR-403",
@@ -3869,9 +3901,11 @@
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "Checkbox",
+   "Input",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3879,44 +3913,41 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Documentos privados",
+    "nota": "Documentos",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Documentos",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Documentos",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Documentos",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Documentos",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Documentos",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-403"
+  ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-401",
    "MX-SCR-402",
    "MX-SCR-403",
@@ -3924,15 +3955,20 @@
    "MX-SCR-405",
    "MX-SCR-407"
   ],
-  "modales": [],
+  "modales": [
+   "delo",
+   "up"
+  ],
   "comps": [
    "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "DataTable",
+   "Input",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -3940,44 +3976,41 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Perfil del propietario",
+    "nota": "Mi perfil",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Mi perfil",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Mi perfil",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Mi perfil",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Mi perfil",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Mi perfil",
     "skel": false
    }
   },
   "entra": [],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-401"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-401",
    "MX-SCR-402",
    "MX-SCR-403",
@@ -3988,12 +4021,13 @@
   "modales": [],
   "comps": [
    "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "Checkbox",
+   "Input",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4001,46 +4035,43 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Dashboard del asesor (leads asignados, visitas del día, pendientes)",
+    "nota": "Hola, Asesor",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Hola, Asesor",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Hola, Asesor",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Hola, Asesor",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Hola, Asesor",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Hola, Asesor",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-502"
+   "MX-SCR-502",
+   "MX-SCR-503",
+   "MX-SCR-504"
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-502",
    "MX-SCR-503",
    "MX-SCR-504",
@@ -4049,11 +4080,12 @@
   "modales": [],
   "comps": [
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
-   "Navbar pública",
-   "Select",
+   "Checkbox",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4061,45 +4093,58 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Agenda de visitas (calendario día/semana, confirmar, reprogramar) · MOVE IN",
+    "nota": "Agenda",
     "skel": false
    },
    "carga": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
+    "ok": true,
+    "nota": "Agenda",
+    "skel": true
    },
    "vacio": {
-    "ok": false,
-    "nota": "(sin título)",
+    "ok": true,
+    "nota": "Agenda",
     "skel": false
    },
    "error": {
-    "ok": false,
-    "nota": "(sin título)",
+    "ok": true,
+    "nota": "Agenda",
     "skel": false
    },
    "sin-permisos": {
-    "ok": false,
-    "nota": "(sin título)",
+    "ok": true,
+    "nota": "Agenda",
     "skel": false
    },
    "offline": {
-    "ok": false,
-    "nota": "(sin título)",
+    "ok": true,
+    "nota": "Agenda",
     "skel": false
    }
   },
   "entra": [
    "MX-SCR-501"
   ],
-  "sal_nav": [],
-  "sal_menu": [],
-  "modales": [],
+  "sal_nav": [
+   "MX-SCR-504"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-501",
+   "MX-SCR-503",
+   "MX-SCR-504",
+   "MX-SCR-505"
+  ],
+  "modales": [
+   "viBlk"
+  ],
   "comps": [
+   "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4107,58 +4152,62 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Bandeja de leads asignados (solo lectura del estado de sincronización)",
+    "nota": "Leads asignados",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Leads asignados",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Leads asignados",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Leads asignados",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Leads asignados",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Leads asignados",
     "skel": false
    }
   },
-  "entra": [],
-  "sal_nav": [],
+  "entra": [
+   "MX-SCR-501",
+   "MX-SCR-703"
+  ],
+  "sal_nav": [
+   "MX-SCR-504"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-501",
    "MX-SCR-502",
    "MX-SCR-504",
    "MX-SCR-505"
   ],
-  "modales": [],
+  "modales": [
+   "lead"
+  ],
   "comps": [
    "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "DataTable",
+   "Input",
    "Select",
    "Sidebar",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4166,72 +4215,65 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Bandeja de mensajes del Concierge",
+    "nota": "Mensajes",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Mensajes",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Mensajes",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Mensajes",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Mensajes",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Mensajes",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-501",
+   "MX-SCR-502",
+   "MX-SCR-503",
+   "MX-SCR-630"
+  ],
   "sal_nav": [
    "MX-SCR-107"
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-113",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-301",
-   "MX-SCR-302",
-   "MX-SCR-303",
-   "MX-SCR-304",
-   "MX-SCR-305",
-   "MX-SCR-306",
-   "MX-SCR-307",
-   "MX-SCR-308",
-   "MX-SCR-309",
-   "MX-SCR-310",
-   "MX-SCR-311",
-   "MX-SCR-312",
-   "MX-SCR-313"
+   "MX-SCR-501",
+   "MX-SCR-502",
+   "MX-SCR-503",
+   "MX-SCR-505"
   ],
-  "modales": [],
+  "modales": [
+   "cn-tpl"
+  ],
   "comps": [
    "Avatar de perfil",
    "Badge",
-   "Burbujas de chat",
+   "Bottom sheet móvil",
    "Button",
    "Card",
    "Input",
-   "Navbar pública",
-   "Select",
+   "Modal/Dialog",
    "Sidebar",
-   "Tarjeta Concierge",
+   "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4239,45 +4281,45 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Perfil público del asesor/Concierge",
+    "nota": "Perfil público",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Perfil público",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Perfil público",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Perfil público",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Perfil público",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Perfil público",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-309"
+  ],
   "sal_nav": [
-   "MX-SCR-308"
+   "MX-SCR-103",
+   "MX-SCR-107"
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
+   "MX-SCR-113",
    "MX-SCR-308",
    "MX-SCR-501",
    "MX-SCR-502",
@@ -4287,11 +4329,16 @@
   "modales": [],
   "comps": [
    "Avatar de perfil",
+   "Badge",
    "Button",
    "Card",
-   "Navbar pública",
+   "Checkbox",
+   "Chips de filtro",
+   "Input",
    "Select",
    "Sidebar",
+   "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4299,48 +4346,52 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Dashboard (KPIs: propiedades publicadas, en borrador, solicitudes pendientes, leads 7 días",
+    "nota": "Dashboard",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Dashboard",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Dashboard",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Dashboard",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Dashboard",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Dashboard",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-623",
+   "MX-SCR-625"
+  ],
   "sal_nav": [
-   "MX-SCR-616"
+   "MX-SCR-602",
+   "MX-SCR-603",
+   "MX-SCR-610",
+   "MX-SCR-611",
+   "MX-SCR-612",
+   "MX-SCR-614",
+   "MX-SCR-616",
+   "MX-SCR-624"
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -4348,7 +4399,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4356,7 +4406,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4369,16 +4418,17 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "dashexp",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "DataTable",
    "Dialog",
-   "Navbar pública",
-   "Select",
+   "Input",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
@@ -4390,46 +4440,46 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Propiedades · lista (DataTable con filtros, estado, idioma completado, acciones masivas)",
+    "nota": "Propiedades",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Propiedades",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Propiedades",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Propiedades",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Propiedades",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Propiedades",
     "skel": false
    }
   },
-  "entra": [],
-  "sal_nav": [],
+  "entra": [
+   "MX-SCR-601"
+  ],
+  "sal_nav": [
+   "MX-SCR-107",
+   "MX-SCR-603",
+   "MX-SCR-626"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -4437,7 +4487,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4445,7 +4494,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4458,16 +4506,18 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "notifs",
+   "rowmenu",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
@@ -4480,44 +4530,44 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Propiedad · crear/editar (pestañas: General, Precio y operación, Ubicación con mapa/pin, C",
+    "nota": "Luz de mañana en Polanco",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Luz de mañana en Polanco",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Luz de mañana en Polanco",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Luz de mañana en Polanco",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Luz de mañana en Polanco",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Luz de mañana en Polanco",
     "skel": false
    }
   },
-  "entra": [],
-  "sal_nav": [],
+  "entra": [
+   "MX-SCR-601",
+   "MX-SCR-602"
+  ],
+  "sal_nav": [
+   "MX-SCR-107"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
    "MX-SCR-604",
@@ -4527,7 +4577,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4535,7 +4584,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4548,21 +4596,25 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "notifs",
+   "upload",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
+   "Mapa",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4570,32 +4622,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Biblioteca de medios (subida múltiple, reordenar, recorte, alt por idioma)",
+    "nota": "Biblioteca de medios",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Biblioteca de medios",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Biblioteca de medios",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Biblioteca de medios",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Biblioteca de medios",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Biblioteca de medios",
     "skel": false
    }
   },
@@ -4603,21 +4655,14 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-605",
    "MX-SCR-606",
    "MX-SCR-607",
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4625,7 +4670,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4638,21 +4682,25 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "crop",
+   "notifs",
+   "upload",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4660,32 +4708,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Disponibilidad y estados (calendario/lista de fechas de disponibilidad, rentada hasta…)",
+    "nota": "Disponibilidad y estados",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Disponibilidad y estados",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Disponibilidad y estados",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Disponibilidad y estados",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Disponibilidad y estados",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Disponibilidad y estados",
     "skel": false
    }
   },
@@ -4693,21 +4741,14 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-606",
    "MX-SCR-607",
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4715,7 +4756,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4728,21 +4768,23 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "dispEdit",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -4750,32 +4792,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Catálogo de amenidades (CRUD, icono, categoría, traducciones)",
+    "nota": "Catálogo de amenidades",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Catálogo de amenidades",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Catálogo de amenidades",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Catálogo de amenidades",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Catálogo de amenidades",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Catálogo de amenidades",
     "skel": false
    }
   },
@@ -4783,21 +4825,14 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-607",
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4805,7 +4840,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4818,15 +4852,19 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "cms-del",
+   "ed-am",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
-   "Navbar pública",
+   "Input",
    "Select",
    "Sidebar",
    "Sidebar CMS",
@@ -4839,32 +4877,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Zonas (CRUD con polígono/centro en mapa)",
+    "nota": "Zonas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Zonas",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Zonas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Zonas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Zonas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Zonas",
     "skel": false
    }
   },
@@ -4872,21 +4910,14 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4894,7 +4925,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -4907,18 +4937,19 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "cms-del",
+   "ed-zn",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "DataTable",
    "Dialog",
    "Input",
    "Mapa",
-   "Navbar pública",
-   "Pin precio de mapa",
    "Select",
    "Sidebar",
    "Sidebar CMS",
@@ -4931,32 +4962,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Países y monedas (P-05 países; monedas OC)",
+    "nota": "Países y monedas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Países y monedas",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Países y monedas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Países y monedas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Países y monedas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Países y monedas",
     "skel": false
    }
   },
@@ -4964,21 +4995,14 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
    "MX-SCR-607",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -4986,7 +5010,183 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "cms-del",
+   "ed-mo",
+   "ed-pa",
+   "notifs",
+   "usermenu"
+  ],
+  "comps": [
+   "Badge",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-609": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Tipos de propiedad y catálogos",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "cms-del",
+   "ed-es",
+   "ed-op",
+   "ed-tp",
+   "notifs",
+   "usermenu"
+  ],
+  "comps": [
+   "Badge",
+   "Button",
+   "Card",
+   "CountryCurrencySelector",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-610": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Moderación",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Moderación",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Moderación",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Moderación",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Moderación",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Moderación",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-601"
+  ],
+  "sal_nav": [
+   "MX-SCR-611"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -5006,196 +5206,15 @@
    "Button",
    "Card",
    "Checkbox",
-   "CountryCurrencySelector",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-609": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Tipos de propiedad y catálogos (tipos, operaciones, estados)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "CountryCurrencySelector",
-   "DataTable",
-   "Dialog",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-610": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Moderación · cola de solicitudes de propietarios",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Input",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -5203,47 +5222,44 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Moderación · revisión de solicitud (comparar con datos, documentos privados, aprobar/recha",
+    "nota": "SOL-2041 · Revisión",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "SOL-2041 · Revisión",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "SOL-2041 · Revisión",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "SOL-2041 · Revisión",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "SOL-2041 · Revisión",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "SOL-2041 · Revisión",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-601",
+   "MX-SCR-610"
+  ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -5258,7 +5274,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -5271,274 +5286,11 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-612": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Mandatos (vigencias, por vencer, vencidos → despublicación automática)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
+  "modales": [
+   "chg",
+   "ok",
+   "rej"
   ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-613": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Propietarios (lista y ficha)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-614": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Leads (lista, detalle con nota de contexto, estado de envío a HubSpot)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
   "comps": [
    "Avatar de perfil",
    "Badge",
@@ -5547,7 +5299,273 @@
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-612": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Mandatos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Mandatos",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Mandatos",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Mandatos",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Mandatos",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Mandatos",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-601"
+  ],
+  "sal_nav": [
+   "MX-SCR-613"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "ren"
+  ],
+  "comps": [
+   "Alert",
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-613": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Propietarios",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Propietarios",
+    "skel": true
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Propietarios",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Propietarios",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Propietarios",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Propietarios",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-612"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "ficha",
+   "inv"
+  ],
+  "comps": [
+   "Avatar de perfil",
+   "Badge",
+   "Button",
+   "Card",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-614": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Leads",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Leads",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Leads",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Leads",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Leads",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Leads",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-601"
+  ],
+  "sal_nav": [
+   "MX-SCR-616",
+   "MX-SCR-626"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "lead",
+   "notifs",
+   "usermenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
    "Select",
    "Sidebar",
    "Sidebar CMS",
@@ -5560,172 +5578,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Visitas (lista/calendario, asignación a asesor) · MOVE IN",
-    "skel": false
-   },
-   "carga": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "vacio": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "error": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   },
-   "offline": {
-    "ok": false,
-    "nota": "(sin título)",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [],
-  "modales": [],
-  "comps": [
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-616": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Integración HubSpot · panel de sincronización (cola outbox, errores, reintentar, reintenta",
+    "nota": "Visitas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Visitas",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Visitas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Visitas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Visitas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [
-   "MX-SCR-601"
-  ],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-617": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Integración HubSpot · configuración (estado de conexión app privada, pipeline/etapa, mapeo",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Visitas",
     "skel": false
    }
   },
@@ -5733,14 +5611,8 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -5748,466 +5620,15 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Input",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-618": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Usuarios internos (lista)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Input",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-619": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Usuario · crear/editar (rol, zonas asignadas)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Input",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-620": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Roles y permisos (matriz)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-621",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-621": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Páginas de contenido (Sobre, FAQ, legales) — editor por bloques multi-idioma",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-622",
-   "MX-SCR-623",
-   "MX-SCR-624",
-   "MX-SCR-625",
-   "MX-SCR-626",
-   "MX-SCR-627",
-   "MX-SCR-628",
-   "MX-SCR-629",
-   "MX-SCR-630"
-  ],
-  "modales": [],
-  "comps": [
-   "Avatar de perfil",
-   "Badge",
-   "Button",
-   "Card",
-   "DataTable",
-   "Dialog",
-   "Input",
-   "Navbar pública",
-   "Select",
-   "Sidebar",
-   "Sidebar CMS",
-   "StatusBadge",
-   "Tabs",
-   "Topbar"
-  ]
- },
- "MX-SCR-622": {
-  "estados": {
-   "normal": {
-    "ok": true,
-    "nota": "Navegación y pie (menús)",
-    "skel": false
-   },
-   "carga": {
-    "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
-   },
-   "vacio": {
-    "ok": true,
-    "nota": "No hay resultados todavía",
-    "skel": false
-   },
-   "error": {
-    "ok": true,
-    "nota": "No se pudo completar la solicitud",
-    "skel": false
-   },
-   "sin-permisos": {
-    "ok": true,
-    "nota": "No tienes acceso a esta sección",
-    "skel": false
-   },
-   "offline": {
-    "ok": true,
-    "nota": "Estás sin conexión",
-    "skel": false
-   }
-  },
-  "entra": [],
-  "sal_nav": [],
-  "sal_menu": [
-   "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
-   "MX-SCR-601",
-   "MX-SCR-602",
-   "MX-SCR-603",
-   "MX-SCR-604",
-   "MX-SCR-605",
-   "MX-SCR-606",
-   "MX-SCR-607",
-   "MX-SCR-608",
-   "MX-SCR-609",
-   "MX-SCR-610",
-   "MX-SCR-611",
-   "MX-SCR-612",
-   "MX-SCR-613",
-   "MX-SCR-614",
-   "MX-SCR-615",
-   "MX-SCR-616",
-   "MX-SCR-617",
-   "MX-SCR-618",
-   "MX-SCR-619",
-   "MX-SCR-620",
-   "MX-SCR-621",
    "MX-SCR-623",
    "MX-SCR-624",
    "MX-SCR-625",
@@ -6226,8 +5647,629 @@
    "Checkbox",
    "DataTable",
    "Dialog",
-   "Navbar pública",
+   "Input",
    "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-616": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "HubSpot · sincronización",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "HubSpot · sincronización",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "HubSpot · sincronización",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "HubSpot · sincronización",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "HubSpot · sincronización",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "HubSpot · sincronización",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-601",
+   "MX-SCR-614",
+   "MX-SCR-617"
+  ],
+  "sal_nav": [
+   "MX-SCR-617"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "notifs",
+   "payload",
+   "retryall",
+   "usermenu"
+  ],
+  "comps": [
+   "Badge",
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-617": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "HubSpot · conexión",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "HubSpot · conexión",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "HubSpot · conexión",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "HubSpot · conexión",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "HubSpot · conexión",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "HubSpot · conexión",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-616"
+  ],
+  "sal_nav": [
+   "MX-SCR-616"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "notifs",
+   "rot",
+   "usermenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-618": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Usuarios internos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Usuarios internos",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Usuarios internos",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Usuarios internos",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Usuarios internos",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Usuarios internos",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-619"
+  ],
+  "sal_nav": [
+   "MX-SCR-619",
+   "MX-SCR-620"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "notifs",
+   "usermenu",
+   "usrmenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-619": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Editar usuario",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Editar usuario",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Editar usuario",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Editar usuario",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Editar usuario",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Editar usuario",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-618"
+  ],
+  "sal_nav": [
+   "MX-SCR-618",
+   "MX-SCR-620"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "notifs",
+   "usermenu",
+   "usrmenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "Chips de filtro",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Select",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-620": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Roles y permisos",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Roles y permisos",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Roles y permisos",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Roles y permisos",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Roles y permisos",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Roles y permisos",
+    "skel": false
+   }
+  },
+  "entra": [
+   "MX-SCR-618",
+   "MX-SCR-619"
+  ],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-621",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "newrole",
+   "notifs",
+   "usermenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-621": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Páginas de contenido",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Páginas de contenido",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Páginas de contenido",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Páginas de contenido",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Páginas de contenido",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Páginas de contenido",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-622",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "addbl",
+   "newpg",
+   "notifs",
+   "upload",
+   "usermenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Chips de filtro",
+   "DataTable",
+   "Dialog",
+   "Input",
+   "Sidebar",
+   "Sidebar CMS",
+   "StatusBadge",
+   "Tabs",
+   "Toast",
+   "Topbar"
+  ]
+ },
+ "MX-SCR-622": {
+  "estados": {
+   "normal": {
+    "ok": true,
+    "nota": "Navegación y pie",
+    "skel": false
+   },
+   "carga": {
+    "ok": true,
+    "nota": "Navegación y pie",
+    "skel": false
+   },
+   "vacio": {
+    "ok": true,
+    "nota": "Navegación y pie",
+    "skel": false
+   },
+   "error": {
+    "ok": true,
+    "nota": "Navegación y pie",
+    "skel": false
+   },
+   "sin-permisos": {
+    "ok": true,
+    "nota": "Navegación y pie",
+    "skel": false
+   },
+   "offline": {
+    "ok": true,
+    "nota": "Navegación y pie",
+    "skel": false
+   }
+  },
+  "entra": [],
+  "sal_nav": [
+   "MX-SCR-101"
+  ],
+  "sal_menu": [
+   "MX-SCR-101",
+   "MX-SCR-601",
+   "MX-SCR-602",
+   "MX-SCR-604",
+   "MX-SCR-605",
+   "MX-SCR-606",
+   "MX-SCR-607",
+   "MX-SCR-608",
+   "MX-SCR-609",
+   "MX-SCR-610",
+   "MX-SCR-612",
+   "MX-SCR-613",
+   "MX-SCR-614",
+   "MX-SCR-615",
+   "MX-SCR-616",
+   "MX-SCR-617",
+   "MX-SCR-618",
+   "MX-SCR-620",
+   "MX-SCR-621",
+   "MX-SCR-623",
+   "MX-SCR-624",
+   "MX-SCR-625",
+   "MX-SCR-626",
+   "MX-SCR-627",
+   "MX-SCR-628",
+   "MX-SCR-629",
+   "MX-SCR-630"
+  ],
+  "modales": [
+   "navedit",
+   "notifs",
+   "usermenu"
+  ],
+  "comps": [
+   "Button",
+   "Card",
+   "Checkbox",
+   "DataTable",
+   "Dialog",
+   "Input",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
@@ -6244,42 +6286,38 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "SEO global y redirecciones",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "SEO global y redirecciones",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "SEO global y redirecciones",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "SEO global y redirecciones",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "SEO global y redirecciones",
     "skel": false
    }
   },
   "entra": [],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-601"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6287,7 +6325,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6295,7 +6332,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6307,21 +6343,25 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "newrd",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -6329,47 +6369,43 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Idiomas (activar, completitud)",
+    "nota": "Idiomas",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Idiomas",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Idiomas",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Idiomas",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Idiomas",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Idiomas",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-601"
+  ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6377,7 +6413,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6385,7 +6420,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6397,20 +6431,23 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "faltan",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
-   "Navbar pública",
-   "Select",
+   "Input",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -6418,47 +6455,43 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Configuración general (marca, contacto, WhatsApp, horario, analítica GA4/Search Console)",
+    "nota": "Configuración general",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Configuración general",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Configuración general",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Configuración general",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Configuración general",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Configuración general",
     "skel": false
    }
   },
   "entra": [],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-601"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6466,7 +6499,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6474,7 +6506,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6486,21 +6517,23 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "notifs",
+   "upload",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
-   "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -6508,47 +6541,45 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Exportación de datos (propiedades, clientes/leads, operaciones → CSV/Excel) — continuidad ",
+    "nota": "Exportación de datos",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Exportación de datos",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Exportación de datos",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Exportación de datos",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Exportación de datos",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Exportación de datos",
     "skel": false
    }
   },
-  "entra": [],
+  "entra": [
+   "MX-SCR-602",
+   "MX-SCR-614",
+   "MX-SCR-628"
+  ],
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6556,7 +6587,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6564,7 +6594,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6576,21 +6605,23 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -6598,32 +6629,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Auditoría (registro de acciones)",
+    "nota": "Auditoría",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Auditoría",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Auditoría",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Auditoría",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Auditoría",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Auditoría",
     "skel": false
    }
   },
@@ -6631,14 +6662,8 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6646,7 +6671,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6654,7 +6678,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6666,16 +6689,18 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "audd",
+   "audexp",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
@@ -6688,49 +6713,43 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Privacidad · solicitudes ARCO y consentimientos",
+    "nota": "Privacidad: ARCO y consentimientos",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Privacidad: ARCO y consentimientos",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Privacidad: ARCO y consentimientos",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Privacidad: ARCO y consentimientos",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Privacidad: ARCO y consentimientos",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Privacidad: ARCO y consentimientos",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-125"
+   "MX-SCR-626"
   ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6738,7 +6757,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6746,7 +6764,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6758,15 +6775,19 @@
    "MX-SCR-629",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "arcod",
+   "conh",
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
    "DataTable",
    "Dialog",
-   "Navbar pública",
+   "Input",
    "Select",
    "Sidebar",
    "Sidebar CMS",
@@ -6779,32 +6800,32 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Verificación y MOVE IN SCORE (checklist de verificación, factores)",
+    "nota": "Verificación y MOVE IN Score",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
-    "skel": true
+    "nota": "Verificación y MOVE IN Score",
+    "skel": false
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Verificación y MOVE IN Score",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Verificación y MOVE IN Score",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Verificación y MOVE IN Score",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Verificación y MOVE IN Score",
     "skel": false
    }
   },
@@ -6812,14 +6833,8 @@
   "sal_nav": [],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6827,7 +6842,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6835,7 +6849,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6847,10 +6860,11 @@
    "MX-SCR-628",
    "MX-SCR-630"
   ],
-  "modales": [],
+  "modales": [
+   "notifs",
+   "usermenu"
+  ],
   "comps": [
-   "Avatar de perfil",
-   "Badge",
    "Button",
    "Card",
    "Checkbox",
@@ -6859,12 +6873,12 @@
    "Input",
    "MoveInScore",
    "MoveInSelectBadge",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar",
    "VerificationCheck"
   ]
@@ -6873,47 +6887,43 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Concierge · asignación y plantillas de mensajes",
+    "nota": "Concierge",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Preparando la pantalla",
+    "nota": "Concierge",
     "skel": true
    },
    "vacio": {
     "ok": true,
-    "nota": "No hay resultados todavía",
+    "nota": "Concierge",
     "skel": false
    },
    "error": {
     "ok": true,
-    "nota": "No se pudo completar la solicitud",
+    "nota": "Concierge",
     "skel": false
    },
    "sin-permisos": {
     "ok": true,
-    "nota": "No tienes acceso a esta sección",
+    "nota": "Concierge",
     "skel": false
    },
    "offline": {
     "ok": true,
-    "nota": "Estás sin conexión",
+    "nota": "Concierge",
     "skel": false
    }
   },
   "entra": [],
-  "sal_nav": [],
+  "sal_nav": [
+   "MX-SCR-504"
+  ],
   "sal_menu": [
    "MX-SCR-101",
-   "MX-SCR-103",
-   "MX-SCR-116",
-   "MX-SCR-119",
-   "MX-SCR-120",
-   "MX-SCR-308",
    "MX-SCR-601",
    "MX-SCR-602",
-   "MX-SCR-603",
    "MX-SCR-604",
    "MX-SCR-605",
    "MX-SCR-606",
@@ -6921,7 +6931,6 @@
    "MX-SCR-608",
    "MX-SCR-609",
    "MX-SCR-610",
-   "MX-SCR-611",
    "MX-SCR-612",
    "MX-SCR-613",
    "MX-SCR-614",
@@ -6929,7 +6938,6 @@
    "MX-SCR-616",
    "MX-SCR-617",
    "MX-SCR-618",
-   "MX-SCR-619",
    "MX-SCR-620",
    "MX-SCR-621",
    "MX-SCR-622",
@@ -6941,21 +6949,25 @@
    "MX-SCR-628",
    "MX-SCR-629"
   ],
-  "modales": [],
+  "modales": [
+   "cn-rea",
+   "cn-rules"
+  ],
   "comps": [
    "Avatar de perfil",
    "Badge",
    "Button",
    "Card",
+   "Checkbox",
    "DataTable",
    "Dialog",
    "Input",
-   "Navbar pública",
    "Select",
    "Sidebar",
    "Sidebar CMS",
    "StatusBadge",
    "Tabs",
+   "Toast",
    "Topbar"
   ]
  },
@@ -6968,8 +6980,8 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -6988,25 +7000,33 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Confirmación de interés",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
    "MX-SCR-107",
+   "MX-SCR-122",
    "MX-SCR-123"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
-   "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -7019,8 +7039,8 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -7039,25 +7059,37 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Confirmación de visita",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-113",
-   "MX-SCR-123"
+   "MX-SCR-107",
+   "MX-SCR-114",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-306"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-701",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
+   "DataTable",
    "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -7070,8 +7102,8 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -7090,25 +7122,35 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Aviso interno de nuevo lead",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-103",
-   "MX-SCR-123"
+   "MX-SCR-107",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-503"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
-   "Select",
+   "DataTable",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -7116,13 +7158,13 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Actualización de solicitud de publicación",
+    "nota": "Solicitud de propietario",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -7141,25 +7183,35 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Solicitud de propietario",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-103",
-   "MX-SCR-123"
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-403"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-705",
+   "MX-SCR-706",
+   "MX-SCR-707"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
+   "DataTable",
    "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -7167,13 +7219,13 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Aviso de vigencia de mandato",
+    "nota": "Mandato por vencer / vencido",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -7192,25 +7244,36 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Mandato por vencer / vencido",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-103",
-   "MX-SCR-123"
+   "MX-SCR-107",
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-405"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-706",
+   "MX-SCR-707"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
+   "DataTable",
    "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -7218,13 +7281,13 @@
   "estados": {
    "normal": {
     "ok": true,
-    "nota": "Recuperación de acceso e invitación",
+    "nota": "Recuperar contraseña / invitación",
     "skel": false
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -7243,25 +7306,35 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Recuperar contraseña / invitación",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
-   "MX-SCR-103",
-   "MX-SCR-123"
+   "MX-SCR-122",
+   "MX-SCR-123",
+   "MX-SCR-204"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-707"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
+   "DataTable",
    "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  },
@@ -7274,8 +7347,8 @@
    },
    "carga": {
     "ok": true,
-    "nota": "Cargando plantilla",
-    "skel": true
+    "nota": "(sin título)",
+    "skel": false
    },
    "vacio": {
     "ok": true,
@@ -7294,26 +7367,35 @@
    },
    "offline": {
     "ok": true,
-    "nota": "Vista sin conexión",
+    "nota": "Alerta de búsqueda guardada",
     "skel": false
    }
   },
   "entra": [],
   "sal_nav": [
    "MX-SCR-103",
+   "MX-SCR-107",
+   "MX-SCR-122",
    "MX-SCR-123",
    "MX-SCR-305"
   ],
   "sal_menu": [
-   "MX-SCR-101"
+   "MX-SCR-101",
+   "MX-SCR-630",
+   "MX-SCR-701",
+   "MX-SCR-702",
+   "MX-SCR-703",
+   "MX-SCR-704",
+   "MX-SCR-705",
+   "MX-SCR-706"
   ],
   "modales": [],
   "comps": [
+   "Accordion",
    "Button",
    "Card",
-   "Chips de filtro",
-   "Select",
    "Sidebar",
+   "Tabs",
    "Topbar"
   ]
  }
