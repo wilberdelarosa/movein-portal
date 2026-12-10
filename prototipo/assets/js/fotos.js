@@ -3,7 +3,7 @@
    Por defecto: foto de licencia libre (assets/fotos/libres). Con ?fotos=reales: foto de referencia interna
    (assets/fotos/reales) si la propiedad la tiene, más un sello discreto. Ver docs/FOTOS.md. */
 (function(){
-  var REAL=/[?&]fotos=reales(&|$)/.test(location.search);
+  var REAL=false; /* producción / repo público: modo de fotos de referencia interna retirado (?fotos=reales no tiene efecto) */
   window.FOTOS_REALES=REAL;
   window.fotoDe=function(p,i){
     i=i||0; if(!p) return '';

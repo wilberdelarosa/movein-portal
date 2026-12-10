@@ -1,3 +1,5 @@
+> **Versión de producción y repositorio (2026-12-10):** se retiraron `assets/fotos/reales/` (26 fotos de referencia interna), `assets/fotos/FUENTES.md` y los campos `fotosInternas` de los datos. El modo `?fotos=reales` no tiene efecto. Las fotos reales solo existen en el prototipo interno (contenedor, rama `ronda-f/pantallas-esquema`).
+
 # FOTOS · Ronda D (Claude)
 
 ## Qué hay

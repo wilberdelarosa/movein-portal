@@ -1123,10 +1123,6 @@
         "assets/fotos/libres/sala-02.jpg",
         "assets/fotos/libres/sala-03.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/arko-frontal.webp",
-        "assets/fotos/reales/arko-azotea.webp"
-      ],
       "descripcion": "Apartamento pensado para renta corta, frente al campo de golf iluminado. Azotea con jacuzzi y lobby propio. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -1179,10 +1175,6 @@
         "assets/fotos/libres/sala-02.jpg",
         "assets/fotos/libres/sala-03.jpg",
         "assets/fotos/libres/sala-04.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/arko-frontal.webp",
-        "assets/fotos/reales/arko-azotea.webp"
       ],
       "descripcion": "Unidad amueblada con acceso a áreas sociales, ideal para estadías cortas o medianas. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -1239,10 +1231,6 @@
         "assets/fotos/libres/sala-04.jpg",
         "assets/fotos/libres/sala-05.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/aria-front.webp",
-        "assets/fotos/reales/aria-plaza.webp"
-      ],
       "descripcion": "Suite compacta y amueblada a pasos de comercios, restaurantes y vida nocturna. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -1297,10 +1285,6 @@
         "assets/fotos/libres/sala-04.jpg",
         "assets/fotos/libres/sala-05.jpg",
         "assets/fotos/libres/vista-01.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/aria-front.webp",
-        "assets/fotos/reales/aria-plaza.webp"
       ],
       "descripcion": "Residencia amueblada de dos habitaciones con acceso a rooftop, wellness y pádel. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -1357,10 +1341,6 @@
         "assets/fotos/libres/vista-01.jpg",
         "assets/fotos/libres/vista-02.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/lagoon-piscina-club.webp",
-        "assets/fotos/reales/lagoon-portada.webp"
-      ],
       "descripcion": "Residencia amueblada en proyecto cerrado con garita, junto a la laguna y la playa artificial. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -1415,10 +1395,6 @@
         "assets/fotos/libres/vista-02.jpg",
         "assets/fotos/libres/vista-03.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/lagoon-piscina-club.webp",
-        "assets/fotos/reales/lagoon-portada.webp"
-      ],
       "descripcion": "Último nivel con terraza en azotea y piscina privada; vista al bosque o a la playa. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -1471,10 +1447,6 @@
         "assets/fotos/libres/vista-02.jpg",
         "assets/fotos/libres/vista-03.jpg",
         "assets/fotos/libres/vista-04.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/lagoon-piscina-club.webp",
-        "assets/fotos/reales/lagoon-portada.webp"
       ],
       "descripcion": "Primer nivel con salida directa a la piscina, totalmente amueblado y equipado. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -1529,10 +1501,6 @@
         "assets/fotos/libres/vista-04.jpg",
         "assets/fotos/libres/vista-05.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/kasa-aerial.webp",
-        "assets/fotos/reales/kasa-courtyard.webp"
-      ],
       "descripcion": "Unidad lista para entrega inmediata en módulo de cinco niveles, con opción amueblada. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -1586,10 +1554,6 @@
         "assets/fotos/libres/vista-05.jpg",
         "assets/fotos/libres/vista-06.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/kasa-aerial.webp",
-        "assets/fotos/reales/kasa-courtyard.webp"
-      ],
       "descripcion": "Dos habitaciones, acceso directo a la piscina desde el primer nivel y servicio de conserjería. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -1641,10 +1605,6 @@
         "assets/fotos/libres/vista-05.jpg",
         "assets/fotos/libres/vista-06.jpg",
         "assets/fotos/libres/vista-07.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-oceana-1.jpg",
-        "assets/fotos/reales/noval-oceana-2.jpg"
       ],
       "descripcion": "Dos habitaciones en un desarrollo residencial de gran escala, cerca de playa y vida nocturna. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -1698,10 +1658,6 @@
         "assets/fotos/libres/vista-06.jpg",
         "assets/fotos/libres/vista-07.jpg",
         "assets/fotos/libres/vista-08.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-oceana-1.jpg",
-        "assets/fotos/reales/noval-oceana-2.jpg"
       ],
       "descripcion": "Unidad compacta para renta vacacional con amenidades tipo resort. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -1757,10 +1713,6 @@
         "assets/fotos/libres/vista-08.jpg",
         "assets/fotos/libres/vista-09.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-poseidonia-residences-1.jpg",
-        "assets/fotos/reales/noval-poseidonia-residences-2.jpg"
-      ],
       "descripcion": "Estilo clásico con confort contemporáneo en enclave tranquilo, con gestión hotelera opcional. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -1812,10 +1764,6 @@
         "assets/fotos/libres/vista-08.jpg",
         "assets/fotos/libres/vista-09.jpg",
         "assets/fotos/libres/cocina-01.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-poseidonia-residences-1.jpg",
-        "assets/fotos/reales/noval-poseidonia-residences-2.jpg"
       ],
       "descripcion": "Una habitación a pocos minutos de la playa y del aeropuerto, con opción de programa de renta. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -1870,10 +1818,6 @@
         "assets/fotos/libres/cocina-01.jpg",
         "assets/fotos/libres/cocina-02.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-villas-poseidonia-1.jpg",
-        "assets/fotos/reales/noval-villas-poseidonia-2.jpg"
-      ],
       "descripcion": "Villa de minimalismo contemporáneo rodeada de vegetación tropical. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -1927,10 +1871,6 @@
         "assets/fotos/libres/cocina-02.jpg",
         "assets/fotos/libres/cocina-03.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-villas-poseidonia-1.jpg",
-        "assets/fotos/reales/noval-villas-poseidonia-2.jpg"
-      ],
       "descripcion": "Cuatro habitaciones con terraza amplia y áreas sociales para recibir. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -1981,10 +1921,6 @@
         "assets/fotos/libres/cocina-02.jpg",
         "assets/fotos/libres/cocina-03.jpg",
         "assets/fotos/libres/cocina-04.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-gran-atlantida-1.jpg",
-        "assets/fotos/reales/noval-gran-atlantida-2.jpg"
       ],
       "descripcion": "Una habitación a 5 minutos del Downtown, en el corredor de mayor crecimiento de la zona. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -2037,10 +1973,6 @@
         "assets/fotos/libres/cocina-03.jpg",
         "assets/fotos/libres/cocina-04.jpg",
         "assets/fotos/libres/cocina-05.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/noval-gran-atlantida-1.jpg",
-        "assets/fotos/reales/noval-gran-atlantida-2.jpg"
       ],
       "descripcion": "Dos habitaciones con acceso a la gran piscina del proyecto. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -2095,9 +2027,6 @@
         "assets/fotos/libres/cocina-05.jpg",
         "assets/fotos/libres/fachada-01.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/capcana-marina-penthouse.jpeg"
-      ],
       "descripcion": "Ático con terraza de 120 m², plunge pool y vista a la marina y al campo de golf. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -2150,9 +2079,6 @@
         "assets/fotos/libres/fachada-01.jpg",
         "assets/fotos/libres/fachada-02.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/capcana-marina-penthouse.jpeg"
-      ],
       "descripcion": "Residencia en el quinto piso con acabados europeos y amplias terrazas. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2203,9 +2129,6 @@
         "assets/fotos/libres/fachada-01.jpg",
         "assets/fotos/libres/fachada-02.jpg",
         "assets/fotos/libres/fachada-03.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/capcana-marina-penthouse.jpeg"
       ],
       "descripcion": "Dos habitaciones totalmente equipadas a minutos de restaurantes y playa. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -2262,9 +2185,6 @@
         "assets/fotos/libres/fachada-03.jpg",
         "assets/fotos/libres/fachada-04.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/capcana-caleton-villa.jpg"
-      ],
       "descripcion": "Residencia de cinco habitaciones en enclave exclusivo, frente al mar y al hoyo 14. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2317,7 +2237,6 @@
         "assets/fotos/libres/fachada-04.jpg",
         "assets/fotos/libres/fachada-05.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Town house moderno con lote individual y acceso a club exclusivo de la comunidad. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -2372,10 +2291,6 @@
         "assets/fotos/libres/fachada-05.jpg",
         "assets/fotos/libres/fachada-06.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/puntacana-hacienda-del-mar-1.jpg",
-        "assets/fotos/reales/puntacana-hacienda-del-mar-2.jpg"
-      ],
       "descripcion": "Edificio de pocos niveles con piscina propia y vista al campo de golf. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2426,10 +2341,6 @@
         "assets/fotos/libres/fachada-05.jpg",
         "assets/fotos/libres/fachada-06.jpg",
         "assets/fotos/libres/fachada-07.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/puntacana-hacienda-del-mar-1.jpg",
-        "assets/fotos/reales/puntacana-hacienda-del-mar-2.jpg"
       ],
       "descripcion": "Una habitación amplia con terraza dentro de comunidad privada del resort. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -2485,10 +2396,6 @@
         "assets/fotos/libres/fachada-07.jpg",
         "assets/fotos/libres/fachada-08.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/puntacana-tortuga-1.jpg",
-        "assets/fotos/reales/puntacana-tortuga-2.jpg"
-      ],
       "descripcion": "Casa en enclave privado con vista a los primeros hoyos del campo de golf. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2541,10 +2448,6 @@
         "assets/fotos/libres/fachada-07.jpg",
         "assets/fotos/libres/fachada-08.jpg",
         "assets/fotos/libres/fachada-09.jpg"
-      ],
-      "fotosInternas": [
-        "assets/fotos/reales/puntacana-playa-serena-1.jpg",
-        "assets/fotos/reales/puntacana-playa-serena-2.jpg"
       ],
       "descripcion": "Acceso directo a la arena y aguas tranquilas dentro de un resort privado. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
@@ -2599,10 +2502,6 @@
         "assets/fotos/libres/fachada-09.jpg",
         "assets/fotos/libres/piscina-01.jpg"
       ],
-      "fotosInternas": [
-        "assets/fotos/reales/puntacana-corales-1.jpg",
-        "assets/fotos/reales/puntacana-corales-2.jpg"
-      ],
       "descripcion": "Villa de cuatro recámaras en comunidad frente al mar entre acantilados y arrecifes. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2656,7 +2555,6 @@
         "assets/fotos/libres/piscina-01.jpg",
         "assets/fotos/libres/piscina-02.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Edificio pensado para accesibilidad, a poca distancia del aeropuerto y del Village. Datos de ejemplo: listado ficticio inspirado en la zona, no es una oferta real.",
       "videoYoutube": null,
       "recorrido360": false,
@@ -2709,7 +2607,6 @@
         "assets/fotos/libres/piscina-02.jpg",
         "assets/fotos/libres/piscina-03.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Marina de Cap Cana. Una propiedad de muestra para explorar Cap Cana, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2763,7 +2660,6 @@
         "assets/fotos/libres/piscina-03.jpg",
         "assets/fotos/libres/piscina-04.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Villa en Cocotal Golf & Country Club. Una propiedad de muestra para explorar Cocotal, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2817,7 +2713,6 @@
         "assets/fotos/libres/piscina-04.jpg",
         "assets/fotos/libres/piscina-05.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Casa contemporánea en Punta Cana Village. Una propiedad de muestra para explorar Punta Cana Village, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2871,7 +2766,6 @@
         "assets/fotos/libres/piscina-05.jpg",
         "assets/fotos/libres/piscina-06.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Apartamento con vista a la laguna de Vista Cana. Una propiedad de muestra para explorar Vista Cana, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2925,7 +2819,6 @@
         "assets/fotos/libres/piscina-06.jpg",
         "assets/fotos/libres/piscina-07.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Residencia junto al club de playa de Cana Bay. Una propiedad de muestra para explorar Cana Bay, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -2979,7 +2872,6 @@
         "assets/fotos/libres/piscina-07.jpg",
         "assets/fotos/libres/recamara-01.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Villa tropical cerca de Uvero Alto. Una propiedad de muestra para explorar Uvero Alto, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -3033,7 +2925,6 @@
         "assets/fotos/libres/recamara-01.jpg",
         "assets/fotos/libres/recamara-02.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Apartamento junto a White Sands Beach. Una propiedad de muestra para explorar White Sands, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -3087,7 +2978,6 @@
         "assets/fotos/libres/recamara-02.jpg",
         "assets/fotos/libres/recamara-03.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Condominio a pasos de Los Corales. Una propiedad de muestra para explorar Los Corales, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -3141,7 +3031,6 @@
         "assets/fotos/libres/recamara-03.jpg",
         "assets/fotos/libres/recamara-04.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Apartamento cerca de la playa de El Cortecito. Una propiedad de muestra para explorar Cortecito, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
@@ -3195,7 +3084,6 @@
         "assets/fotos/libres/recamara-04.jpg",
         "assets/fotos/libres/recamara-05.jpg"
       ],
-      "fotosInternas": [],
       "descripcion": "Casa familiar en el corazón de Bávaro. Una propiedad de muestra para explorar Bávaro, con amenidades para disfrutar el Caribe. Precio y ubicación aproximados.",
       "videoYoutube": null,
       "recorrido360": true,
