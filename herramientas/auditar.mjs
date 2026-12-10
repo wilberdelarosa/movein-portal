@@ -34,7 +34,7 @@ for (const pgp of pages) { res[pgp] = {};
   }
 }
 fs.writeFileSync(out, JSON.stringify(res, null, 1));
-let s = {paginas: pages.length, vistas: 0, conErrJS: 0, conRecursoRoto: 0, imgsRotas: 0, desbordeMovil: 0, fotosReales: 0, fallos: 0, vacias: 0};
+let s = {paginas: pages.length, vistas: 0, conErrJS: 0, conRecursoRoto: 0, imgsRotas: 0, desbordeMovil: 0, conFotoReal: 0, fallos: 0, vacias: 0};
 const det = [];
 for (const [p, v] of Object.entries(res)) for (const [k, r] of Object.entries(v)) { s.vistas++;
   if (r.fail) { s.fallos++; det.push(`${p} ${k} FALLO ${r.fail}`); continue; }
@@ -42,7 +42,7 @@ for (const [p, v] of Object.entries(res)) for (const [k, r] of Object.entries(v)
   if (r.bad.length) { s.conRecursoRoto++; det.push(`${p} ${k} HTTP: ${r.bad.join(' | ')}`); }
   if (r.broken.length) { s.imgsRotas += r.broken.length; det.push(`${p} ${k} IMG: ${r.broken.join(' | ')}`); }
   if (k === 'm' && r.hOverflow > 1) { s.desbordeMovil++; det.push(`${p} m desborde ${r.hOverflow}px`); }
-  if (r.real.length || r.realImg) { s.fotosReales++; det.push(`${p} ${k} REAL ${r.real.join(' ')}`); }
+  if (r.real.length || r.realImg) { s.conFotoReal++; det.push(`${p} ${k} REAL ${r.real.join(' ')}`); }
   if (r.textLen < 40) { s.vacias++; det.push(`${p} ${k} casi vacía (${r.textLen} car.)`); }
 }
 console.log(JSON.stringify(s)); console.log(det.join('\n'));
