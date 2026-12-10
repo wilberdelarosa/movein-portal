@@ -82,6 +82,7 @@ window.MXP = window.MXP || {};
       document.title = `${cfg.title} · MOVE IN`;
       document.body.dataset.mkScreen = id;
       if (st === 'carga' && cfg.carga) { cfg.carga(id); return; }
+      if (st === 'offline' && cfg.offlineNormal) { cfg.normal(id); return; }
       if (st !== 'normal' && st !== 'carga' && cfg.estados && cfg.estados[st]) { cfg.estados[st](id); return; }
       if (st !== 'normal') { stateCard(id, st === 'carga' ? 'error' : st, (cfg.copy || {})[st]); return; }
       cfg.normal(id);
@@ -161,7 +162,7 @@ window.MXP = window.MXP || {};
       mount(id, `<main class="mk-page mk-404"><section class="mk-404-hero"><div class="mk-404-copy"><span class="mk-eyebrow">Error 404</span><h1 class="mk-h1">Esta página no está disponible</h1><p class="mk-lead">Puede que el enlace haya cambiado o que la propiedad ya no esté publicada. Busca de nuevo o explora las zonas más vistas.</p>
         <form class="mk-search" id="mk-404-f" role="search">${ic('search', 20)}<input id="mk-404-q" type="search" placeholder="¿Dónde te gustaría vivir o invertir?" aria-label="Buscar zona o colonia"><button class="mk-search-go" aria-label="Buscar">${ic('arrow', 18)}</button></form>
         <div class="mk-chips" role="group" aria-label="Zonas populares">${ZONAS.map(z => `<a class="mk-chip" href="MX-SCR-103.html?q=${encodeURIComponent(z)}">${ic('pin', 15)}${z}</a>`).join('')}</div>
-        <div class="mk-row"><a class="mk-btn mk-btn-dark" href="MX-SCR-101.html">Ir al inicio</a><button class="mk-btn mk-btn-light" onclick="history.length>1?history.back():location.href='MX-SCR-101.html'">Volver atrás</button></div></div>
+        <div class="mk-row left"><a class="mk-btn mk-btn-dark" href="MX-SCR-101.html">Ir al inicio</a><button class="mk-btn mk-btn-light" onclick="history.length>1?history.back():location.href='MX-SCR-101.html'">Volver atrás</button></div></div>
         <div class="mk-404-art" aria-hidden="true"><div class="mk-404-num"><span>4</span><svg viewBox="0 0 120 150" class="mk-404-pin"><path d="M60 146S8 92 8 56a52 52 0 1 1 104 0c0 36-52 90-52 90Z" fill="#FF3232"/><circle cx="60" cy="56" r="21" fill="#fff"/></svg><span>4</span></div><div class="mk-404-chip a">$12,479 MXN</div><div class="mk-404-chip b">US$ 215,000</div><div class="mk-404-ground"></div></div></section>
         <section class="mk-sec"><div class="mk-sec-h"><h2>Quizá te interese</h2><a class="mk-link-red" href="MX-SCR-103.html">Ver todas ${ic('arrow', 16)}</a></div><div class="mk-cards">${pick(4).map(mkCard).join('')}</div></section></main>`);
       $('#mk-404-f').addEventListener('submit', e => { e.preventDefault(); const v = $('#mk-404-q').value.trim(); location.href = 'MX-SCR-103.html' + (v ? '?q=' + encodeURIComponent(v) : ''); });
@@ -200,11 +201,9 @@ window.MXP = window.MXP || {};
       $('#mk-recon').onclick = e => { const b = e.currentTarget; b.classList.add('is-load'); b.disabled = true; setTimeout(() => { b.classList.remove('is-load'); b.disabled = false; if (navigator.onLine) { say('Conexión restablecida'); setTimeout(() => location.href = 'MX-SCR-101.html', 600); } else { $('#mk-recon-m').textContent = 'Seguimos sin conexión. Revisa tu Wi‑Fi o datos móviles.'; say('Seguimos sin conexión'); } }, 1100); };
     },
     carga: id => mount(id, `<main class="mk-page mk-center-page" aria-busy="true"><i class="mk-sk mk-sk-circ"></i><i class="mk-sk mk-sk-h"></i><div class="mk-cards mk-cards-3">${[1, 2, 3].map(skCard).join('')}</div></main>`),
-    estados: { offline: id => window.MXP['MX-SCR-005'].__n(id) },
+    offlineNormal: true,
     copy: { vacio: { t: 'Aún no guardas propiedades', d: 'Cuando guardes alguna con conexión, la verás aquí sin internet.', a: ['Explorar propiedades', 'MX-SCR-101.html'] } },
   });
-  // estado=offline en la pantalla offline = misma vista normal
-  window.MXP['MX-SCR-005'].__n = id => { const f = window.MXP['MX-SCR-005']; document.title = 'Sin conexión · MOVE IN'; f.__normal(id); };
 
   /* ═══════════ 006 · Mantenimiento ═══════════ */
   reg('MX-SCR-006', {
@@ -339,11 +338,6 @@ window.MXP = window.MXP || {};
     copy: { vacio: { t: 'No hay países disponibles', d: 'No pudimos cargar la lista de países y monedas.', a: ['Volver al inicio', 'MX-SCR-101.html'] } },
   });
 
-  // 005 estado=offline reutiliza la vista normal
-  const f5 = window.MXP['MX-SCR-005'];
-  window.MXP['MX-SCR-005'] = () => { if (stateOf() === 'offline') { document.title = 'Sin conexión · MOVE IN'; document.body.dataset.mkScreen = 'MX-SCR-005'; mk5(); } else f5(); };
-  function mk5() { const q = new URLSearchParams(location.search); q.delete('estado'); const real = window.MXP.__mk5n; real(); }
-  window.MXP.__mk5n = () => { const id = 'MX-SCR-005'; const bak = location.search; try { history.replaceState(null, '', location.pathname); } catch (e) {} f5(); try { history.replaceState(null, '', location.pathname + bak); } catch (e) {} };
 })();
 
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar
