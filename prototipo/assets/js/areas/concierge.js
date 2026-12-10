@@ -75,7 +75,7 @@ window.MXP = window.MXP || {};
   /* Conversaciones del cliente (MX-SCR-308 / 309) */
   const CL = () => [
     {
-      id: 'laura', n: 'Laura Pérez', r: 'Property Concierge', t: '11:42 AM', pv: '¡Perfecto! Agendemos la visita…', unread: 2, on: true, rating: '4.9', rev: 128,
+      id: 'laura', n: 'Property Concierge', r: 'Property Concierge', t: '11:42 AM', pv: '¡Perfecto! Agendemos la visita…', unread: 2, on: true, rating: '4.9', rev: 128,
       about: 'Especialista en propiedades de lujo en Cap Cana y Punta Cana.', phone: '+52 55 0000 0000', mail: 'contacto@ejemplo.com', wa: true,
       msgs: [
         { day: 'Hoy' },
@@ -322,7 +322,7 @@ window.MXP = window.MXP || {};
 
   /* ---------- Shell del cliente (reproduce la referencia 5) ---------- */
   const NAVC = [['MX-SCR-302', 'heart', 'Propiedades guardadas'], ['MX-SCR-307', 'journey', 'Mi Journey'], ['MX-SCR-308', 'chat', 'Mensajes'], ['MX-SCR-312', 'user', 'Mi perfil']];
-  const sideClient = (n) => `<aside class="cn-side" aria-label="Navegación de tu espacio"><a class="cn-logo" href="MX-SCR-301.html" aria-label="MOVE IN · inicio">${lg()}</a><nav class="cn-nav">${NAVC.map(([id, i, l]) => `<a href="${id}.html" class="${id === 'MX-SCR-308' ? 'active' : ''}" ${id === 'MX-SCR-308' ? 'aria-current="page"' : ''}>${ic(i, 20)}<span>${l}</span>${id === 'MX-SCR-308' ? `<i class="cn-cnt" data-cn-unread ${n ? '' : 'hidden'}>${n}</i>` : ''}</a>`).join('')}</nav><div class="cn-help"><div class="cn-help-t">${avatar({ n: 'Laura Pérez', on: true }, 'sm')}<span><b>¿Necesitas ayuda?</b><small>Estamos aquí para ti</small></span></div><button class="cn-help-b" data-toast="Abriendo WhatsApp (ejemplo)">${ic('wa', 16)} Escríbenos por WhatsApp</button></div></aside>`;
+  const sideClient = (n) => `<aside class="cn-side" aria-label="Navegación de tu espacio"><a class="cn-logo" href="MX-SCR-301.html" aria-label="MOVE IN · inicio">${lg()}</a><nav class="cn-nav">${NAVC.map(([id, i, l]) => `<a href="${id}.html" class="${id === 'MX-SCR-308' ? 'active' : ''}" ${id === 'MX-SCR-308' ? 'aria-current="page"' : ''}>${ic(i, 20)}<span>${l}</span>${id === 'MX-SCR-308' ? `<i class="cn-cnt" data-cn-unread ${n ? '' : 'hidden'}>${n}</i>` : ''}</a>`).join('')}</nav><div class="cn-help"><div class="cn-help-t">${avatar({ n: 'Property Concierge', on: true }, 'sm')}<span><b>¿Necesitas ayuda?</b><small>Estamos aquí para ti</small></span></div><button class="cn-help-b" data-toast="Abriendo WhatsApp (ejemplo)">${ic('wa', 16)} Escríbenos por WhatsApp</button></div></aside>`;
   const tabbar = n => `<nav class="cn-tabs" aria-label="Navegación principal">${NAVC.map(([id, i, l]) => `<a href="${id}.html" class="${id === 'MX-SCR-308' ? 'active' : ''}" ${id === 'MX-SCR-308' ? 'aria-current="page"' : ''}>${ic(i, 22)}<span>${l.replace('Propiedades ', '')}</span>${id === 'MX-SCR-308' ? `<i class="cn-cnt" data-cn-unread ${n ? '' : 'hidden'}>${n}</i>` : ''}</a>`).join('')}</nav>`;
 
   const clientHead = c => `${avatar(c, 'lg')}<div class="cn-hn"><h2>${esc(c.n)}${c.on ? ' <i class="cn-vdot" title="Verificado">' + ic('check', 8) + '</i>' : ''}</h2><p class="cn-muted">${esc(c.r)}${c.on ? ' · <span class="cn-onl">En línea</span>' : ''}</p></div><div class="cn-hb"><button class="cn-ib" data-cn="call" data-v="${c.id}" aria-label="Llamar a ${esc(c.n)}">${ic('phone', 20)}</button><button class="cn-ib" data-cn="video" aria-label="Videollamada">${ic('video', 20)}</button><button class="cn-ib" data-cn="more" aria-haspopup="menu" aria-label="Más opciones">${ic('dots', 20)}</button></div>`;
@@ -420,7 +420,7 @@ window.MXP = window.MXP || {};
   };
 
   /* ---------- 505 · Perfil público del asesor ---------- */
-  const PF = { n: 'Laura Pérez', h: 'Property Concierge · Cap Cana y Punta Cana', b: 'Te acompaño desde la búsqueda hasta la entrega de llaves. Me especializo en propiedades de lujo frente al mar y en campos de golf; respondo en menos de 2 horas en horario hábil.', z: 'Cap Cana, Punta Cana, Vista Cana', i: 'ES · EN' };
+  const PF = { n: 'Property Concierge', h: 'Property Concierge · Cap Cana y Punta Cana', b: 'Te acompaño desde la búsqueda hasta la entrega de llaves. Me especializo en propiedades de lujo frente al mar y en campos de golf; respondo en menos de 2 horas en horario hábil.', z: 'Cap Cana, Punta Cana, Vista Cana', i: 'ES · EN' };
   const rev = [['Comprador · Ciudad de México', 'Laura entendió lo que buscábamos desde el primer día. Nos acompañó en cada visita y en la firma.', 5], ['Inversionista · Texas', 'Muy clara con los números de rendimiento por renta vacacional. Respuestas siempre rápidas.', 5], ['Arrendatario · Punta Cana', 'Encontró un departamento cerca de la marina en una semana. Excelente trato.', 4]];
   const stars = n => `<span class="cn-stars" role="img" aria-label="${n} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}">${ic('star', 14)}</i>`).join('')}</span>`;
   const pubView = () => {
@@ -459,7 +459,7 @@ window.MXP = window.MXP || {};
 
   /* ---------- 630 · Concierge en CMS ---------- */
   const TEAM = [
-    { n: 'Laura Pérez', r: 'Property Concierge', z: 'Cap Cana · Punta Cana', i: 'ES · EN', c: 14, m: 20, s: 'Disponible' },
+    { n: 'Property Concierge', r: 'Property Concierge', z: 'Cap Cana · Punta Cana', i: 'ES · EN', c: 14, m: 20, s: 'Disponible' },
     { n: 'Miguel Torres', r: 'Showing Specialist', z: 'Punta Cana · Vista Cana', i: 'ES · EN', c: 18, m: 20, s: 'Disponible' },
     { n: 'Ana Rodríguez', r: 'Closing Coordinator', z: 'Todas', i: 'ES', c: 9, m: 15, s: 'Ausente hasta el lunes' },
     { n: 'Concierge CDMX 1', r: 'Property Concierge', z: 'Polanco · Condesa · Roma', i: 'ES', c: 17, m: 18, s: 'Disponible' }

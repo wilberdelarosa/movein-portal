@@ -56,3 +56,6 @@
 .esq-ref{background:#000;color:#fff;border-radius:6px;padding:1px 7px;font-size:.68rem;font-weight:600}
 @media(max-width:900px){.esq-body{grid-template-columns:1fr}.esq-diags{grid-template-columns:2fr 1fr}.esq-ch{flex-direction:column}.esq-tools input,.esq-tools select{min-width:0;width:100%}}
 .esq-chk input{width:18px!important;height:18px!important;min-width:0!important;margin:0}
+
+/* GB-9 · sin desborde horizontal en móvil (501) */
+@media(max-width:900px){body[data-screen="MX-SCR-501"] .mx-2col{grid-template-columns:minmax(0,1fr)}body[data-screen="MX-SCR-501"] .mx-2col>*{min-width:0}}

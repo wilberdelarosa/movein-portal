@@ -1,1 +1,5 @@
 /* Área «marca»: estilos propios; usar variables de tokens.css */
+
+
+/* GB-9 · sin desborde horizontal en móvil (002) */
+@media(max-width:767px){.mk-skgrid2{grid-template-columns:minmax(0,1fr)}.mk-skgrid2>*{min-width:0}}
