@@ -54,6 +54,7 @@ window.MXP = window.MXP || {};
   const cur = p => (p.moneda === 'MXN' ? 'MXN' : p.moneda === 'DOP' ? 'DOP' : 'USD');
   function fiMoney(p, v) {
     const c = cur(p), n = v == null ? p.precio : v;
+    if (typeof window.moneyAmt === 'function') return window.moneyAmt(p, n); // r2: moneda por listing (US$/RD$/MX$)
     const num = new Intl.NumberFormat(c === 'MXN' ? 'es-MX' : c === 'DOP' ? 'es-DO' : 'en-US', { maximumFractionDigits: 0 }).format(n);
     return c === 'USD' ? 'US$' + num : c === 'DOP' ? 'RD$' + num : '$' + num + ' MXN';
   }

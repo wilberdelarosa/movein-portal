@@ -19,6 +19,7 @@ window.MXP = window.MXP || {};
   const lblS = d => lbl(d, { day: 'numeric', month: 'short' });
   const price = p => {
     const c = p.moneda || 'MXN';
+    if (typeof window.money === 'function') return window.money(p) + (p.tipo === 'renta' ? ' / mes' : ''); // r2: moneda por listing
     return new Intl.NumberFormat(c === 'DOP' ? 'es-DO' : 'es-MX', { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(p.precio) + (p.tipo === 'renta' ? ' / mes' : '');
   };
   const foto = (p, i) => '../' + (window.fotoDe ? window.fotoDe(p, i || 0) : p.imagen);

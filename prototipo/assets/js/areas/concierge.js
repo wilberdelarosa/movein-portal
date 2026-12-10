@@ -60,6 +60,7 @@ window.MXP = window.MXP || {};
   const num = (n, loc) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(n);
   /** Precio en la moneda del propio listing. */
   const mny = p => {
+    if (typeof window.money === 'function') return window.money(p) + (p.tipo === 'renta' ? ' / mes' : ''); // r2: moneda por listing
     const m = p.moneda || 'MXN';
     const s = m === 'USD' ? 'US$' + num(p.precio, 'en-US') : m === 'DOP' ? 'RD$' + num(p.precio, 'es-DO') : '$' + num(p.precio, 'es-MX') + ' MXN';
     return s + (p.tipo === 'renta' ? ' / mes' : '');
@@ -80,9 +81,9 @@ window.MXP = window.MXP || {};
       msgs: [
         { day: 'Hoy' },
         { f: 'in', t: '11:38 AM', x: '¡Hola, Carlos! 👋<br>¿Cómo te fue en la visita a la villa de Punta Cana? Cuéntame qué te pareció y qué dudas tienes.' },
-        { f: 'out', t: '11:40 AM', x: '¡Hola Laura! La villa nos encantó. Me gustaría saber más sobre los costos de mantenimiento y los extras incluidos.', ok: 2 },
+        { f: 'out', t: '11:40 AM', x: '¡Hola! La villa nos encantó. Me gustaría saber más sobre los costos de mantenimiento y los extras incluidos.', ok: 2 },
         { f: 'in', t: '11:41 AM', x: '¡Qué bueno que les gustó! 🎉<br>Claro, aquí tienes un resumen de los costos y lo que incluye la propiedad.', prop: 'MI-DO-051' },
-        { f: 'out', t: '11:42 AM', x: 'Gracias, Laura. ¿Podemos agendar otra visita esta semana?', ok: 2 }
+        { f: 'out', t: '11:42 AM', x: 'Gracias. ¿Podemos agendar otra visita esta semana?', ok: 2 }
       ],
       reply: 'Con gusto. Tengo disponible el jueves a las 10:00 o el viernes a las 16:00. ¿Cuál te acomoda mejor?'
     },
@@ -421,7 +422,7 @@ window.MXP = window.MXP || {};
 
   /* ---------- 505 · Perfil público del asesor ---------- */
   const PF = { n: 'Property Concierge', h: 'Property Concierge · Cap Cana y Punta Cana', b: 'Te acompaño desde la búsqueda hasta la entrega de llaves. Me especializo en propiedades de lujo frente al mar y en campos de golf; respondo en menos de 2 horas en horario hábil.', z: 'Cap Cana, Punta Cana, Vista Cana', i: 'ES · EN' };
-  const rev = [['Comprador · Ciudad de México', 'Laura entendió lo que buscábamos desde el primer día. Nos acompañó en cada visita y en la firma.', 5], ['Inversionista · Texas', 'Muy clara con los números de rendimiento por renta vacacional. Respuestas siempre rápidas.', 5], ['Arrendatario · Punta Cana', 'Encontró un departamento cerca de la marina en una semana. Excelente trato.', 4]];
+  const rev = [['Comprador · Ciudad de México', 'Mi Concierge entendió lo que buscábamos desde el primer día. Nos acompañó en cada visita y en la firma.', 5], ['Inversionista · Texas', 'Muy clara con los números de rendimiento por renta vacacional. Respuestas siempre rápidas.', 5], ['Arrendatario · Punta Cana', 'Encontró un departamento cerca de la marina en una semana. Excelente trato.', 4]];
   const stars = n => `<span class="cn-stars" role="img" aria-label="${n} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}">${ic('star', 14)}</i>`).join('')}</span>`;
   const pubView = () => {
     const ps = [X.PV(), X.PA(), X.PS()];
