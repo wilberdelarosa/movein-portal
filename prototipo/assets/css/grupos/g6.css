@@ -64,3 +64,5 @@
  .mx-tools .chip{min-height:44px}
  .mx-cols .mx-chk{display:flex}
 }
+/* r2 final · objetivos táctiles ≥32 px en móvil, acotado a vistas del CMS (623, 629) */
+@media(max-width:767px){.mx-fac input[type=range]{min-height:32px;width:100%}.mx-field input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:40px}}
