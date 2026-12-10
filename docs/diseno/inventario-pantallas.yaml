@@ -1,0 +1,1563 @@
+# Inventario de pantallas MX-DIS-R01 v0.1 · 1:1 con fuentes/investigacion/inventario-maestro-pantallas.md (104 IDs)
+# alcance: A1 = cubierto por Anexo I · OC = fuera del Anexo I (Orden de Cambio, cl. 4.3 del borrador) · A1|OC = mixto
+pantallas:
+  - id: MX-SCR-001
+    nombre: "Splash y carga inicial PWA"
+    grupo: "0 · Sistema"
+    ruta: "/ (al abrir la PWA instalada)"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-04"]
+    proposito: "Primer pantallazo al abrir la app instalada: logotipo, progreso y precarga del shell."
+    componentes: ["Logotipo oficial (SVG blanco o negro)", "Progress", "Texto de estado"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Esperar la carga", "Reintentar si falla"]
+    entidades: ["idioma"]
+    requisitos: ["MX-RF-M01-023", "MX-RF-M01-047"]
+    responsive: "Pantalla completa; fondo blanco con logotipo negro, o negro con logotipo blanco; sin parpadeo si carga en menos de 1 s."
+    prioridad_mockup: baja
+  - id: MX-SCR-002
+    nombre: "Skeletons globales (catálogo de patrones de carga)"
+    grupo: "0 · Sistema"
+    ruta: "Catálogo de UI kit (sin ruta pública)"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["P-04"]
+    proposito: "Documenta los patrones de carga: tarjeta, ficha, lista, tabla, formulario y mapa."
+    componentes: ["Skeleton", "Shimmer (reducido con prefers-reduced-motion)"]
+    estados: ["carga (skeleton)"]
+    acciones: ["Ninguna (referencia)"]
+    entidades: []
+    requisitos: ["MX-RF-M01-047"]
+    responsive: "Las proporciones del skeleton coinciden con el contenido final para evitar saltos (CLS ≤ 0.1)."
+    prioridad_mockup: baja
+  - id: MX-SCR-003
+    nombre: "Error 404"
+    grupo: "0 · Sistema"
+    ruta: "/404"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Página no encontrada con buscador y accesos a Comprar, Rentar y zonas; respuesta HTTP 404 real."
+    componentes: ["EmptyState", "Input de búsqueda", "Button"]
+    estados: ["normal"]
+    acciones: ["Buscar", "Ir al inicio"]
+    entidades: ["redireccion"]
+    requisitos: ["MX-RF-M01-027"]
+    responsive: "Una columna en móvil; sin ilustraciones pesadas."
+    prioridad_mockup: baja
+  - id: MX-SCR-004
+    nombre: "Error 500"
+    grupo: "0 · Sistema"
+    ruta: "/500"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: []
+    proposito: "Error del servidor con código de correlación para soporte y botón Reintentar."
+    componentes: ["EmptyState", "Button", "Alert"]
+    estados: ["normal"]
+    acciones: ["Reintentar", "Ir al inicio"]
+    entidades: ["auditoria"]
+    requisitos: ["MX-RNF-015"]
+    responsive: "El código de correlación se puede copiar con un toque."
+    prioridad_mockup: baja
+  - id: MX-SCR-005
+    nombre: "Sin conexión (offline PWA)"
+    grupo: "0 · Sistema"
+    ruta: "/offline"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-04"]
+    proposito: "Aviso de falta de conexión con acceso a favoritos y fichas visitadas guardadas."
+    componentes: ["Alert", "Tarjetas de propiedad guardadas", "Button"]
+    estados: ["normal", "sin conexión (PWA)", "vacío"]
+    acciones: ["Reintentar", "Abrir favoritos"]
+    entidades: ["propiedad"]
+    requisitos: ["MX-RF-M01-025"]
+    responsive: "El service worker sirve esta ruta cuando no hay red y la ruta pedida no está en caché."
+    prioridad_mockup: baja
+  - id: MX-SCR-006
+    nombre: "Mantenimiento"
+    grupo: "0 · Sistema"
+    ruta: "/mantenimiento"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["S-02"]
+    proposito: "Página 503 durante despliegues o mantenimiento, con hora estimada y contacto."
+    componentes: ["EmptyState", "Button"]
+    estados: ["normal"]
+    acciones: ["Reintentar"]
+    entidades: ["configuracion_sitio"]
+    requisitos: ["MX-RF-M06-008"]
+    responsive: "Una columna; el texto viene de configuración."
+    prioridad_mockup: baja
+  - id: MX-SCR-007
+    nombre: "Banner y hoja de instalación PWA"
+    grupo: "0 · Sistema"
+    ruta: "Superposición (sin ruta)"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-04"]
+    proposito: "Invita a instalar la app desde el navegador; en iOS explica Compartir y Añadir a inicio."
+    componentes: ["Sheet/Drawer", "Button", "Banner"]
+    estados: ["normal"]
+    acciones: ["Instalar", "Ahora no", "No volver a mostrar"]
+    entidades: ["idioma"]
+    requisitos: ["MX-RF-M01-023"]
+    responsive: "Hoja inferior en móvil; banner discreto en escritorio. Nunca bloquea la navegación."
+    prioridad_mockup: baja
+  - id: MX-SCR-008
+    nombre: "Consentimiento de cookies y preferencias"
+    grupo: "0 · Sistema"
+    ruta: "Superposición (sin ruta)"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Banner y panel de preferencias; GA4 solo se carga con consentimiento; casillas no premarcadas."
+    componentes: ["Dialog", "Switch", "Button", "Link a aviso de privacidad"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Aceptar", "Rechazar", "Configurar", "Guardar preferencias"]
+    entidades: ["documento_legal", "consentimiento"]
+    requisitos: ["MX-RF-M01-028", "MX-RF-M01-029", "MX-RN-014"]
+    responsive: "Aceptar y Rechazar con el mismo peso visual; foco atrapado en el panel; no oculta el contenido."
+    prioridad_mockup: baja
+  - id: MX-SCR-009
+    nombre: "Selector de idioma, país y moneda"
+    grupo: "0 · Sistema"
+    ruta: "Modal (sin ruta)"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-06"]
+    proposito: "Cambia el idioma (A1) y, si se confirma, país y moneda (OC)."
+    componentes: ["Dialog", "RadioGroup", "Select", "Button"]
+    estados: ["normal"]
+    acciones: ["Elegir idioma", "Elegir país y moneda (OC)", "Guardar"]
+    entidades: ["idioma", "pais", "pais_moneda"]
+    requisitos: ["MX-RF-M01-026", "MX-RF-M01-044"]
+    responsive: "Hoja inferior en móvil; el idioma se refleja en la URL."
+    prioridad_mockup: baja
+  - id: MX-SCR-101
+    nombre: "Inicio"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-01", "P-08"]
+    proposito: "Buscador protagonista, propiedades destacadas, accesos por zona y operación, y llamada a publicar propiedad."
+    componentes: ["Navbar pública", "Buscador (píldora)", "Tarjeta de propiedad", "Carrusel", "Card de zona", "Footer"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Buscar", "Abrir una zona", "Ver destacada", "Publicar propiedad"]
+    entidades: ["propiedad", "zona", "amenidad"]
+    requisitos: ["MX-RF-M01-035", "MX-RF-M01-001", "MX-RF-M01-033"]
+    responsive: "Buscador a ancho completo en móvil; carruseles con scroll horizontal y ajuste al siguiente elemento."
+    prioridad_mockup: alta
+  - id: MX-SCR-102
+    nombre: "Explorar en el mapa"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/mapa"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-03", "P-01"]
+    proposito: "Mapa a pantalla completa con navbar flotante, buscador píldora, chips de filtro, controles de mapa y carrusel inferior de tarjetas (referencia del cliente 1/5). Dibujar área e Inversionista son OC."
+    componentes: ["Navbar flotante", "Buscador (píldora)", "Chips de filtro", "Mapa (Leaflet)", "Pin de precio", "Cluster", "Controles de mapa", "Bottom sheet", "Carrusel de tarjetas"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin conexión (PWA)"]
+    acciones: ["Mover o acercar el mapa", "Buscar en esta zona", "Filtrar", "Dibujar área (OC)", "Ubicarme", "Guardar favorito", "Abrir ficha"]
+    entidades: ["propiedad", "zona", "medio"]
+    requisitos: ["MX-RF-M01-002", "MX-RF-M01-012", "MX-RF-M01-013", "MX-RF-M01-014", "MX-RF-M01-015", "MX-RF-M01-041"]
+    responsive: "Escritorio: mapa total y panel inferior de 3 alturas. Móvil: ver MX-SCR-104. Si el mapa no carga, ofrece la lista (MX-RF-M01-048)."
+    prioridad_mockup: alta
+  - id: MX-SCR-103
+    nombre: "Resultados: lista y mapa divididos"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/buscar"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-01", "P-03"]
+    proposito: "Lista de tarjetas (40 %) y mapa (60 %) sincronizados con resaltado cruzado, orden y contador de resultados."
+    componentes: ["Barra de búsqueda con chips", "Lista de tarjetas", "Mapa (Leaflet)", "Pin de precio", "Cluster", "Select de orden", "Paginación o carga por bloques"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin conexión (PWA)"]
+    acciones: ["Filtrar", "Ordenar", "Buscar al mover el mapa", "Resaltar tarjeta o pin", "Favorito", "Abrir ficha"]
+    entidades: ["propiedad", "zona", "medio"]
+    requisitos: ["MX-RF-M01-001", "MX-RF-M01-003", "MX-RF-M01-004", "MX-RF-M01-012", "MX-RF-M01-014", "MX-RF-M01-016", "MX-RF-M01-017"]
+    responsive: "Escritorio ≥ 1024: dos paneles con separador fijo; tablet 834: lista y mapa en pestañas. Los filtros viven en la URL."
+    prioridad_mockup: alta
+  - id: MX-SCR-104
+    nombre: "Resultados en móvil: mapa con bottom sheet y conmutador"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/buscar (móvil)"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-03", "P-04"]
+    proposito: "Mapa con hoja inferior arrastrable de tres alturas (mínima, media, completa) y conmutador Mapa/Lista."
+    componentes: ["Chips de filtro", "Mapa", "Bottom sheet (3 alturas)", "Conmutador Mapa/Lista", "Tarjeta compacta"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin conexión (PWA)"]
+    acciones: ["Arrastrar la hoja", "Alternar Mapa/Lista", "Filtrar", "Abrir ficha"]
+    entidades: ["propiedad", "zona"]
+    requisitos: ["MX-RF-M01-012", "MX-RF-M01-014", "MX-RF-M01-048"]
+    responsive: "390 px. La altura completa equivale a la lista; el gesto no compite con el desplazamiento del mapa (asa propia)."
+    prioridad_mockup: alta
+  - id: MX-SCR-105
+    nombre: "Más filtros"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "Modal /{idioma}/buscar?filtros=1"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-01"]
+    proposito: "Panel con precio (histograma), operación, tipo, recámaras, baños, m², mascotas, amenidades y disponibilidad, con contador de resultados en el botón."
+    componentes: ["Dialog o Sheet", "Slider de rango", "Histograma", "Checkbox", "RadioGroup", "Chips", "Button"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Aplicar", "Limpiar", "Cerrar"]
+    entidades: ["propiedad", "amenidad"]
+    requisitos: ["MX-RF-M01-003", "MX-RF-M01-004", "MX-RF-M01-015"]
+    responsive: "Hoja a pantalla completa en móvil con botón fijo «Ver N propiedades». Solo filtros de campos definidos (COT v1.4 §04)."
+    prioridad_mockup: baja
+  - id: MX-SCR-106
+    nombre: "Sin resultados"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/buscar (estado vacío)"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-01"]
+    proposito: "Explica por qué no hay resultados y sugiere quitar filtros o ampliar la zona."
+    componentes: ["EmptyState", "Chips de filtros activos", "Button"]
+    estados: ["vacío"]
+    acciones: ["Quitar un filtro", "Ampliar zona", "Guardar búsqueda (OC)"]
+    entidades: ["zona"]
+    requisitos: ["MX-RF-M01-001"]
+    responsive: "Los filtros activos se pueden quitar uno a uno."
+    prioridad_mockup: baja
+  - id: MX-SCR-107
+    nombre: "Ficha de propiedad (escritorio)"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/propiedad/{slug}"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-02", "P-05", "H-01"]
+    proposito: "Galería con contador, título, ubicación, pestañas (Descripción, Características, Ubicación, Amenidades, Planos, Tour virtual, Documentos públicos, Vecindario) y columna derecha fija con precio, Agendar visita, WhatsApp y formulario. Verificación y score son OC."
+    componentes: ["Galería en mosaico", "Tabs", "Card de características", "Fila de amenidades", "Mapa de la zona", "Panel sticky de contacto", "Badge de estado", "Breadcrumb"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin conexión (PWA)"]
+    acciones: ["Abrir galería", "Agendar visita", "Enviar interés", "WhatsApp", "Guardar", "Compartir", "Comparar (OC)", "Imprimir"]
+    entidades: ["propiedad", "propiedad_traduccion", "medio", "amenidad", "asesor", "zona"]
+    requisitos: ["MX-RF-M01-006", "MX-RF-M01-007", "MX-RF-M01-018", "MX-RF-M01-019", "MX-RF-M01-020", "MX-RF-M01-021", "MX-RF-M01-022", "MX-RF-M01-031"]
+    responsive: "1440: contenido 8 columnas y panel sticky 4. 834: panel pasa a barra inferior. Los campos que no apliquen a la renta no aparecen vacíos."
+    prioridad_mockup: alta
+  - id: MX-SCR-108
+    nombre: "Ficha de propiedad (móvil)"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/propiedad/{slug} (móvil)"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-02"]
+    proposito: "Galería a ancho completo con deslizamiento y barra inferior fija con precio, WhatsApp y Agendar visita."
+    componentes: ["Galería deslizable", "Barra inferior fija", "Tabs desplazables", "Accordion", "Sheet"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin conexión (PWA)"]
+    acciones: ["Deslizar fotos", "Agendar visita", "WhatsApp", "Guardar"]
+    entidades: ["propiedad", "medio", "asesor"]
+    requisitos: ["MX-RF-M01-006", "MX-RF-M01-022", "MX-RF-M01-021"]
+    responsive: "390 px; la barra inferior respeta el área segura de iOS y no tapa el contenido final."
+    prioridad_mockup: alta
+  - id: MX-SCR-109
+    nombre: "Galería a pantalla completa y planos"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/propiedad/{slug}/galeria"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-02"]
+    proposito: "Lightbox con contador, teclado, gestos de pellizco y vista de planos."
+    componentes: ["Lightbox", "Botones de navegación", "Contador", "Tabs Fotos/Planos"]
+    estados: ["carga (skeleton)", "error"]
+    acciones: ["Siguiente/anterior", "Zoom", "Cerrar con Esc"]
+    entidades: ["medio", "medio_traduccion"]
+    requisitos: ["MX-RF-M01-018"]
+    responsive: "Foco atrapado; el texto alternativo se anuncia al cambiar de foto."
+    prioridad_mockup: baja
+  - id: MX-SCR-110
+    nombre: "Tour virtual 360 y video"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/propiedad/{slug}/tour"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-02"]
+    proposito: "Reproduce el video de YouTube y el recorrido 360 del cliente en un modal sin salir de la ficha."
+    componentes: ["Dialog", "iframe de YouTube (modo de privacidad)", "iframe del tour", "Tabs"]
+    estados: ["carga (skeleton)", "vacío", "error"]
+    acciones: ["Reproducir", "Cambiar entre video y 360", "Cerrar"]
+    entidades: ["propiedad"]
+    requisitos: ["MX-RF-M01-007", "MX-RF-M01-019"]
+    responsive: "Relación 16:9; carga diferida; carga el iframe solo con acción del usuario."
+    prioridad_mockup: baja
+  - id: MX-SCR-111
+    nombre: "Todas las amenidades"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "Modal en la ficha"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-02"]
+    proposito: "Lista agrupada por categoría con ícono."
+    componentes: ["Dialog", "Lista agrupada", "Iconos Lucide"]
+    estados: ["normal", "vacío"]
+    acciones: ["Cerrar"]
+    entidades: ["amenidad", "amenidad_traduccion", "propiedad_amenidad"]
+    requisitos: ["MX-RF-M02-007"]
+    responsive: "Hoja inferior en móvil."
+    prioridad_mockup: baja
+  - id: MX-SCR-112
+    nombre: "Formulario de interés"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "Panel en la ficha o /{idioma}/propiedad/{slug}/contacto"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-02", "H-01"]
+    proposito: "Captura nombre, correo, teléfono, mensaje y consentimiento no premarcado; guarda el lead localmente antes de enviarlo a HubSpot."
+    componentes: ["Form", "Input", "Textarea", "Checkbox de consentimiento", "Button", "Alert"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Enviar", "Ver aviso de privacidad"]
+    entidades: ["lead", "contacto", "consentimiento", "documento_legal"]
+    requisitos: ["MX-RF-M01-020", "MX-RF-M01-010", "MX-RN-010", "MX-RN-014"]
+    responsive: "Errores junto al campo y resumen al enviar; etiquetas persistentes; objetivos táctiles de 44 px."
+    prioridad_mockup: alta
+  - id: MX-SCR-113
+    nombre: "Agendar visita"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/propiedad/{slug}/visita"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-02", "H-01"]
+    proposito: "Calendario, franjas, datos de contacto, consentimiento y confirmación. Crea una solicitud de visita que llega a HubSpot como reunión."
+    componentes: ["Stepper", "Calendar", "Radio de franjas", "Form", "Checkbox de consentimiento", "Button"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Elegir fecha", "Elegir franja", "Enviar solicitud"]
+    entidades: ["visita", "lead", "contacto", "consentimiento", "propiedad"]
+    requisitos: ["MX-RF-M01-021", "MX-RF-M03-018", "MX-RN-014"]
+    responsive: "Tres pasos con indicador; en móvil ocupa toda la pantalla. La modalidad (solicitud o reserva) depende de MX-PEN-016."
+    prioridad_mockup: alta
+  - id: MX-SCR-114
+    nombre: "Confirmación de envío o visita solicitada"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/propiedad/{slug}/gracias"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-02", "H-01"]
+    proposito: "Resumen con folio, próximos pasos y accesos para seguir explorando."
+    componentes: ["Card de confirmación", "Button"]
+    estados: ["normal"]
+    acciones: ["Seguir explorando", "Agregar al calendario"]
+    entidades: ["lead", "visita"]
+    requisitos: ["MX-RF-M01-020", "MX-RF-M01-021"]
+    responsive: "El folio se anuncia con aria-live."
+    prioridad_mockup: baja
+  - id: MX-SCR-115
+    nombre: "Comparar propiedades"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/comparar"
+    rol: "Visitante anónimo"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Compara de 2 a 4 propiedades lado a lado con diferencias resaltadas."
+    componentes: ["Tabla comparativa", "Tarjeta compacta", "Badge de diferencia", "Button"]
+    estados: ["normal", "vacío"]
+    acciones: ["Quitar", "Agregar", "Abrir ficha"]
+    entidades: ["propiedad", "comparacion", "comparacion_propiedad"]
+    requisitos: ["MX-RF-M07-013"]
+    responsive: "Móvil: tarjetas apiladas con carrusel por atributo. Referencia del cliente · fuera del Anexo I · MX-PEN-048."
+    prioridad_mockup: media
+  - id: MX-SCR-116
+    nombre: "Favoritos sin cuenta"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/favoritos"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-04"]
+    proposito: "Propiedades guardadas en el dispositivo; avisa que se pierden al borrar el navegador y sugiere cuenta (OC)."
+    componentes: ["Cuadrícula de tarjetas", "EmptyState", "Alert", "Button"]
+    estados: ["normal", "vacío", "sin conexión (PWA)"]
+    acciones: ["Quitar favorito", "Abrir ficha", "Compartir lista"]
+    entidades: ["propiedad", "favorito"]
+    requisitos: ["MX-RF-M01-024", "MX-RF-M01-008"]
+    responsive: "Funciona sin conexión con los datos guardados."
+    prioridad_mockup: baja
+  - id: MX-SCR-117
+    nombre: "Página de zona"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/zona/{slug}"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-05", "P-08"]
+    proposito: "Landing SEO de una zona con mapa, propiedades y descripción; estadísticas de mercado son OC."
+    componentes: ["Hero de zona", "Mapa", "Lista de tarjetas", "Breadcrumb", "Texto SEO"]
+    estados: ["normal", "carga (skeleton)", "vacío"]
+    acciones: ["Ver en mapa", "Filtrar"]
+    entidades: ["zona", "zona_traduccion", "propiedad"]
+    requisitos: ["MX-RF-M02-005", "MX-RF-M01-027", "MX-RF-M01-046"]
+    responsive: "Metadatos y datos estructurados por zona e idioma."
+    prioridad_mockup: baja
+  - id: MX-SCR-118
+    nombre: "Listado por país y zonas"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/zonas"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-05"]
+    proposito: "Índice de países y zonas con conteo de propiedades; multi-país con RD es OC."
+    componentes: ["Tabs de país", "Card de zona"]
+    estados: ["normal", "vacío"]
+    acciones: ["Abrir zona"]
+    entidades: ["pais", "zona"]
+    requisitos: ["MX-RF-M01-011", "MX-RF-M01-043"]
+    responsive: "Una columna en móvil."
+    prioridad_mockup: baja
+  - id: MX-SCR-119
+    nombre: "Publica tu propiedad"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/publica-tu-propiedad"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Explica el proceso (registro, solicitud, revisión, publicación), documentos y reglas; lleva al registro del propietario."
+    componentes: ["Stepper informativo", "Accordion de reglas", "Button"]
+    estados: ["normal"]
+    acciones: ["Registrarme como propietario", "Iniciar sesión"]
+    entidades: ["propietario"]
+    requisitos: ["MX-RF-M01-033", "MX-RF-M04-005"]
+    responsive: "Una columna en móvil; texto claro de que nada se publica sin aprobación."
+    prioridad_mockup: baja
+  - id: MX-SCR-120
+    nombre: "Sobre MOVE IN"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/nosotros"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Página institucional editable en el CMS."
+    componentes: ["Bloques de contenido"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Contactar"]
+    entidades: ["configuracion_sitio"]
+    requisitos: ["MX-RF-M01-036", "MX-RF-M02-019"]
+    responsive: "Textos aportados por el cliente (MX-PEN-040)."
+    prioridad_mockup: baja
+  - id: MX-SCR-121
+    nombre: "Contacto general"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/contacto"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["H-01"]
+    proposito: "Formulario general sin propiedad; crea un lead de contacto general."
+    componentes: ["Form", "Input", "Textarea", "Checkbox de consentimiento"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Enviar"]
+    entidades: ["lead", "contacto", "consentimiento"]
+    requisitos: ["MX-RF-M01-034"]
+    responsive: "Misma lógica de consentimiento que MX-SCR-112."
+    prioridad_mockup: baja
+  - id: MX-SCR-122
+    nombre: "Preguntas frecuentes"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/preguntas-frecuentes"
+    rol: "Visitante anónimo"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Preguntas frecuentes administrables (SUPUESTO)."
+    componentes: ["Accordion", "Buscador"]
+    estados: ["normal", "vacío"]
+    acciones: ["Expandir", "Buscar"]
+    entidades: ["configuracion_sitio"]
+    requisitos: ["MX-RF-M02-019"]
+    responsive: "MX-PEN-060."
+    prioridad_mockup: baja
+  - id: MX-SCR-123
+    nombre: "Aviso de privacidad (integral)"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/privacidad"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Aviso integral y simplificado, versionado por idioma, con finalidades y derechos ARCO. Texto sujeto a validación legal."
+    componentes: ["Documento largo con índice", "Enlace a ARCO"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Ir a derechos ARCO"]
+    entidades: ["documento_legal"]
+    requisitos: ["MX-RF-M01-029"]
+    responsive: "Índice fijo en escritorio; texto a 65–75 caracteres por línea."
+    prioridad_mockup: baja
+  - id: MX-SCR-124
+    nombre: "Términos y condiciones"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/terminos"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Términos del portal por idioma."
+    componentes: ["Documento largo"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Leer"]
+    entidades: ["documento_legal"]
+    requisitos: ["MX-RF-M01-029"]
+    responsive: "Igual que MX-SCR-123."
+    prioridad_mockup: baja
+  - id: MX-SCR-125
+    nombre: "Derechos ARCO (solicitud)"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/privacidad/derechos-arco"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Formulario para acceso, rectificación, cancelación u oposición; devuelve un folio."
+    componentes: ["Form", "Select de derecho", "Textarea", "Button"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Enviar solicitud"]
+    entidades: ["solicitud_arco"]
+    requisitos: ["MX-RF-M01-030", "MX-RF-M02-016"]
+    responsive: "Verificación de identidad por correo; plazo fijado por validación legal (MX-PEN-026)."
+    prioridad_mockup: baja
+  - id: MX-SCR-126
+    nombre: "Modo Inversionista"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/inversionistas"
+    rol: "Visitante anónimo"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Vista con filtros y métricas de rentabilidad (referencia: chip «Inversionista»)."
+    componentes: ["Chips", "Tarjetas con métricas", "Mapa"]
+    estados: ["normal", "vacío"]
+    acciones: ["Filtrar", "Abrir ficha"]
+    entidades: ["propiedad"]
+    requisitos: ["MX-RF-M01-040"]
+    responsive: "Referencia del cliente · fuera del Anexo I · MX-PEN-053."
+    prioridad_mockup: baja
+  - id: MX-SCR-127
+    nombre: "Verificación de propiedad y MOVE IN SCORE"
+    grupo: "1 · Público (web y PWA)"
+    ruta: "/{idioma}/verificacion"
+    rol: "Visitante anónimo"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Explica el check de verificación y los 10 factores del score, con su descargo."
+    componentes: ["Lista de factores", "Barra de puntaje", "Accordion"]
+    estados: ["normal"]
+    acciones: ["Leer", "Volver a la ficha"]
+    entidades: ["verificacion_propiedad", "score_factor"]
+    requisitos: ["MX-RF-M01-037", "MX-RF-M01-039"]
+    responsive: "Referencia del cliente · fuera del Anexo I · MX-PEN-051 y 052."
+    prioridad_mockup: baja
+  - id: MX-SCR-201
+    nombre: "Iniciar sesión"
+    grupo: "2 · Autenticación"
+    ruta: "/acceso"
+    rol: "Visitante anónimo"
+    alcance: "A1|OC"
+    anexo_i: ["P-07", "P-05"]
+    proposito: "Acceso de personal interno y propietarios (A1) y de clientes (OC); correo y contraseña; enlace mágico es SUPUESTO."
+    componentes: ["Form", "Input", "Button", "Alert", "Enlace a recuperar"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Entrar", "Recuperar contraseña", "Crear cuenta (OC)"]
+    entidades: ["usuario", "sesion"]
+    requisitos: ["MX-RF-M02-009", "MX-RF-M04-006"]
+    responsive: "Tarjeta centrada; bloqueo temporal tras intentos fallidos con mensaje genérico."
+    prioridad_mockup: alta
+  - id: MX-SCR-202
+    nombre: "Registro de cliente"
+    grupo: "2 · Autenticación"
+    ruta: "/registro"
+    rol: "Visitante anónimo"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Alta de cliente con verificación de correo y consentimiento."
+    componentes: ["Form", "Checkbox de consentimiento", "Button"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Crear cuenta"]
+    entidades: ["usuario", "perfil_cliente", "consentimiento"]
+    requisitos: ["MX-RF-M07-001"]
+    responsive: "MX-PEN-045. Registro de propietario va por MX-SCR-119 y 206."
+    prioridad_mockup: baja
+  - id: MX-SCR-203
+    nombre: "Recuperar contraseña"
+    grupo: "2 · Autenticación"
+    ruta: "/acceso/recuperar"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Solicita enlace de restablecimiento sin revelar si el correo existe."
+    componentes: ["Form", "Button", "Alert"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Enviar enlace"]
+    entidades: ["usuario", "token_un_uso"]
+    requisitos: ["MX-RF-M02-009"]
+    responsive: "Respuesta idéntica exista o no la cuenta."
+    prioridad_mockup: baja
+  - id: MX-SCR-204
+    nombre: "Restablecer contraseña"
+    grupo: "2 · Autenticación"
+    ruta: "/acceso/restablecer/{token}"
+    rol: "Visitante anónimo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Define nueva contraseña con medidor y reglas visibles."
+    componentes: ["Form", "Input de contraseña", "Progress"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Guardar contraseña"]
+    entidades: ["token_un_uso", "usuario"]
+    requisitos: ["MX-RF-M02-009"]
+    responsive: "Token de un solo uso con caducidad; error claro si venció."
+    prioridad_mockup: baja
+  - id: MX-SCR-205
+    nombre: "Verificación de correo y 2FA"
+    grupo: "2 · Autenticación"
+    ruta: "/acceso/verificacion"
+    rol: "Administrador"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Código TOTP para administración y soporte, y verificación de correo (SUPUESTO)."
+    componentes: ["Input OTP", "Button", "Alert"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Verificar", "Usar código de respaldo"]
+    entidades: ["usuario"]
+    requisitos: ["MX-RF-M02-009"]
+    responsive: "MX-PEN-059."
+    prioridad_mockup: baja
+  - id: MX-SCR-206
+    nombre: "Invitación aceptada"
+    grupo: "2 · Autenticación"
+    ruta: "/invitacion/{token}"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07", "P-05"]
+    proposito: "Alta de usuario interno o propietario: define contraseña, acepta términos y activa 2FA si aplica."
+    componentes: ["Form", "Checkbox", "Button"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Aceptar invitación"]
+    entidades: ["usuario", "token_un_uso", "propietario"]
+    requisitos: ["MX-RF-M04-006", "MX-RF-M02-009"]
+    responsive: "Indica el rol que se asignará."
+    prioridad_mockup: baja
+  - id: MX-SCR-301
+    nombre: "Dashboard del cliente"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Resumen de actividad, próxima visita y acceso al Concierge."
+    componentes: ["Sidebar de cliente", "Cards", "Lista de actividad"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Navegar"]
+    entidades: ["perfil_cliente", "journey", "visita"]
+    requisitos: ["MX-RF-M07-002"]
+    responsive: "Sidebar colapsa a menú inferior en móvil. MX-PEN-045."
+    prioridad_mockup: baja
+  - id: MX-SCR-302
+    nombre: "Propiedades guardadas"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/guardadas"
+    rol: "Interesado registrado"
+    alcance: "A1|OC"
+    anexo_i: ["P-04"]
+    proposito: "Cuadrícula con tabs Todas, Comprar y Rentar, orden, conmutador cuadrícula/lista y «Cargar más» (referencia 3/5). Los favoritos locales son A1; la cuenta es OC."
+    componentes: ["Sidebar de cliente", "Tabs con subrayado rojo", "Cuadrícula de tarjetas", "Select de orden", "Button Cargar más"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Quitar de guardadas", "Ordenar", "Cambiar vista", "Cargar más"]
+    entidades: ["favorito", "propiedad"]
+    requisitos: ["MX-RF-M07-003", "MX-RF-M01-024"]
+    responsive: "Tres columnas en escritorio, una en móvil. MX-PEN-017."
+    prioridad_mockup: media
+  - id: MX-SCR-303
+    nombre: "Mis colecciones"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/colecciones"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Lista de colecciones con portada y conteo."
+    componentes: ["Cuadrícula", "Dialog de crear", "Button"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Crear", "Renombrar", "Eliminar"]
+    entidades: ["coleccion", "coleccion_propiedad"]
+    requisitos: ["MX-RF-M07-004"]
+    responsive: "MX-PEN-046."
+    prioridad_mockup: baja
+  - id: MX-SCR-304
+    nombre: "Detalle de colección"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/colecciones/{id}"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Propiedades de una colección con enlace de solo lectura para compartir."
+    componentes: ["Lista de tarjetas", "Dialog de compartir", "Toast"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Compartir", "Quitar propiedad", "Reordenar"]
+    entidades: ["coleccion", "coleccion_propiedad"]
+    requisitos: ["MX-RF-M07-004"]
+    responsive: "MX-PEN-046."
+    prioridad_mockup: baja
+  - id: MX-SCR-305
+    nombre: "Búsquedas guardadas y alertas"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/busquedas"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Búsquedas con su frecuencia de alerta por correo."
+    componentes: ["Lista", "Select de frecuencia", "Switch"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Abrir búsqueda", "Cambiar frecuencia", "Eliminar"]
+    entidades: ["busqueda_guardada"]
+    requisitos: ["MX-RF-M07-005"]
+    responsive: "MX-PEN-047."
+    prioridad_mockup: baja
+  - id: MX-SCR-306
+    nombre: "Visitas y citas"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/visitas"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Próximas y pasadas; reprogramar o cancelar."
+    componentes: ["Tabs", "Lista", "Dialog", "Calendar"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Reprogramar", "Cancelar"]
+    entidades: ["visita", "lead"]
+    requisitos: ["MX-RF-M07-006"]
+    responsive: "La confirmación real vive en HubSpot (A1)."
+    prioridad_mockup: baja
+  - id: MX-SCR-307
+    nombre: "Mi Journey"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/journey"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Recorrido de 7 etapas (Búsqueda, Visita, Decisión, Oferta, Documentación, Closing, MOVE IN Care), «Tu siguiente paso», resumen y actividad reciente (referencia 4/5)."
+    componentes: ["Stepper horizontal", "Card de próximo paso", "Resumen", "Línea de tiempo"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Agendar visita", "Hablar con Concierge"]
+    entidades: ["journey", "journey_etapa", "journey_evento"]
+    requisitos: ["MX-RF-M07-012"]
+    responsive: "Stepper vertical en móvil. MX-PEN-050."
+    prioridad_mockup: media
+  - id: MX-SCR-308
+    nombre: "Mensajes con Concierge"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/mensajes"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Tres columnas: conversaciones, chat con tarjeta de propiedad embebida y perfil del Concierge (referencia 5/5)."
+    componentes: ["Lista de conversaciones", "Chat", "Compositor", "Tarjeta de propiedad en chat", "Panel de perfil", "Badge de no leídos"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Enviar mensaje", "Adjuntar", "Ver propiedad", "Escribir por WhatsApp"]
+    entidades: ["conversacion", "mensaje", "asesor"]
+    requisitos: ["MX-RF-M07-010", "MX-RF-M07-011"]
+    responsive: "Escritorio: 3 columnas; tablet: 2; móvil: MX-SCR-309. MX-PEN-049."
+    prioridad_mockup: media
+  - id: MX-SCR-309
+    nombre: "Conversación (móvil)"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/mensajes/{id}"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Chat a pantalla completa con acceso al perfil del Concierge."
+    componentes: ["Chat", "Compositor", "Sheet de perfil"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Enviar", "Volver"]
+    entidades: ["conversacion", "mensaje"]
+    requisitos: ["MX-RF-M07-010"]
+    responsive: "El compositor respeta el teclado virtual."
+    prioridad_mockup: baja
+  - id: MX-SCR-310
+    nombre: "Documentos del cliente"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/documentos"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Documentos privados del cliente."
+    componentes: ["Tabla", "Uploader", "Dialog"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Subir", "Descargar", "Eliminar"]
+    entidades: ["documento_cliente"]
+    requisitos: ["MX-RF-M07-007"]
+    responsive: "Descarga con URL firmada."
+    prioridad_mockup: baja
+  - id: MX-SCR-311
+    nombre: "Notificaciones"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/notificaciones"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Avisos de la cuenta."
+    componentes: ["Lista", "Badge"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Marcar como leída"]
+    entidades: ["notificacion"]
+    requisitos: ["MX-RF-M07-008"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-312
+    nombre: "Mi perfil"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/perfil"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Datos personales mínimos."
+    componentes: ["Form", "Avatar"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Guardar"]
+    entidades: ["usuario", "perfil_cliente"]
+    requisitos: ["MX-RF-M07-001"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-313
+    nombre: "Configuración de la cuenta"
+    grupo: "3 · Área de cliente"
+    ruta: "/cuenta/configuracion"
+    rol: "Interesado registrado"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Idioma, moneda, notificaciones, privacidad y eliminación de cuenta."
+    componentes: ["Form", "Switch", "Select", "Dialog de confirmación"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Guardar", "Revocar consentimiento", "Eliminar cuenta"]
+    entidades: ["perfil_cliente", "consentimiento", "solicitud_arco"]
+    requisitos: ["MX-RF-M07-009"]
+    responsive: "La eliminación pide confirmación explícita y crea un registro ARCO."
+    prioridad_mockup: baja
+  - id: MX-SCR-401
+    nombre: "Dashboard del propietario"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Resumen de solicitudes por estado, propiedades publicadas y avisos de mandato."
+    componentes: ["Sidebar", "Cards", "Badge de estado", "Lista de avisos"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Nueva solicitud", "Abrir solicitud"]
+    entidades: ["solicitud_publicacion", "mandato", "notificacion"]
+    requisitos: ["MX-RF-M04-005", "MX-RF-M04-014"]
+    responsive: "Solo ve sus propios datos; sin permisos si el perfil no está verificado."
+    prioridad_mockup: media
+  - id: MX-SCR-402
+    nombre: "Nueva solicitud de publicación"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario/solicitudes/nueva"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Asistente por pasos: datos, ubicación con pin, características, medios, documentos privados, mandato y vigencia, revisión y envío."
+    componentes: ["Stepper", "Form", "Mapa con pin", "Uploader", "Select", "Calendar", "Resumen"]
+    estados: ["normal", "carga (skeleton)", "error", "sin conexión (PWA)"]
+    acciones: ["Guardar borrador", "Siguiente", "Enviar solicitud"]
+    entidades: ["solicitud_publicacion", "medio", "documento_privado", "mandato"]
+    requisitos: ["MX-RF-M04-007", "MX-RF-M04-008", "MX-RF-M04-011", "MX-RN-003"]
+    responsive: "Un paso por pantalla en móvil; guardado automático del borrador."
+    prioridad_mockup: alta
+  - id: MX-SCR-403
+    nombre: "Detalle de solicitud"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario/solicitudes/{folio}"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Estado, historial, observaciones del moderador y respuesta."
+    componentes: ["Línea de tiempo", "Badge de estado", "Textarea", "Button"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Responder", "Corregir y reenviar", "Cancelar solicitud"]
+    entidades: ["solicitud_publicacion", "solicitud_comentario"]
+    requisitos: ["MX-RF-M04-009", "MX-RF-M04-014"]
+    responsive: "Las notas internas no se muestran."
+    prioridad_mockup: baja
+  - id: MX-SCR-404
+    nombre: "Mis propiedades publicadas"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario/propiedades"
+    rol: "Propietario externo"
+    alcance: "A1|OC"
+    anexo_i: ["P-07"]
+    proposito: "Estado, vigencia del mandato, disponibilidad y pedido de retiro; desempeño es OC."
+    componentes: ["DataTable", "Badge", "Dialog"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Marcar disponibilidad", "Pedir cambio", "Pedir retiro"]
+    entidades: ["propiedad", "mandato"]
+    requisitos: ["MX-RF-M04-013", "MX-RF-M04-015", "MX-RF-M04-016"]
+    responsive: "Tabla a tarjetas en móvil. MX-PEN-061."
+    prioridad_mockup: baja
+  - id: MX-SCR-405
+    nombre: "Renovar mandato o por vencer"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario/mandatos/{id}"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Muestra vigencia y permite solicitar renovación."
+    componentes: ["Card", "Calendar", "Button"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Solicitar renovación"]
+    entidades: ["mandato", "documento_privado"]
+    requisitos: ["MX-RF-M04-011", "MX-RN-011"]
+    responsive: "El aviso previo se envía por correo y aquí."
+    prioridad_mockup: baja
+  - id: MX-SCR-406
+    nombre: "Documentos privados"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario/documentos"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Documentos subidos, su estado de revisión y nuevos archivos."
+    componentes: ["Tabla", "Uploader", "Badge"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Subir", "Descargar propio", "Eliminar si no está en revisión"]
+    entidades: ["documento_privado"]
+    requisitos: ["MX-RF-M04-008", "MX-RN-013"]
+    responsive: "PDF o imagen hasta 15 MB (SUPUESTO)."
+    prioridad_mockup: baja
+  - id: MX-SCR-407
+    nombre: "Perfil del propietario"
+    grupo: "4 · Portal del propietario"
+    ruta: "/propietario/perfil"
+    rol: "Propietario externo"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Datos de contacto y tipo de persona."
+    componentes: ["Form"]
+    estados: ["normal", "carga (skeleton)", "error"]
+    acciones: ["Guardar"]
+    entidades: ["propietario", "usuario"]
+    requisitos: ["MX-RF-M04-006"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-501
+    nombre: "Dashboard del asesor"
+    grupo: "5 · Asesor y Concierge"
+    ruta: "/admin/asesor"
+    rol: "Asesor"
+    alcance: "A1"
+    anexo_i: ["H-01"]
+    proposito: "Leads asignados, visitas del día y pendientes."
+    componentes: ["Cards", "Lista", "Badge"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Abrir lead", "Abrir agenda"]
+    entidades: ["lead", "visita", "asesor"]
+    requisitos: ["MX-RF-M03-022"]
+    responsive: "Solo lectura de sincronización."
+    prioridad_mockup: media
+  - id: MX-SCR-502
+    nombre: "Agenda de visitas"
+    grupo: "5 · Asesor y Concierge"
+    ruta: "/admin/asesor/agenda"
+    rol: "Asesor"
+    alcance: "A1"
+    anexo_i: ["P-02", "H-01"]
+    proposito: "Calendario día/semana; confirmar o reprogramar. La confirmación definitiva se gestiona en HubSpot."
+    componentes: ["Calendar", "Lista", "Dialog"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Confirmar", "Reprogramar"]
+    entidades: ["visita", "lead", "propiedad"]
+    requisitos: ["MX-RF-M02-025", "MX-RF-M03-018"]
+    responsive: "En móvil, lista por día."
+    prioridad_mockup: baja
+  - id: MX-SCR-503
+    nombre: "Bandeja de leads asignados"
+    grupo: "5 · Asesor y Concierge"
+    ruta: "/admin/asesor/leads"
+    rol: "Asesor"
+    alcance: "A1"
+    anexo_i: ["H-01"]
+    proposito: "Leads del asesor con nota de contexto y estado de envío (solo lectura)."
+    componentes: ["DataTable", "Badge de sincronización"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Abrir detalle"]
+    entidades: ["lead", "contacto", "outbox_evento"]
+    requisitos: ["MX-RF-M03-022", "MX-RF-M03-002"]
+    responsive: "Sin acceso a datos de otros asesores."
+    prioridad_mockup: baja
+  - id: MX-SCR-504
+    nombre: "Bandeja de mensajes del Concierge"
+    grupo: "5 · Asesor y Concierge"
+    ruta: "/admin/asesor/mensajes"
+    rol: "Asesor"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Conversaciones asignadas al asesor."
+    componentes: ["Lista", "Chat"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Responder"]
+    entidades: ["conversacion", "mensaje"]
+    requisitos: ["MX-RF-M07-014"]
+    responsive: "MX-PEN-049."
+    prioridad_mockup: baja
+  - id: MX-SCR-505
+    nombre: "Perfil público del asesor o Concierge"
+    grupo: "5 · Asesor y Concierge"
+    ruta: "/{idioma}/asesor/{slug}"
+    rol: "Visitante anónimo"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Presentación pública del asesor, con WhatsApp y horario."
+    componentes: ["Card de perfil", "Button"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Escribir por WhatsApp"]
+    entidades: ["asesor"]
+    requisitos: ["MX-RF-M07-014"]
+    responsive: "MX-PEN-041."
+    prioridad_mockup: baja
+  - id: MX-SCR-601
+    nombre: "Dashboard del backoffice"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05", "H-01"]
+    proposito: "KPI: publicadas, en borrador, solicitudes pendientes, leads de 7 días, errores de sincronización."
+    componentes: ["Cards de KPI", "Lista de alertas"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Abrir cada indicador"]
+    entidades: ["propiedad", "solicitud_publicacion", "lead", "outbox_evento"]
+    requisitos: ["MX-RF-M03-001", "MX-RF-M03-020"]
+    responsive: "Métricas comerciales completas viven en HubSpot."
+    prioridad_mockup: media
+  - id: MX-SCR-602
+    nombre: "Propiedades · lista"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/propiedades"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "DataTable con filtros, estado de publicación y disponibilidad, completitud de idiomas y acciones masivas."
+    componentes: ["DataTable", "Filtros", "Badge", "DropdownMenu", "Pagination"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Crear", "Editar", "Publicar o despublicar", "Exportar"]
+    entidades: ["propiedad", "propiedad_traduccion"]
+    requisitos: ["MX-RF-M02-001", "MX-RF-M02-004", "MX-RF-M02-011"]
+    responsive: "Escritorio. En tablet oculta columnas secundarias."
+    prioridad_mockup: alta
+  - id: MX-SCR-603
+    nombre: "Propiedad · crear y editar"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/propiedades/{id}"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05", "P-06", "P-08"]
+    proposito: "Pestañas: General, Precio y operación, Ubicación con pin, Características, Amenidades, Medios, Video y 360, Planos, Disponibilidad con fecha, Traducciones, SEO, Publicación y Historial."
+    componentes: ["Tabs", "Form", "Mapa con pin", "Uploader", "Editor de texto", "Combobox", "Calendar", "Barra de publicación"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Guardar borrador", "Vista previa", "Publicar", "Despublicar", "Ver historial"]
+    entidades: ["propiedad", "propiedad_traduccion", "propiedad_amenidad", "propiedad_medio", "periodo_ocupacion", "auditoria"]
+    requisitos: ["MX-RF-M02-002", "MX-RF-M02-003", "MX-RF-M02-004", "MX-RF-M02-008", "MX-RN-003"]
+    responsive: "Barra de acciones fija; bloqueo optimista por versión y aviso si otro editor cambió el registro."
+    prioridad_mockup: alta
+  - id: MX-SCR-604
+    nombre: "Biblioteca de medios"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/medios"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Subida múltiple, reordenar, recorte y texto alternativo por idioma."
+    componentes: ["Uploader", "Cuadrícula", "Dialog de recorte", "Form"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Subir", "Reordenar", "Eliminar", "Editar alt"]
+    entidades: ["medio", "medio_traduccion", "propiedad_medio"]
+    requisitos: ["MX-RF-M02-006"]
+    responsive: "Progreso por archivo y errores por formato o peso."
+    prioridad_mockup: baja
+  - id: MX-SCR-605
+    nombre: "Disponibilidad y estados"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/disponibilidad"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05", "P-07"]
+    proposito: "Calendario y lista de fechas de ocupación; rentada hasta una fecha."
+    componentes: ["Calendar", "DataTable", "Dialog"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Marcar rentada hasta", "Pausar", "Reconfirmar"]
+    entidades: ["periodo_ocupacion", "propiedad"]
+    requisitos: ["MX-RF-M01-005", "MX-RF-M02-004", "MX-RN-012"]
+    responsive: "Valida solapes de fechas."
+    prioridad_mockup: baja
+  - id: MX-SCR-606
+    nombre: "Catálogo de amenidades"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/amenidades"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "CRUD con ícono, categoría y traducciones."
+    componentes: ["DataTable", "Dialog", "Selector de ícono"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Crear", "Editar", "Desactivar"]
+    entidades: ["amenidad", "amenidad_traduccion"]
+    requisitos: ["MX-RF-M02-007"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-607
+    nombre: "Zonas"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/zonas"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "CRUD con centro y encuadre en mapa y traducciones."
+    componentes: ["DataTable", "Mapa", "Form"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Crear", "Editar", "Desactivar"]
+    entidades: ["zona", "zona_traduccion"]
+    requisitos: ["MX-RF-M02-005"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-608
+    nombre: "Países y monedas"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/paises"
+    rol: "Administrador"
+    alcance: "A1|OC"
+    anexo_i: ["P-05"]
+    proposito: "Países con centro y zona horaria (A1); monedas habilitadas y tipo de cambio (OC)."
+    componentes: ["DataTable", "Form"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Crear país", "Editar", "Registrar tipo de cambio (OC)"]
+    entidades: ["pais", "pais_traduccion", "pais_moneda", "tipo_cambio"]
+    requisitos: ["MX-RF-M02-018", "MX-RF-M01-043", "MX-RF-M01-044"]
+    responsive: "MX-PEN-056 y 057."
+    prioridad_mockup: baja
+  - id: MX-SCR-609
+    nombre: "Tipos de propiedad y catálogos"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/catalogos"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Tipos, operaciones y estados."
+    componentes: ["DataTable", "Form"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Editar etiquetas"]
+    entidades: ["propiedad"]
+    requisitos: ["MX-RF-M02-023"]
+    responsive: "Los valores del enum solo cambian por migración; aquí se edita su etiqueta traducida."
+    prioridad_mockup: baja
+  - id: MX-SCR-610
+    nombre: "Moderación · cola de solicitudes"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/solicitudes"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Bandeja de solicitudes por estado, antigüedad y tipo."
+    componentes: ["DataTable", "Tabs", "Badge", "Filtros"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Abrir", "Asignar revisor"]
+    entidades: ["solicitud_publicacion", "propietario"]
+    requisitos: ["MX-RF-M04-009", "MX-RF-M04-002"]
+    responsive: "Contadores por estado en pestañas."
+    prioridad_mockup: media
+  - id: MX-SCR-611
+    nombre: "Moderación · revisión de solicitud"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/solicitudes/{folio}"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Compara con los datos actuales, revisa documentos privados y decide: aprobar, pedir cambios o rechazar con motivo."
+    componentes: ["Vista en dos columnas", "Visor de documentos", "Checklist", "Textarea", "Button"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Aprobar", "Pedir cambios", "Rechazar con motivo", "Agregar nota interna"]
+    entidades: ["solicitud_publicacion", "documento_privado", "propiedad", "solicitud_comentario", "auditoria"]
+    requisitos: ["MX-RF-M04-002", "MX-RF-M04-009", "MX-RF-M04-010", "MX-RN-002", "MX-RN-013"]
+    responsive: "Acceso a cada documento queda auditado."
+    prioridad_mockup: alta
+  - id: MX-SCR-612
+    nombre: "Mandatos"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/mandatos"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Vigencias, por vencer y vencidos (despublicación automática)."
+    componentes: ["DataTable", "Badge", "Filtros"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Renovar", "Terminar"]
+    entidades: ["mandato", "propiedad"]
+    requisitos: ["MX-RF-M02-024", "MX-RF-M04-011"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-613
+    nombre: "Propietarios"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/propietarios"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Lista y ficha con estado de verificación."
+    componentes: ["DataTable", "Ficha"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Verificar", "Rechazar"]
+    entidades: ["propietario", "documento_privado"]
+    requisitos: ["MX-RF-M04-006"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-614
+    nombre: "Leads"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/leads"
+    rol: "Administrador, editor o asesor"
+    alcance: "A1"
+    anexo_i: ["H-01"]
+    proposito: "Lista y detalle con nota de contexto y estado de envío a HubSpot."
+    componentes: ["DataTable", "Badge de sincronización", "Panel de detalle"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Abrir", "Reintentar envío", "Marcar spam"]
+    entidades: ["lead", "contacto", "consentimiento", "outbox_evento"]
+    requisitos: ["MX-RF-M02-012", "MX-RF-M03-002", "MX-RN-010"]
+    responsive: "Asesor: solo lo asignado."
+    prioridad_mockup: media
+  - id: MX-SCR-615
+    nombre: "Visitas"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/visitas"
+    rol: "Administrador, editor o asesor"
+    alcance: "A1"
+    anexo_i: ["P-02", "H-01"]
+    proposito: "Lista y calendario con asignación a asesor."
+    componentes: ["DataTable", "Calendar"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Asignar", "Cambiar estado"]
+    entidades: ["visita", "asesor"]
+    requisitos: ["MX-RF-M02-025"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-616
+    nombre: "HubSpot · panel de sincronización"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/integraciones/hubspot/sincronizacion"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["H-01"]
+    proposito: "Cola outbox con estados, errores, intentos y reintento manual."
+    componentes: ["DataTable", "Badge de estado", "Dialog de detalle", "Button"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Reintentar", "Reintentar todo", "Ignorar con motivo"]
+    entidades: ["outbox_evento", "sync_intento", "hubspot_mapeo"]
+    requisitos: ["MX-RF-M03-015", "MX-RF-M03-020", "MX-RNF-005"]
+    responsive: "Filtros por estado y rango de fechas."
+    prioridad_mockup: alta
+  - id: MX-SCR-617
+    nombre: "HubSpot · configuración"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/integraciones/hubspot/configuracion"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["H-01"]
+    proposito: "Conexión, pipeline y etapa inicial, mapeo de propiedades y rotación del token; nunca muestra el token."
+    componentes: ["Form", "Select", "Tabla de mapeo", "Alert"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Conectar", "Probar conexión", "Rotar token", "Guardar mapeo"]
+    entidades: ["integracion_hubspot", "asesor"]
+    requisitos: ["MX-RF-M03-016", "MX-RF-M03-021", "MX-RF-M06-006"]
+    responsive: "Solo administrador y soporte."
+    prioridad_mockup: media
+  - id: MX-SCR-618
+    nombre: "Usuarios internos"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/usuarios"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Lista de usuarios internos con rol y estado."
+    componentes: ["DataTable"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Invitar", "Bloquear"]
+    entidades: ["usuario", "rol"]
+    requisitos: ["MX-RF-M02-009", "MX-RF-M03-007"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-619
+    nombre: "Usuario · crear y editar"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/usuarios/{id}"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Rol, zonas asignadas y datos de asesor."
+    componentes: ["Form", "Select", "Combobox"]
+    estados: ["normal", "carga (skeleton)", "error", "sin permisos"]
+    acciones: ["Guardar", "Enviar invitación"]
+    entidades: ["usuario", "usuario_rol", "asesor", "asesor_zona"]
+    requisitos: ["MX-RF-M02-015"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-620
+    nombre: "Roles y permisos"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/roles"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Matriz de permisos por rol (lectura)."
+    componentes: ["Tabla matriz"]
+    estados: ["normal", "carga (skeleton)", "sin permisos"]
+    acciones: ["Consultar"]
+    entidades: ["rol"]
+    requisitos: ["MX-RF-M03-007"]
+    responsive: "MX-PEN-025."
+    prioridad_mockup: baja
+  - id: MX-SCR-621
+    nombre: "Páginas de contenido"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/paginas"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05", "P-06"]
+    proposito: "Editor por bloques multi-idioma (Sobre, preguntas, legales)."
+    componentes: ["Editor de texto", "Tabs de idioma"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Guardar", "Publicar"]
+    entidades: ["documento_legal", "configuracion_sitio"]
+    requisitos: ["MX-RF-M02-019"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-622
+    nombre: "Navegación y pie"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/navegacion"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-05"]
+    proposito: "Menús por idioma."
+    componentes: ["Lista ordenable", "Form"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Guardar"]
+    entidades: ["configuracion_sitio"]
+    requisitos: ["MX-RF-M02-020"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-623
+    nombre: "SEO global y redirecciones"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/seo"
+    rol: "Administrador o editor"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Metadatos por defecto, sitemap y redirecciones."
+    componentes: ["Form", "DataTable"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error"]
+    acciones: ["Crear redirección", "Guardar"]
+    entidades: ["redireccion", "configuracion_sitio"]
+    requisitos: ["MX-RF-M02-021", "MX-RF-M01-027"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-624
+    nombre: "Idiomas"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/idiomas"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-06"]
+    proposito: "Activar idiomas y ver completitud."
+    componentes: ["DataTable", "Progress", "Switch"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Activar", "Desactivar"]
+    entidades: ["idioma", "propiedad_traduccion", "plantilla_correo"]
+    requisitos: ["MX-RF-M02-022", "MX-RF-M02-008"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-625
+    nombre: "Configuración general"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/configuracion"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-08", "P-02"]
+    proposito: "Contacto, WhatsApp, horario y analítica GA4 y Search Console."
+    componentes: ["Form", "Switch"]
+    estados: ["normal", "carga (skeleton)", "error", "sin permisos"]
+    acciones: ["Guardar"]
+    entidades: ["configuracion_sitio"]
+    requisitos: ["MX-RF-M02-014"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-626
+    nombre: "Exportación de datos"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/exportaciones"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: []
+    proposito: "Exporta propiedades, leads y operaciones a CSV, Excel o JSON; las que incluyen datos personales quedan auditadas. Continuidad acordada en la contrapropuesta."
+    componentes: ["Form", "DataTable", "Button"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Generar", "Descargar"]
+    entidades: ["exportacion", "auditoria"]
+    requisitos: ["MX-RF-M02-011"]
+    responsive: "Descarga con URL firmada y caducidad."
+    prioridad_mockup: media
+  - id: MX-SCR-627
+    nombre: "Auditoría"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/auditoria"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-07"]
+    proposito: "Registro de acciones filtrable."
+    componentes: ["DataTable", "Filtros"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Filtrar", "Exportar"]
+    entidades: ["auditoria"]
+    requisitos: ["MX-RF-M02-010"]
+    responsive: "—"
+    prioridad_mockup: baja
+  - id: MX-SCR-628
+    nombre: "Privacidad · ARCO y consentimientos"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/privacidad"
+    rol: "Administrador"
+    alcance: "A1"
+    anexo_i: ["P-08"]
+    proposito: "Solicitudes ARCO y registro de consentimientos."
+    componentes: ["DataTable", "Dialog"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Responder", "Anonimizar contacto"]
+    entidades: ["solicitud_arco", "consentimiento", "contacto"]
+    requisitos: ["MX-RF-M02-016", "MX-RF-M01-030"]
+    responsive: "MX-PEN-026 y 027."
+    prioridad_mockup: baja
+  - id: MX-SCR-629
+    nombre: "Verificación y MOVE IN SCORE"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/verificacion"
+    rol: "Administrador"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Checklist de verificación y factores del score."
+    componentes: ["Checklist", "Form"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Verificar", "Asignar distintivo"]
+    entidades: ["verificacion_propiedad", "score_factor", "propiedad_score", "distintivo_propiedad"]
+    requisitos: ["MX-RF-M02-017"]
+    responsive: "MX-PEN-051 y 052."
+    prioridad_mockup: baja
+  - id: MX-SCR-630
+    nombre: "Concierge · asignación y plantillas"
+    grupo: "6 · Backoffice y CMS Studio"
+    ruta: "/admin/concierge"
+    rol: "Administrador"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Referencia del cliente · fuera del Anexo I → Orden de Cambio (cl. 4.3) · Asignación de Concierge y plantillas de mensajes."
+    componentes: ["DataTable", "Editor de texto"]
+    estados: ["normal", "carga (skeleton)", "vacío", "error", "sin permisos"]
+    acciones: ["Asignar", "Editar plantilla"]
+    entidades: ["asesor", "perfil_cliente"]
+    requisitos: ["MX-RF-M07-015"]
+    responsive: "MX-PEN-049."
+    prioridad_mockup: baja
+  - id: MX-SCR-701
+    nombre: "Confirmación de interés"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/701"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["P-06"]
+    proposito: "Correo al interesado con folio y resumen. Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M02-013", "MX-RF-M01-020"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja
+  - id: MX-SCR-702
+    nombre: "Confirmación de visita"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/702"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["P-06"]
+    proposito: "Correo con la visita solicitada y qué sigue. Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M02-013", "MX-RF-M01-021"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja
+  - id: MX-SCR-703
+    nombre: "Aviso interno de nuevo lead"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/703"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["H-01", "P-06"]
+    proposito: "Correo al asesor o administrador con nota de contexto. Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M02-013", "MX-RF-M03-013"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja
+  - id: MX-SCR-704
+    nombre: "Solicitud de propietario: recibida, aprobada, rechazada o cambios solicitados"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/704"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["P-07", "P-06"]
+    proposito: "Cuatro variantes al propietario. Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M04-014"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja
+  - id: MX-SCR-705
+    nombre: "Mandato por vencer o vencido"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/705"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["P-07", "P-06"]
+    proposito: "Aviso previo y de despublicación. Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M04-014", "MX-RF-M04-011"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja
+  - id: MX-SCR-706
+    nombre: "Recuperar contraseña e invitación"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/706"
+    rol: "Sistema"
+    alcance: "A1"
+    anexo_i: ["P-06", "P-07"]
+    proposito: "Enlace de un solo uso. Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M02-009"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja
+  - id: MX-SCR-707
+    nombre: "Alerta de búsqueda guardada"
+    grupo: "7 · Correos y notificaciones"
+    ruta: "/admin/correos/707"
+    rol: "Sistema"
+    alcance: "OC"
+    anexo_i: []
+    proposito: "Nuevas propiedades que coinciden (OC). Vista previa en español y en los dos idiomas adicionales (MX-PEN-002)."
+    componentes: ["Plantilla HTML", "Selector de idioma"]
+    estados: ["normal", "carga (skeleton)"]
+    acciones: ["Previsualizar", "Editar plantilla"]
+    entidades: ["plantilla_correo", "correo_envio"]
+    requisitos: ["MX-RF-M07-005"]
+    responsive: "Ancho 600 px, una columna; texto alternativo en imágenes; versión en texto plano."
+    prioridad_mockup: baja

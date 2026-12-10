@@ -144,9 +144,9 @@ Estados del hub: `normal`, `carga`, `vacio`, `error`, `sinpermiso`, `offline`; U
 
 - `A1` = cubierto por Anexo I; `OC` = fuera del Anexo I; `A1|OC` = pantalla incluida con capacidades adicionales pendientes.
 - Las capturas son fuente de identidad e intención visual, no del inventario de software. Los 104 IDs salen del inventario maestro de investigación.
-- Cada capacidad extra aparece como **Referencia del cliente · fuera del Anexo I · PEN** y requiere confirmación u Orden de Cambio conforme a Cláusula 4.3. No se modifica la cotización.
+- Cada capacidad extra aparece como **Referencia del cliente · fuera del Anexo I · PEN** y requiere confirmación u Orden de Cambio. No altera el alcance acordado.
 - M07 «Área de cliente y Concierge» se propone como supuesto, sin precio. PEN incluye cuenta/área de cliente, Concierge/chat, Journey, Score, Select/verificación, inversión/fechas-huéspedes, multi-país/moneda, comparar, dibujo de área, alertas/historial de precios y estadísticas.
-- República Dominicana y multi-moneda son solo demostración de la referencia visual. El alcance contratado continúa enfocado en México.
+- República Dominicana y multi-moneda son solo demostración de la referencia visual. El alcance acordado continúa enfocado en México.
 - No se reproducen personas/contactos de las capturas. Roles ficticios genéricos; contactos usan `+52 55 0000 0000` y `concierge@ejemplo.com`.
 - `--move-red-text: #D91A1A` es un supuesto para texto pequeño accesible. `#FF3131` queda para acentos/texto grande y elementos gráficos. Montserrat/Inter se declaran con `@font-face` local y fallback; no hay CDN.
 - Los patrones del benchmark se traducen en módulos e interacciones; no se copian marcas, textos ni activos.

@@ -1,0 +1,68 @@
+/* MOVE IN · tokens.css · identidad oficial (2-dic-2026)
+ * Fuente de verdad: prototipo/assets/css/tokens.css y prototipo/tokens/tokens.json (copia alineada, sin valores nuevos).
+ * --move-red-text (#D91A1A) es un token accesible SUPUESTO para texto rojo pequeño (MX-PEN-062).
+ * Las fuentes Montserrat 600/700 e Inter 400/500 se sirven localmente (archivos oficiales variables). */
+@font-face{font-family:Montserrat;src:url("fonts-oficiales/Montserrat-Variable.ttf") format("truetype"),local("Montserrat Variable"),local("Montserrat");font-style:normal;font-weight:600 700;font-display:swap}
+@font-face{font-family:Inter;src:url("fonts-oficiales/Inter-Variable.ttf") format("truetype"),local("Inter Variable"),local("Inter");font-style:normal;font-weight:400 500;font-display:swap}
+:root {
+  --background:#fff;
+  --foreground:#000;
+  --card:#fff;
+  --card-foreground:#000;
+  --popover:#fff;
+  --popover-foreground:#000;
+  --primary:#000;
+  --primary-foreground:#fff;
+  --secondary:#f5f5f5;
+  --secondary-foreground:#111;
+  --muted:#f6f6f6;
+  --muted-foreground:#5e5e5e;
+  --accent:#FF3131;
+  --accent-foreground:#fff;
+  --destructive:#D91A1A;
+  --border:#e7e7e7;
+  --input:#d8d8d8;
+  --ring:#D91A1A;
+  --radius:.7rem;
+  --venta:#000;
+  --renta:#555;
+  --pin:#FF3232;
+  --success:#236849;
+  --warning:#8c5c15;
+  --info:#365e7a;
+  --move-red:#FF3131;
+  --move-red-text:#D91A1A;
+  --move-pink:#fff0f0;
+  --move-pink-border:#ffdede;
+  --move-black:#000;
+  --move-white:#fff;
+  --font-display:Montserrat,Arial,sans-serif;
+  --font-sans:Inter,Arial,system-ui,sans-serif;
+  --text-xs:.75rem;
+  --text-sm:.875rem;
+  --text-base:1rem;
+  --text-lg:1.125rem;
+  --text-xl:1.25rem;
+  --text-2xl:1.5rem;
+  --text-3xl:2rem;
+  --space-1:.25rem;
+  --space-2:.5rem;
+  --space-3:.75rem;
+  --space-4:1rem;
+  --space-5:1.25rem;
+  --space-6:1.5rem;
+  --space-8:2rem;
+  --space-10:2.5rem;
+  --space-12:3rem;
+  --shadow-sm:0 2px 8px #0000000d;
+  --shadow-md:0 8px 26px #00000018;
+  --shadow-lg:0 18px 50px #00000025;
+  --z-sticky:20;
+  --z-popover:40;
+  --z-overlay:60;
+  --z-toast:80;
+  --bp-sm:640px;
+  --bp-md:768px;
+  --bp-lg:1024px;
+  --bp-xl:1280px;
+}

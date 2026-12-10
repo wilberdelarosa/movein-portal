@@ -1,0 +1,20 @@
+# Nunca al repo: fotos de referencia interna, documentos confidenciales del cliente y secretos
+**/assets/fotos/reales/
+**/assets/fotos/FUENTES.md
+bundle/
+**/boveda/
+**/bóveda/
+contratos/
+cotizaciones/
+.env
+.env.*
+*.pem
+*.key
+id_*
+# Dependencias y salidas regenerables
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+salida-auditoria/
+capturas-local/

@@ -1,0 +1,6 @@
+[
+  {"id": "MX-SCR-101", "archivo": "pantallas/MX-SCR-101.html", "ancho": 1440, "alto": 900},
+  {"id": "MX-SCR-101-movil", "archivo": "pantallas/MX-SCR-101.html", "ancho": 390, "alto": 844},
+  {"id": "MX-SCR-107", "archivo": "pantallas/MX-SCR-107.html", "ancho": 1440, "alto": 900},
+  {"id": "MX-SCR-107-error", "archivo": "pantallas/MX-SCR-107.html", "ancho": 1440, "alto": 900, "estado": "error"}
+]
