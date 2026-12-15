@@ -81,10 +81,10 @@ function sci(id){return (window.MOVEIN_INVENTORY||[]).filter(function(s){return 
 /* ---------- Filtros (URL + memoria) ---------- */
 var PT=['Apartamento','Departamento','Villa','Casa','Penthouse','Town house'];
 function F0(){var q=Q(),csv=function(k){return q.get(k)?q.get(k).split(',').filter(Boolean):[]};
- return {q:q.get('q')||'',op:q.get('tipo')||'',pmin:+q.get('pmin')||0,pmax:+(q.get('pmax')||q.get('precioMax'))||0,tipos:csv('tipoinmueble'),hab:+q.get('recamaras')||0,ban:+q.get('banos')||0,m2:+q.get('m2')||0,
+ return {q:q.get('q')||'',op:q.get('tipo')||'',pmin:+q.get('pmin')||0,pmax:+(q.get('pmax')||q.get('precioMax'))||0,tipos:csv('tipoinmueble'),hab:+q.get('recamaras')||0,ban:+q.get('banos')||0,m2:+q.get('m2')||0,m2max:+q.get('m2max')||0,
  mascotas:q.has('mascotas'),amen:csv('amen'),select:q.get('select')==='1',verif:q.get('verificada')==='1',ya:q.get('disp')==='ya',zona:q.get('zona')||'',ymin:+q.get('ymin')||0}}
 function Fq(F){var o=[];var a=function(k,v){if(v)o.push(k+'='+encodeURIComponent(v))};
- a('q',F.q);a('tipo',F.op);a('pmin',F.pmin);a('pmax',F.pmax);a('tipoinmueble',F.tipos.join(','));a('recamaras',F.hab);a('banos',F.ban);a('m2',F.m2);if(F.mascotas)o.push('mascotas=1');a('amen',F.amen.join(','));if(F.select)o.push('select=1');if(F.verif)o.push('verificada=1');if(F.ya)o.push('disp=ya');a('zona',F.zona);a('ymin',F.ymin);
+ a('q',F.q);a('tipo',F.op);a('pmin',F.pmin);a('pmax',F.pmax);a('tipoinmueble',F.tipos.join(','));a('recamaras',F.hab);a('banos',F.ban);a('m2',F.m2);a('m2max',F.m2max);if(F.mascotas)o.push('mascotas=1');a('amen',F.amen.join(','));if(F.select)o.push('select=1');if(F.verif)o.push('verificada=1');if(F.ya)o.push('disp=ya');a('zona',F.zona);a('ymin',F.ymin);
  var p=Q().get('pais');if(p)o.push('pais='+p);return o.join('&')}
 function Fapply(items,F){var q=(F.q||'').toLowerCase().trim();
  return items.filter(function(p){var u=usd(p);
@@ -93,7 +93,7 @@ function Fapply(items,F){var q=(F.q||'').toLowerCase().trim();
   if(F.op&&p.tipo!==F.op)return false;
   if(F.pmin&&u<F.pmin)return false;if(F.pmax&&u>F.pmax)return false;
   if(F.tipos.length&&F.tipos.indexOf(p.tipoInmueble)<0)return false;
-  if(F.hab&&p.recamaras<F.hab)return false;if(F.ban&&p.banos<F.ban)return false;if(F.m2&&p.m2<F.m2)return false;
+  if(F.hab&&p.recamaras<F.hab)return false;if(F.ban&&p.banos<F.ban)return false;if(F.m2&&p.m2<F.m2)return false;if(F.m2max&&p.m2>F.m2max)return false;
   if(F.mascotas&&!p.mascotas)return false;
   if(F.amen.length&&!F.amen.every(function(a){return p.amenidades.indexOf(a)>=0}))return false;
   if(F.select&&!p.select)return false;if(F.verif&&!p.verificada)return false;if(F.ya&&p.estado!=='disponible')return false;
@@ -109,12 +109,12 @@ function sortItems(items,how){var a=items.slice();
 function activeChips(F,m){var c=[];
  if(F.q)c.push(['q','“'+F.q+'”']);if(F.zona)c.push(['zona',F.zona]);if(F.op)c.push(['op',F.op==='venta'?'Comprar':'Rentar']);
  if(F.pmin||F.pmax)c.push(['precio',(F.pmin&&F.pmax?fmtUSD(F.pmin)+' – '+fmtUSD(F.pmax):F.pmin?'Desde '+fmtUSD(F.pmin):'Hasta '+fmtUSD(F.pmax))]);
- F.tipos.forEach(function(t){c.push(['tipo:'+t,t])});if(F.hab)c.push(['hab',F.hab+'+ habitaciones']);if(F.ban)c.push(['ban',F.ban+'+ baños']);if(F.m2)c.push(['m2','Desde '+F.m2+' m²']);
+ F.tipos.forEach(function(t){c.push(['tipo:'+t,t])});if(F.hab)c.push(['hab',F.hab+'+ habitaciones']);if(F.ban)c.push(['ban',F.ban+'+ baños']);if(F.m2||F.m2max)c.push(['m2',F.m2&&F.m2max?F.m2+'–'+F.m2max+' m²':F.m2?'Desde '+F.m2+' m²':'Hasta '+F.m2max+' m²']);
  if(F.mascotas)c.push(['mascotas','Acepta mascotas']);F.amen.forEach(function(a){c.push(['amen:'+a,a])});if(F.select)c.push(['select','MOVE IN Select']);if(F.verif)c.push(['verif','Verificadas']);if(F.ya)c.push(['ya','Disponible ya']);if(F.ymin)c.push(['ymin','Rentab. ≥ '+F.ymin+'%']);
  return c}
 function Fremove(F,k){var G=JSON.parse(JSON.stringify(F));
  if(k==='q')G.q='';else if(k==='zona')G.zona='';else if(k==='op')G.op='';else if(k==='precio'){G.pmin=0;G.pmax=0}
- else if(k.indexOf('tipo:')===0)G.tipos=G.tipos.filter(function(t){return t!==k.slice(5)});else if(k==='hab')G.hab=0;else if(k==='ban')G.ban=0;else if(k==='m2')G.m2=0;
+ else if(k.indexOf('tipo:')===0)G.tipos=G.tipos.filter(function(t){return t!==k.slice(5)});else if(k==='hab')G.hab=0;else if(k==='ban')G.ban=0;else if(k==='m2'){G.m2=0;G.m2max=0;}
  else if(k==='mascotas')G.mascotas=false;else if(k.indexOf('amen:')===0)G.amen=G.amen.filter(function(t){return t!==k.slice(5)});else if(k==='select')G.select=false;else if(k==='verif')G.verif=false;else if(k==='ya')G.ya=false;else if(k==='ymin')G.ymin=0;
  return G}
 
@@ -260,7 +260,7 @@ function xBlock(kind,o){o=o||{};var d={
 function xOffline(){return '<div class="xp-offline" role="status">'+ic('wifi',16)+' Sin conexión · mostrando los últimos resultados guardados <button onclick="location.reload()">Reintentar</button></div>'}
 
 /* ---------- Chips de filtro con popover ---------- */
-function xChips(F,o){o=o||{};var m=mkt(),np=(F.pmin||F.pmax)?1:0,nt=F.tipos.length,nh=F.hab?1:0,nm=(F.ban?1:0)+(F.m2?1:0)+(F.mascotas?1:0)+F.amen.length+(F.select?1:0)+(F.verif?1:0)+(F.ya?1:0)+(F.op&&!o.inv?1:0);
+function xChips(F,o){o=o||{};var m=mkt(),np=(F.pmin||F.pmax)?1:0,nt=F.tipos.length,nh=F.hab?1:0,nm=(F.ban?1:0)+(F.m2||F.m2max?1:0)+(F.mascotas?1:0)+F.amen.length+(F.select?1:0)+(F.verif?1:0)+(F.ya?1:0)+(F.op&&!o.inv?1:0);
  var c=function(k,i,l,n,extra){return '<button class="xp-chip'+(n?' on':'')+'" data-chip="'+k+'" aria-haspopup="dialog">'+ic(i,18)+'<span>'+l+'</span>'+(extra||ic('down',14))+'</button>'};
  return '<div class="xp-chips" role="toolbar" aria-label="Filtros">'+
  c('precio','dollar',np?(F.pmax?'Hasta '+fmtM(F.pmax):'Desde '+fmtM(F.pmin)):'Rango de precio',np)+
@@ -312,7 +312,7 @@ function XS(){var s={m:mkt(),F:F0(),st:xSt(),sort:'relevancia',sub:[]};s.base=al
  s.set=function(G,fit){s.F=G;try{history.replaceState(null,'','?'+Fq(G)+(Q().get('estado')?'&estado='+Q().get('estado'):'')+(Q().get('notas')?'&notas=1':'')+(Q().get('areas')?'&areas='+Q().get('areas'):''))}catch(e){}s.sub.forEach(function(f){f(fit)})};
  return s}
 function sortSel(s){return '<label class="xp-sortl">Ordenar por<select class="xp-sort" aria-label="Ordenar resultados"><option value="relevancia">Relevancia</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="score">MOVE IN Score</option>'+(s.inv?'<option value="rent">Rentabilidad</option>':'')+'</select></label>'}
-function bindClear(root,s){$$q('[data-xp-clear]',root).forEach(function(b){b.onclick=function(){s.set(Object.assign(F0(),{q:'',op:'',pmin:0,pmax:0,tipos:[],hab:0,ban:0,m2:0,mascotas:false,amen:[],select:false,verif:false,ya:false,zona:'',ymin:0}),true)}})}
+function bindClear(root,s){$$q('[data-xp-clear]',root).forEach(function(b){b.onclick=function(){s.set(Object.assign(F0(),{q:'',op:'',pmin:0,pmax:0,tipos:[],hab:0,ban:0,m2:0,m2max:0,mascotas:false,amen:[],select:false,verif:false,ya:false,zona:'',ymin:0}),true)}})}
 function tip(h){return '<span class="xp-tip">'+h+'</span>'}
 
 /* ======================= 102 · Explorar en el mapa (referencia 1) ======================= */
@@ -421,7 +421,7 @@ function r102p105(s){var st=s.st,m=s.m,G=JSON.parse(JSON.stringify(s.F));
   sec('Rango de precio','<div class="xp-hist" aria-hidden="true">'+bins.map(function(b,i){return '<i data-b="'+i+'" style="height:'+Math.max(6,Math.round(b/mx*100))+'%"></i>'}).join('')+'</div><div class="xp-rng"><input type="range" min="0" max="100" step="1" id="xp-r1" aria-label="Precio mínimo"><input type="range" min="0" max="100" step="1" id="xp-r2" aria-label="Precio máximo"></div><div class="xp-two"><label>Mínimo<input id="xp-pmin" inputmode="numeric" placeholder="'+compact(lo*P)+'"></label><label>Máximo<input id="xp-pmax" inputmode="numeric" placeholder="'+compact(hi*P)+'+"></label></div>','Precios en '+(m.code==='MX'?'MXN':'USD')+' · equivalentes para listados en otra moneda')+
   sec('Tipo de propiedad','<div class="xp-types">'+PT.map(function(t){return '<button data-t="'+t+'" class="'+(G.tipos.indexOf(t)>=0?'on':'')+'" aria-pressed="'+(G.tipos.indexOf(t)>=0)+'">'+ic(tIc[t]||'home',22)+'<span>'+t+'</span></button>'}).join('')+'</div>')+
   sec('Habitaciones y baños','<div class="xp-fl">Habitaciones</div>'+pills('hab',[0,1,2,3,4,5],G.hab,function(v){return v?v+'+':'Todas'})+'<div class="xp-fl">Baños</div>'+pills('ban',[0,1,2,3,4],G.ban,function(v){return v?v+'+':'Todos'}))+
-  sec('Superficie construida','<div class="xp-two"><label>Mínimo (m²)<input id="xp-m2" inputmode="numeric" value="'+(G.m2||'')+'" placeholder="Sin mínimo"></label><label>Máximo (m²)<input disabled placeholder="Sin máximo"></label></div>')+
+  sec('Superficie construida','<div class="xp-two"><label>Mínimo (m²)<input id="xp-m2" inputmode="numeric" value="'+(G.m2||'')+'" placeholder="Sin mínimo"></label><label>Máximo (m²)<input id="xp-m2max" inputmode="numeric" value="'+(G.m2max||'')+'" placeholder="Sin máximo"></label></div>')+
   sec('Disponibilidad y sellos','<label class="xp-sw"><span><b>Disponible ya</b><small>Oculta propiedades reservadas o en preventa</small></span><input type="checkbox" data-sw="ya"'+(G.ya?' checked':'')+'></label><label class="xp-sw"><span><b>MOVE IN Select</b><small>Selección curada por el equipo</small></span><input type="checkbox" data-sw="select"'+(G.select?' checked':'')+'></label><label class="xp-sw"><span><b>Propiedad verificada</b><small>Documentos y ubicación revisados</small></span><input type="checkbox" data-sw="verif"'+(G.verif?' checked':'')+'></label><label class="xp-sw"><span><b>Acepta mascotas</b><small>Según política del propietario</small></span><input type="checkbox" data-sw="mascotas"'+(G.mascotas?' checked':'')+'></label>')+
   sec('Amenidades','<div class="xp-am">'+amen.map(function(a){return '<label class="xp-ck"><input type="checkbox" data-am="'+esc(a)+'"'+(G.amen.indexOf(a)>=0?' checked':'')+'><span>'+esc(a)+'</span></label>'}).join('')+'</div>');
  var bg=document.createElement('div');bg.className='xp-mbg';
@@ -436,11 +436,11 @@ function r102p105(s){var st=s.st,m=s.m,G=JSON.parse(JSON.stringify(s.F));
   $$q('.xp-pills').forEach(function(w){$$q('button',w).forEach(function(b){b.onclick=function(){var k=w.dataset.k,v=b.dataset.v;G[k]=(k==='op')?v:+v;$$q('button',w).forEach(function(z){z.classList.toggle('on',z===b)});sync()}})});
   $$q('[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t,i=G.tipos.indexOf(t);if(i>=0)G.tipos.splice(i,1);else G.tipos.push(t);b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);sync()}});
   $$q('[data-sw]').forEach(function(b){b.onchange=function(){G[b.dataset.sw]=b.checked;sync()}});$$q('[data-am]').forEach(function(b){b.onchange=function(){var a=b.dataset.am,i=G.amen.indexOf(a);if(b.checked&&i<0)G.amen.push(a);if(!b.checked&&i>=0)G.amen.splice(i,1);sync()}});
-  $q('#xp-m2').oninput=function(){G.m2=+this.value.replace(/\D/g,'')||0;sync()};
+  $q('#xp-m2').oninput=function(){G.m2=+this.value.replace(/\D/g,'')||0;sync()};$q('#xp-m2max').oninput=function(){G.m2max=+this.value.replace(/\D/g,'')||0;sync()};
   $q('#xp-r1').oninput=function(){var v=Math.min(+this.value,+$q('#xp-r2').value-2);G.pmin=v<=0?0:nice(lg(v));sync()};$q('#xp-r2').oninput=function(){var v=Math.max(+this.value,+$q('#xp-r1').value+2);G.pmax=v>=100?0:nice(lg(v));sync()};
   $q('#xp-pmin').onchange=function(){G.pmin=Math.round((+this.value.replace(/\D/g,'')||0)/P);sync()};$q('#xp-pmax').onchange=function(){G.pmax=Math.round((+this.value.replace(/\D/g,'')||0)/P);sync()}}
- $q('#xp-clr').onclick=function(){G=Object.assign(F0(),{q:G.q,zona:G.zona,op:'',pmin:0,pmax:0,tipos:[],hab:0,ban:0,m2:0,mascotas:false,amen:[],select:false,verif:false,ya:false,ymin:0});$$q('.xp-pills button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='0'||b.dataset.v==='')});$$q('[data-t]').forEach(function(b){b.classList.remove('on')});$$q('.xp-modal input[type=checkbox]').forEach(function(b){b.checked=false});$q('#xp-m2')&&($q('#xp-m2').value='');sync()};
- $q('#xp-show').onclick=function(){goParams(G,'MX-SCR-103.html')};
+ $q('#xp-clr').onclick=function(){G=Object.assign(F0(),{q:G.q,zona:G.zona,op:'',pmin:0,pmax:0,tipos:[],hab:0,ban:0,m2:0,m2max:0,mascotas:false,amen:[],select:false,verif:false,ya:false,ymin:0});$$q('.xp-pills button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='0'||b.dataset.v==='')});$$q('[data-t]').forEach(function(b){b.classList.remove('on')});$$q('.xp-modal input[type=checkbox]').forEach(function(b){b.checked=false});$q('#xp-m2')&&($q('#xp-m2').value='');$q('#xp-m2max')&&($q('#xp-m2max').value='');sync()};
+ $q('#xp-show').onclick=function(){if(G.m2max && G.m2>G.m2max){say('La superficie mínima no puede superar la máxima');$q('#xp-m2').focus();return}if(G.pmax && G.pmin>G.pmax){say('El precio mínimo no puede superar el máximo');$q('#xp-pmin').focus();return}goParams(G,'MX-SCR-103.html')};
  var close=function(){location.href='MX-SCR-102.html?'+Fq(s.F)};$q('#xp-close').onclick=close;bg.addEventListener('click',function(e){if(e.target===bg)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  sync();var md=$q('.xp-modal');md.tabIndex=-1;md.focus()}
 MXP['MX-SCR-105']=r105;

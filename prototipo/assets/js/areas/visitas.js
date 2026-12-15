@@ -6,6 +6,19 @@ window.MXP = window.MXP || {};
   const K = window.MXK || {};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const Q = () => new URLSearchParams(location.search);
+  const devLocal = () => Q().get('dev-api') === '1' && ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '8000';
+  let devAttempt = null, devPending = false;
+  const enviarDev = async data => {
+    if (devPending) throw new Error('Hay una solicitud en curso');
+    devPending = true; sessionStorage.removeItem('movein-dev-receipt');
+    try {
+    const fingerprint = JSON.stringify(data);
+    if (!devAttempt || devAttempt.fingerprint !== fingerprint) devAttempt = { fingerprint, id: crypto.randomUUID() };
+    const r = await fetch('http://127.0.0.1:3001/api/solicitudes', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,idempotencia:devAttempt.id})});
+    const result = await r.json(); if (!r.ok) throw new Error(result.error || 'No se pudo guardar');
+    sessionStorage.setItem('movein-dev-receipt', result.id);
+    } finally { devPending = false; }
+  };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const P = () => window.MOVEIN_PROPERTIES || [];
   const stt = () => { let s = Q().get('estado') || 'normal'; return s === 'sin-permisos' ? 'sinpermiso' : s; };
@@ -88,7 +101,7 @@ window.MXP = window.MXP || {};
         <section class="vi-card vi-form-card" aria-labelledby="vi-h1">
           <p class="vi-kicker">Contacto</p>
           <h1 id="vi-h1">Cuéntanos qué te interesa</h1>
-          <p class="vi-lead">Demostración del formulario: los datos no se envían a MOVE IN.</p>
+          <p class="vi-lead">${devLocal() ? 'Prueba local: usa MI-1001, correo @ejemplo.com y teléfono con prefijo internacional (por ejemplo, +525500000000). No se envía a MOVE IN ni al CRM.' : 'Demostración del formulario: los datos no se envían a MOVE IN.'}</p>
           <form id="vi-f112" novalidate>
             <input type="hidden" name="op" value="${op}"><input type="hidden" name="via" value="WhatsApp">
             <div class="vi-f"><label id="vi-l-op">Quiero…</label>${chipGroup('op', ['Comprar', 'Rentar', 'Invertir'], op, 'Tipo de interés')}</div>
@@ -132,9 +145,10 @@ window.MXP = window.MXP || {};
     };
     f.addEventListener('blur', e => { if (e.target === f.c && f.c.value) fieldErr(f.c, okMail(f.c.value.trim()) ? '' : 'Revisa el formato del correo (nombre@ejemplo.com).'); }, true);
     f.ok.addEventListener('change', () => { if (f.ok.checked) $('#vi-ok-e').textContent = ''; });
-    f.addEventListener('submit', e => {
+    f.addEventListener('submit', async e => {
       e.preventDefault();
       if (!val()) return;
+      if (devLocal()) { try { await enviarDev({tipo:'interes',propiedad:p.id,nombre:f.n.value.trim(),correo:f.c.value.trim(),telefono:f.t.value.trim(),mensaje:f.m.value.trim(),consentimiento:{aceptado:f.ok.checked,version:'dev-1'}}); } catch (err) { toast('Prueba local: ' + err.message); return; } } else sessionStorage.removeItem('movein-dev-receipt');
       store('vi-lead', { n: f.n.value.trim(), c: f.c.value.trim(), t: f.t.value.trim(), m: f.m.value.trim(), op: f.op.value, id: p.id });
       if (st === 'offline') toast('Demostración sin envío real');
       location.href = `MX-SCR-114.html?tipo=interes&id=${p.id}${st === 'offline' ? '&estado=offline' : ''}`;
@@ -186,7 +200,7 @@ window.MXP = window.MXP || {};
       <div class="vi-grid vi-grid-c">
         <div class="vi-colL">
           <section class="vi-card" aria-labelledby="vi-h1"><p class="vi-kicker">Agendar visita</p><h1 id="vi-h1">Elige cuándo quieres conocerla</h1>
-            <p class="vi-lead">Demostración de reserva: el horario es orientativo y no se enviará ninguna solicitud real.</p>
+            <p class="vi-lead">${devLocal() ? 'Prueba local: usa MI-1001, correo @ejemplo.com y teléfono con prefijo internacional (por ejemplo, +525500000000). No se reserva ni se envía al CRM.' : 'Demostración de reserva: el horario es orientativo y no se enviará ninguna solicitud real.'}</p>
             <div class="vi-modo" role="radiogroup" aria-label="Modalidad de visita">${[['Presencial', ico.walk], ['Videollamada', ico.video]].map(([m, i]) => `<button type="button" role="radio" aria-checked="${S.modo === m}" class="vi-chip ${S.modo === m ? 'on' : ''}" data-modo="${m}">${i} ${m}</button>`).join('')}</div>
             <div class="vi-cal2"><div class="vi-cal" id="vi-cal">${cal()}</div><div class="vi-slotbox" id="vi-slots" aria-live="polite">${slots()}</div></div>
           </section>
@@ -221,7 +235,7 @@ window.MXP = window.MXP || {};
       if ((b = e.target.closest('[data-modo]'))) { S.modo = b.dataset.modo; $$('[data-modo]', root).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); }); $('#vi-sum').innerHTML = sum(); return; }
     });
     const f = $('#vi-f113');
-    const send = () => {
+    const send = async () => {
       let bad = null; const chk = (el, m) => { fieldErr(el, m); if (m && !bad) bad = el; };
       if (!S.sel || !S.hora) { toast(!S.sel ? 'Elige un día en el calendario' : 'Elige un horario disponible'); $('#vi-cal').scrollIntoView({ block: 'center' }); return; }
       chk(f.n, f.n.value.trim().length < 3 ? 'Escribe tu nombre completo.' : '');
@@ -229,6 +243,7 @@ window.MXP = window.MXP || {};
       chk(f.t, !okTel(f.t.value) ? 'Escribe un teléfono con al menos 8 dígitos.' : '');
       $('#vi-ok-e').textContent = f.ok.checked ? '' : 'Para continuar, acepta el aviso de privacidad.'; if (!f.ok.checked && !bad) bad = f.ok;
       if (bad) { bad.focus(); return; }
+      if (devLocal()) { try { await enviarDev({tipo:'visita',propiedad:p.id,nombre:f.n.value.trim(),correo:f.c.value.trim(),telefono:f.t.value.trim(),mensaje:f.m.value.trim(),fecha:S.sel,hora:S.hora,modalidad:S.modo === 'Presencial' ? 'presencial' : 'videollamada',consentimiento:{aceptado:f.ok.checked,version:'dev-1'}}); } catch (err) { toast('Prueba local: ' + err.message); return; } } else sessionStorage.removeItem('movein-dev-receipt');
       store('vi-lead', { n: f.n.value.trim(), c: f.c.value.trim(), t: f.t.value.trim(), id: p.id });
       if (st === 'offline') toast('Demostración sin envío real');
       location.href = `MX-SCR-114.html?tipo=visita&id=${p.id}&fecha=${S.sel}&hora=${S.hora}&modo=${S.modo}${st === 'offline' ? '&estado=offline' : ''}`;
@@ -247,12 +262,13 @@ window.MXP = window.MXP || {};
     const st = stt(), p = getProp(), tipo = Q().get('tipo') === 'interes' ? 'interes' : 'visita', lead = load('vi-lead') || {};
     const fecha = Q().get('fecha') || iso(addD(HOY, 3)), hora = Q().get('hora') || '10:00', modo = Q().get('modo') || 'Presencial';
     const cola = st === 'offline';
+    const reciboLocal = sessionStorage.getItem('movein-dev-receipt'); sessionStorage.removeItem('movein-dev-receipt');
     const similares = P().filter(x => x.id !== p.id && x.pais === p.pais && x.tipo === p.tipo).slice(0, 3);
     frame('vi-114', `<div class="vi-wrap vi-narrow">
-      <div class="vi-queue" role="status"><b>Demostración:</b> no se ha enviado ninguna solicitud ni se ha reservado una visita.</div>
+      <div class="vi-queue" role="status">${reciboLocal ? '<b>Prueba local:</b> guardada en la base de desarrollo; no se ha enviado al CRM ni se ha reservado una visita.' : '<b>Demostración:</b> no se ha enviado ninguna solicitud ni se ha reservado una visita.'}</div>
       <section class="vi-card vi-ok-card" aria-labelledby="vi-h1">
         <span class="vi-okmark" aria-hidden="true">${ico.check}</span>
-        <p class="vi-kicker">Demostración completada</p>
+        <p class="vi-kicker">${reciboLocal ? 'Prueba local guardada' : 'Demostración completada'}</p>
         <h1 id="vi-h1">${tipo === 'visita' ? 'Así se vería tu solicitud de visita' : 'Así se vería tu solicitud de contacto'}</h1>
         <p class="vi-lead">Este es un prototipo: ningún asesor ha recibido tus datos y no se ha confirmado ningún horario.</p>
         <div class="vi-conf">
