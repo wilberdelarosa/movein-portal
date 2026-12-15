@@ -6,7 +6,9 @@ window.MXP = window.MXP || {};
   const K = window.MXK || {};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const Q = () => new URLSearchParams(location.search);
-  const devLocal = () => Q().get('dev-api') === '1' && ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '8000';
+  const catalogo = () => Q().get('catalogo-dev') === '1' && ['localhost','127.0.0.1'].includes(location.hostname) && location.port === '8000';
+  const contexto = () => catalogo() ? '&catalogo-dev=1&origen=' + encodeURIComponent(Q().get('origen') || '') : '';
+  const devLocal = () => (catalogo() || Q().get('dev-api') === '1') && ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '8000';
   let devAttempt = null, devPending = false;
   const enviarDev = async data => {
     if (devPending) throw new Error('Hay una solicitud en curso');
@@ -31,6 +33,8 @@ window.MXP = window.MXP || {};
   const lblL = d => cap(lbl(d));
   const lblS = d => lbl(d, { day: 'numeric', month: 'short' });
   const price = p => {
+    if (p.precio === null) return 'Precio a consultar';
+    if (catalogo()) return money(p) + (p.periodo_precio === 'mensual' ? ' / mes' : '');
     const c = p.moneda || 'MXN';
     if (typeof window.money === 'function') return window.money(p) + (p.tipo === 'renta' ? ' / mes' : ''); // r2: moneda por listing
     return new Intl.NumberFormat(c === 'DOP' ? 'es-DO' : 'es-MX', { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(p.precio) + (p.tipo === 'renta' ? ' / mes' : '');
@@ -38,7 +42,8 @@ window.MXP = window.MXP || {};
   const foto = (p, i) => '../' + (window.fotoDe ? window.fotoDe(p, i || 0) : p.imagen);
   const prop = id => P().find(p => p.id === id);
   const defProp = () => P().find(p => p.id === 'MI-DO-025') || P().find(p => p.pais === 'DO' && p.tipo === 'venta') || P()[24] || P()[0] || { id: 'MI-0', titulo: 'Propiedad de ejemplo', zona: 'Polanco', precio: 1, moneda: 'MXN', tipo: 'venta', recamaras: 2, banos: 2, m2: 80, imagen: '' };
-  const getProp = () => prop(Q().get('id')) || defProp();
+  let seleccion;
+  const getProp = () => catalogo() ? seleccion : prop(Q().get('id')) || defProp();
   const pAt = i => P()[(24 + i) % Math.max(1, P().length)] || defProp();
   const ico = {
     cal: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
@@ -73,7 +78,7 @@ window.MXP = window.MXP || {};
     return false;
   };
   const propCard = (p, extra = '') => `<article class="vi-prop">
-    <a class="vi-prop-img" href="MX-SCR-107.html?id=${p.id}"><img src="${foto(p, 0)}" alt="Foto de ${esc(p.tipoInmueble || 'propiedad')} en ${esc(p.zona)}"></a>
+    <a class="vi-prop-img" href="MX-SCR-107.html?id=${p.id}${contexto()}">${catalogo() && !p.imagen ? 'Sin fotografía' : `<img src="${catalogo() ? p.imagen : foto(p, 0)}"  alt="Foto de ${esc(p.tipoInmueble || 'propiedad')} en ${esc(p.zona)}">`}</a>
     <div class="vi-prop-i"><span class="vi-chip-s">${p.tipo === 'renta' ? 'En renta' : 'En venta'}</span><h3>${esc(p.titulo)}</h3>
     <p class="muted">${ico.pin} ${esc(p.zona)}${p.paisNombre ? ', ' + esc(p.paisNombre) : ''}</p>
     <p class="vi-prop-m">${p.recamaras || 0} rec · ${p.banos || 0} baños · ${p.m2 || 0} m²</p><b class="vi-price">${price(p)}</b>${extra}</div></article>`;
@@ -96,12 +101,12 @@ window.MXP = window.MXP || {};
     const st = stt(), p = getProp(), saved = load('vi-lead') || {};
     const op = p.tipo === 'renta' ? 'Rentar' : 'Comprar';
     frame('vi-112', `<div class="vi-wrap">
-      <a class="vi-back" href="MX-SCR-107.html?id=${p.id}">← Volver a la propiedad</a>
+      <a class="vi-back" href="MX-SCR-107.html?id=${p.id}${contexto()}">← Volver a la propiedad</a>
       <div class="vi-grid">
         <section class="vi-card vi-form-card" aria-labelledby="vi-h1">
           <p class="vi-kicker">Contacto</p>
           <h1 id="vi-h1">Cuéntanos qué te interesa</h1>
-          <p class="vi-lead">${devLocal() ? 'Prueba local: usa MI-1001, correo @ejemplo.com y teléfono con prefijo internacional (por ejemplo, +525500000000). No se envía a MOVE IN ni al CRM.' : 'Demostración del formulario: los datos no se envían a MOVE IN.'}</p>
+          <p class="vi-lead">${devLocal() ? 'Prueba local: usa correo @ejemplo.com y teléfono con prefijo internacional (por ejemplo, +525500000000). No se envía a MOVE IN ni al CRM.' : 'Demostración del formulario: los datos no se envían a MOVE IN.'}</p>
           <form id="vi-f112" novalidate>
             <input type="hidden" name="op" value="${op}"><input type="hidden" name="via" value="WhatsApp">
             <div class="vi-f"><label id="vi-l-op">Quiero…</label>${chipGroup('op', ['Comprar', 'Rentar', 'Invertir'], op, 'Tipo de interés')}</div>
@@ -114,7 +119,7 @@ window.MXP = window.MXP || {};
               <div class="vi-f"><label for="vi-p">Cuándo planeas mudarte</label><select id="vi-p" name="plazo"><option>Lo antes posible</option><option>En 1 a 3 meses</option><option>En 3 a 6 meses</option><option>Solo estoy explorando</option></select></div>
             </div>
             <div class="vi-f"><label>¿Cómo prefieres que te contactemos?</label>${chipGroup('via', ['WhatsApp', 'Llamada', 'Correo'], 'WhatsApp', 'Medio de contacto preferido')}</div>
-            <div class="vi-f"><label for="vi-m">Mensaje <span class="muted">(opcional)</span></label><textarea id="vi-m" name="m" rows="4" maxlength="500" placeholder="Ej. Me interesa conocer la disponibilidad, formas de pago y si aceptan mascotas.">${esc(saved.m || '')}</textarea><small class="vi-cnt muted" id="vi-cnt">0 / 500</small></div>
+            <div class="vi-f"><label for="vi-m">Comentarios <span class="muted">(opcional)</span></label><textarea id="vi-m" name="m" rows="4" maxlength="500" placeholder="Ej. Me interesa conocer la disponibilidad, formas de pago y si aceptan mascotas.">${esc(saved.m || '')}</textarea><small class="vi-cnt muted" id="vi-cnt">0 / 500</small></div>
             <div class="vi-consent">
               <label class="vi-chk"><input type="checkbox" name="ok" id="vi-ok" aria-describedby="vi-ok-e"><span>Acepto el <a href="MX-SCR-123.html">aviso de privacidad</a> y que MOVE IN me contacte sobre esta propiedad. <span class="req" aria-hidden="true">*</span></span></label>
               <small class="vi-err vi-err-c" id="vi-ok-e" role="alert"></small>
@@ -122,7 +127,7 @@ window.MXP = window.MXP || {};
             </div>
             <div class="vi-actions">
               <button class="btn btn-primary vi-send" type="submit">Enviar interés</button>
-              <a class="btn btn-outline" href="MX-SCR-113.html?id=${p.id}">${ico.cal} Prefiero agendar una visita</a>
+              <a class="btn btn-outline" href="MX-SCR-113.html?id=${p.id}${contexto()}">${ico.cal} Prefiero agendar una visita</a>
             </div>
             <p class="vi-fine">${ico.shield} En esta demostración los datos solo se conservan durante la sesión de este navegador; no se envían ni se registran en un CRM.</p>
           </form>
@@ -148,10 +153,10 @@ window.MXP = window.MXP || {};
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (!val()) return;
-      if (devLocal()) { try { await enviarDev({tipo:'interes',propiedad:p.id,nombre:f.n.value.trim(),correo:f.c.value.trim(),telefono:f.t.value.trim(),mensaje:f.m.value.trim(),consentimiento:{aceptado:f.ok.checked,version:'dev-1'}}); } catch (err) { toast('Prueba local: ' + err.message); return; } } else sessionStorage.removeItem('movein-dev-receipt');
+      if (devLocal()) { try { await enviarDev({tipo:'interes',propiedad:p.id,nombre:f.n.value.trim(),correo:f.c.value.trim(),telefono:(f.lada && !f.t.value.trim().startsWith('+') ? f.lada.value.split(' ')[0] : '') + f.t.value.replace(/[ ()-]/g,''),mensaje:f.m.value.trim(),consentimiento:{aceptado:f.ok.checked,version:'dev-1'}}); } catch (err) { toast('Prueba local: ' + err.message); return; } } else sessionStorage.removeItem('movein-dev-receipt');
       store('vi-lead', { n: f.n.value.trim(), c: f.c.value.trim(), t: f.t.value.trim(), m: f.m.value.trim(), op: f.op.value, id: p.id });
       if (st === 'offline') toast('Demostración sin envío real');
-      location.href = `MX-SCR-114.html?tipo=interes&id=${p.id}${st === 'offline' ? '&estado=offline' : ''}`;
+      location.href = `MX-SCR-114.html?tipo=interes&id=${p.id}${contexto()}${st === 'offline' ? '&estado=offline' : ''}`;
     });
   };
 
@@ -195,12 +200,12 @@ window.MXP = window.MXP || {};
       <div class="vi-sum-r"><span>${ico.clock}</span><div><small>Hora</small><b>${S.hora ? S.hora + ' h · 45 min' : 'Por elegir'}</b></div></div>
       <div class="vi-sum-r"><span>${S.modo === 'Presencial' ? ico.walk : ico.video}</span><div><small>Modalidad</small><b>${S.modo === 'Presencial' ? 'Visita guiada presencial' : 'Videollamada guiada'}</b></div></div>`;
     const html = () => `<div class="vi-wrap">
-      <a class="vi-back" href="MX-SCR-107.html?id=${p.id}">← Volver a la propiedad</a>
+      <a class="vi-back" href="MX-SCR-107.html?id=${p.id}${contexto()}">← Volver a la propiedad</a>
       <ol class="vi-steps" aria-label="Pasos para agendar"><li class="${S.sel && S.hora ? 'done' : 'cur'}"><span>${S.sel && S.hora ? '✓' : 1}</span>Fecha y hora</li><li class="${S.sel && S.hora ? 'cur' : ''}"><span>2</span>Tus datos</li><li><span>3</span>Confirmación</li></ol>
       <div class="vi-grid vi-grid-c">
         <div class="vi-colL">
           <section class="vi-card" aria-labelledby="vi-h1"><p class="vi-kicker">Agendar visita</p><h1 id="vi-h1">Elige cuándo quieres conocerla</h1>
-            <p class="vi-lead">${devLocal() ? 'Prueba local: usa MI-1001, correo @ejemplo.com y teléfono con prefijo internacional (por ejemplo, +525500000000). No se reserva ni se envía al CRM.' : 'Demostración de reserva: el horario es orientativo y no se enviará ninguna solicitud real.'}</p>
+            <p class="vi-lead">${devLocal() ? 'Prueba local: usa correo @ejemplo.com y teléfono con prefijo internacional (por ejemplo, +525500000000). No se reserva ni se envía al CRM.' : 'Demostración de reserva: el horario es orientativo y no se enviará ninguna solicitud real.'}</p>
             <div class="vi-modo" role="radiogroup" aria-label="Modalidad de visita">${[['Presencial', ico.walk], ['Videollamada', ico.video]].map(([m, i]) => `<button type="button" role="radio" aria-checked="${S.modo === m}" class="vi-chip ${S.modo === m ? 'on' : ''}" data-modo="${m}">${i} ${m}</button>`).join('')}</div>
             <div class="vi-cal2"><div class="vi-cal" id="vi-cal">${cal()}</div><div class="vi-slotbox" id="vi-slots" aria-live="polite">${slots()}</div></div>
           </section>
@@ -221,7 +226,7 @@ window.MXP = window.MXP || {};
           </section>
         </div>
         <aside class="vi-side" aria-label="Resumen de tu visita"><div class="vi-card vi-sticky" id="vi-sumbox">${propCard(p)}<div class="vi-sum" id="vi-sum">${sum()}</div>
-          <button class="btn btn-primary vi-send vi-send-d" type="button" id="vi-go">Solicitar visita</button><button class="btn btn-ghost vi-sendmsg" type="button" data-go="MX-SCR-112.html?id=${p.id}">Prefiero escribir primero</button>${conc('Te confirma el horario por WhatsApp o correo')}</div></aside>
+          <button class="btn btn-primary vi-send vi-send-d" type="button" id="vi-go">Solicitar visita</button><button class="btn btn-ghost vi-sendmsg" type="button" data-go="MX-SCR-112.html?id=${p.id}${contexto()}">Prefiero solicitar información</button>${conc('Te confirma el horario por WhatsApp o correo')}</div></aside>
       </div>
       <div class="vi-bar" id="vi-bar"><div><small id="vi-bar-s">Elige fecha y hora</small><b class="vi-price">${price(p)}</b></div><button class="btn btn-primary vi-send" type="button" id="vi-go2">Solicitar visita</button></div></div>`;
     frame('vi-113', html(), st);
@@ -243,10 +248,10 @@ window.MXP = window.MXP || {};
       chk(f.t, !okTel(f.t.value) ? 'Escribe un teléfono con al menos 8 dígitos.' : '');
       $('#vi-ok-e').textContent = f.ok.checked ? '' : 'Para continuar, acepta el aviso de privacidad.'; if (!f.ok.checked && !bad) bad = f.ok;
       if (bad) { bad.focus(); return; }
-      if (devLocal()) { try { await enviarDev({tipo:'visita',propiedad:p.id,nombre:f.n.value.trim(),correo:f.c.value.trim(),telefono:f.t.value.trim(),mensaje:f.m.value.trim(),fecha:S.sel,hora:S.hora,modalidad:S.modo === 'Presencial' ? 'presencial' : 'videollamada',consentimiento:{aceptado:f.ok.checked,version:'dev-1'}}); } catch (err) { toast('Prueba local: ' + err.message); return; } } else sessionStorage.removeItem('movein-dev-receipt');
+      if (devLocal()) { try { await enviarDev({tipo:'visita',propiedad:p.id,nombre:f.n.value.trim(),correo:f.c.value.trim(),telefono:(f.lada && !f.t.value.trim().startsWith('+') ? f.lada.value.split(' ')[0] : '') + f.t.value.replace(/[ ()-]/g,''),mensaje:f.m.value.trim(),fecha:S.sel,hora:S.hora,modalidad:S.modo === 'Presencial' ? 'presencial' : 'videollamada',consentimiento:{aceptado:f.ok.checked,version:'dev-1'}}); } catch (err) { toast('Prueba local: ' + err.message); return; } } else sessionStorage.removeItem('movein-dev-receipt');
       store('vi-lead', { n: f.n.value.trim(), c: f.c.value.trim(), t: f.t.value.trim(), id: p.id });
       if (st === 'offline') toast('Demostración sin envío real');
-      location.href = `MX-SCR-114.html?tipo=visita&id=${p.id}&fecha=${S.sel}&hora=${S.hora}&modo=${S.modo}${st === 'offline' ? '&estado=offline' : ''}`;
+      location.href = `MX-SCR-114.html?tipo=visita&id=${p.id}${contexto()}&fecha=${S.sel}&hora=${S.hora}&modo=${S.modo}${st === 'offline' ? '&estado=offline' : ''}`;
     };
     $('#vi-go').onclick = send; $('#vi-go2').onclick = send;
     if (S.sel) paint(1);
@@ -263,7 +268,7 @@ window.MXP = window.MXP || {};
     const fecha = Q().get('fecha') || iso(addD(HOY, 3)), hora = Q().get('hora') || '10:00', modo = Q().get('modo') || 'Presencial';
     const cola = st === 'offline';
     const reciboLocal = sessionStorage.getItem('movein-dev-receipt'); sessionStorage.removeItem('movein-dev-receipt');
-    const similares = P().filter(x => x.id !== p.id && x.pais === p.pais && x.tipo === p.tipo).slice(0, 3);
+    const similares = catalogo() ? [] : P().filter(x => x.id !== p.id && x.pais === p.pais && x.tipo === p.tipo).slice(0, 3);
     frame('vi-114', `<div class="vi-wrap vi-narrow">
       <div class="vi-queue" role="status">${reciboLocal ? '<b>Prueba local:</b> guardada en la base de desarrollo; no se ha enviado al CRM ni se ha reservado una visita.' : '<b>Demostración:</b> no se ha enviado ninguna solicitud ni se ha reservado una visita.'}</div>
       <section class="vi-card vi-ok-card" aria-labelledby="vi-h1">
@@ -272,10 +277,10 @@ window.MXP = window.MXP || {};
         <h1 id="vi-h1">${tipo === 'visita' ? 'Así se vería tu solicitud de visita' : 'Así se vería tu solicitud de contacto'}</h1>
         <p class="vi-lead">Este es un prototipo: ningún asesor ha recibido tus datos y no se ha confirmado ningún horario.</p>
         <div class="vi-conf">
-          ${propCard(p, tipo === 'visita' ? `<div class="vi-when"><span>${ico.cal} <b>${lblL(parse(fecha))}</b></span><span>${ico.clock} <b>${hora} h</b> · 45 min</span><span>${modo === 'Presencial' ? ico.walk : ico.video} ${esc(modo)}</span></div>` : '')}
+          ${propCard(p, tipo === 'visita' ? `<div class="vi-when"><span>${ico.cal} <b>${lblL(parse(fecha))}</b></span><span>${ico.clock} <b>${esc(hora)} h</b> · 45 min</span><span>${modo === 'Presencial' ? ico.walk : ico.video} ${esc(modo)}</span></div>` : '')}
         </div>
         <div class="vi-actions vi-actions-c">
-          <a class="btn btn-primary" href="MX-SCR-103.html">Seguir explorando</a><a class="btn btn-outline" href="MX-SCR-107.html?id=${p.id}">Volver a la propiedad</a>
+          <a class="btn btn-primary" href="MX-SCR-103.html${catalogo() ? '?'+esc(resultados()) : ''}">Seguir explorando</a><a class="btn btn-outline" href="MX-SCR-107.html?id=${p.id}${contexto()}" >Volver a la propiedad</a>
         </div>
       </section>
       ${similares.length ? `<section class="vi-sim"><h2>Mientras tanto, otras opciones en ${esc(p.zona.split(',')[0])}</h2><div class="vi-sim-g">${similares.map(x => `<a class="vi-sim-c" href="MX-SCR-107.html?id=${x.id}"><img src="${foto(x, 0)}" alt="Foto de ${esc(x.titulo)}" loading="lazy"><b class="vi-price">${price(x)}</b><span>${esc(x.titulo)}</span><small class="muted">${esc(x.zona)}</small></a>`).join('')}</div></section>` : ''}
@@ -460,6 +465,33 @@ window.MXP = window.MXP || {};
       }
     });
   };
+  function resultados() {
+    const filtros = new URLSearchParams(Q().get('origen') || '');
+    filtros.set('catalogo-dev', '1');
+    return filtros.toString();
+  }
+  for (const numero of ['112','113','114']) {
+    const pantalla = 'MX-SCR-' + numero, pintar = MXP[pantalla];
+    MXP[pantalla] = async () => {
+      if (!catalogo()) return pintar();
+      const codigo = Q().get('id') || '';
+      const estado = titulo => frame('vi-' + numero, `<div class="vi-wrap"><h1>${titulo}</h1><a class="vi-back" href="MX-SCR-103.html?${esc(resultados())}">Volver a resultados</a></div>`);
+      if (!/^[A-Z0-9-]{3,20}$/.test(codigo)) return estado('Propiedad no encontrada');
+      frame('vi-' + numero, skel('c'));
+      try {
+        const r = await fetch('http://127.0.0.1:3001/api/propiedades/' + codigo);
+        if (r.status === 404) return estado('Propiedad no encontrada');
+        if (!r.ok) throw Error();
+        const {propiedad:p} = await r.json();
+        if (p.codigo !== codigo) throw Error();
+        seleccion = {...p, id:codigo, tipo:p.operacion, tipoInmueble:p.tipo_inmueble,
+          zona:p.zona || 'Zona no disponible', m2:p.m2_construidos,
+          imagen:p.fotos?.length ? 'http://127.0.0.1:3001/api/medios/' + encodeURIComponent(p.fotos[0].id) : ''};
+      } catch { return estado('No fue posible cargar la propiedad'); }
+      pintar();
+      $$('.vi-conc, .vi-bul, .vi-fine, .vi-chk:has([name=news]), .vi-f:has(#vi-a), .vi-f:has(#vi-p), .vi-f:has([role=radiogroup])').forEach(el => el.remove());
+    };
+  }
 })();
 
 ;(function(){window.MXP=window.__MXP_REAL;})(); // compuerta ronda F: no borrar

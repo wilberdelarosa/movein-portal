@@ -17,6 +17,10 @@ test('Modelo A1: concurrencia, visita y rollback', {skip: !dsn && 'Definir DATAB
     await pool.query(await readFile(new URL('../sql/002-propuesta-a1.sql', import.meta.url), 'utf8'));
     await pool.query(await readFile(new URL('../sql/003-fixtures-solo-prueba.sql', import.meta.url), 'utf8'));
     const raw = {idempotencia:randomUUID(), tipo:'interes', propiedad:'MI-1001', nombre:'Persona Ejemplo', correo:'persona@ejemplo.com', telefono:'+525500000000', consentimiento:{aceptado:true,version:'dev-1'}};
+    await pool.query("UPDATE movein.propiedad SET estado_publicacion='borrador' WHERE codigo='MI-1001'");
+    await assert.rejects(registrarCanonico(pool,raw), {code:'BAD'});
+    assert.equal((await pool.query('SELECT count(*)::int n FROM movein.outbox_evento')).rows[0].n,0);
+    await pool.query("UPDATE movein.propiedad SET estado_publicacion='publicada' WHERE codigo='MI-1001'");
     const concurrent = await Promise.all(Array.from({length:12}, () => registrarCanonico(pool,raw)));
     assert.equal(concurrent.filter(x => !x.repetida).length,1);
     assert.equal(new Set(concurrent.map(x => x.id)).size,1);

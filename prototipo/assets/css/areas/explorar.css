@@ -325,3 +325,12 @@ body.xp-b104{background:#e9e9e6}
 
 /* GB-9 · sin desborde horizontal en móvil (126): la barra de filtros se desplaza dentro de su ancho */
 @media(max-width:760px){.xp-sub-in{align-items:stretch}.xp-sub-in #xp-chips{width:100%;max-width:100%;min-width:0}.xp-sub-in .xp-chips{max-width:100%}}
+
+/* Catálogo de desarrollo */
+#cat-grid .cat-empty{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:14px}
+#cat-f .cat-extra{position:relative}
+#cat-f summary{cursor:pointer;padding:10px 14px;background:white;border:1px solid #ddd;border-radius:12px;font-weight:600}
+#cat-f details>div{position:absolute;right:0;top:calc(100% + 6px);width:min(520px,90vw);max-height:55dvh;overflow:auto;background:white;border:1px solid #ddd;border-radius:14px;box-shadow:0 8px 24px #0002;z-index:10}
+#cat-f details label{flex:1 1 180px;display:grid;gap:4px;min-width:0}
+#cat-f details :is(input,select){width:100%;min-width:0}
+@media(max-width:800px){#cat-f .cat-extra{position:static}#cat-f{position:relative}#cat-f details>div{right:5%;width:90%}}

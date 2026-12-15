@@ -3,12 +3,12 @@ import {validar} from './solicitudes.js';
 // Adaptador experimental; requiere la migración propuesta y fixtures de desarrollo.
 export async function registrarCanonico(pool,raw) {
  const v=validar(raw);
- if(!/^[^@]+@ejemplo\.com$/i.test(v.correo) || v.propiedad !== 'MI-1001' || v.consentimiento_version!=='dev-1' || v.nombre.length>80 || !/^\+[1-9]\d{6,14}$/.test(v.telefono)) {const e=new Error('Solo prueba: MI-1001, correo @ejemplo.com, aviso dev-1 y teléfono E.164');e.code='BAD';throw e;}
+ if(!/^[^@]+@ejemplo\.com$/i.test(v.correo) || !/^[A-Z0-9-]{3,20}$/.test(v.propiedad) || v.consentimiento_version!=='dev-1' || v.nombre.length>80 || !/^\+[1-9]\d{6,14}$/.test(v.telefono)) {const e=new Error('Solo prueba: propiedad publicada, correo @ejemplo.com, aviso dev-1 y teléfono E.164');e.code='BAD';throw e;}
  const huella=createHash('sha256').update(JSON.stringify(v)).digest('hex'); const c=await pool.connect();
  try {await c.query('BEGIN'); await c.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))",['solicitud:'+v.idempotencia]);
  const old=await c.query('SELECT id, huella_solicitud FROM movein.lead WHERE idempotency_key=$1',[v.idempotencia]);
  if(old.rows.length){if(old.rows[0].huella_solicitud?.trim()!==huella){const e=new Error('Clave de idempotencia utilizada con otros datos');e.code='CONFLICT';throw e;}await c.query('COMMIT');return {id:old.rows[0].id,repetida:true};}
- const p=await c.query('SELECT id FROM movein.propiedad WHERE codigo=$1 AND eliminado_en IS NULL',[v.propiedad]); const d=await c.query("SELECT id FROM movein.documento_legal WHERE idioma='es' AND version='dev-1' AND tipo='aviso_privacidad_integral'");
+ const p=await c.query("SELECT p.id FROM movein.propiedad p JOIN movein.propiedad_traduccion t ON t.propiedad_id=p.id AND t.idioma='es' JOIN movein.pais pais ON pais.id=p.pais_id AND pais.activo JOIN movein.zona z ON z.id=p.zona_id AND z.activo AND z.eliminado_en IS NULL WHERE p.codigo=$1 AND p.estado_publicacion='publicada' AND p.eliminado_en IS NULL FOR SHARE",[v.propiedad]); const d=await c.query("SELECT id FROM movein.documento_legal WHERE idioma='es' AND version='dev-1' AND tipo='aviso_privacidad_integral'");
  if(!p.rows.length||d.rows.length!==1){const e=new Error('Propiedad o aviso ficticio no disponible');e.code='BAD';throw e;}
  for(const lock of ['correo:'+v.correo,'telefono:'+v.telefono].sort()) await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[lock]);
  const contacts=await c.query('SELECT id,email::text,telefono_e164 FROM movein.contacto WHERE anonimizado_en IS NULL AND (email=$1 OR telefono_e164=$2)',[v.correo,v.telefono]);
