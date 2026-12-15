@@ -3,7 +3,14 @@
 window.MXP = window.MXP || {};
 (function(K){
 const {badge,st,btn,kpis,card,empty,field,input,select,table,rows,prop,fecha,tabs,$,$$}=K;
-const SH=o=>K.shell('admin',o);
+const SH=o=>{
+ const id=K.sc().id;
+ if(window.CMSK && ['MX-SCR-610','MX-SCR-611','MX-SCR-612','MX-SCR-613','MX-SCR-615'].includes(id)){
+  const after=o.after;
+  return window.CMSK.shell({...o,id,nav:id==='MX-SCR-611'?'610':undefined,crumb:o.crumbs,after:()=>{K.mountTables();K.mountTabs();if(after)after()}});
+ }
+ return K.shell('admin',o);
+};
 const ROLES=['Administrador','Editor','Moderador','Asesor'];
 const ZONAS=['Polanco','Condesa','Roma Norte','Coyoacán','Lomas','Punta Cana','Cap Cana','Bávaro'];
 /** Botón «Nuevo» estándar para cabeceras de CRUD. */
@@ -149,7 +156,7 @@ MXP['MX-SCR-613']=()=>{
  SH({skeleton:'table',title:'Propietarios',sub:'',actions:nuevo('Invitar propietario','inv'),
  empty:{i:'👤',t:'Sin propietarios',d:'Se registran al enviar su primera solicitud.',cta:nuevo('Invitar propietario','inv')},
  body:()=>table({id:'own',size:7,rows:rows(10,i=>({n:'Propietario '+String.fromCharCode(65+i),e:`contacto${i+1}@ejemplo.com`,t:'+52 55 0000 00'+String(10+i),p:1+i%4,s:i%4+1,a:['Activo','Activo','Invitado','Activo'][i%4]})),search:['n','e'],filters:[{k:'a',l:'Estado',opts:['Activo','Invitado']}],cols:[{k:'n',l:'Propietario',r:r=>`<div class="mx-cellp">${K.avatar(r.n.slice(-1))}<div><b>${r.n}</b><small>${r.e}</small></div></div>`},{k:'t',l:'Teléfono'},{k:'p',l:'Propiedades'},{k:'s',l:'Solicitudes'},{k:'a',l:'Estado',r:r=>st(r.a==='Activo'?'activo':'pendiente')}],actions:r=>btn('Ver ficha',{sm:1,modal:'ficha'})})});
- K.reg('ficha',{title:'Ficha del propietario',side:1,body:`<div class="mx-pubprof"><span class="mx-av lg">A</span><div><h3>Propietario A</h3><p class="muted">contacto1@ejemplo.com · +52 55 0000 0010</p></div></div>${K.tabs('fp',[{k:'p',l:'Propiedades',html:[24,25].map(i=>`<div class="mx-li">${K.thumb(prop(i))}<div><b>${prop(i).titulo}</b><p class="muted">${prop(i).zona}</p></div>${st('publicado')}</div>`).join('')},{k:'s',l:'Solicitudes',html:'<div class="mx-li"><div><b>SOL-2041</b><p class="muted">En revisión</p></div>'+btn('Revisar',{sm:1,go:'MX-SCR-611'})+'</div>'},{k:'d',l:'Documentos',html:'<p class="muted">3 documentos privados · todos verificados</p>'}])}`,actions:[{l:'Cerrar'},{l:'Enviar mensaje',cls:'btn-primary',toast:'Mensaje enviado'}]});
+ K.reg('ficha',{title:'Ficha del propietario',side:1,body:`<div class="mx-pubprof"><span class="mx-av lg">A</span><div><h3>Propietario A</h3><p class="muted">contacto1@ejemplo.com · +52 55 0000 0010</p></div></div>${K.tabs('fp',[{k:'p',l:'Propiedades',html:[24,25].map(i=>`<div class="mx-li">${K.thumb(prop(i))}<div><b>${prop(i).titulo}</b><p class="muted">${prop(i).zona}</p></div>${st('publicado')}</div>`).join('')},{k:'s',l:'Solicitudes',html:'<div class="mx-li"><div><b>SOL-2041</b><p class="muted">En revisión</p></div>'+btn('Revisar',{sm:1,go:'MX-SCR-611'})+'</div>'},{k:'d',l:'Documentos',html:'<p class="muted">3 documentos privados · todos verificados</p>'}])}`,actions:[{l:'Cerrar'}]});
  K.reg('inv',{title:'Invitar propietario',body:K.field('Correo',input('e','',{req:1,type:'email',ph:'contacto@ejemplo.com'}),{req:1})+K.field('Nombre o razón social',input('n','',{req:1}),{req:1}),actions:[{l:'Cancelar'},{l:'Enviar invitación',cls:'btn-primary',validate:1,toast:'Invitación enviada'}]})};
 
 /* ---- 614 Leads ---- */

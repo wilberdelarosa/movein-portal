@@ -93,12 +93,12 @@ window.CU = window.CU || {};
   const NAV = [
     ['MX-SCR-301', 'Dashboard', 'home'], ['MX-SCR-401', 'Mis propiedades', 'building'], ['MX-SCR-303', 'Mi colección', 'heart'],
     ['MX-SCR-302', 'Propiedades guardadas', 'heart', 'fill'], ['MX-SCR-305', 'Búsquedas guardadas', 'search'], ['MX-SCR-306', 'Visitas y citas', 'calendar'],
-    ['MX-SCR-307', 'Mi Journey', 'route'], ['MX-SCR-308', 'Mensajes', 'chat', 'badge'], ['MX-SCR-310', 'Documentos', 'doc'],
+    ['MX-SCR-307', 'Mi Journey', 'route'], ['MX-SCR-310', 'Documentos', 'doc'],
     ['MX-SCR-313', 'Configuración', 'sliders'], ['MX-SCR-312', 'Mi perfil', 'user']
   ];
-  const TAB = [['MX-SCR-301', 'Inicio', 'home'], ['MX-SCR-302', 'Guardadas', 'heart'], ['MX-SCR-307', 'Journey', 'route'], ['MX-SCR-308', 'Mensajes', 'chat'], ['MX-SCR-312', 'Perfil', 'user']];
+  const TAB = [['MX-SCR-301', 'Inicio', 'home'], ['MX-SCR-302', 'Guardadas', 'heart'], ['MX-SCR-307', 'Journey', 'route'], ['MX-SCR-312', 'Perfil', 'user']];
   const sameGroup = { 'MX-SCR-304': 'MX-SCR-303', 'MX-SCR-311': 'MX-SCR-301' };
-  const concierge = `<div class="cu-conc"><span class="cu-av cu-av-lg" aria-hidden="true">PC</span><div><b>¿Necesitas ayuda?</b><small>Tu Property Concierge está para ti.</small></div><a class="btn btn-primary btn-sm" href="MX-SCR-308.html">Hablar con Concierge</a></div>`;
+  const concierge = `<div class="cu-conc"><span class="cu-av cu-av-lg" aria-hidden="true">PC</span><div><b>¿Necesitas ayuda?</b><small>Tu Property Concierge está para ti.</small></div><a class="btn btn-primary btn-sm" href="MX-SCR-112.html">Hablar con Concierge</a></div>`;
 
   /* ---------- Skeletons ---------- */
   const sk = (w = '100%', h = 14, r = 8) => `<div class="cu-sk" style="width:${w};height:${h}px;border-radius:${r}px"></div>`;
@@ -125,7 +125,7 @@ window.CU = window.CU || {};
     const off = st === 'offline' ? `<div class="cu-offline" role="status">${ic('wifi')}<span><b>Sin conexión.</b> Mostrando datos guardados; tus cambios se enviarán al reconectar.</span></div>` : '';
     const head = o.noHead ? '' : `<div class="cu-head"><div><h1>${title}</h1>${o.sub ? `<p class="cu-sub">${o.sub}</p>` : ''}</div><div class="cu-head-act">${st === 'normal' || st === 'offline' ? (o.actions || '') : ''}</div></div>`;
     const nav = NAV.map(n => `<a href="${n[0]}.html" class="cu-nl ${n[0] === active ? 'on' : ''}" ${n[0] === active ? 'aria-current="page"' : ''}>${ic(n[2], n[3] === 'fill' && n[0] === active ? 'fill' : '')}<span>${n[1]}</span>${n[3] === 'badge' ? '<i class="cu-bdg" aria-label="2 mensajes sin leer">2</i>' : ''}</a>`).join('');
-    const tabs = TAB.map(n => `<a href="${n[0]}.html" class="${n[0] === active ? 'on' : ''}">${ic(n[2])}<span>${n[1]}</span>${n[0] === 'MX-SCR-308' ? '<i class="cu-bdg">2</i>' : ''}</a>`).join('');
+    const tabs = TAB.map(n => `<a href="${n[0]}.html" class="${n[0] === active ? 'on' : ''}">${ic(n[2])}<span>${n[1]}</span>${n[0] === 'MX-SCR-112' ? '<i class="cu-bdg">2</i>' : ''}</a>`).join('');
     $('#app').innerHTML = `<div class="cu-app ${st === 'offline' ? 'cu-offmode' : ''} ${o.cls || ''}">
       <aside class="cu-side" id="cu-side" aria-label="Menú de mi cuenta"><a class="cu-side-logo" href="MX-SCR-101.html">${logo()}</a><nav>${nav}</nav>${concierge}</aside><div class="cu-veil" data-cu-menu></div>
       <div class="cu-wrap"><header class="cu-top"><button class="cu-burger" data-cu-menu aria-label="Abrir menú">${ic('list')}</button><a class="cu-top-logo" href="MX-SCR-101.html">${logo()}</a>
@@ -234,7 +234,7 @@ window.CU = window.CU || {};
   /* 201 · Iniciar sesión */
   MXP['MX-SCR-201'] = () => C.auth({
     title: 'Iniciar sesión', quote: 'Tus favoritas, tus visitas y tu Concierge, en un solo lugar.',
-    body: st => `<h1>Inicia sesión</h1><p class="cu-lead">Accede a tus propiedades guardadas, visitas y mensajes con tu Concierge.</p>
+    body: st => `<h1>Inicia sesión</h1><p class="cu-lead">Accede a tus propiedades guardadas, y visitas.</p>
       ${st === 'error' ? banner('<b>No pudimos iniciar sesión.</b> El correo o la contraseña no coinciden. Te quedan 3 intentos antes de bloquear el acceso por 15 minutos.') : ''}
       <div class="cu-seg" role="tablist" aria-label="Método de acceso"><button type="button" class="on" role="tab" aria-selected="true" data-cu-m="pw">Contraseña</button><button type="button" role="tab" aria-selected="false" data-cu-m="magic">Enlace mágico</button></div>
       <form data-cu-form data-dest="MX-SCR-301.html" data-busy="Ingresando…" id="f-pw" novalidate>
@@ -408,16 +408,16 @@ window.CU = window.CU || {};
     { n: 'Búsqueda', ic: 'home', s: 'En progreso', eb: 'ETAPA ACTUAL', t: 'Afina tu búsqueda', d: 'Guarda y compara propiedades. Tu Concierge ajusta las opciones a tu presupuesto y zona.', b: ['Ver guardadas', 'MX-SCR-302'], tip: 'Guarda al menos 5 propiedades para que podamos recomendarte mejor.' },
     { n: 'Visita', ic: 'calendar', s: 'Próximo paso', eb: 'PRÓXIMO PASO', t: 'Agenda tu visita', d: 'Conoce en persona esta propiedad y recibe asesoría personalizada de tu Property Concierge.', b: ['Agendar visita', 'MX-SCR-113'], tip: 'Las visitas en la mañana suelen tener mejor disponibilidad. Te recomiendo agendar con al menos 24 horas de anticipación.' },
     { n: 'Decisión', ic: 'check2', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Toma tu decisión', d: 'Compara tus finalistas lado a lado: precio, ubicación, MOVE IN Score y costos de mantenimiento.', b: ['Comparar propiedades', 'MX-SCR-115'], tip: 'Pide a tu Concierge un resumen de pros y contras de cada finalista.' },
-    { n: 'Oferta', ic: 'doc', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Haz tu oferta', d: 'Tu Concierge prepara contigo la oferta y la presenta al propietario o a su representante.', b: ['Hablar con mi Concierge', 'MX-SCR-308'], tip: 'Ten a la mano tu presupuesto máximo y la forma de pago que prefieres.' },
+    { n: 'Oferta', ic: 'doc', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Haz tu oferta', d: 'Tu Concierge prepara contigo la oferta y la presenta al propietario o a su representante.', b: ['Hablar con mi Concierge', 'MX-SCR-112'], tip: 'Ten a la mano tu presupuesto máximo y la forma de pago que prefieres.' },
     { n: 'Documentación', ic: 'docok', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Reúne tu documentación', d: 'Sube tus documentos de forma segura; solo tú y tu Concierge pueden verlos.', b: ['Ver mis documentos', 'MX-SCR-310'], tip: 'Con tu identificación y comprobante de domicilio vigentes avanzas más rápido.' },
-    { n: 'Closing', ic: 'handshake', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Cierre y firma', d: 'Coordinamos la firma, el pago y la entrega de llaves con todas las partes.', b: ['Hablar con mi Concierge', 'MX-SCR-308'], tip: 'Reserva medio día completo para la firma.' },
-    { n: 'MOVE IN Care', ic: 'care', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Acompañamiento MOVE IN Care', d: 'Te ayudamos con servicios, mudanza y mantenimiento después de tu llegada.', b: ['Conocer MOVE IN Care', 'MX-SCR-308'], tip: 'Pregunta por los paquetes de bienvenida para tu primer mes.' }
+    { n: 'Closing', ic: 'handshake', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Cierre y firma', d: 'Coordinamos la firma, el pago y la entrega de llaves con todas las partes.', b: ['Hablar con mi Concierge', 'MX-SCR-112'], tip: 'Reserva medio día completo para la firma.' },
+    { n: 'MOVE IN Care', ic: 'care', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Acompañamiento MOVE IN Care', d: 'Te ayudamos con servicios, mudanza y mantenimiento después de tu llegada.', b: ['Conocer MOVE IN Care', 'MX-SCR-112'], tip: 'Pregunta por los paquetes de bienvenida para tu primer mes.' }
   ];
   const ACT = [
     ['calendar', 'Visita agendada', 'Penthouse con piscina privada · vie 11 dic, 10:00 AM', 'Hace 2 días', 'MX-SCR-306'],
     ['heart', 'Propiedad guardada', 'Residencia frente a la laguna · Vista Cana', 'Hace 5 días', 'MX-SCR-302'],
     ['search', 'Búsqueda guardada', 'Casas en Punta Cana · hasta US$450,000', 'Hace 1 semana', 'MX-SCR-305'],
-    ['chat', 'Mensaje de tu Concierge', 'Te compartió 3 opciones nuevas en Bávaro', 'Hace 1 semana', 'MX-SCR-308'],
+    
     ['user', 'Cuenta creada', 'Bienvenido a MOVE IN', 'Hace 2 semanas', 'MX-SCR-312']
   ];
   MXP['MX-SCR-307'] = () => {
@@ -426,9 +426,9 @@ window.CU = window.CU || {};
     const nextCard = () => { const s = STG[sel]; return `<section class="cu-jcard"><h2>${sel === cur ? 'Tu siguiente paso' : sel < cur ? 'Etapa actual' : 'Etapa ' + (sel + 1) + ' de 7'}</h2>
       <div class="cu-next"><a class="cu-next-img" href="MX-SCR-107.html?id=${p.id}"><img src="${C.photo(p, 0)}" alt="${esc(p.titulo || '')}"></a>
       <div class="cu-next-b"><small class="cu-eb">${s.eb}</small><h3>${s.t}</h3><p>${s.d}</p><p class="cu-pl">${ic('pin')}<span><b>${esc(p.titulo || '')}</b><br>${esc(p.zona || '')}, ${esc(p.paisNombre || '')}</span></p>
-        <button class="btn btn-primary cu-cta" data-go="${s.b[1]}">${ic(sel === 1 ? 'calendar' : 'right')}${s.b[0]}</button><button class="btn btn-outline cu-cta2" data-go="MX-SCR-308">${ic('chat')}Hablar con mi Concierge</button></div></div>
+        <button class="btn btn-primary cu-cta" data-go="${s.b[1]}">${ic(sel === 1 ? 'calendar' : 'right')}${s.b[0]}</button><button class="btn btn-outline cu-cta2" data-go="MX-SCR-112">${ic('chat')}Hablar con mi Concierge</button></div></div>
       <div class="cu-tip"><span class="cu-tip-i">${ic('bulb')}</span><div><b>Consejo de tu Concierge</b><p>${s.tip}</p></div></div></section>`; };
-    const sums = [['search', 'Propiedades vistas', 8, 'MX-SCR-103', 'r'], ['heart', 'Propiedades guardadas', C.savedList().length, 'MX-SCR-302', 'r'], ['calendar', 'Visitas agendadas', 1, 'MX-SCR-306', 'o'], ['docok', 'Ofertas realizadas', 0, 'MX-SCR-308', 'v'], ['key', 'Cierres completados', 0, 'MX-SCR-308', 'b']];
+    const sums = [['search', 'Propiedades vistas', 8, 'MX-SCR-103', 'r'], ['heart', 'Propiedades guardadas', C.savedList().length, 'MX-SCR-302', 'r'], ['calendar', 'Visitas agendadas', 1, 'MX-SCR-306', 'o'], ['docok', 'Ofertas realizadas', 0, 'MX-SCR-112', 'v'], ['key', 'Cierres completados', 0, 'MX-SCR-112', 'b']];
     const act = () => `<section class="cu-jcard cu-acts"><h2>Actividad reciente</h2><ul class="cu-tl">${ACT.slice(0, more ? 5 : 2).map(a => `<li><span class="cu-tl-i">${ic(a[0])}</span><a href="${a[4]}.html"><b>${a[1]}</b><small>${a[2]}</small></a><time>${a[3]}</time>${ic('right', 'cu-chev')}</li>`).join('')}</ul><button class="cu-link cu-all" data-all>${more ? 'Ver menos' : 'Ver toda la actividad'} ${ic(more ? 'down' : 'down', more ? 'flip' : '')}</button></section>`;
     C.shell({
       title: 'Mi Journey', sub: 'Sigue el progreso de tu camino para encontrar tu propiedad ideal.', skeleton: 'journey', cls: 'cu-journey',
@@ -472,7 +472,7 @@ window.CU = window.CU || {};
   /* ---------- 301 · Dashboard ---------- */
   MXP['MX-SCR-301'] = () => {
     const rec = ['MI-DO-029', 'MI-DO-034', 'MI-1001'].map(C.prop).filter(Boolean), v = C.prop('MI-DO-030') || {};
-    const kp = [['heart', 'Propiedades guardadas', C.savedList().length, '+3 esta semana', 'MX-SCR-302'], ['calendar', 'Visita próxima', 1, 'vie 11 dic · 10:00', 'MX-SCR-306'], ['bell', 'Alertas activas', 3, '2 coincidencias nuevas', 'MX-SCR-305'], ['chat', 'Mensajes sin leer', 2, 'de tu Concierge', 'MX-SCR-308']];
+    const kp = [['heart', 'Propiedades guardadas', C.savedList().length, '+3 esta semana', 'MX-SCR-302'], ['calendar', 'Visita próxima', 1, 'vie 11 dic · 10:00', 'MX-SCR-306'], ['bell', 'Alertas activas', 3, '2 coincidencias nuevas', 'MX-SCR-305'], ['user', 'Tu asesor', 'Contacto', 'Solicita orientación', 'MX-SCR-112']];
     C.shell({
       title: 'Hola, bienvenido de nuevo', sub: 'Esto es lo que pasa con tu búsqueda hoy.', skeleton: 'dash', cls: 'cu-dash',
       actions: C.btn('Buscar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102', ic: 'search' }),
@@ -484,9 +484,7 @@ window.CU = window.CU || {};
       <section class="cu-jcard"><h2>Próxima visita</h2><div class="cu-visit"><div class="cu-vdate"><small>DIC</small><b>11</b><small>vie</small></div><div><b>${esc(v.titulo || '')}</b><p>${esc(v.zona || '')} · 10:00 AM · con tu Concierge</p><span class="badge ok">Confirmada</span></div></div>
         <div class="cu-vact"><button class="btn btn-outline btn-sm" data-go="MX-SCR-306" data-w>Reprogramar</button><button class="btn btn-outline btn-sm" data-toast="Abrimos la ubicación en tu app de mapas">${ic('pin')}Cómo llegar</button><button class="btn btn-ghost btn-sm" data-go="MX-SCR-306">Ver visitas y citas</button></div></section></div>
       <section class="cu-jcard cu-recs"><div class="cu-sech"><h2>Recomendadas para ti</h2><a class="cu-link" href="MX-SCR-103.html">Ver más propiedades</a></div><div class="cu-grid">${rec.map(p => C.card(p, { noHeart: 1 })).join('')}</div></section>
-      <div class="cu-dgrid3"><section class="cu-jcard"><div class="cu-sech"><h2>Mensajes recientes</h2><a class="cu-link" href="MX-SCR-308.html">Abrir</a></div>
-        ${[['Te comparto el plano de la unidad 402 y los costos de mantenimiento.', 'hace 12 min', 1], ['Confirmada tu visita del viernes a las 10:00.', 'ayer', 1], ['¿Quieres que agendemos también la segunda propiedad?', 'hace 3 días', 0]].map(m => `<a class="cu-li" href="MX-SCR-308.html"><span class="cu-av">PC</span><span><b>Property Concierge ${m[2] ? '<i class="cu-un"></i>' : ''}</b><small>${m[0]}</small></span><time>${m[1]}</time></a>`).join('')}</section>
-      <section class="cu-jcard"><div class="cu-sech"><h2>Búsquedas con novedades</h2><a class="cu-link" href="MX-SCR-305.html">Ver todas</a></div>
+      <div class="cu-dgrid3"><section class="cu-jcard"><div class="cu-sech"><h2>Búsquedas con novedades</h2><a class="cu-link" href="MX-SCR-305.html">Ver todas</a></div>
         ${[['Casas en Punta Cana hasta US$450,000', 3], ['Rentas amuebladas en Condesa', 1]].map(s => `<a class="cu-li" href="MX-SCR-305.html"><span class="cu-sum-i r">${ic('search')}</span><span><b>${s[0]}</b><small>${s[1]} propiedades nuevas</small></span>${ic('right', 'cu-chev')}</a>`).join('')}</section>
       <section class="cu-jcard"><div class="cu-sech"><h2>Mis colecciones</h2><a class="cu-link" href="MX-SCR-303.html">Ver todas</a></div>
         ${C.cols().slice(0, 3).map(c => `<a class="cu-li" href="MX-SCR-304.html?id=${c.id}"><span class="cu-sum-i b">${ic('folder')}</span><span><b>${esc(c.n)}</b><small>${c.ids.length} propiedades</small></span>${ic('right', 'cu-chev')}</a>`).join('')}</section></div>`
@@ -651,12 +649,11 @@ window.CU = window.CU || {};
 
   /* ---------- 311 · Notificaciones ---------- */
   const NOT = [
-    { id: 'n1', g: 'Hoy', k: 'msg', i: 'chat', t: 'Tu Property Concierge te escribió', d: 'Te comparto el plano de la unidad 402 y los costos de mantenimiento.', h: 'hace 12 min', u: 1, go: 'MX-SCR-308' },
     { id: 'n2', g: 'Hoy', k: 'alt', i: 'search', t: '3 propiedades nuevas en tu búsqueda', d: 'Casas en Punta Cana hasta US$450,000.', h: 'hace 1 h', u: 1, go: 'MX-SCR-305' },
     { id: 'n3', g: 'Hoy', k: 'vis', i: 'calendar', t: 'Tu visita es en 2 días', d: 'Penthouse con piscina privada · vie 11 dic, 10:00 AM.', h: 'hace 3 h', u: 1, go: 'MX-SCR-306' },
     { id: 'n4', g: 'Ayer', k: 'vis', i: 'check2', t: 'Visita confirmada', d: 'Tu Concierge confirmó el horario con el propietario.', h: 'ayer, 17:40', u: 0, go: 'MX-SCR-306' },
     { id: 'n5', g: 'Ayer', k: 'alt', i: 'tag', t: 'Bajó de precio una propiedad guardada', d: 'Luz de mañana en Polanco · −8 % respecto al precio anterior.', h: 'ayer, 09:15', u: 0, go: 'MX-SCR-107.html?id=MI-1001' },
-    { id: 'n6', g: 'Esta semana', k: 'msg', i: 'docok', t: 'Documento verificado', d: 'Tu identificación oficial fue verificada por el equipo.', h: 'lun 7 dic', u: 0, go: 'MX-SCR-310' },
+    { id: 'n6', g: 'Esta semana', k: 'alt', i: 'docok', t: 'Documento verificado', d: 'Tu identificación oficial fue verificada por el equipo.', h: 'lun 7 dic', u: 0, go: 'MX-SCR-310' },
     { id: 'n7', g: 'Esta semana', k: 'alt', i: 'sparkle', t: 'Nuevo en MOVE IN Select', d: 'Descubre propiedades verificadas en Punta Cana.', h: 'dom 6 dic', u: 0, go: 'MX-SCR-102' }
   ];
   MXP['MX-SCR-311'] = () => {
@@ -664,12 +661,12 @@ window.CU = window.CU || {};
     const sync = () => { const n = list.filter(x => x.u).length; localStorage.setItem('cu-unread', n); const b = $('.cu-bell'); if (b) { const d = $('i', b); if (n && !d) b.insertAdjacentHTML('beforeend', '<i></i>'); if (!n && d) d.remove(); b.setAttribute('aria-label', 'Notificaciones' + (n ? ', ' + n + ' sin leer' : '')); } return n; };
     const draw = () => {
       const un = sync(), f = list.filter(n => tab === 'all' || (tab === 'un' ? n.u : n.k === tab));
-      const tabs = [['all', 'Todas'], ['un', `Sin leer${un ? ' (' + un + ')' : ''}`], ['msg', 'Mensajes'], ['vis', 'Visitas'], ['alt', 'Alertas']];
+      const tabs = [['all', 'Todas'], ['un', `Sin leer${un ? ' (' + un + ')' : ''}`], ['vis', 'Visitas'], ['alt', 'Alertas']];
       $('#cu-nt').innerHTML = `<div class="cu-bar"><div class="cu-tabs" role="tablist">${tabs.map(t => `<button role="tab" data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div><div class="cu-ctl"><button class="btn btn-outline btn-sm" data-all ${un ? '' : 'disabled'} data-w>${ic('check')}Marcar todas como leídas</button></div></div>` +
         (f.length ? ['Hoy', 'Ayer', 'Esta semana'].map(g => { const a = f.filter(n => n.g === g); return a.length ? `<h2 class="cu-grp">${g}</h2><ul class="cu-nl-list">${a.map(n => `<li class="cu-n ${n.u ? 'un' : ''}" data-n="${n.id}"><a class="cu-n-main" href="${n.go.includes('.') ? n.go : n.go + '.html'}"><span class="cu-n-i">${ic(n.i)}</span><span class="cu-n-t"><b>${n.t}</b><small>${n.d}</small></span><time>${n.h}</time>${n.u ? '<i class="cu-un" aria-label="Sin leer"></i>' : ''}</a><button class="btn btn-ghost btn-sm" data-tg aria-label="${n.u ? 'Marcar como leída' : 'Marcar como no leída'}" title="${n.u ? 'Marcar como leída' : 'Marcar como no leída'}" data-w>${ic(n.u ? 'check' : 'dots')}</button></li>`).join('')}</ul>` : ''; }).join('') : C.empty('bell', tab === 'un' ? 'Estás al día' : 'No hay notificaciones aquí', tab === 'un' ? 'No tienes notificaciones sin leer.' : 'Cuando haya novedades de tu Concierge, visitas o alertas, las verás en esta lista.', ''));
     };
     C.shell({
-      title: 'Notificaciones', sub: 'Avisos de mensajes, visitas y alertas.', skeleton: 'list', active: 'MX-SCR-311',
+      title: 'Notificaciones', sub: 'Avisos de visitas y alertas.', skeleton: 'list', active: 'MX-SCR-311',
       actions: C.btn('Configurar avisos', { go: 'MX-SCR-313', ic: 'sliders' }),
       empty: { i: 'bell', t: 'Aún no tienes notificaciones', d: 'Cuando haya novedades de tu Concierge, tus visitas o tus alertas de búsqueda, las verás aquí.', cta: C.btn('Configurar avisos', { cls: 'btn-primary', go: 'MX-SCR-313' }) },
       body: () => `<p class="cu-intro">${ic('info')}<span>Las notificaciones sin leer aparecen primero, agrupadas por fecha.</span></p><div id="cu-nt"></div>`,
@@ -717,7 +714,7 @@ window.CU = window.CU || {};
   /* ---------- 313 · Configuración ---------- */
   MXP['MX-SCR-313'] = () => {
     const sw = (n, on, l) => `<label class="cu-sw"><input type="checkbox" role="switch" ${on ? 'checked' : ''} data-set="${n}" aria-label="${l}"><i></i></label>`;
-    const cat = [['Mensajes de tu Concierge', [1, 1, 1]], ['Visitas y citas', [1, 1, 1]], ['Alertas de búsquedas guardadas', [1, 0, 1]], ['Cambios de precio', [1, 1, 0]], ['Novedades y ofertas de MOVE IN', [0, 0, 0]]];
+    const cat = [['Visitas y citas', [1, 1, 1]], ['Alertas de búsquedas guardadas', [1, 0, 1]], ['Cambios de precio', [1, 1, 0]], ['Novedades y ofertas de MOVE IN', [0, 0, 0]]];
     const sel = (id, opts, v) => `<div class="cu-f"><label for="${id}">${opts[0]}</label><div class="cu-inp"><select id="${id}" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px">${opts[1].map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></div></div>`;
     const secs = [['idioma', 'Idioma y moneda'], ['avisos', 'Notificaciones'], ['priv', 'Privacidad'], ['seg', 'Seguridad'], ['baja', 'Eliminar cuenta']];
     C.shell({

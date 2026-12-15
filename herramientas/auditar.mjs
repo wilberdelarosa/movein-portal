@@ -18,8 +18,9 @@ for (const pgp of pages) { res[pgp] = {};
     pg.on('response', r => { const u = r.url(); if (/fotos\/reales|FUENTES\.md/.test(u)) real.push(u); if (r.status() >= 400 && u.includes(host)) bad.push(r.status() + ' ' + u.replace(BASE, '')); });
     pg.on('requestfailed', r => { const u = r.url(); if (u.includes(host)) bad.push('fail ' + u.replace(BASE, '')); });
     try {
-      await pg.goto(BASE + pgp, {waitUntil: 'networkidle2', timeout: 30000});
-      await pg.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
+      await pg.goto(BASE + pgp, {waitUntil: 'domcontentloaded', timeout: 30000});
+      await pg.evaluate(async () => { await Promise.race([Promise.all([...document.images].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]); });
+      await pg.evaluate(async () => { const height = document.documentElement.scrollHeight; const step = Math.max(700, Math.ceil(height / 20)); for (let y = 0; y < height; y += step) { scrollTo(0, y); await new Promise(r => setTimeout(r, 50)); } scrollTo(0, height); await new Promise(r => setTimeout(r, 200)); scrollTo(0, 0); });
       await new Promise(r => setTimeout(r, 900));
       res[pgp][vp] = await pg.evaluate(() => {
         const de = document.documentElement;
@@ -32,6 +33,7 @@ for (const pgp of pages) { res[pgp] = {};
     } catch (e) { res[pgp][vp] = {fail: String(e).slice(0, 120), errs, bad}; }
     await ctx.close();
   }
+  fs.writeFileSync(out, JSON.stringify(res, null, 1));
 }
 fs.writeFileSync(out, JSON.stringify(res, null, 1));
 let s = {paginas: pages.length, vistas: 0, conErrJS: 0, conRecursoRoto: 0, imgsRotas: 0, desbordeMovil: 0, conFotoReal: 0, fallos: 0, vacias: 0};

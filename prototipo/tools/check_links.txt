@@ -1,4 +1,4 @@
-Referencias locales verificadas: 9930
+Referencias locales verificadas: 10545
 HTML comprobados con CSS: 113
 Pantallas inventariadas: 104
 Propiedades ficticias: 62

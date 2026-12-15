@@ -132,16 +132,14 @@ window.MXP = window.MXP || {};
     return `<div class="fi-amrow">${vis.map(a => `<span class="fi-am">${ic(a.i, 22)}<em>${esc(a.n)}</em></span>`).join('')}<button class="fi-amnext" data-fi="amenidades" aria-label="Ver las ${l.length} amenidades">${ic('r', 18)}</button></div>`;
   }
   function conciergeCard(p, compact) {
-    return `<section class="fi-card fi-concierge ${compact ? 'compact' : ''}" aria-label="Property Concierge"><header><h3>Tu Property Concierge</h3><span class="fi-online"><i></i>En línea</span></header>
+    return `<section class="fi-card fi-concierge ${compact ? 'compact' : ''}" aria-label="Property Concierge"><header><h3>Tu Property Concierge</h3></header>
       <div class="fi-cwho"><span class="fi-avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe3e3"/><circle cx="32" cy="25" r="11" fill="#fff"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20z" fill="#fff"/><path d="M20 25c0-9 5-14 12-14s12 5 12 14c-3-6-7-8-12-8s-9 2-12 8z" fill="#2a1a1a"/></svg><b>${ic('check', 10)}</b></span>
-        <div><strong>Concierge asignado</strong><small>Property Concierge · ${esc(p.zona)}</small><span class="fi-rate">${star(14)} <b>4.9</b> <small>(128 reseñas)</small></span></div></div>
+        <div><strong>Asesoría personalizada</strong><small>Property Concierge · ${esc(p.zona)}</small></div></div>
       <div class="fi-cmsg"><p>Estoy aquí para ayudarte en cada paso del proceso.</p><p>¿Tienes alguna pregunta sobre esta propiedad?</p>
-        <button class="fi-btn fi-black fi-w" data-fi="whatsapp">${ic('wa', 18)} Escríbeme por WhatsApp</button>
-        <div class="fi-two"><button class="fi-btn fi-line" data-fi="llamar">${ic('phone', 17)} Llamar</button><button class="fi-btn fi-line" data-fi="mensaje">${ic('chat', 17)} Enviar mensaje</button></div></div>
-      <p class="fi-resp"><i></i> Tiempo de respuesta: <b>En minutos</b></p></section>`;
+        <button class="fi-btn fi-black fi-w" data-fi="contacto">${ic('chat', 18)} Consultar sobre esta propiedad</button></div></section>`;
   }
   function locCard(p) {
-    return `<section class="fi-card fi-loc" aria-label="Ubicación"><h3>Ubicación</h3><div class="fi-locgrid"><ul>${cercanos(p).slice(0, 4).map(c => `<li>${ic(c[0], 18)}<span>${c[1]}</span><b>${c[2]} min</b></li>`).join('')}</ul><div class="fi-minimap">${mapSvg(p)}</div></div><a class="fi-link" href="javascript:void 0" data-fi="vecindario">Ver lugares cercanos</a></section>`;
+    return `<section class="fi-card fi-loc" aria-label="Ubicación"><h3>Ubicación</h3><div class="fi-locgrid"><ul>${cercanos(p).slice(0, 4).map(c => `<li>${ic(c[0], 18)}<span>${c[1]}</span><b>${c[2]} min</b></li>`).join('')}</ul><div class="fi-minimap">${mapSvg(p)}</div></div><a class="fi-link" href="#fi-s-vecindario" data-fi="vecindario">Ver lugares cercanos</a></section>`;
   }
 
   /* ---------- Estados no normales ---------- */
@@ -181,13 +179,15 @@ window.MXP = window.MXP || {};
   function go(u) { if (document.documentElement.classList.contains('capture-mode')) { /* en captura se navega igual */ } location.href = u; }
   const P = () => fiProp();
   const ACT = {
-    visita: () => go(url('MX-SCR-113', P())), contacto: () => go(url('MX-SCR-112', P())), mensaje: () => go('MX-SCR-308.html'),
+    visita: () => go(url('MX-SCR-113', P())), contacto: () => go(url('MX-SCR-112', P())), mensaje: () => go('MX-SCR-112.html'),
     whatsapp: () => say(`Abriendo WhatsApp con tu Property Concierge · ${PHONE}`), llamar: () => say(`Llamando a ${PHONE} · demostración`),
     score: () => go(url('MX-SCR-127', P())), galeria: (e, el) => go(url('MX-SCR-109', P(), 'i=' + (el.dataset.i || 0))), planos: () => go(url('MX-SCR-109', P(), 'vista=planos')),
     tour: () => go(url('MX-SCR-110', P())), amenidades: () => go(url('MX-SCR-111', P())), resultados: () => go('MX-SCR-103.html' + (P().pais === 'DO' ? '?pais=DO' : '')),
     vecindario: () => { const t = document.getElementById('fi-s-vecindario'); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
-    reintentar: () => { const u = Q(); u.delete('estado'); location.search = u.toString(); }, 'cerrar-modal': () => closeModal(), print: () => { closeModal(); say('Preparando la versión para imprimir…'); },
-    copiar: () => say('Enlace copiado'), 'wa-share': () => say('Compartiendo por WhatsApp…'), 'mail-share': () => say('Abriendo tu correo con el enlace…'),
+    reintentar: () => { const u = Q(); u.delete('estado'); location.search = u.toString(); }, 'cerrar-modal': () => closeModal(), print: () => { closeModal(); window.print(); },
+    copiar: async () => { try { await navigator.clipboard.writeText(location.href); say('Enlace copiado'); } catch (_) { say('No se pudo copiar el enlace; cópialo desde la barra del navegador'); } },
+    'wa-share': () => window.open('https://wa.me/?text=' + encodeURIComponent(location.href), '_blank', 'noopener,noreferrer'),
+    'mail-share': () => { location.href = 'mailto:?body=' + encodeURIComponent(location.href); },
     compartir: () => shareModal(P()), doc: (e, el) => say(`Descargando «${el.dataset.n}» (demostración)`), similar: (e, el) => go(url('MX-SCR-107', { id: el.dataset.id })),
     'ver-mas': (e, el) => { const b = el.closest('[data-more]'); const on = b.classList.toggle('open'); el.innerHTML = on ? `Ver menos ${ic('u', 14)}` : `Ver más ${ic('d', 14)}`; },
     guardar: (e, el) => { const p = P(), on = !isFav(p.id); if (!setFav(p.id, on)) return; $$('[data-fi="guardar"]').forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const t = b.querySelector('.fi-flab'); if (t) t.textContent = on ? 'Guardada' : 'Guardar'; b.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none'); }); say(on ? 'Guardada en este dispositivo · sin cuenta' : 'Quitada de tus favoritos'); },
@@ -282,7 +282,7 @@ window.MXP = window.MXP || {};
         ${sec('ubicacion', 'Ubicación', `<div class="fi-bigmap">${F.mapSvg(p)}<span class="fi-approx">${ic('info', 13)} Ubicación ${esc(p.calidadUbicacion || 'aproximada')}</span></div>`)}
         ${sec('amenidades', 'Amenidades destacadas', amenSection(p))}${sec('planos', 'Planos', planSection(p))}${sec('tour', 'Tour virtual', tourCard(p))}
         ${F.conciergeCard(p, true)}${sec('documentos', 'Documentos públicos', docs(p))}${sec('vecindario', 'Vecindario', vecindario(p))}${similaresHtml(p)}</div>
-      <div class="fi-bottom" role="region" aria-label="Contacto"><button class="fi-roundb line" data-fi="whatsapp" aria-label="WhatsApp">${ic('wa', 22)}</button><button class="fi-btn fi-line" data-fi="contacto">Contactar</button><button class="fi-btn fi-black" data-fi="visita">${ic('cal', 17)} Agendar visita</button></div>`;
+      <div class="fi-bottom" role="region" aria-label="Contacto"><button class="fi-btn fi-line" data-fi="contacto">Contactar</button><button class="fi-btn fi-black" data-fi="visita">${ic('cal', 17)} Agendar visita</button></div>`;
     return `<div class="fi-phone">${st === 'offline' ? F.offBanner() : ''}${body}</div>`;
   }
   function topbar() { return `<header class="fi-mtop"><button class="fi-roundb" data-fi="resultados" aria-label="Volver">${ic('back', 20)}</button><b>Ficha de propiedad</b><span></span></header>`; }
@@ -329,7 +329,7 @@ window.MXP = window.MXP || {};
   /* ---- 109 · lightbox ---- */
   function lightbox() {
     const p = F.fiProp(), st = F.fiEstado(), n = nPhotos(p), q = F.Q();
-    let i = Math.min(n - 1, Math.max(0, +q.get('i') || 0)), vista = q.get('vista') === 'planos' ? 'planos' : 'fotos', zoom = 1;
+    let i = Math.min(n - 1, Math.max(0, parseInt(q.get('i'), 10) || 0)), vista = q.get('vista') === 'planos' ? 'planos' : 'fotos', zoom = 1;
     const on = F.isFav(p.id);
     const head = `<header class="fi-lbh"><button class="fi-lbx" data-fi="cerrar-pagina" aria-label="Cerrar galería">${ic('x', 20)}</button><div class="fi-lbt"><b>${esc(p.titulo)}</b><small id="fi-lbc"></small></div>
       <div class="fi-lbtabs" role="tablist"><button role="tab" data-v="fotos">${ic('camera', 16)} Fotos (${n})</button><button role="tab" data-v="planos">${ic('plan', 16)} Planos</button></div>
@@ -350,7 +350,7 @@ window.MXP = window.MXP || {};
       if (vista === 'fotos') {
         c.textContent = `${i + 1} de ${n} · ${sceneName(i)}`;
         box.innerHTML = `<div class="fi-lbstage"><button class="fi-lbarr l" data-v2="-1" aria-label="Foto anterior">${ic('l', 24)}</button><img id="fi-lbimg" src="${photo(p, i)}" alt="${esc(sceneName(i))} · ${esc(p.titulo)}"><button class="fi-lbarr r" data-v2="1" aria-label="Foto siguiente">${ic('r', 24)}</button></div>
-          <div class="fi-lbstrip" role="list">${Array.from({ length: n }, (_, k) => `<button class="${k === i ? 'on' : ''}" data-k="${k}" aria-label="Foto ${k + 1}"><img src="${photo(p, k)}" alt=""></button>`).join('')}</div>`;
+          <div class="fi-lbstrip" aria-label="Miniaturas de fotos">${Array.from({ length: n }, (_, k) => `<button class="${k === i ? 'on' : ''}" data-k="${k}" aria-label="Foto ${k + 1}" aria-pressed="${k === i}"><img src="${photo(p, k)}" alt=""></button>`).join('')}</div>`;
       } else {
         c.textContent = 'Plano de distribución · ilustrativo';
         box.innerHTML = `<div class="fi-lbplan"><div class="fi-planbox" id="fi-planbox"><div class="fi-planzoom" style="transform:scale(${zoom})">${F.planSvg(p)}</div>
@@ -364,7 +364,7 @@ window.MXP = window.MXP || {};
       const t = e.target.closest('[data-v],[data-v2],[data-k],[data-z]'); if (!t || !$('#fi-lb')) return;
       if (t.dataset.v) { vista = t.dataset.v; draw(); } else if (t.dataset.v2) nav(+t.dataset.v2); else if (t.dataset.k) { i = +t.dataset.k; draw(); } else if (t.dataset.z) { zoom = Math.max(1, Math.min(2.5, zoom + .5 * +t.dataset.z)); const z = $('.fi-planzoom'); if (z) z.style.transform = `scale(${zoom})`; }
     });
-    document.addEventListener('keydown', e => { if (!$('#fi-lbbody') || vista !== 'fotos') return; if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); if (e.key === 'Escape') closeTo(); });
+    document.addEventListener('keydown', e => { if (!$('#fi-lb')) return; if (e.key === 'Escape') { closeTo(); return; } if (!$('#fi-lbbody') || vista !== 'fotos') return; if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); });
   }
 
   /* ---- modal autónomo sobre la ficha (110, 111) ---- */
@@ -567,7 +567,7 @@ window.MXP = window.MXP || {};
         <ul class="fi-factors">${fa.map(f => `<li><div><b>${f.n}</b><small>${f.d}</small></div><span class="fi-fbar"><i style="width:${f.v}%"></i></span><strong>${f.v}</strong></li>`).join('')}</ul></div></section>
       <section class="fi-notice">${ic('info', 22)}<div><b>Lo que el MOVE IN SCORE no es</b><p>No es un avalúo ni una garantía legal, y no sustituye la revisión de tu notario o abogado. Es una referencia visual del estado del expediente. Los factores, su peso y el método de cálculo son ilustrativos y están pendientes de definición con el cliente.</p></div></section>
       <section class="fi-sec fi-faq"><h2>Preguntas frecuentes</h2>${[['¿El check significa que la propiedad no tiene riesgos?', 'No. Indica que el expediente fue revisado por el equipo. Antes de cerrar cualquier operación, tu notario o abogado hace su propia revisión.'], ['¿Cada cuánto se actualiza el score?', 'Se recalcula cuando cambian los documentos, el precio o la disponibilidad, y al menos cada seis meses.'], ['¿Puedo pedir más detalle de un factor?', 'Sí. Tu Property Concierge te explica cada factor y los documentos que lo respaldan.'], ['¿Quién decide qué es MOVE IN Select?', 'Un comité interno, con base en la visita del equipo y el estándar de presentación.']].map(q => `<details><summary>${q[0]}${ic('d', 18)}</summary><p>${q[1]}</p></details>`).join('')}</section>
-      <section class="fi-vend"><div><h2>¿Tienes dudas sobre esta propiedad?</h2><p>Tu Property Concierge responde en minutos.</p></div><a class="fi-btn fi-black" href="MX-SCR-308.html">${ic('chat', 17)} Hablar con el concierge</a><a class="fi-btn fi-line" href="MX-SCR-113.html?id=${p.id}">${ic('cal', 17)} Agendar visita</a></section></main>`, 'MX-SCR-127');
+      <section class="fi-vend"><div><h2>¿Tienes dudas sobre esta propiedad?</h2><p>Tu Property Concierge responde en minutos.</p></div><a class="fi-btn fi-black" href="MX-SCR-112.html">${ic('chat', 17)} Hablar con el concierge</a><a class="fi-btn fi-line" href="MX-SCR-113.html?id=${p.id}">${ic('cal', 17)} Agendar visita</a></section></main>`, 'MX-SCR-127');
   }
   window.MXP['MX-SCR-115'] = compare; window.MXP['MX-SCR-116'] = favoritos; window.MXP['MX-SCR-127'] = verif;
 })();

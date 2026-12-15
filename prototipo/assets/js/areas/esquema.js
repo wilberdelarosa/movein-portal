@@ -154,12 +154,12 @@ window.MXP = window.MXP || {};
 ${field('c-p', 'Mensaje', '<textarea id="c-p" rows="5" data-req placeholder="¿Cómo podemos ayudarte?"></textarea>')}
 <div class="esq-f"><label class="esq-chk"><input type="checkbox" id="c-c" data-req> Acepto el <a href="MX-SCR-123.html">aviso de privacidad</a> para que me contacten.</label><p class="esq-err" id="c-c-e" hidden></p></div>
 <button class="btn btn-primary esq-lg" type="submit">Enviar mensaje</button></form>
-<div class="esq-ok" id="esq-contact-ok" hidden role="status"><span>${I('check', 28)}</span><h2>¡Mensaje enviado!</h2><p>Tu folio es <b id="c-folio"></b>. Te escribiremos al correo que indicaste.</p><div class="esq-cta"><a class="btn btn-primary" href="MX-SCR-103.html">Seguir explorando</a><button class="btn btn-outline" id="c-otro">Enviar otro mensaje</button></div></div></section>
-<aside class="esq-side"><article class="esq-card"><h2>Escríbele a tu Concierge</h2><p>Si ya tienes cuenta, la respuesta más rápida está en Mensajes.</p><a class="btn btn-primary" href="MX-SCR-308.html">${I('chat', 18)} Abrir mensajes</a></article>
+<div class="esq-ok" id="esq-contact-ok" hidden role="status"><span>${I('check', 28)}</span><h2>Demostración completada</h2><p>No se ha enviado ninguna solicitud ni se generó un folio real. <b id="c-folio"></b></p><div class="esq-cta"><a class="btn btn-primary" href="MX-SCR-103.html">Seguir explorando</a><button class="btn btn-outline" id="c-otro">Enviar otro mensaje</button></div></div></section>
+<aside class="esq-side"><article class="esq-card"><h2>Contacto</h2><p>Este formulario es una demostración y no envía información al equipo.</p></article>
 <article class="esq-card"><h2>Otros canales</h2><ul class="esq-list"><li>${I('phone', 18)}<div><b>+52 55 0000 0000</b><small>Lun a vie · 9:00 a 18:00 (CDMX)</small></div></li><li>${I('mail', 18)}<div><b>contacto@ejemplo.com</b><small>Respondemos en 1 día hábil</small></div></li><li>${I('pin', 18)}<div><b>Ciudad de México · Punta Cana</b><small>Atención con cita previa</small></div></li></ul></article>
 <article class="esq-card"><h2>¿Duda rápida?</h2><p>Revisa las respuestas más comunes antes de escribir.</p><a class="btn btn-outline" href="MX-SCR-122.html">Ver preguntas frecuentes</a></article></aside></div></main>`);
   document.addEventListener('submit', (e) => {
-    if (e.target.id === 'esq-contact') { e.preventDefault(); if (!validate(e.target)) return; e.target.hidden = true; $('#c-folio').textContent = folio('MI-C'); $('#esq-contact-ok').hidden = false; window.toast && window.toast('Mensaje enviado'); }
+    if (e.target.id === 'esq-contact') { e.preventDefault(); if (!validate(e.target)) return; e.target.hidden = true; $('#c-folio').textContent = '';  $('#esq-contact-ok').hidden = false; window.toast && window.toast('Demostración sin envío real'); }
     if (e.target.id === 'esq-arco') { e.preventDefault(); arcoSubmit(e.target); }
   });
   document.addEventListener('click', (e) => { if (e.target.id === 'c-otro') { $('#esq-contact').reset(); $('#esq-contact').hidden = false; $('#esq-contact-ok').hidden = true; } });
@@ -200,7 +200,7 @@ ${field('c-p', 'Mensaje', '<textarea id="c-p" rows="5" data-req placeholder="¿C
   const LEGAL = {
     123: ['Aviso de privacidad', 'Aviso de privacidad integral', [
       ['Quiénes somos', 'MOVE IN es una plataforma que conecta personas que buscan comprar o rentar con propiedades y con un equipo de acompañamiento. El responsable del tratamiento de tus datos es la entidad operadora indicada en el pie de página. Este documento es una versión de demostración.'],
-      ['Qué datos recabamos', 'Datos de identificación y contacto (nombre, correo, teléfono), preferencias de búsqueda, propiedades guardadas, mensajes con tu Concierge y, si publicas, datos de la propiedad y documentos del mandato. No recabamos datos sensibles.'],
+      ['Qué datos recabamos', 'Datos de identificación y contacto (nombre, correo, teléfono), preferencias de búsqueda, propiedades guardadas, solicitudes de contacto y, si publicas, datos de la propiedad y documentos del mandato. No recabamos datos sensibles.'],
       ['Para qué los usamos', 'Atender tus consultas, agendar visitas, dar seguimiento a tu Journey, enviarte alertas de búsquedas guardadas (solo si lo aceptas) y mejorar la plataforma con métricas agregadas.'],
       ['Con quién los compartimos', 'Con el asesor o Concierge asignado y con proveedores que operan la plataforma (alojamiento, correo y CRM). No vendemos tus datos.'],
       ['Tus derechos ARCO', 'Puedes solicitar acceso, rectificación, cancelación u oposición en cualquier momento mediante el formulario de derechos ARCO. Respondemos en un máximo de 20 días hábiles.'],
@@ -256,7 +256,7 @@ ${field('a-d', 'Descripción de tu solicitud', '<textarea id="a-d" rows="4" data
   const { badge, st, btn, kpis, card, field, select, table, rows, prop, fecha } = K;
   const SH = (o) => K.shell('agent', o);
   const VIS = [['09:30', 'Visita · Departamento en Condesa', 'Lead L-1042', 'Confirmada'], ['11:00', 'Visita · Casa en Coyoacán', 'Lead L-1038', 'Pendiente'], ['13:30', 'Llamada de seguimiento', 'Lead L-1031', 'Confirmada'], ['16:00', 'Recorrido · Penthouse en Polanco', 'Lead L-1027', 'Pendiente']];
-  const LEADS = [['L-1042', 'Cliente interesado en renta', 'Formulario de interés', 'Nuevo', 'Enviado'], ['L-1038', 'Comprador · presupuesto $8M', 'Agendar visita', 'Contactado', 'Enviado'], ['L-1031', 'Inversionista · Punta Cana', 'Mensaje Concierge', 'Contactado', 'En cola'], ['L-1027', 'Renta 2 rec · Roma', 'Formulario de interés', 'Visita agendada', 'Enviado'], ['L-1019', 'Comprador · Cap Cana', 'Formulario de interés', 'Nuevo', 'Error'], ['L-1012', 'Renta corta · Polanco', 'WhatsApp', 'Contactado', 'Enviado'], ['L-1004', 'Comprador primera vivienda', 'Formulario de interés', 'Cerrado', 'Enviado'], ['L-0998', 'Renta ejecutiva', 'Mensaje Concierge', 'Nuevo', 'En cola']];
+  const LEADS = [['L-1042', 'Cliente interesado en renta', 'Formulario de interés', 'Nuevo', 'Enviado'], ['L-1038', 'Comprador · presupuesto $8M', 'Agendar visita', 'Contactado', 'Enviado'], ['L-1031', 'Inversionista · Punta Cana', 'Formulario de interés', 'Contactado', 'En cola'], ['L-1027', 'Renta 2 rec · Roma', 'Formulario de interés', 'Visita agendada', 'Enviado'], ['L-1019', 'Comprador · Cap Cana', 'Formulario de interés', 'Nuevo', 'Error'], ['L-1012', 'Renta corta · Polanco', 'WhatsApp', 'Contactado', 'Enviado'], ['L-1004', 'Comprador primera vivienda', 'Formulario de interés', 'Cerrado', 'Enviado'], ['L-0998', 'Renta ejecutiva', 'Formulario de interés', 'Nuevo', 'En cola']];
   const sync = (e) => badge(e === 'Enviado' ? '● HubSpot · enviado' : e === 'En cola' ? '◔ HubSpot · en cola' : '✕ HubSpot · error', e === 'Enviado' ? 'ok' : e === 'En cola' ? 'warn' : 'error');
   const count = (i, v) => LEADS.filter((l) => l[i] === v).length;
   const STAGES = ['Nuevo', 'Contactado', 'Visita agendada', 'Cerrado'];
@@ -266,7 +266,7 @@ ${field('a-d', 'Descripción de tu solicitud', '<textarea id="a-d" rows="4" data
   MXP['MX-SCR-501'] = () => SH({
     skeleton: 'dash', title: 'Hola, Asesor', sub: '', actions: btn('Ver mis leads', { go: 'MX-SCR-503', cls: 'btn-primary' }),
     empty: { i: '☺', t: 'Sin tareas por hoy', d: 'No tienes leads ni visitas asignadas. Los nuevos aparecerán aquí.', cta: btn('Ver agenda', { go: 'MX-SCR-502', cls: 'btn-primary' }) },
-    body: () => `<h2 class="mx-h2">Requiere tu acción</h2>${kpis([{ v: 2, l: 'Visitas por confirmar', go: 'MX-SCR-502', warn: 1 }, { v: 2, l: 'Mensajes sin responder', go: 'MX-SCR-504', warn: 1 }])}
+    body: () => `<h2 class="mx-h2">Requiere tu acción</h2>${kpis([{ v: 2, l: 'Visitas por confirmar', go: 'MX-SCR-502', warn: 1 }, { v: count(3, 'Nuevo'), l: 'Leads nuevos', go: 'MX-SCR-503', warn: 1 }])}
 <h2 class="mx-h2">Resumen informativo</h2>${kpis([{ v: LEADS.length, l: 'Leads asignados', go: 'MX-SCR-503', d: '+2 hoy', spark: [3, 4, 4, 6, 5, 7, 8] }, { v: 4, l: 'Visitas de hoy', go: 'MX-SCR-502' }, { v: count(3, 'Nuevo'), l: 'Leads nuevos', go: 'MX-SCR-503' }])}
 <div class="mx-2col"><div>${card('Agenda de hoy · jueves 10 dic', VIS.map((v) => `<div class="mx-li"><div class="mx-date"><b>${v[0]}</b></div><div><b>${v[1]}</b><p class="muted">${v[2]}</p></div>${st(v[3])}${v[3] === 'Pendiente' ? btn('Confirmar', { sm: 1, cls: 'btn-primary', toast: 'Visita confirmada', done: 'Confirmada ✓' }) : btn('Detalle', { sm: 1, go: 'MX-SCR-502' })}</div>`).join(''), btn('Abrir agenda', { cls: 'btn-primary', sm: 1, go: 'MX-SCR-502' }))}
 ${card('Leads recientes', LEADS.slice(0, 4).map((l) => `<div class="mx-li"><span class="mx-av">${l[0].slice(-2)}</span><div><b>${l[1]}</b><p class="muted">${l[2]} · ${l[3]}</p></div>${sync(l[4])}</div>`).join(''), '<a href="MX-SCR-503.html">Ver todos →</a>')}</div>
@@ -283,7 +283,7 @@ ${card('Actividad de la semana', K.bars([4, 6, 3, 7, 5, 2, 4], ['L', 'M', 'X', '
       body: () => `<p class="mx-lock-note">🔒 <b>Solo lectura.</b> Estado del lead: Nuevo, Contactado, Visita agendada, Cerrado. Sincronización HubSpot: ● enviado · ◔ en cola · ✕ error. La gestiona el equipo de CMS.</p>${pipeline()}${syncPanel()}` +
         table({ id: 'leads', size: 6, rows: rows(LEADS.length, (i) => ({ id: LEADS[i][0], r: LEADS[i][1], o: LEADS[i][2], e: LEADS[i][3], h: LEADS[i][4], f: fecha(-i) })), search: ['id', 'r'], ph: 'Buscar lead…', filters: [{ k: 'e', l: 'Estado', opts: STAGES }, { k: 'h', l: 'HubSpot', opts: ['Enviado', 'En cola', 'Error'] }],
           cols: [{ k: 'id', l: 'Lead' }, { k: 'r', l: 'Resumen', r: (r) => `<b>${r.r}</b><small class="muted"><br>${r.o}</small>` }, { k: 'e', l: 'Estado', r: (r) => badge(r.e, r.e === 'Nuevo' ? 'info' : '') }, { k: 'h', l: 'Sincronización', r: (r) => sync(r.h) }, { k: 'f', l: 'Recibido' }],
-          actions: (r) => btn('Abrir', { sm: 1, modal: 'lead' }) + btn('Mensaje', { sm: 1, go: 'MX-SCR-504' }) }),
+          actions: (r) => btn('Abrir', { sm: 1, modal: 'lead' }) + btn('Ver leads', { sm: 1, go: 'MX-SCR-503' }) }),
       after: () => { if (et) { const s = document.querySelector('[data-table="leads"] select'); if (s) { s.value = et; s.dispatchEvent(new Event('change', { bubbles: true })); } } }
     });
     K.reg('lead', {

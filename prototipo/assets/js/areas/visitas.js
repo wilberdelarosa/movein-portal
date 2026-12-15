@@ -9,7 +9,7 @@ window.MXP = window.MXP || {};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const P = () => window.MOVEIN_PROPERTIES || [];
   const stt = () => { let s = Q().get('estado') || 'normal'; return s === 'sin-permisos' ? 'sinpermiso' : s; };
-  const HOY = new Date(2026, 11, 2); // fecha de referencia del prototipo (coherente con 502/306)
+  const HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -40,14 +40,14 @@ window.MXP = window.MXP || {};
 
   /* ---------- marco público y estados (112–114) ---------- */
   const frame = (cls, html, st) => {
-    const off = st === 'offline' ? '<div class="vi-offline" role="status">⌁ Sin conexión · tu solicitud quedará en cola y se enviará al reconectar.</div>' : '';
+    const off = st === 'offline' ? '<div class="vi-offline" role="status">⌁ Vista de demostración sin conexión · no se enviará ninguna solicitud real.</div>' : '';
     document.title = (document.body.dataset.screen === 'MX-SCR-112' ? 'Contactar por esta propiedad' : document.body.dataset.screen === 'MX-SCR-113' ? 'Agendar visita' : 'Confirmación') + ' · MOVE IN';
     $('#app').innerHTML = `${publicNav()}<main class="vi-main ${cls}" id="main">${off}${html}</main>${footer()}`;
   };
   const skel = (kind) => `<div class="vi-wrap" aria-busy="true" aria-label="Cargando"><div class="vi-sk vi-sk-b" style="width:180px"></div><div class="vi-grid ${kind === 'c' ? 'vi-grid-c' : ''}"><div class="vi-card vi-sk-card">${[60, 100, 100, 100, 70, 100, 45].map(w => `<div class="vi-sk" style="width:${w}%"></div>`).join('')}<div class="vi-sk vi-sk-h"></div></div><div class="vi-card vi-sk-card"><div class="vi-sk vi-sk-img"></div><div class="vi-sk" style="width:70%"></div><div class="vi-sk" style="width:40%"></div></div></div></div>`;
   const stateBox = (st, ctx) => {
     const m = {
-      vacio: ['🏠', 'Esta propiedad ya no está disponible', 'Pudo haberse rentado, vendido o pausado. Te mostramos otras opciones parecidas.', '<a class="btn btn-primary" href="MX-SCR-103.html">Explorar propiedades</a><a class="btn btn-outline" href="MX-SCR-308.html">Hablar con un Concierge</a>'],
+      vacio: ['🏠', 'Esta propiedad ya no está disponible', 'Pudo haberse rentado, vendido o pausado. Te mostramos otras opciones parecidas.', '<a class="btn btn-primary" href="MX-SCR-103.html">Explorar propiedades</a><a class="btn btn-outline" href="MX-SCR-112.html">Hablar con un Concierge</a>'],
       error: ['!', 'No pudimos cargar el formulario', 'Hubo un problema de conexión con el servidor. Tus datos no se enviaron: reintenta en unos segundos. Código MX-ERR-503.', '<button class="btn btn-primary" onclick="location.search=\'\'">↻ Reintentar</button><a class="btn btn-outline" href="MX-SCR-101.html">Ir al inicio</a>'],
       sinpermiso: ['🔒', 'No tienes acceso a esta solicitud', 'El enlace corresponde a otra cuenta o ya venció. Inicia sesión con la cuenta que usaste para solicitarla.', '<a class="btn btn-primary" href="MX-SCR-201.html">Iniciar sesión</a><a class="btn btn-outline" href="MX-SCR-101.html">Volver al inicio</a>']
     }[st];
@@ -64,7 +64,7 @@ window.MXP = window.MXP || {};
     <div class="vi-prop-i"><span class="vi-chip-s">${p.tipo === 'renta' ? 'En renta' : 'En venta'}</span><h3>${esc(p.titulo)}</h3>
     <p class="muted">${ico.pin} ${esc(p.zona)}${p.paisNombre ? ', ' + esc(p.paisNombre) : ''}</p>
     <p class="vi-prop-m">${p.recamaras || 0} rec · ${p.banos || 0} baños · ${p.m2 || 0} m²</p><b class="vi-price">${price(p)}</b>${extra}</div></article>`;
-  const conc = (txt) => `<div class="vi-conc"><span class="vi-av" aria-hidden="true">C</span><div><b>Tu Property Concierge</b><p class="muted">${txt || 'Responde en menos de 2 h hábiles'}</p></div><span class="vi-online">● En línea</span></div>`;
+  const conc = () => `<div class="vi-conc"><span class="vi-av" aria-hidden="true">C</span><div><b>Property Concierge</b><p class="muted">Perfil de demostración</p></div></div>`;
   const fieldErr = (f, m) => { const w = f.closest('.vi-f'); if (!w) return; w.classList.toggle('invalid', !!m); const e = $('.vi-err', w); if (e) e.textContent = m || ''; f.setAttribute('aria-invalid', m ? 'true' : 'false'); };
   const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const okTel = v => v.replace(/\D/g, '').length >= 8;
@@ -88,7 +88,7 @@ window.MXP = window.MXP || {};
         <section class="vi-card vi-form-card" aria-labelledby="vi-h1">
           <p class="vi-kicker">Contacto</p>
           <h1 id="vi-h1">Cuéntanos qué te interesa</h1>
-          <p class="vi-lead">Tu Property Concierge revisa tu mensaje y te responde en menos de 2 horas hábiles. Sin compromiso.</p>
+          <p class="vi-lead">Demostración del formulario: los datos no se envían a MOVE IN.</p>
           <form id="vi-f112" novalidate>
             <input type="hidden" name="op" value="${op}"><input type="hidden" name="via" value="WhatsApp">
             <div class="vi-f"><label id="vi-l-op">Quiero…</label>${chipGroup('op', ['Comprar', 'Rentar', 'Invertir'], op, 'Tipo de interés')}</div>
@@ -111,7 +111,7 @@ window.MXP = window.MXP || {};
               <button class="btn btn-primary vi-send" type="submit">Enviar interés</button>
               <a class="btn btn-outline" href="MX-SCR-113.html?id=${p.id}">${ico.cal} Prefiero agendar una visita</a>
             </div>
-            <p class="vi-fine">${ico.shield} Tus datos se envían al equipo de MOVE IN y se registran en su CRM para darte seguimiento. Puedes <a href="MX-SCR-125.html">ejercer tus derechos ARCO</a> en cualquier momento.</p>
+            <p class="vi-fine">${ico.shield} En esta demostración los datos solo se conservan durante la sesión de este navegador; no se envían ni se registran en un CRM.</p>
           </form>
         </section>
         <aside class="vi-side" aria-label="Resumen de la propiedad">
@@ -136,7 +136,7 @@ window.MXP = window.MXP || {};
       e.preventDefault();
       if (!val()) return;
       store('vi-lead', { n: f.n.value.trim(), c: f.c.value.trim(), t: f.t.value.trim(), m: f.m.value.trim(), op: f.op.value, id: p.id });
-      if (st === 'offline') toast('Sin conexión · tu interés quedó en cola');
+      if (st === 'offline') toast('Demostración sin envío real');
       location.href = `MX-SCR-114.html?tipo=interes&id=${p.id}${st === 'offline' ? '&estado=offline' : ''}`;
     });
   };
@@ -145,7 +145,7 @@ window.MXP = window.MXP || {};
   const SLOTS = { 'Mañana': ['09:00', '10:00', '11:00', '12:00'], 'Tarde': ['15:00', '16:00', '17:00', '18:00'] };
   const dayInfo = d => { // disponibilidad determinista
     const diff = Math.round((d - HOY) / 864e5);
-    if (diff < 1 || diff > 60) return 'past';
+    if (!Number.isFinite(diff) || diff < 1 || diff > 60) return 'past';
     if (d.getDay() === 0) return 'closed';
     if ((d.getDate() * 7 + d.getMonth()) % 6 === 0) return 'full';
     return 'ok';
@@ -154,8 +154,9 @@ window.MXP = window.MXP || {};
   MXP['MX-SCR-113'] = () => {
     if (gate('vi-113', 'c')) return;
     const st = stt(), p = getProp(), saved = load('vi-lead') || {};
-    const S = { y: 2026, m: 11, sel: Q().get('fecha') || null, hora: null, modo: 'Presencial' };
+    const S = { y: HOY.getFullYear(), m: HOY.getMonth(), sel: Q().get('fecha') || null, hora: null, modo: 'Presencial' };
     if (S.sel && dayInfo(parse(S.sel)) !== 'ok') S.sel = null;
+    if (S.sel) { const selected = parse(S.sel); S.y = selected.getFullYear(); S.m = selected.getMonth(); }
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const cal = () => {
       const first = new Date(S.y, S.m, 1), lead = (first.getDay() + 6) % 7, n = new Date(S.y, S.m + 1, 0).getDate();
@@ -165,7 +166,8 @@ window.MXP = window.MXP || {};
         const dis = inf !== 'ok';
         cells.push(`<button type="button" class="vi-d ${inf} ${on ? 'on' : ''} ${iso(dt) === iso(HOY) ? 'today' : ''}" data-day="${k}" ${dis ? 'disabled' : ''} aria-pressed="${on}" aria-label="${lblL(dt)}${inf === 'full' ? ' · sin cupo' : inf === 'closed' ? ' · sin visitas' : ''}"><b>${d}</b>${inf === 'full' ? '<i>Sin cupo</i>' : ''}</button>`);
       }
-      const prevOk = !(S.y === 2026 && S.m === 11), nextOk = !(S.y === 2027 && S.m === 1);
+      const month = S.y * 12 + S.m, end = addD(HOY, 60);
+      const prevOk = month > HOY.getFullYear() * 12 + HOY.getMonth(), nextOk = month < end.getFullYear() * 12 + end.getMonth();
       return `<div class="vi-calh"><button type="button" class="btn btn-outline btn-sm" data-nav="-1" ${prevOk ? '' : 'disabled'} aria-label="Mes anterior">‹</button><b aria-live="polite">${cap(MESES[S.m])} ${S.y}</b><button type="button" class="btn btn-outline btn-sm" data-nav="1" ${nextOk ? '' : 'disabled'} aria-label="Mes siguiente">›</button></div>
         <div class="vi-dow" aria-hidden="true">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => `<span>${x}</span>`).join('')}</div><div class="vi-days">${cells.join('')}</div>
         <p class="vi-legend"><span><i class="lg ok"></i>Disponible</span><span><i class="lg full"></i>Sin cupo</span><span><i class="lg on"></i>Elegido</span></p>`;
@@ -184,7 +186,7 @@ window.MXP = window.MXP || {};
       <div class="vi-grid vi-grid-c">
         <div class="vi-colL">
           <section class="vi-card" aria-labelledby="vi-h1"><p class="vi-kicker">Agendar visita</p><h1 id="vi-h1">Elige cuándo quieres conocerla</h1>
-            <p class="vi-lead">Tu Property Concierge te acompañará en el recorrido y confirmará el horario en menos de 2 horas hábiles.</p>
+            <p class="vi-lead">Demostración de reserva: el horario es orientativo y no se enviará ninguna solicitud real.</p>
             <div class="vi-modo" role="radiogroup" aria-label="Modalidad de visita">${[['Presencial', ico.walk], ['Videollamada', ico.video]].map(([m, i]) => `<button type="button" role="radio" aria-checked="${S.modo === m}" class="vi-chip ${S.modo === m ? 'on' : ''}" data-modo="${m}">${i} ${m}</button>`).join('')}</div>
             <div class="vi-cal2"><div class="vi-cal" id="vi-cal">${cal()}</div><div class="vi-slotbox" id="vi-slots" aria-live="polite">${slots()}</div></div>
           </section>
@@ -228,7 +230,7 @@ window.MXP = window.MXP || {};
       $('#vi-ok-e').textContent = f.ok.checked ? '' : 'Para continuar, acepta el aviso de privacidad.'; if (!f.ok.checked && !bad) bad = f.ok;
       if (bad) { bad.focus(); return; }
       store('vi-lead', { n: f.n.value.trim(), c: f.c.value.trim(), t: f.t.value.trim(), id: p.id });
-      if (st === 'offline') toast('Sin conexión · tu solicitud quedó en cola');
+      if (st === 'offline') toast('Demostración sin envío real');
       location.href = `MX-SCR-114.html?tipo=visita&id=${p.id}&fecha=${S.sel}&hora=${S.hora}&modo=${S.modo}${st === 'offline' ? '&estado=offline' : ''}`;
     };
     $('#vi-go').onclick = send; $('#vi-go2').onclick = send;
@@ -245,26 +247,21 @@ window.MXP = window.MXP || {};
     const st = stt(), p = getProp(), tipo = Q().get('tipo') === 'interes' ? 'interes' : 'visita', lead = load('vi-lead') || {};
     const fecha = Q().get('fecha') || iso(addD(HOY, 3)), hora = Q().get('hora') || '10:00', modo = Q().get('modo') || 'Presencial';
     const cola = st === 'offline';
-    const pasos = tipo === 'visita'
-      ? [['Recibimos tu solicitud', 'Hoy · ya está con tu Concierge', 1], ['Tu Concierge confirma el horario', 'En menos de 2 h hábiles, por WhatsApp o correo', 0], ['Recibes la dirección y el recordatorio', '24 h antes de la visita', 0], ['Conoces la propiedad', lblL(parse(fecha)) + ' · ' + hora + ' h', 0]]
-      : [['Recibimos tu mensaje', 'Hoy · ya está con tu Concierge', 1], ['Te respondemos', 'En menos de 2 h hábiles, por tu medio preferido', 0], ['Resolvemos tus dudas', 'Disponibilidad, formas de pago y requisitos', 0], ['Agendas una visita si te interesa', 'Cuando tú quieras', 0]];
     const similares = P().filter(x => x.id !== p.id && x.pais === p.pais && x.tipo === p.tipo).slice(0, 3);
     frame('vi-114', `<div class="vi-wrap vi-narrow">
-      ${cola ? '<div class="vi-queue" role="status"><b>Solicitud en cola.</b> Se enviará automáticamente cuando recuperes la conexión.</div>' : ''}
+      <div class="vi-queue" role="status"><b>Demostración:</b> no se ha enviado ninguna solicitud ni se ha reservado una visita.</div>
       <section class="vi-card vi-ok-card" aria-labelledby="vi-h1">
         <span class="vi-okmark" aria-hidden="true">${ico.check}</span>
-        <p class="vi-kicker">${tipo === 'visita' ? 'Visita solicitada' : 'Interés enviado'} · Folio ${tipo === 'visita' ? 'VIS-0311' : 'LEAD-1043'}</p>
-        <h1 id="vi-h1">${tipo === 'visita' ? (cola ? 'Tu solicitud de visita está en cola' : 'Listo, recibimos tu solicitud de visita') : (cola ? 'Tu mensaje está en cola' : 'Gracias, recibimos tu interés')}</h1>
-        <p class="vi-lead">${tipo === 'visita' ? 'Tu visita queda <b>pendiente de confirmación</b>. Tu Property Concierge te escribirá para confirmar el horario' + (lead.c ? ' a <b>' + esc(lead.c) + '</b>' : '') + '.' : 'Tu Property Concierge' + (lead.n ? ', ' : ' ') + 'te contactará en menos de 2 horas hábiles' + (lead.c ? ' en <b>' + esc(lead.c) + '</b>' : '') + '.'}</p>
+        <p class="vi-kicker">Demostración completada</p>
+        <h1 id="vi-h1">${tipo === 'visita' ? 'Así se vería tu solicitud de visita' : 'Así se vería tu solicitud de contacto'}</h1>
+        <p class="vi-lead">Este es un prototipo: ningún asesor ha recibido tus datos y no se ha confirmado ningún horario.</p>
         <div class="vi-conf">
           ${propCard(p, tipo === 'visita' ? `<div class="vi-when"><span>${ico.cal} <b>${lblL(parse(fecha))}</b></span><span>${ico.clock} <b>${hora} h</b> · 45 min</span><span>${modo === 'Presencial' ? ico.walk : ico.video} ${esc(modo)}</span></div>` : '')}
         </div>
         <div class="vi-actions vi-actions-c">
-          ${tipo === 'visita' ? `<button class="btn btn-primary" id="vi-ics">${ico.cal} Agregar al calendario</button><a class="btn btn-outline" href="MX-SCR-306.html">Ver mis visitas</a><a class="btn btn-outline" href="MX-SCR-308.html">${ico.chat} Hablar con mi Concierge</a>` : `<a class="btn btn-primary" href="MX-SCR-113.html?id=${p.id}">${ico.cal} Agendar una visita</a><a class="btn btn-outline" href="MX-SCR-103.html">Seguir explorando</a><a class="btn btn-outline" href="MX-SCR-308.html">${ico.chat} Escribir a mi Concierge</a>`}
+          <a class="btn btn-primary" href="MX-SCR-103.html">Seguir explorando</a><a class="btn btn-outline" href="MX-SCR-107.html?id=${p.id}">Volver a la propiedad</a>
         </div>
       </section>
-      <section class="vi-card"><h2>Qué sigue</h2><ol class="vi-tl">${pasos.map(x => `<li class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ol>
-        ${tipo === 'visita' ? `<div class="vi-resch"><span>¿Cambió tu agenda?</span><button class="btn btn-sm btn-outline" data-go="MX-SCR-306.html">Reprogramar o cancelar</button></div>` : ''}</section>
       ${similares.length ? `<section class="vi-sim"><h2>Mientras tanto, otras opciones en ${esc(p.zona.split(',')[0])}</h2><div class="vi-sim-g">${similares.map(x => `<a class="vi-sim-c" href="MX-SCR-107.html?id=${x.id}"><img src="${foto(x, 0)}" alt="Foto de ${esc(x.titulo)}" loading="lazy"><b class="vi-price">${price(x)}</b><span>${esc(x.titulo)}</span><small class="muted">${esc(x.zona)}</small></a>`).join('')}</div></section>` : ''}
     </div>`, st);
     const b = $('#vi-ics');
@@ -287,9 +284,10 @@ window.MXP = window.MXP || {};
   /** Abre un modal de K y engancha un callback al botón principal (índice 1) si el modal validó. */
   const dlg = (cfg, onOk) => {
     K.modal(cfg); const m = $('.mx-modal'); if (!m) return;
+    m.addEventListener('click', e => { const a = e.target.closest('[data-act="1"]'); const d = $('input[type=date]', m); if (a && d && !d.checkValidity()) { e.stopImmediatePropagation(); d.reportValidity(); } }, true);
     m.addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a || +a.dataset.act !== 1) return; if ($('.invalid', m)) return; onOk(m); });
   };
-  const dateIn = (v, min) => `<input class="input" type="date" data-req value="${v}" min="${min || '2026-12-03'}" aria-label="Nueva fecha">`;
+  const dateIn = (v, min) => `<input class="input" type="date" data-req value="${v}" min="${min || iso(addD(HOY, 1))}" aria-label="Nueva fecha">`;
 
   /* ================= 306 · Visitas y citas del cliente ================= */
   const V306 = () => {
@@ -316,10 +314,10 @@ window.MXP = window.MXP || {};
         ${v.e === 'Pendiente' ? '<p class="vi-pendnote">Tu Concierge confirmará el horario en menos de 2 h hábiles.</p>' : ''}
         <div class="vi-vc-a">${isPast
           ? (v.e === 'Cancelada' ? K.btn('Agendar de nuevo', { sm: 1, cls: 'btn-primary', go: 'MX-SCR-113.html?id=' + p.id }) : K.btn('Dejar reseña', { sm: 1, cls: 'btn-primary', modal: 'viRev' }) + K.btn('Agendar segunda visita', { sm: 1, go: 'MX-SCR-113.html?id=' + p.id })) + K.btn('Ver propiedad', { sm: 1, go: 'MX-SCR-107.html?id=' + p.id })
-          : K.btn('Reprogramar', { sm: 1, cls: 'btn-primary', aria: 'Reprogramar ' + v.id }).replace('<button', `<button data-vi-r="${v.id}"`) + `<button class="btn btn-outline btn-sm" data-vi-c="${v.id}">Cancelar</button>` + K.btn(v.modo === 'V' ? 'Unirme a la videollamada' : 'Cómo llegar', { sm: 1, toast: v.modo === 'V' ? 'El enlace se activa 15 min antes' : 'Abriendo mapa de ' + p.zona }) + K.btn('Mensaje', { sm: 1, go: 'MX-SCR-308' })}</div></div></article>`;
+          : K.btn('Reprogramar', { sm: 1, cls: 'btn-primary', aria: 'Reprogramar ' + v.id }).replace('<button', `<button data-vi-r="${v.id}"`) + `<button class="btn btn-outline btn-sm" data-vi-c="${v.id}">Cancelar</button>` + K.btn(v.modo === 'V' ? 'Unirme a la videollamada' : 'Cómo llegar', { sm: 1, toast: v.modo === 'V' ? 'El enlace se activa 15 min antes' : 'Abriendo mapa de ' + p.zona }) + K.btn('Mensaje', { sm: 1, go: 'MX-SCR-112' })}</div></div></article>`;
     };
     const next = up[0], np = next && pAt(next.p);
-    const hero = next ? `<section class="vi-next" aria-label="Tu próxima visita"><div class="vi-next-img"><img src="${foto(np, 1)}" alt="Foto de ${esc(np.titulo)}"></div><div class="vi-next-b"><span class="vi-kicker">Próxima visita</span><h2>${lblL(when(next))} · ${next.h} h</h2><p><b>${esc(np.titulo)}</b></p><p class="muted">${ico.pin} ${esc(np.zona)}${np.paisNombre ? ', ' + esc(np.paisNombre) : ''}</p><p class="vi-tip">${ico.clock}<span>Faltan <b>${next.d} días</b>. Te recomendamos llegar 10 minutos antes y llevar una identificación.</span></p><div class="vi-vc-a">${K.btn('Cómo llegar', { cls: 'btn-primary', toast: 'Abriendo mapa de ' + np.zona })}${K.btn('Hablar con mi Concierge', { go: 'MX-SCR-308' })}</div></div></section>` : '';
+    const hero = next ? `<section class="vi-next" aria-label="Tu próxima visita"><div class="vi-next-img"><img src="${foto(np, 1)}" alt="Foto de ${esc(np.titulo)}"></div><div class="vi-next-b"><span class="vi-kicker">Próxima visita</span><h2>${lblL(when(next))} · ${next.h} h</h2><p><b>${esc(np.titulo)}</b></p><p class="muted">${ico.pin} ${esc(np.zona)}${np.paisNombre ? ', ' + esc(np.paisNombre) : ''}</p><p class="vi-tip">${ico.clock}<span>Faltan <b>${next.d} días</b>. Te recomendamos llegar 10 minutos antes y llevar una identificación.</span></p><div class="vi-vc-a">${K.btn('Cómo llegar', { cls: 'btn-primary', toast: 'Abriendo mapa de ' + np.zona })}${K.btn('Hablar con mi Concierge', { go: 'MX-SCR-112' })}</div></div></section>` : '';
     K.shell('client', {
       skeleton: 'table', title: 'Visitas',
       actions: K.btn('＋ Agendar nueva visita', { cls: 'btn-primary', go: 'MX-SCR-113' }),
@@ -370,7 +368,7 @@ window.MXP = window.MXP || {};
     const cur = () => addD(HOY, S.off);
     const hrs = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
     const blocks = window.__vi502B = window.__vi502B || [{ day: 0, h: '13:00', m: 'Comida' }, { day: 0, h: '14:00', m: 'Comida' }];
-    const ev = v => { const p = pAt(v.p); return `<div class="vi-ev ${v.e === 'Pendiente' ? 'pend' : ''}"><img src="${foto(p, 0)}" alt="" loading="lazy"><div class="vi-ev-b"><div class="vi-ev-t"><b>${esc(p.titulo)}</b>${K.st(v.e)}</div><p class="muted">${esc(v.n)} · ${modoIco(MODO[v.modo])} ${MODO[v.modo]} · ${ico.pin} ${esc(p.zona)}</p><div class="vi-vc-a">${v.e === 'Pendiente' ? `<button class="btn btn-sm btn-primary" data-ok="${v.id}">Confirmar</button>` : `<button class="btn btn-sm btn-outline" data-toast="Recordatorio enviado al cliente" aria-label="Enviar recordatorio">Enviar recordatorio</button>`}<button class="btn btn-sm btn-outline" data-rs="${v.id}">Reprogramar</button><button class="btn btn-sm btn-ghost" data-go="MX-SCR-504">Mensaje</button></div></div></div>`; };
+    const ev = v => { const p = pAt(v.p); return `<div class="vi-ev ${v.e === 'Pendiente' ? 'pend' : ''}"><img src="${foto(p, 0)}" alt="" loading="lazy"><div class="vi-ev-b"><div class="vi-ev-t"><b>${esc(p.titulo)}</b>${K.st(v.e)}</div><p class="muted">${esc(v.n)} · ${modoIco(MODO[v.modo])} ${MODO[v.modo]} · ${ico.pin} ${esc(p.zona)}</p><div class="vi-vc-a">${v.e === 'Pendiente' ? `<button class="btn btn-sm btn-primary" data-ok="${v.id}">Confirmar</button>` : `<button class="btn btn-sm btn-outline" data-toast="Recordatorio enviado al cliente" aria-label="Enviar recordatorio">Enviar recordatorio</button>`}<button class="btn btn-sm btn-outline" data-rs="${v.id}">Reprogramar</button></div></div></div>`; };
     const dayV = () => D.filter(v => v.day === S.off);
     const dayHtml = () => `<div class="vi-tl2">${hrs.map(h => { const v = dayV().find(x => x.h === h), b = blocks.find(x => x.day === S.off && x.h === h); return `<div class="vi-hr"><span>${h}</span>${v ? ev(v) : b ? `<div class="vi-blk">⛔ Bloqueado · ${esc(b.m)}</div>` : `<button class="vi-free" data-free="${h}" aria-label="Horario libre ${h}">Horario libre · <u>Agendar</u></button>`}</div>`; }).join('')}</div>`;
     const weekHtml = () => { const mon = addD(HOY, -((HOY.getDay() + 6) % 7)); return `<div class="vi-wk" role="grid" aria-label="Semana">${[0, 1, 2, 3, 4, 5, 6].map(i => { const dt = addD(mon, i), off = Math.round((dt - HOY) / 864e5), vs = D.filter(v => v.day === off); return `<div class="vi-wd ${off === 0 ? 'today' : ''}" role="gridcell"><b>${lbl(dt, { weekday: 'short', day: 'numeric' })}</b>${vs.length ? vs.map(v => `<button class="vi-we ${v.e === 'Pendiente' ? 'pend' : ''}" data-rs="${v.id}"><b>${v.h}</b> ${esc(pAt(v.p).titulo.slice(0, 22))}<small>${v.e}</small></button>`).join('') : '<small class="muted">Sin visitas</small>'}</div>`; }).join('')}</div>`; };
@@ -411,7 +409,7 @@ window.MXP = window.MXP || {};
   };
   MXP['MX-SCR-615'] = () => {
     if (!K.shell) return;
-    const D = C615(), vista = innerWidth <= 640 ? 'lista' : (['cal', 'asesor'].includes(Q().get('vista')) ? Q().get('vista') : 'lista');
+    const D = C615(), vista = ['cal', 'asesor'].includes(Q().get('vista')) ? Q().get('vista') : 'lista';
     const fdt = r => lblS(addD(HOY, r.d)) + ' · ' + r.h;
     const sinA = D.filter(r => r.a === 'Sin asignar' && r.e !== 'Cancelada' && r.e !== 'Completada').length;
     const kp = K.kpis([{ v: sinA, l: 'Sin asesor asignado', warn: sinA > 0, d: sinA ? 'Asigna antes de 24 h' : '' }, { v: D.filter(r => r.e === 'Pendiente').length, l: 'Por confirmar' }, { v: D.filter(r => r.d === 0).length || 2, l: 'Visitas hoy' }, { v: '86 %', l: 'Asistencia (30 días)', d: '+3 pts' }]);
@@ -422,17 +420,18 @@ window.MXP = window.MXP || {};
       cols: [{ k: 'id', l: 'Visita', r: r => `<b>${r.id}</b>` }, { k: 'p', l: 'Propiedad', r: r => esc(pAt(r.pi).titulo) + `<small class="muted"><br>${esc(pAt(r.pi).zona)}</small>`, s: false }, { k: 'cl', l: 'Cliente' }, { k: 'd', l: 'Fecha y hora', r: r => fdt(r) + `<small class="muted"><br>${MODO[r.modo]}</small>` }, { k: 'a', l: 'Asesor asignado', r: r => r.a === 'Sin asignar' ? K.badge('Sin asignar', 'warn') : esc(r.a) }, { k: 'e', l: 'Estado', r: r => K.st(r.e) }],
       actions: r => r.e === 'Cancelada' || r.e === 'Completada' ? K.btn('Detalle', { sm: 1 }).replace('<button', `<button data-det="${r.id}"`) : `<button class="btn btn-sm ${r.a === 'Sin asignar' ? 'btn-primary' : 'btn-outline'}" data-asg="${r.id}">${r.a === 'Sin asignar' ? 'Asignar asesor' : 'Reasignar'}</button><button class="btn btn-sm btn-ghost" data-det="${r.id}">Detalle</button>`
     });
-    const wk = () => { const mon = addD(HOY, -((HOY.getDay() + 6) % 7)); return `<div class="card mx-card"><div class="vi-wk" role="grid" aria-label="Semana">${[0, 1, 2, 3, 4, 5, 6].map(i => { const dt = addD(mon, i), off = Math.round((dt - HOY) / 864e5), vs = D.filter(r => r.d === off); return `<div class="vi-wd ${off === 0 ? 'today' : ''}" role="gridcell"><b>${lbl(dt, { weekday: 'short', day: 'numeric' })}</b>${vs.length ? vs.map(r => `<button class="vi-we ${r.e === 'Pendiente' ? 'pend' : r.a === 'Sin asignar' ? 'unas' : ''}" data-asg="${r.id}"><b>${r.h}</b> ${esc(pAt(r.pi).titulo.slice(0, 20))}<small>${r.a === 'Sin asignar' ? 'Sin asignar' : r.a.split(' · ')[0]}</small></button>`).join('') : '<small class="muted">—</small>'}</div>`; }).join('')}</div></div>`; };
+    const wk = () => { const mon = addD(HOY, -((HOY.getDay() + 6) % 7)); return `<div class="card mx-card"><div class="vi-wk vi-admin-week" role="grid" aria-label="Semana">${[0, 1, 2, 3, 4, 5, 6].map(i => { const dt = addD(mon, i), off = Math.round((dt - HOY) / 864e5), vs = D.filter(r => r.d === off); return `<div class="vi-wd ${off === 0 ? 'today' : ''}" role="gridcell"><b>${lbl(dt, { weekday: 'short', day: 'numeric' })}</b>${vs.length ? vs.map(r => `<button class="vi-we ${r.e === 'Pendiente' ? 'pend' : r.a === 'Sin asignar' ? 'unas' : ''}" data-asg="${r.id}"><b>${r.h}</b> ${esc(pAt(r.pi).titulo)}<small>${r.a === 'Sin asignar' ? 'Sin asignar' : r.a.split(' · ')[0]}</small></button>`).join('') : '<small class="muted">—</small>'}</div>`; }).join('')}</div></div>`; };
     const byAs = () => `<div class="vi-ases">${[...ASES, 'Sin asignar'].map(a => { const vs = D.filter(r => r.a === a && r.e !== 'Cancelada'), pct = Math.min(100, vs.length * 18); return `<section class="card mx-card"><div class="mx-card-h"><h2>${a}</h2><span class="badge ${a === 'Sin asignar' ? 'warn' : ''}">${vs.length} visitas</span></div>${a !== 'Sin asignar' ? `<div class="mx-prog" aria-label="Carga de trabajo ${pct}%"><i style="width:${pct}%"></i></div><small class="muted">Carga ${pct < 50 ? 'baja' : pct < 80 ? 'media' : 'alta'} esta semana</small>` : ''}${vs.slice(0, 4).map(r => `<div class="vi-pc"><div><b>${r.id}</b><p class="muted">${fdt(r)}</p></div>${K.st(r.e)}</div>`).join('') || '<p class="muted">Sin visitas.</p>'}</section>`; }).join('')}</div>`;
-    K.shell('admin', {
-      skeleton: 'table', title: 'Visitas',
-      actions: `<div class="mx-seg" role="group" aria-label="Vista"><a class="${vista === 'lista' ? 'active' : ''}" href="?vista=lista">Lista</a><a class="${vista === 'cal' ? 'active' : ''}" href="?vista=cal">Semana</a><a class="${vista === 'asesor' ? 'active' : ''}" href="?vista=asesor">Por asesor</a></div>` + K.btn('Exportar', { toast: 'Exportando visitas… (ejemplo)', write: 1 }),
+    window.CMSK.shell({
+      id: 'MX-SCR-615', skeleton: 'table', title: 'Visitas',
+      actions: `<div class="mx-seg vi-admin-views" role="group" aria-label="Vista"><a class="${vista === 'lista' ? 'active' : ''}" href="?vista=lista">Lista</a><a class="${vista === 'cal' ? 'active' : ''}" href="?vista=cal">Semana</a><a class="${vista === 'asesor' ? 'active' : ''}" href="?vista=asesor">Por asesor</a></div>` + K.btn('Exportar', { toast: 'Exportando visitas… (ejemplo)', write: 1 }),
       empty: { i: '📅', t: 'Sin visitas programadas', d: 'Las solicitudes de visita del sitio aparecerán aquí para que las asignes a un asesor.' },
-      body: () => kp + (vista === 'lista' ? tbl() : vista === 'cal' ? wk() : byAs())
+      body: () => kp + (vista === 'lista' ? tbl() : vista === 'cal' ? wk() : byAs()),
+      after: () => { K.mountTables(); K.mountTabs(); }
     });
     K.reg('viDet', { title: 'Visita', side: 1, body: '', actions: [{ l: 'Cerrar' }] });
     if (K.state() !== 'normal' && K.state() !== 'offline') return;
-    $('#main').addEventListener('click', e => {
+    $('#cms-main').addEventListener('click', e => {
       let b;
       if ((b = e.target.closest('[data-asg]'))) {
         const r = D.find(x => x.id === b.dataset.asg), p = pAt(r.pi);

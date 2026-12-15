@@ -122,7 +122,7 @@ function Fremove(F,k){var G=JSON.parse(JSON.stringify(F));
 function xNav(o){o=o||{};var m=mkt();
  return '<header class="xp-nav '+(o.float?'is-float':'is-solid')+'"><a class="xp-logo" href="MX-SCR-101.html" aria-label="MOVE IN · Inicio"><img src="../assets/logo/MOVE-IN-redondeado-color.svg" alt="MOVE IN"></a>'+
  '<nav class="xp-links" aria-label="Principal"><a href="MX-SCR-103.html?tipo=venta'+(m.code==='MX'?'&pais=MX':'')+'">Comprar</a><a href="MX-SCR-103.html?tipo=renta'+(m.code==='MX'?'&pais=MX':'')+'">Rentar</a><a href="MX-SCR-119.html">Vender</a><a href="MX-SCR-119.html">Publicar propiedad</a></nav>'+
- '<div class="xp-nav-r"><a class="xp-nav-i" href="MX-SCR-116.html">'+ic('heart',18)+'<span>Guardadas</span></a><a class="xp-nav-i" href="MX-SCR-308.html">'+ic('chat',18)+'<span>Mensajes</span></a>'+
+ '<div class="xp-nav-r"><a class="xp-nav-i" href="MX-SCR-116.html">'+ic('heart',18)+'<span>Guardadas</span></a>'+
  '<button class="xp-avatar" aria-haspopup="menu" aria-expanded="false" data-xp-menu aria-label="Abrir menú de cuenta"><span class="xp-av">V</span>'+ic('down',14)+'</button></div></header>'}
 function xMenuInit(){var b=$q('[data-xp-menu]');if(!b)return;
  b.onclick=function(e){e.stopPropagation();var ex=$q('.xp-menu');if(ex){ex.remove();b.setAttribute('aria-expanded','false');return}
@@ -283,7 +283,7 @@ function bindChips(root,getF,onChange,o){o=o||{};
   $$q('[data-q]',d).forEach(function(q){q.onclick=function(){var v=q.dataset.q.split(',');$q('#xp-pmin',d).value=+v[0]?+v[0]*P2:'';$q('#xp-pmax',d).value=+v[1]?+v[1]*P2:''}});
   $$q('[data-h]',d).forEach(function(q){q.onclick=function(){G.hab=+q.dataset.h;$$q('[data-h]',d).forEach(function(z){z.classList.toggle('on',z===q)})}});
   var r=$q('[data-reset]',d);if(r)r.onclick=function(){if(k==='precio'){G.pmin=0;G.pmax=0}else G.tipos=[];xPopClose();onChange(G)};
-  $q('[data-apply]',d).onclick=function(){if(k==='precio'){G.pmin=Math.round((+$q('#xp-pmin',d).value.replace(/\D/g,'')||0)/P2);G.pmax=Math.round((+$q('#xp-pmax',d).value.replace(/\D/g,'')||0)/P2)}
+  $q('[data-apply]',d).onclick=function(){if(k==='precio'){G.pmin=Math.round((+$q('#xp-pmin',d).value.replace(/\D/g,'')||0)/P2);G.pmax=Math.round((+$q('#xp-pmax',d).value.replace(/\D/g,'')||0)/P2);if(G.pmax && G.pmin>G.pmax){say('El precio mínimo no puede superar el máximo');$q('#xp-pmin',d).focus();return}}
    if(k==='tipo')G.tipos=$$q('input:checked',d).map(function(i){return i.value});xPopClose();onChange(G)}}})}
 
 /* ---------- Buscador flotante (zona · fechas · huéspedes) ---------- */
@@ -368,7 +368,7 @@ MXP['MX-SCR-103']=r103;
 
 /* ======================= 104 · Móvil: mapa + bottom sheet ======================= */
 function r104(){var s=XS(),st=s.st,app=$q('#app'),snap='half',map,sel=null;document.title='Explorar · móvil · MOVE IN';document.body.classList.add('xp-body','xp-b104');
- var tabs=[['Explorar','search','MX-SCR-104.html',1],['Guardadas','heart','MX-SCR-116.html'],['Mensajes','chat','MX-SCR-308.html'],['Mi Journey','trend','MX-SCR-307.html'],['Perfil','user','MX-SCR-312.html']];
+ var tabs=[['Explorar','search','MX-SCR-104.html',1],['Guardadas','heart','MX-SCR-116.html'],['Mi Journey','trend','MX-SCR-307.html'],['Perfil','user','MX-SCR-312.html']];
  app.innerHTML='<div class="xp-stage"><div class="xp-phone" data-st="'+st+'"><div class="xp-mapw" id="xp-map"></div>'+
  '<div class="xp-m-top">'+(st==='offline'?xOffline():'')+'<div class="xp-m-bar">'+xSearch(s.F,{compact:true}).replace('</form>','<a class="xp-m-fl" href="MX-SCR-105.html?'+Fq(s.F)+'" aria-label="Más filtros">'+ic('sliders',20)+'</a></form>')+'</div><div id="xp-chips"></div></div>'+
  '<div class="xp-ctl">'+'<div class="xp-ctl-g"><button data-z="in" aria-label="Acercar">'+ic('plus',20)+'</button><button data-z="out" aria-label="Alejar">'+ic('minus',20)+'</button></div><button class="xp-ctl-b" data-z="loc" aria-label="Ver todas">'+ic('locate',20)+'</button><button class="xp-ctl-b" data-z="draw" aria-label="Dibujar área" aria-pressed="false">'+ic('draw',20)+'</button></div>'+

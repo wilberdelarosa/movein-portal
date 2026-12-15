@@ -126,8 +126,7 @@ window.MXP = window.MXP || {};
       const a = b.dataset.act;
       if (a === 'notif') modal(`<h2>Avisos</h2><ul class="pub-notes"><li>${I('cal')}<div><b>Mandato por vencer</b><p>Villa en Cap Cana vence en 27 días. Renuévalo para mantenerla publicada.</p><a href="MX-SCR-405.html">Renovar mandato</a></div></li><li>${I('chat')}<div><b>Observación del moderador</b><p>Solicitud SOL-2037: falta la planta arquitectónica.</p><a href="MX-SCR-403.html?id=SOL-2037">Responder</a></div></li></ul>`, { label: 'Avisos' });
       else if (a === 'menu') modal(`<h2>Propietaria A</h2><p class="pub-muted">contacto@ejemplo.com</p><div class="pub-stack"><a class="pub-btn pub-btn-line" href="MX-SCR-407.html">Mi perfil</a><a class="pub-btn pub-btn-line" href="MX-SCR-406.html">Documentos privados</a><button class="pub-btn pub-btn-dark" data-close onclick="toast('Sesión cerrada (demostración)');setTimeout(()=>location.href='MX-SCR-119.html',900)">Cerrar sesión</button></div>`, { label: 'Cuenta' });
-      else if (a === 'ayuda') modal(`<h2>Escribe a tu contacto en MOVE IN</h2><p class="pub-muted">Respondemos en horario laboral (lunes a viernes, 9:00–18:00).</p><div class="pub-stack"><a class="pub-btn pub-btn-dark" href="#" data-act="wa">${I('wa')} WhatsApp · +52 55 0000 0000</a><a class="pub-btn pub-btn-line" href="#" data-act="mail">contacto@ejemplo.com</a></div>`, { label: 'Ayuda' });
-      else if (a === 'wa' || a === 'mail') { e.preventDefault(); say(a === 'wa' ? 'Abriendo WhatsApp (demostración)' : 'Abriendo correo (demostración)'); }
+      else if (a === 'ayuda') modal(`<h2>Contacta con MOVE IN</h2><p class="pub-muted">Completa el formulario para solicitar ayuda con tu propiedad.</p><div class="pub-stack"><a class="pub-btn pub-btn-dark" href="MX-SCR-112.html">Ir al formulario de contacto</a></div>`, { label: 'Ayuda' });
     });
   }
   function ownerClicks() {}
@@ -204,7 +203,8 @@ window.MXP = window.MXP || {};
   const STEPS = [['Propiedad', 'home'], ['Ubicación', 'pin'], ['Características', 'grid'], ['Medios', 'img'], ['Documentos', 'lock'], ['Mandato', 'cal'], ['Revisión', 'check']];
   const AMEN = ['Piscina', 'Seguridad 24/7', 'Elevador', 'Terraza', 'Jardín', 'Gimnasio', 'Aire acondicionado', 'Cocina equipada', 'Roof garden', 'Acceso a playa', 'Casa club', 'Pet friendly'];
   const DOCS = [['escritura', 'Escritura o título de propiedad', true], ['identificacion', 'Identificación oficial del propietario', true], ['predial', 'Comprobante de predial o impuestos', true], ['plano', 'Planta arquitectónica', false]];
-  const W0 = { paso: 1, op: 'Venta', tipo: 'Casa', pais: 'MX', cur: 'MXN', titulo: '', precio: '', ciudad: '', zona: '', dir: '', lat: 19.4326, lon: -99.1332, rec: 3, ban: 2, m2: '', terreno: '', parq: 1, ano: '', amen: [], fotos: [], video: '', docs: {}, mand: 'Exclusivo', vig: 12, ini: '2026-12-15', acepto: false, veraz: false };
+  const hoyLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const W0 = { paso: 1, op: 'Venta', tipo: 'Casa', pais: 'MX', cur: 'MXN', titulo: '', precio: '', ciudad: '', zona: '', dir: '', lat: 19.4326, lon: -99.1332, rec: 3, ban: 2, m2: '', terreno: '', parq: 1, ano: '', amen: [], fotos: [], video: '', docs: {}, mand: 'Exclusivo', vig: 12, ini: hoyLocal(), acepto: false, veraz: false };
   const MONEDAS = { MX: ['MXN'], DO: ['USD', 'DOP'] };
   const CIUDADES = { MX: ['Ciudad de México', 'Guadalajara', 'Monterrey', 'Querétaro'], DO: ['Punta Cana', 'Cap Cana', 'Bávaro', 'Santo Domingo'] };
   const ZONAS = { MX: ['Polanco', 'Roma Norte', 'Condesa', 'Lomas de Chapultepec', 'Coyoacán'], DO: ['Cap Cana', 'Vista Cana', 'Bávaro', 'Punta Cana Village'] };
@@ -217,10 +217,10 @@ window.MXP = window.MXP || {};
     const e = {}; const num = v => v !== '' && v != null && !isNaN(+v) && +v > 0;
     if (n === 1) { if (!W.titulo.trim() || W.titulo.trim().length < 10) e.titulo = 'Escribe un título de al menos 10 caracteres.'; if (!num(W.precio)) e.precio = 'Indica un precio mayor a cero.'; }
     if (n === 2) { if (!W.ciudad) e.ciudad = 'Elige la ciudad.'; if (!W.zona) e.zona = 'Elige la zona o colonia.'; if (!W.dir.trim()) e.dir = 'Indica calle y número aproximado (no se publica completa).'; }
-    if (n === 3) { if (!num(W.m2)) e.m2 = 'Indica los m² de construcción.'; if (W.ano && (+W.ano < 1900 || +W.ano > 2027)) e.ano = 'Año entre 1900 y 2027.'; if (!(+W.rec >= 0)) e.rec = 'Valor no válido.'; }
+    if (n === 3) { if (!num(W.m2)) e.m2 = 'Indica los m² de construcción.'; if (W.ano && (+W.ano < 1900 || +W.ano > new Date().getFullYear() + 1)) e.ano = `Año entre 1900 y ${new Date().getFullYear() + 1}.`; if (!(+W.rec >= 0)) e.rec = 'Valor no válido.'; }
     if (n === 4) { if (W.fotos.length < 5) e.fotos = `Sube al menos 5 fotos (llevas ${W.fotos.length}).`; if (W.video && !/^https?:\/\//i.test(W.video)) e.video = 'El enlace debe empezar con https://'; }
     if (n === 5) { DOCS.filter(d => d[2]).forEach(d => { if (!W.docs[d[0]]) e['d_' + d[0]] = 'Documento requerido.'; }); }
-    if (n === 6) { if (!W.ini) e.ini = 'Elige la fecha de inicio.'; if (!W.acepto) e.acepto = 'Debes aceptar los términos del mandato.'; }
+    if (n === 6) { if (!W.ini || W.ini < hoyLocal()) e.ini = 'Elige una fecha de inicio de hoy en adelante.'; if (!W.acepto) e.acepto = 'Debes aceptar los términos del mandato.'; }
     if (n === 7) { if (!W.veraz) e.veraz = 'Confirma que la información es veraz.'; }
     return e;
   }
@@ -250,7 +250,7 @@ window.MXP = window.MXP || {};
       <div class="pub-docs">${DOCS.map(d => { const f = W.docs[d[0]]; return `<div class="pub-doc ${ERR['d_' + d[0]] ? 'err' : ''} ${f ? 'ok' : ''}">${I(f ? 'check' : 'doc', 'pub-doc-i')}<div><b>${d[1]}${d[2] ? '' : ' <em>(opcional)</em>'}</b><span>${f ? esc(f) : ERR['d_' + d[0]] ? `<span class="pub-err">${ERR['d_' + d[0]]}</span>` : 'PDF, JPG o PNG · máx. 10 MB'}</span></div>${f ? `<button type="button" class="pub-btn pub-btn-line pub-btn-sm" data-doc="${d[0]}" data-a="del">Quitar</button>` : `<button type="button" class="pub-btn pub-btn-dark pub-btn-sm" data-doc="${d[0]}" data-a="add">Subir</button>`}</div>`; }).join('')}</div>`;
     if (n === 6) return `<h2>Mandato y vigencia</h2><p class="pub-muted">Define el acuerdo con MOVE IN para promocionar tu propiedad.</p>
       <div class="pub-row"><div class="pub-f"><label>Tipo de mandato</label>${seg('mand', [['Exclusivo'], ['No exclusivo']])}<small>${W.mand === 'Exclusivo' ? 'Solo MOVE IN promociona la propiedad. Mejor visibilidad.' : 'Puedes trabajar con otros intermediarios.'}</small></div><div class="pub-f"><label>Vigencia</label>${seg('vig', [[6, '6 meses'], [12, '12 meses'], [18, '18 meses']])}</div></div>
-      ${fld('ini', 'Fecha de inicio', inp('ini', 'date', '', 'min="2026-12-09"'))}
+      ${fld('ini', 'Fecha de inicio', inp('ini', 'date', '', `min="${hoyLocal()}"`))}
       <div class="pub-alert pub-alert-info">${I('clock')}<div><b>Vence el ${(() => { const d = new Date(W.ini + 'T00:00:00'); d.setMonth(d.getMonth() + +W.vig); return isNaN(d) ? '—' : fdate(d); })()}</b><p>Te avisamos 30 días antes. Si vence sin renovar, el anuncio se despublica automáticamente.</p></div></div>
       <label class="pub-check ${ERR.acepto ? 'err' : ''}"><input type="checkbox" data-k="acepto" ${W.acepto ? 'checked' : ''}><span>Acepto los términos del mandato y el <a href="MX-SCR-124.html" class="pub-link">aviso de privacidad</a>.</span></label>${ERR.acepto ? `<small class="pub-err" role="alert">${I('alert')} ${ERR.acepto}</small>` : ''}`;
     const row = (l, v, s) => `<div class="pub-sum-r"><span>${l}</span><b>${v || '—'}</b><button type="button" class="pub-link" data-go="${s}">Editar</button></div>`;
@@ -290,10 +290,7 @@ window.MXP = window.MXP || {};
     setTimeout(() => MAP.invalidateSize(), 120);
   }
   function wizardSuccess() {
-    const id = 'SOL-2045';
-    LS.set('pub-enviada', { id, t: W.titulo });
-    localStorage.removeItem('pub-borrador');
-    qs('#pub-slot').innerHTML = `<div class="pub-card pub-ok"><span class="pub-ok-i">${ico.check}</span><h2>Solicitud enviada</h2><p>Recibimos <b>${id}</b>. Nuestro equipo la revisará en ~2 días hábiles y te avisaremos por correo y en tu portal.</p><ol class="pub-tl pub-tl-h"><li><i class="pub-tl-d ok"></i><div><b>Enviada</b><p>Hoy</p></div></li><li><i class="pub-tl-d"></i><div><b>En revisión</b><p>1–2 días</p></div></li><li><i class="pub-tl-d"></i><div><b>Publicación</b><p>Tras aprobación</p></div></li></ol><div class="pub-cta-row" style="justify-content:center"><a class="pub-btn pub-btn-dark" href="MX-SCR-403.html?id=${id}">Ver estado de mi solicitud</a><a class="pub-btn pub-btn-line" href="MX-SCR-401.html">Ir al resumen</a></div></div>`;
+    qs('#pub-slot').innerHTML = `<div class="pub-card pub-ok"><span class="pub-ok-i">${ico.check}</span><h2>Demostración completada</h2><p>Esta solicitud no se ha enviado ni será publicada. Tu borrador permanece en este navegador.</p><div class="pub-cta-row" style="justify-content:center"><a class="pub-btn pub-btn-dark" href="MX-SCR-402.html?paso=7">Volver al borrador</a><a class="pub-btn pub-btn-line" href="MX-SCR-401.html">Ir al resumen</a></div></div>`;
     window.scrollTo(0, 0);
   }
   function bindWizard() {
@@ -317,7 +314,7 @@ window.MXP = window.MXP || {};
       if (t.dataset.go) return go(+t.dataset.go);
       if (t.dataset.wz === 'back') return go(W.paso - 1);
       if (t.dataset.wz === 'draft') { save(); return say('Borrador guardado · lo encontrarás en Mis propiedades'); }
-      if (t.dataset.wz === 'next') { ERR = validar(W.paso); if (Object.keys(ERR).length) { renderWizard(); return; } if (W.paso === 7) return wizardSuccess(); go(W.paso + 1); }
+      if (t.dataset.wz === 'next') { ERR = validar(W.paso); if (Object.keys(ERR).length) { renderWizard(); return; } if (W.paso === 7) { for (let n = 1; n < 7; n++) { const errors = validar(n); if (Object.keys(errors).length) { W.paso = n; ERR = errors; save(); renderWizard(); return; } } return wizardSuccess(); } go(W.paso + 1); }
     });
     qs('#pub-slot').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); qs('[data-wz=next]').click(); } });
     document.addEventListener('click', e => { const g = e.target.closest('.pub-stepper [data-go]'); });
@@ -477,15 +474,11 @@ window.MXP = window.MXP || {};
   /* ───────── shell CMS (610–613) ───────── */
   const CMSNAV = [['601', 'Panel', 'grid'], ['610', 'Moderación', 'shield'], ['612', 'Mandatos', 'cal'], ['613', 'Propietarios', 'user'], ['614', 'Leads', 'chat'], ['617', 'HubSpot', 'doc']];
   function cmsShell(id, title, sub, inner, opts) {
-    opts = opts || {}; const st = ESTADO(); const act = opts.active || id;
+    opts = opts || {};
     document.body.classList.add('pub-body');
-    const body = st === 'normal' ? inner : stateBlock(st, Object.assign({ home: 'MX-SCR-601.html', cta: ['Ir al panel', 'MX-SCR-601.html'] }, opts.state || {}));
-    const nav = CMSNAV.map(n => `<a class="pub-nav-i ${n[0] === act ? 'on' : ''}" href="MX-SCR-${n[0]}.html" ${n[0] === act ? 'aria-current="page"' : ''}>${I(n[2])}<span>${n[1]}</span></a>`).join('');
-    qs('#app').innerHTML = `${st === 'offline' ? '<div class="pub-offline" role="status">Sin conexión · datos en caché</div>' : ''}<div class="pub-cms">
-      <header class="pub-top"><a class="pub-logo" href="MX-SCR-601.html" aria-label="MOVE IN CMS">${LOGO()}</a><span class="pub-portal pub-portal-k">CMS Studio</span><div class="pub-top-r"><span class="pub-role">Editor · Asesor 1</span><button class="pub-avatar" data-act="menu" aria-label="Cuenta">E1</button></div></header>
-      <aside class="pub-side"><nav>${nav}</nav></aside>
-      <nav class="pub-cmsnav" aria-label="Secciones CMS">${nav}</nav>
-      <main class="pub-main pub-main-w"><div class="pub-head"><div><p class="pub-eyebrow">${opts.eyebrow || 'Moderación y mandatos'}</p><h1>${title}</h1>${sub ? `<p class="pub-sub">${sub}</p>` : ''}</div><div class="pub-head-r">${st === 'normal' && opts.cta ? opts.cta : ''}</div></div>${body}</main></div>`;
+    window.CMSK.shell({id:'MX-SCR-'+id, nav:opts.active || id, title, sub,
+      actions:opts.cta || '', body:()=>inner,
+      empty:{i:'▦',t:(opts.state && opts.state.vacio) || 'No hay información disponible',d:''}});
   }
   const slaBadge = r => { const e = eff(r); if (e !== 'revision') return '<span class="pub-muted">—</span>'; const d = -r.enviada; return d >= 3 ? '<span class="pub-badge pub-b-bad">Fuera de SLA</span>' : d >= 2 ? '<span class="pub-badge pub-b-warn">Vence hoy</span>' : '<span class="pub-badge pub-b-ok">En tiempo</span>'; };
 
@@ -564,7 +557,7 @@ window.MXP = window.MXP || {};
     const ficha = o => { const rs = ALL().filter(r => r.owner === o[0]).slice(0, 4); modal(`<p class="pub-eyebrow">Ficha de propietario</p><h2>${o[0]}</h2><p class="pub-muted">contacto@ejemplo.com · +52 55 0000 0000</p>
       <div class="pub-perf pub-perf-l"><div><b>${o[2]}</b><span>Solicitudes</span></div><div><b>${o[3]}</b><span>Publicadas</span></div><div><b>${o[4] === 'Por vencer' ? 1 : 0}</b><span>Por vencer</span></div></div>
       <h3>Solicitudes</h3>${rs.length ? `<ul class="pub-list">${rs.map(r => `<li><a href="${ruta(r, 611)}">${thumb(r)}<div class="pub-li-t"><b>${esc(r.titulo)}</b><span>${r.id} · ${precioTxt(r)}</span></div>${badge(eff(r))}</a></li>`).join('')}</ul>` : '<p class="pub-muted">Sin solicitudes registradas en esta demostración.</p>'}
-      <div class="pub-stack"><button class="pub-btn pub-btn-dark" data-close onclick="toast('Mensaje enviado al propietario (demostración)')">Enviar mensaje</button><a class="pub-btn pub-btn-line" href="MX-SCR-612.html">Ver mandatos</a></div>`, { drawer: true, label: 'Ficha de propietario' }); };
+      <div class="pub-stack"><a class="pub-btn pub-btn-line" href="MX-SCR-612.html">Ver mandatos</a></div>`, { drawer: true, label: 'Ficha de propietario' }); };
     qsa('[data-fo]').forEach(b => b.onclick = () => ficha(OW[+b.dataset.fo]));
     if (Q.get('ficha') != null) ficha(OW[+Q.get('ficha')] || OW[0]);
   };
