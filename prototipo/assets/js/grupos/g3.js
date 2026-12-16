@@ -91,7 +91,7 @@ K.validate=root=>{let ok=true;$$('.mx-field',root).forEach(f=>{const i=$('[data-
 /* ------------------ Tabs ------------------ */
 /** Tabs con paneles. tabs:[{k,l,html,badge?}] */
 K.tabs=(id,tabs,active)=>{const a=active||tabs[0].k;return `<div class="mx-tabs" data-tabs="${id}"><div class="mx-tabbar" role="tablist">${tabs.map(t=>`<button role="tab" class="${t.k===a?'active':''}" data-tab="${t.k}" aria-selected="${t.k===a}">${t.l}${t.badge?` <span class="mx-tb ${t.badge==='!'?'err':''}">${t.badge}</span>`:''}</button>`).join('')}</div>${tabs.map(t=>`<div class="mx-panel" role="tabpanel" data-panel="${t.k}" ${t.k===a?'':'hidden'}>${t.html}</div>`).join('')}</div>`};
-K.mountTabs=()=>$$('.mx-tabbar [aria-selected="true"],.mx-tabbar button.active,.mx-tabbar a.active').forEach(b=>{try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+K.mountTabs=()=>$$('.mx-tabbar [aria-selected="true"],.mx-tabbar button.active,.mx-tabbar a.active').forEach(b=>{try{const p=b.parentElement;if(p&&p.scrollWidth>p.clientWidth)p.scrollLeft=b.offsetLeft-p.offsetLeft-(p.clientWidth-b.offsetWidth)/2}catch(e){}});
 K.reg('delx',{title:'¿Eliminar elemento?',body:'<p>Si está en uso, se quitará de donde se utilice. La acción queda registrada en Auditoría.</p>',actions:[{l:'Cancelar'},{l:'Eliminar',cls:'btn-primary',toast:'Elemento eliminado'}]});
 /* ------------------ DataTable ------------------ */
 K.T={};

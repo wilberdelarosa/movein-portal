@@ -114,6 +114,8 @@
 .esq-toc{position:sticky;top:90px;border:1px solid #e7e7e7;border-radius:20px;padding:20px;background:#fff}.esq-toc ol{list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:2px}
 .esq-toc a{display:block;padding:8px 10px;border-radius:10px;color:#333;font-size:.88rem;text-decoration:none}.esq-toc a.on,.esq-toc a:hover{background:#fff0f0;color:#d91a1a;font-weight:600}
 .esq-toc-act{display:grid;gap:8px}
+/* 123/124 · el botón negro heredaba texto gris (#333): contraste insuficiente */
+.esq-toc-act .btn-primary{color:#fff}
 .esq-doc{max-width:760px}.esq-doc section{margin-top:28px;scroll-margin-top:90px}.esq-doc p{line-height:1.7;color:#333}.esq-doc-f{margin-top:40px;padding-top:18px;border-top:1px solid #e7e7e7;font-size:.9rem}
 .esq-state{max-width:520px;margin:70px auto;text-align:center}.esq-state>span{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff0f0;color:#d91a1a;font-size:1.6rem;font-weight:700}
 .esq-state p{color:#5e5e5e}.esq-inline{margin:30px auto}
