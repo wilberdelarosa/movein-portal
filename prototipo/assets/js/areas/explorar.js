@@ -261,7 +261,7 @@ function worldSvg(c,items){var m=c.m,W=c.W,H=c.H,P=function(a){return proj(c,a[0
  return s+'</svg>'}
 
 /* ---------- Mapa real (Leaflet + OpenStreetMap) ---------- */
-function xMapL(host,o){var m=o.market||mkt(),items=o.items||[],sel=o.selected||null,hov=null,mode=o.mode||'price',draw=false,area=null,ready=false,prog=0;
+function xMapL(host,o){var m=o.market||mkt(),items=o.items||[],sel=o.selected||null,hov=null,mode=o.mode||'price',draw=false,area=null,ready=false,prog=0,fresh=true,fits=0,groups=[];
  host.classList.add('xp-map','xp-map-l');host.innerHTML='<div class="xp-lmap"></div><div class="xp-pins"></div><div class="xp-drawbox" hidden></div>';
  var el=$q('.xp-lmap',host),pins=$q('.xp-pins',host),dbox=$q('.xp-drawbox',host),center=[(m.latMax+m.lat0)/2,(m.lon1+m.lonMin)/2];
  var map=L.map(el,{zoomControl:false,scrollWheelZoom:!o.noWheel,zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,minZoom:9,maxZoom:18,maxBounds:[[m.lat0-.5,m.lonMin-.6],[m.latMax+.5,m.lon1+.6]],maxBoundsViscosity:.8}).setView(center,11);
@@ -269,21 +269,30 @@ function xMapL(host,o){var m=o.market||mkt(),items=o.items||[],sel=o.selected||n
  function vp(){return {w:host.clientWidth||1,h:host.clientHeight||1}}
  function pad(){var p=o.pad||{};return {t:p.t||0,r:p.r||0,b:p.b||0,l:p.l||0}}
  function pxy(q){var a=map.latLngToContainerPoint([q.lat,q.lon]);return [a.x,a.y]}
- function quiet(f){prog++;try{f()}finally{setTimeout(function(){prog--},350)}}
+ function quiet(f){prog++;try{f()}finally{setTimeout(function(){prog--},900)}}
+ var REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function fit(list){list=list&&list.length?list:items;var p=pad();if(!list.length){quiet(function(){map.setView(center,11,{animate:false})});return}
   var pl=list;if(pl.length>8&&!o.fitAll){var best=null,bn=-1;pl.forEach(function(q){var n=pl.filter(function(r){return Math.abs(r.lat-q.lat)<.05&&Math.abs(r.lon-q.lon)<.06}).length;if(n>bn){bn=n;best=q}});pl=pl.filter(function(r){return Math.abs(r.lat-best.lat)<.05&&Math.abs(r.lon-best.lon)<.06})}
   var b=L.latLngBounds(pl.map(function(q){return [q.lat,q.lon]}));
-  quiet(function(){map.fitBounds(b,{paddingTopLeft:[p.l+40,p.t+60],paddingBottomRight:[p.r+64,p.b+30],maxZoom:pl.length<3?14.5:13.5,animate:false})})}
+  var opt={paddingTopLeft:[p.l+40,p.t+60],paddingBottomRight:[p.r+64,p.b+30],maxZoom:pl.length<3?14.5:13.5};fresh=true;
+  quiet(function(){if(fits++&&!REDUCE)map.flyToBounds(b,Object.assign(opt,{duration:.7,easeLinearity:.35}));else map.fitBounds(b,Object.assign(opt,{animate:false}))})}
  function inArea(a){var r=area;if(!r)return true;var ll=map.containerPointToLatLng(a);return r.contains(ll)}
  function draw_(){var v=vp();if(v.w<10)return;
-  var list=items.slice().sort(function(a,b){return (a.id===sel?-1:b.id===sel?1:0)||((b.select?1:0)-(a.select?1:0))||((b.score||0)-(a.score||0))}),boxes=[],H='';
-  list.forEach(function(p){var a=pxy(p);if(a[0]<-80||a[0]>v.w+80||a[1]<-60||a[1]>v.h+60)return;if(area&&!inArea(a))return;
+  var list=items.slice().sort(function(a,b){return (a.id===sel?-1:b.id===sel?1:0)||((b.select?1:0)-(a.select?1:0))||((b.score||0)-(a.score||0))}),boxes=[],H='',pts=[];
+  list.forEach(function(p){var a=pxy(p);if(a[0]<-80||a[0]>v.w+80||a[1]<-60||a[1]>v.h+60)return;if(area&&!inArea(a))return;pts.push({p:p,a:a})});
+  /* clústeres: 3 o más propiedades a menos de 46 px se agrupan en una burbuja con el número (nunca la seleccionada) */
+  groups=[];var used={},canGroup=map.getZoom()<map.getMaxZoom()-1.5;
+  if(canGroup)pts.forEach(function(q){if(used[q.p.id]||q.p.id===sel||q.p.id===hov)return;var g=pts.filter(function(r){return !used[r.p.id]&&r.p.id!==sel&&r.p.id!==hov&&Math.abs(r.a[0]-q.a[0])<64&&Math.abs(r.a[1]-q.a[1])<64});if(g.length>=3){g.forEach(function(r){used[r.p.id]=1});groups.push(g)}});
+  var n=0;
+  groups.forEach(function(g,gi){var cx=g.reduce(function(s,r){return s+r.a[0]},0)/g.length,cy=g.reduce(function(s,r){return s+r.a[1]},0)/g.length;boxes.push([cx-30,cy-30,60,60]);
+   H+='<button type="button" class="xp-cluster'+(fresh?' is-in':'')+'" style="left:'+cx.toFixed(0)+'px;top:'+cy.toFixed(0)+'px;--i:'+(n++)+'" data-cluster="'+gi+'" aria-label="'+g.length+' propiedades juntas. Acercar el mapa"><b>'+g.length+'</b><small>propiedades</small></button>'});
+  pts.forEach(function(q){var p=q.p,a=q.a;if(used[p.id])return;
    var txt=mode==='yield'&&p.tipo==='venta'?fmt1(inv(p).yield)+'%':priceShort(p),w=Math.round(txt.length*7.8+24),h=32,bx=a[0]-w/2,by=a[1]-h/2,hit=false,isSel=p.id===sel||p.id===hov;
    if(!isSel)for(var k=0;k<boxes.length;k++){var b=boxes[k];if(bx<b[0]+b[2]+4&&bx+w+4>b[0]&&by<b[1]+b[3]+4&&by+h+4>b[1]){hit=true;break}}
    if(hit){H+='<button type="button" class="xp-dot" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"></button>';return}
    boxes.push([bx,by,w,h]);
-   H+='<button type="button" class="xp-pin'+(isSel?' is-sel':'')+(mode==='yield'?' y'+(inv(p).yield>=8?' hi':''):'')+(p.select?' is-select':'')+'" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px;z-index:'+(isSel?9:1)+'" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"><span class="xp-pill">'+txt+'</span><i class="xp-pt"></i></button>'});
-  pins.innerHTML=H}
+   H+='<button type="button" class="xp-pin'+(isSel?' is-sel':'')+(fresh?' is-in':'')+(mode==='yield'?' y'+(inv(p).yield>=8?' hi':''):'')+(p.select?' is-select':'')+'" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px;z-index:'+(isSel?9:1)+';--i:'+(n++)+'" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"'+(isSel?' aria-current="true"':'')+'><span class="xp-pill">'+txt+'</span><i class="xp-pt"></i></button>'});
+  pins.innerHTML=H;if(fresh){clearTimeout(draw_.t);draw_.t=setTimeout(function(){fresh=false},700)}}
  map.on('move zoom viewreset resize',draw_);
  map.on('moveend',function(){if(!prog&&ready&&o.onMove)o.onMove()});
  var dstart=null;
@@ -291,7 +300,7 @@ function xMapL(host,o){var m=o.market||mkt(),items=o.items||[],sel=o.selected||n
  host.addEventListener('pointermove',function(e){if(!dstart)return;var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;dbox.style.cssText='left:'+Math.min(x,dstart[0])+'px;top:'+Math.min(y,dstart[1])+'px;width:'+Math.abs(x-dstart[0])+'px;height:'+Math.abs(y-dstart[1])+'px'});
  host.addEventListener('pointerup',function(e){if(!dstart)return;var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=[Math.min(x,dstart[0]),Math.min(y,dstart[1]),Math.max(x,dstart[0]),Math.max(y,dstart[1])];dstart=null;dbox.hidden=true;draw=false;host.classList.remove('is-draw');map.dragging.enable();
   if(a[2]-a[0]>20&&a[3]-a[1]>20){area=L.latLngBounds(map.containerPointToLatLng([a[0],a[3]]),map.containerPointToLatLng([a[2],a[1]]));if(o.onArea)o.onArea(items.filter(function(p){return area.contains([p.lat,p.lon])}))}draw_()});
- pins.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(!b)return;sel=b.dataset.id;draw_();if(o.onSelect)o.onSelect(sel,pxy(items.filter(function(p){return p.id===sel})[0]))});
+ pins.addEventListener('click',function(e){var c=e.target.closest('[data-cluster]');if(c){var g=groups[+c.dataset.cluster];if(g){var bb=L.latLngBounds(g.map(function(r){return [r.p.lat,r.p.lon]})),pp=pad();fresh=true;quiet(function(){map.flyToBounds(bb,{paddingTopLeft:[pp.l+60,pp.t+70],paddingBottomRight:[pp.r+70,pp.b+50],maxZoom:16,duration:REDUCE?0:.75})})}return}var b=e.target.closest('[data-id]');if(!b)return;sel=b.dataset.id;draw_();if(o.onSelect)o.onSelect(sel,pxy(items.filter(function(p){return p.id===sel})[0]))});
  pins.addEventListener('mouseover',function(e){var b=e.target.closest('[data-id]');if(b&&o.onHover)o.onHover(b.dataset.id)});
  function boot(){if(!ready&&vp().w>10){ready=true;quiet(function(){map.invalidateSize()});if(o.view)setV(o.view);else fit()}}
  function setV(v){quiet(function(){map.setView([v[0],v[1]],v[2],{animate:false})})}
@@ -300,8 +309,8 @@ function xMapL(host,o){var m=o.market||mkt(),items=o.items||[],sel=o.selected||n
  if(window.ResizeObserver)new ResizeObserver(function(){if(!ready){boot();return}var v=vp();if(v.w<10||v.h<10){if(!keep)keep=[map.getCenter(),map.getZoom()];return}quiet(function(){map.invalidateSize({pan:false})});if(keep){var k=keep;keep=null;quiet(function(){map.setView(k[0],k[1],{animate:false})})}draw_()}).observe(host);
  setTimeout(boot,0);
  var api={zoom:function(f){map.setZoom(map.getZoom()+(f>1?1:-1))},fit:fit,redraw:draw_,
-  set:function(list,keep){items=list;if(!keep)area=null;if(sel&&!items.some(function(p){return p.id===sel}))sel=null;draw_()},
-  select:function(id,center){sel=id;if(center){var p=items.filter(function(q){return q.id===id})[0];if(p){var pp=pad(),pt=map.latLngToContainerPoint([p.lat,p.lon]),v=vp(),cx=pp.l+(v.w-pp.l-pp.r)/2,cy=pp.t+(v.h-pp.t-pp.b)/2;quiet(function(){map.panBy([pt.x-cx,pt.y-cy],{animate:true,duration:.35})})}}draw_()},
+  set:function(list,keep){items=list;fresh=true;if(!keep)area=null;if(sel&&!items.some(function(p){return p.id===sel}))sel=null;draw_()},
+  select:function(id,center){sel=id;if(center){var p=items.filter(function(q){return q.id===id})[0];if(p){var pp=pad(),v=vp(),z=Math.max(map.getZoom(),14),off=L.point((pp.l-pp.r)/2,(pp.t-pp.b)/2),tgt=map.unproject(map.project([p.lat,p.lon],z).subtract(off),z);quiet(function(){if(REDUCE)map.setView(tgt,z,{animate:false});else if(z>map.getZoom()+.2||!map.getBounds().pad(-.15).contains([p.lat,p.lon]))map.flyTo(tgt,z,{duration:.7,easeLinearity:.3});else map.panTo(tgt,{animate:true,duration:.35})})}}draw_()},
   hover:function(id){hov=id;draw_()},
   startDraw:function(){draw=!draw;host.classList.toggle('is-draw',draw);if(draw)map.dragging.disable();else map.dragging.enable();return draw},clearArea:function(){area=null;draw_()},hasArea:function(){return !!area},
   setMode:function(x){mode=x;draw_()},setPad:function(p){o.pad=p},pxy:pxy,sel:function(){return sel},leaflet:map,
@@ -749,6 +758,19 @@ function pickPhoto(items){var b=items.filter(function(p){return p.select})[0]||i
 function pickAbs(items){return absU(pickPhoto(items))}
 function absU(u){try{return new URL(u,location.href).href}catch(x){return u}}
 /* Fotos hero verificadas de alta resolución (libres Pexels) */
+/* ---------- Banner 101: la mudanza dibujada sobre el mapa (ruta de «hoy» a tu próximo hogar) ---------- */
+function heroRoute(m){var L=allItems(m).filter(function(p){return p.select}).sort(function(a,b){return (b.score||0)-(a.score||0)}),p=L[0]||allItems(m)[0];if(!p)return '';
+ return '<div class="xp-route" aria-hidden="true"><svg class="xp-route-svg" viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet">'+
+  '<defs><pattern id="xpRg" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff14"/></pattern><radialGradient id="xpRf" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="xpRm"><rect width="520" height="420" fill="url(#xpRf)"/></mask></defs>'+
+  '<g mask="url(#xpRm)"><rect width="520" height="420" fill="url(#xpRg)"/><path d="M-20 300C80 270 140 330 240 300S420 210 540 240" stroke="#ffffff1f" stroke-width="10" fill="none"/><path d="M180 -20C200 120 150 230 210 440" stroke="#ffffff17" stroke-width="7" fill="none"/><path d="M-20 140C120 170 300 120 540 160" stroke="#ffffff12" stroke-width="5" fill="none"/></g>'+
+  '<path class="xp-route-base" d="M86 318C150 318 170 236 236 224S318 252 352 196 392 118 410 104" fill="none" stroke="#ffffff2e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>'+
+  '<path class="xp-route-line" pathLength="100" d="M86 318C150 318 170 236 236 224S318 252 352 196 392 118 410 104" fill="none" stroke="#FF3131" stroke-width="4" stroke-linecap="round"/>'+
+  '<g class="xp-route-from"><circle cx="86" cy="318" r="16" fill="#ffffff26"/><circle cx="86" cy="318" r="7" fill="#fff"/></g>'+
+  '<g class="xp-route-ring"><circle cx="410" cy="104" r="18" fill="none" stroke="#FF3131" stroke-width="3"/></g>'+
+  '<g class="xp-route-pin"><path d="M410 104c-13-14-22-25-22-37a22 22 0 0 1 44 0c0 12-9 23-22 37z" fill="#FF3131" stroke="#fff" stroke-width="3"/><path d="M401 69l9-8 9 8v10h-6v-6h-6v6h-6z" fill="#fff"/></g>'+
+  '</svg>'+
+  '<span class="xp-route-tag xp-route-tag-a">Hoy</span>'+
+  '<a class="xp-route-card" href="MX-SCR-107.html?id='+p.id+'" tabindex="-1"><img src="'+foto(p,0)+'" alt="" loading="eager"><span><b>'+esc(p.zona)+'</b><small>'+esc(tipoShortLabel(p.tipoInmueble,m)||'')+' · '+p.recamaras+' hab</small><strong>'+priceShort(p)+'</strong></span></a></div>'}
 function heroPhoto(m){return absU(m.code==='MX'?'../assets/fotos/libres/fachada-09.jpg':'../assets/fotos/libres/piscina-06.jpg')}
 function stateBlockPage(st){return '<div class="xp-sec">'+xBlock(st==='vacio'?'vacio':st)+'</div>'}
 
@@ -787,7 +809,7 @@ function r101(){var s=XS(),m=s.m,st=s.st,app=$q('#app'),base=s.base;document.tit
   '<section class="xp-sec"><div class="xp-mapband"><div class="xp-mb-t"><span class="xp-hero-kicker is-dark"><i class="xp-dot-pulse" aria-hidden="true"></i>EXPLORA EN EL MAPA</span><h2>Mira dónde está cada propiedad antes de decidir</h2><p>Pines con precio en tiempo real, filtros al instante y un carrusel de propiedades debajo. Dibuja el área exacta que te interesa.</p><div class="xp-bb" style="justify-content:flex-start"><a class="xp-btn red" href="MX-SCR-102.html'+(P?'?'+P.slice(1):'')+'">Abrir el mapa</a><a class="xp-btn ghost" href="MX-SCR-126.html'+(P?'?'+P.slice(1):'')+'">'+ic('chart',16)+' Modo Inversionista</a></div></div><div class="xp-mb-m" id="xp-map" aria-hidden="true"></div></div></section>';
  var hero=heroPhoto(m);
  app.innerHTML='<div class="xp-s101" data-st="'+st+'">'+xNav()+(st==='offline'?xOffline():'')+
- '<section class="xp-hero" style="--hero:url(\''+hero+'\')"><div class="xp-hero-in">'+
+ '<section class="xp-hero" style="--hero:url(\''+hero+'\')">'+heroRoute(m)+'<div class="xp-hero-in">'+
  '<span class="xp-hero-kicker"><i class="xp-dot-pulse" aria-hidden="true"></i>VIVIR BIEN EMPIEZA AQUÍ · '+(m.code==='MX'?'CIUDAD DE MÉXICO':'PUNTA CANA')+'</span>'+
  '<h1>Encuentra tu lugar en '+esc(m.code==='MX'?'la Ciudad de México':'Punta Cana')+', con alguien a tu lado</h1>'+
  '<p>Propiedades verificadas, MOVE IN Score y un concierge para cada paso: desde la primera visita hasta el cierre.</p>'+
