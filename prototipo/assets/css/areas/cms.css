@@ -174,3 +174,6 @@ code{background:var(--muted);padding:2px 6px;border-radius:6px;font-size:.8125re
 
 .cms-scroll-hint{display:none}
 @media(max-width:640px){.cms-scroll-hint{display:block;font-size:.8rem;color:#555;margin:0 0 10px}.cms-tl{scrollbar-width:thin;scrollbar-color:#777 #eee}.cms-tl::-webkit-scrollbar{height:5px}.cms-tl::-webkit-scrollbar-thumb{background:#888;border-radius:5px}}
+
+/* Ronda F · 390 px: títulos de tarjeta y acciones sin cortes; KPI impar a todo el ancho */
+@media(max-width:640px){.cms-card-h{flex-wrap:wrap;padding:14px 16px 0}.cms-card-h h2{flex:1 1 12rem;min-width:0}.cms-card-h .btn,.cms-hact .btn{white-space:nowrap}.cms-hact .btn{flex:1 1 auto}.cms-kpis:not(.four)>:last-child:nth-child(odd){grid-column:1/-1}.cms-state h2{overflow-wrap:anywhere}}

@@ -256,7 +256,10 @@ ${field('a-d', 'Descripción de tu solicitud', '<textarea id="a-d" rows="4" data
   const { badge, st, btn, kpis, card, field, select, table, rows, prop, fecha } = K;
   const SH = (o) => K.shell('agent', o);
   const VIS = [['09:30', 'Visita · Departamento en Condesa', 'Lead L-1042', 'Confirmada'], ['11:00', 'Visita · Casa en Coyoacán', 'Lead L-1038', 'Pendiente'], ['13:30', 'Llamada de seguimiento', 'Lead L-1031', 'Confirmada'], ['16:00', 'Recorrido · Penthouse en Polanco', 'Lead L-1027', 'Pendiente']];
-  const LEADS = [['L-1042', 'Cliente interesado en renta', 'Formulario de interés', 'Nuevo', 'Enviado'], ['L-1038', 'Comprador · presupuesto $8M', 'Agendar visita', 'Contactado', 'Enviado'], ['L-1031', 'Inversionista · Punta Cana', 'Formulario de interés', 'Contactado', 'En cola'], ['L-1027', 'Renta 2 rec · Roma', 'Formulario de interés', 'Visita agendada', 'Enviado'], ['L-1019', 'Comprador · Cap Cana', 'Formulario de interés', 'Nuevo', 'Error'], ['L-1012', 'Renta corta · Polanco', 'WhatsApp', 'Contactado', 'Enviado'], ['L-1004', 'Comprador primera vivienda', 'Formulario de interés', 'Cerrado', 'Enviado'], ['L-0998', 'Renta ejecutiva', 'Formulario de interés', 'Nuevo', 'En cola']];
+  // QA-03: lista, detalle y cola leen la misma fuente (window.MX_LEADS, definida en areas/cms.js). Respaldo estático si no existe.
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ML = window.MX_LEADS, MIOS = ML ? ML.all().filter((l) => l.asesor === 'Asesor 1') : null;
+  const LEADS = MIOS ? MIOS.map((l) => [l.id, l.r, l.o, l.e, l.h]) : [['L-1042', 'Cliente interesado en renta', 'Formulario de interés', 'Nuevo', 'Enviado'], ['L-1038', 'Comprador · presupuesto $8M', 'Agendar visita', 'Contactado', 'Enviado'], ['L-1031', 'Inversionista · Punta Cana', 'Formulario de interés', 'Contactado', 'En cola'], ['L-1027', 'Renta 2 rec · Roma', 'Formulario de interés', 'Visita agendada', 'Enviado'], ['L-1019', 'Comprador · Cap Cana', 'Formulario de interés', 'Nuevo', 'Error'], ['L-1012', 'Renta corta · Polanco', 'WhatsApp', 'Contactado', 'Enviado'], ['L-1004', 'Comprador primera vivienda', 'Formulario de interés', 'Cerrado', 'Enviado'], ['L-0998', 'Renta ejecutiva', 'Formulario de interés', 'Nuevo', 'En cola']];
   const sync = (e) => badge(e === 'Enviado' ? '● HubSpot · enviado' : e === 'En cola' ? '◔ HubSpot · en cola' : '✕ HubSpot · error', e === 'Enviado' ? 'ok' : e === 'En cola' ? 'warn' : 'error');
   const count = (i, v) => LEADS.filter((l) => l[i] === v).length;
   const STAGES = ['Nuevo', 'Contactado', 'Visita agendada', 'Cerrado'];
@@ -281,15 +284,19 @@ ${card('Actividad de la semana', K.bars([4, 6, 3, 7, 5, 2, 4], ['L', 'M', 'X', '
       skeleton: 'table', title: 'Leads asignados', sub: '', actions: btn('Exportar vista', { toast: 'Exportación de la vista preparada' }),
       empty: { i: '✉', t: 'Sin leads asignados', d: 'Cuando el equipo te asigne un lead aparecerá aquí.', cta: btn('Volver al resumen', { go: 'MX-SCR-501', cls: 'btn-primary' }) },
       body: () => `<p class="mx-lock-note">🔒 <b>Solo lectura.</b> Estado del lead: Nuevo, Contactado, Visita agendada, Cerrado. Sincronización HubSpot: ● enviado · ◔ en cola · ✕ error. La gestiona el equipo de CMS.</p>${pipeline()}${syncPanel()}` +
-        table({ id: 'leads', size: 6, rows: rows(LEADS.length, (i) => ({ id: LEADS[i][0], r: LEADS[i][1], o: LEADS[i][2], e: LEADS[i][3], h: LEADS[i][4], f: fecha(-i) })), search: ['id', 'r'], ph: 'Buscar lead…', filters: [{ k: 'e', l: 'Estado', opts: STAGES }, { k: 'h', l: 'HubSpot', opts: ['Enviado', 'En cola', 'Error'] }],
+        table({ id: 'leads', size: 6, rows: rows(LEADS.length, (i) => ({ id: LEADS[i][0], r: LEADS[i][1], o: LEADS[i][2], e: LEADS[i][3], h: LEADS[i][4], f: MIOS ? MIOS[i].f : fecha(-i) })), search: ['id', 'r'], ph: 'Buscar lead…', filters: [{ k: 'e', l: 'Estado', opts: STAGES }, { k: 'h', l: 'HubSpot', opts: ['Enviado', 'En cola', 'Error'] }],
           cols: [{ k: 'id', l: 'Lead' }, { k: 'r', l: 'Resumen', r: (r) => `<b>${r.r}</b><small class="muted"><br>${r.o}</small>` }, { k: 'e', l: 'Estado', r: (r) => badge(r.e, r.e === 'Nuevo' ? 'info' : '') }, { k: 'h', l: 'Sincronización', r: (r) => sync(r.h) }, { k: 'f', l: 'Recibido' }],
-          actions: (r) => btn('Abrir', { sm: 1, modal: 'lead' }) + btn('Ver leads', { sm: 1, go: 'MX-SCR-503' }) }),
+          actions: (r) => btn('Abrir', { sm: 1, modal: 'lead-' + r.id, aria: 'Abrir ' + r.id }) }),
       after: () => { if (et) { const s = document.querySelector('[data-table="leads"] select'); if (s) { s.value = et; s.dispatchEvent(new Event('change', { bubbles: true })); } } }
     });
-    K.reg('lead', {
-      title: 'Lead · detalle', side: 1,
-      body: `<dl class="mx-dl"><dt>Origen</dt><dd>Formulario de interés</dd><dt>Propiedad</dt><dd>${prop(26).titulo}</dd><dt>Contacto</dt><dd>contacto@ejemplo.com · +52 55 0000 0000</dd><dt>Consentimiento</dt><dd>Otorgado (no premarcado)</dd><dt>HubSpot</dt><dd>${sync('Enviado')}</dd></dl><h3>Historial de sincronización</h3><ol class="esq5-tl"><li><b>Lead creado</b><small>10 dic · 08:12</small></li><li><b>Enviado a HubSpot</b><small>10 dic · 08:12 · ID ficticio HS-0001</small></li><li><b>Asignado a ti</b><small>10 dic · 08:30</small></li></ol><h3>Nota de contexto</h3><p class="muted">Interesado en 2 recámaras o más, presupuesto cercano a $8M, pregunta por mascotas.</p>`,
-      actions: [{ l: 'Cerrar' }, { l: 'Agendar visita', cls: 'btn-primary', go: 'MX-SCR-502' }]
+    const hist = (l) => l.h === 'Enviado' ? '<li><b>Enviado a HubSpot (demostración)</b><small>' + l.f + '</small></li>' : l.h === 'En cola' ? '<li><b>En cola para HubSpot</b><small>Se enviará en el próximo ciclo</small></li>' : '<li><b>Error al enviar a HubSpot</b><small>' + esc(l.err || '') + ' · el equipo de CMS lo reintenta</small></li>';
+    LEADS.forEach((L, i) => {
+      const l = MIOS ? MIOS[i] : { id: L[0], r: L[1], o: L[2], e: L[3], h: L[4], f: fecha(-i), p: prop(26).titulo, err: '' };
+      K.reg('lead-' + L[0], {
+        title: 'Lead ' + L[0] + ' · detalle', side: 1,
+        body: `<dl class="mx-dl"><dt>Folio</dt><dd>${l.id}</dd><dt>Etapa</dt><dd>${esc(l.e)}</dd><dt>Origen</dt><dd>${esc(l.o)}</dd><dt>Propiedad</dt><dd>${esc(l.p)}</dd><dt>Contacto</dt><dd>contacto@ejemplo.com · +52 55 0000 0000</dd><dt>Consentimiento</dt><dd>Otorgado (no premarcado)</dd><dt>HubSpot</dt><dd>${sync(l.h)}</dd></dl><h3>Historial de sincronización</h3><ol class="esq5-tl"><li><b>Lead creado</b><small>${l.f}</small></li>${hist(l)}<li><b>Asignado a ti</b><small>${l.f}</small></li></ol><h3>Nota de contexto</h3><p class="muted">${esc(l.r)}.</p>`,
+        actions: [{ l: 'Cerrar' }, { l: 'Agendar visita', cls: 'btn-primary', go: 'MX-SCR-502' }]
+      });
     });
   };
 })();
