@@ -214,3 +214,23 @@ h1,h2,h3{font-family:var(--font-display)}
 .pub-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;font:600 .66rem var(--font-display);color:#666;text-align:center}
 .pub-tab .pub-i{width:22px;height:22px}.pub-tab.on{color:#000}.pub-tab.on .pub-i{color:var(--move-red-text)}
 @media(max-width:900px){.pub-list a{flex-wrap:wrap}.pub-list .pub-li-t{flex:1 1 calc(100% - 90px)}.pub-li-t b{white-space:normal;overflow:visible}.pub-list .pub-badge{margin-left:78px}.pub-alert{flex-wrap:wrap}}
+
+/* Mejoras Airbnb-grade: píldora CTA, 3 pasos en 119, tarjetas de insights en 401 y recibo QA-07 */
+.pub-btn-pill{border-radius:999px}
+.pub-steps-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pub-steps-3 li{background:#fff;box-shadow:var(--mx-shadow-pill);transition:transform .2s,box-shadow .2s}
+.pub-steps-3 li:hover{transform:translateY(-2px);box-shadow:var(--mx-shadow-float)}
+.pub-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.pub-ins{text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s,border-color .2s}
+.pub-ins:hover{border-color:#d4d4d4;box-shadow:var(--mx-shadow-float);transform:translateY(-1px)}
+.pub-ins-img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:#eee}
+.pub-ins-ic{width:48px;height:48px;border-radius:14px;background:var(--move-pink);color:var(--move-red-text);display:grid;place-items:center;flex:none}
+.pub-ins-b{flex:1;min-width:0;display:grid;gap:2px}
+.pub-ins-b small{font:700 .66rem var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--move-red-text)}
+.pub-ins-b b{font:700 .92rem/1.25 var(--font-display)}
+.pub-ins-b p{margin:2px 0 0;font-size:.78rem;color:var(--muted-foreground);line-height:1.4}
+.pub-ok-docs{list-style:none;padding:0;margin:16px auto 20px;max-width:460px;display:grid;gap:8px;text-align:left}
+.pub-ok-docs li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#f7f7f7;font-size:.84rem}
+.pub-ok-docs .pub-i{color:var(--move-red-text)}
+@media(max-width:1100px){.pub-insights{grid-template-columns:1fr}.pub-steps-3{grid-template-columns:1fr}}
+@media(max-width:900px){.pub-ins .mx-sec-arrow{display:none}}

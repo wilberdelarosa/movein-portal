@@ -99,7 +99,7 @@ initial();
   if(window.__mxMotion)return;window.__mxMotion=1;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=navigator.webdriver||document.documentElement.classList.contains('capture-mode');
   /* brillo del botón rojo que sigue al cursor */
-  var CTA='.xp-s-go,.xp-btn.red,.pub-btn-red,.vi-send,.cn-cta,.fi-black[data-fi="visita"],a.fi-black[href^="MX-SCR-113"],a.btn-primary[href^="MX-SCR-113"],.btn-primary[data-go="MX-SCR-113"],.mk-splash-go';
+  var CTA='.xp-s-go,.xp-btn.red,.pub-btn-red,.vi-send,.cn-cta,.fi-black[data-fi="visita"],.fi-cta-red,.cu-cta-red,.vi-cta-red,.pub-cta-red,.cm-btn-red,a.fi-black[href^="MX-SCR-113"],a.btn-primary[href^="MX-SCR-113"],.btn-primary[data-go="MX-SCR-113"],.mk-splash-go';
   document.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest(CTA);if(!b)return;var r=b.getBoundingClientRect();b.style.setProperty('--mx-x',(e.clientX-r.left)+'px');b.style.setProperty('--mx-y',(e.clientY-r.top)+'px')},{passive:true});
   if(reduce)return;
   /* latido al guardar: corazones y botones de guardar */

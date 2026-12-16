@@ -56,8 +56,9 @@ const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null
 (function(){
  const S=[['SOL-2041','Casa con jardín en Lomas de Chapultepec','Lomas de Chapultepec','revision',-3,'Propietaria A'],['SOL-2037','Departamento con terraza en Roma Norte','Roma Norte','cambios',-9,'Propietaria A'],['SOL-2029','Villa frente al campo de golf en Cap Cana','Cap Cana','publicada',-150,'Propietaria A'],['SOL-2018','Penthouse con vista al parque en Polanco','Polanco','publicada',-310,'Propietaria A'],['SOL-1987','Departamento remodelado en Condesa','Condesa','vencida',-420,'Propietaria A'],['SOL-2043','Departamento de lujo en Polanco','Polanco','revision',-1,'Propietario B'],['SOL-2040','Casa familiar en Bávaro','Bávaro','revision',-4,'Propietario C'],['SOL-2033','Casa con patio en Coyoacán','Coyoacán','aprobada',-14,'Propietaria D'],['SOL-2030','Apartamento en Punta Cana Village','Punta Cana Village','rechazada',-21,'Propietario E']];
  const NOM={revision:'En revisión',cambios:'Cambios solicitados',aprobada:'Aprobada',publicada:'Publicada',rechazada:'Rechazada',vencida:'Mandato vencido'};
- K.solicitudes=()=>{const dec=LSg('pub-decisiones',{}),a=S.map(s=>({i:s[0],t:s[1],z:s[2],e0:s[3],env:s[4],own:s[5]}));const n=LSg('pub-enviada',null);if(n&&n.id&&!a.find(x=>x.i===n.id))a.unshift({i:n.id,t:n.t||'Solicitud nueva',z:'Roma Norte',e0:'revision',env:0,own:'Propietaria A'});return a.map(x=>{const e=dec[x.i]||x.e0;return Object.assign(x,{k:e,e:NOM[e]||e})}).sort((x,y)=>y.env-x.env)};
+ K.solicitudes=()=>{const dec=LSg('pub-decisiones',{}),a=S.map(s=>({i:s[0],t:s[1],z:s[2],e0:s[3],env:s[4],own:s[5]}));const saved=LSg('mi-owner-sols',[]);if(Array.isArray(saved))saved.slice().reverse().forEach(s=>{if(s&&s.id&&!a.find(x=>x.i===s.id))a.unshift({i:s.id,t:s.titulo||'Solicitud nueva',z:s.zona||'Roma Norte',e0:s.estado||'revision',env:0,own:s.owner||'Propietaria A'})});const n=LSg('pub-enviada',null);if(n&&n.id&&!a.find(x=>x.i===n.id))a.unshift({i:n.id,t:n.t||'Solicitud nueva',z:n.z||'Roma Norte',e0:'revision',env:0,own:'Propietaria A'});return a.map(x=>{const e=dec[x.i]||x.e0;return Object.assign(x,{k:e,e:NOM[e]||e})}).sort((x,y)=>y.env-x.env)};
  K.porRevisar=()=>K.solicitudes().filter(x=>x.k==='revision');
+ K.LSg=LSg;K.LSs=LSs;
 })();
 /* ---------- piezas pequeñas ---------- */
 K.st=t=>{const s=String(t).toLowerCase();let c='';if(/publicad|activ|conectad|complet|verificad|aprobad|enviado|exitos|disponible|ok|sí|si$/.test(s))c='ok';else if(/borrador|pendiente|revisi|por vencer|en cola|reintent|parcial|apartad|programad|nuevo/.test(s))c='warn';else if(/error|fallid|vencid|rechazad|bloquead|sin /.test(s))c='error';return `<span class="cms-b ${c}">${esc(t)}</span>`};
@@ -161,7 +162,7 @@ K.reg('rowmenu',a=>({title:'Acciones',size:'sm',body:`<ul class="cms-menu"><li><
 (function(){
 const K=window.CMSK,{btn,card,kpi,st,esc,rows,prop,money,foto,fecha,href}=K;
 const SH=o=>K.shell(Object.assign({id:'MX-SCR-'+o.n},o));
-const nuevaP=btn('＋ Nueva propiedad',{cls:'btn-primary',go:'603',q:'?nuevo=1'});
+const nuevaP=btn('＋ Nueva propiedad',{cls:'btn-primary cm-btn-red',go:'603',q:'?nuevo=1'});
 K.nuevaP=nuevaP;
 const DIA=d=>new Date(2026,11,9-d).toLocaleDateString('es-MX',{weekday:'short'}).replace('.','');
 window.MXP['MX-SCR-601']=()=>{
@@ -200,7 +201,7 @@ K.reg('dashexp',{title:'Exportar resumen',size:'sm',body:K.field('Formato',K.sel
 /* 602 */
 const EST=['Publicado','Publicado','Borrador','Publicado','En revisión','Publicado','Archivado','Publicado','Borrador','Publicado'];
 const IDI=['ES ✓ EN ✓ L3 ✓','ES ✓ EN ✓ L3 —','ES ✓ EN — L3 —'];
-K.propRows=n=>rows(n,i=>{const p=prop(i);return {i,id:p.id,t:p.titulo,z:p.zona,pais:p.paisNombre||'México',o:p.tipo==='venta'?'Venta':'Renta',pr:money(p),e:EST[i%10],l:IDI[i%3],u:fecha(-i)}});
+K.propRows=n=>{const edits=K.LSg('cms-prop-edits',{});return rows(n,i=>{const p=prop(i),ov=edits[p.id]||{};const merged=Object.assign({},p,ov);const est=ov.pubEstado||EST[i%10];return {i,id:p.id,t:merged.titulo||p.titulo,z:merged.zona||p.zona,pais:merged.paisNombre||p.paisNombre||'México',o:merged.tipo==='renta'?'Renta':'Venta',pr:money(merged),e:est,l:ov.tEN?'ES ✓ EN ✓ L3 —':IDI[i%3],u:ov.updatedAt||fecha(-i)}})};
 window.MXP['MX-SCR-602']=()=>SH({n:'602',title:'Propiedades',sub:'Gestiona el catálogo: estado, idiomas y publicación.',skeleton:'table',actions:btn('Exportar',{go:'626'})+nuevaP,
  empty:{i:'⌂',t:'Todavía no hay propiedades',d:'Crea la primera para publicarla en el sitio.',cta:nuevaP},
  body:()=>K.table({id:'props',size:8,ph:'Buscar por título, ID o zona…',search:['id','t','z'],
@@ -208,7 +209,7 @@ window.MXP['MX-SCR-602']=()=>SH({n:'602',title:'Propiedades',sub:'Gestiona el ca
   bulk:[{l:'Publicar',toast:'{n} propiedades publicadas'},{l:'Pasar a borrador',toast:'{n} propiedades en borrador'},{l:'Archivar',toast:'{n} propiedades archivadas'},{l:'Exportar',toast:'Exportando {n} filas…'}],
   cols:[{k:'t',l:'Propiedad',r:r=>`<div class="cms-thumb"><img src="${foto(prop(r.i),0)}" alt="" loading="lazy"><div><b>${esc(r.t)}</b><small>${r.id} · ${esc(r.z)}</small></div></div>`},{k:'o',l:'Operación'},{k:'pr',l:'Precio'},{k:'e',l:'Estado',r:r=>st(r.e)},{k:'l',l:'Idiomas'},{k:'u',l:'Actualizado'}],
   rows:K.propRows(26),
-  actions:r=>btn('Editar',{sm:1,go:'603',q:'?id='+r.id})+btn('Ver',{sm:1,go:'107'})+btn('⋯',{sm:1,modal:'rowmenu',arg:r.id,aria:'Más acciones'})})});
+  actions:r=>btn('Editar',{sm:1,go:'603',q:'?id='+encodeURIComponent(r.id)})+btn('Ver',{sm:1,go:'107',q:'?id='+encodeURIComponent(r.id)})+btn('⋯',{sm:1,modal:'rowmenu',arg:r.id,aria:'Más acciones'})})});
 })();
 /* ===== 603 · 604 · 605 ===== */
 (function(){
@@ -216,10 +217,14 @@ const K=window.CMSK,{btn,card,st,esc,rows,prop,money,foto,fecha,href,field,input
 const SH=o=>K.shell(Object.assign({id:'MX-SCR-'+o.n},o));
 const q=new URLSearchParams(location.search);
 const AMEN={'Exteriores':['Terraza','Jardín','Alberca','Roof garden','Balcón'],'Seguridad':['Vigilancia','Cámaras','Acceso controlado'],'Servicios':['Elevador','Estacionamiento','Gimnasio','Bodega','Lavandería','Pet friendly']};
-/* ---- 603 ---- */
+/* ---- 603 (QA-14: vista previa conserva ID+idioma y los cambios persisten al recargar) ---- */
 window.MXP['MX-SCR-603']=()=>{
- const nuevo=q.get('nuevo')==='1',p=nuevo?{}:(P=>{const id=q.get('id');return P.find(x=>x.id===id)||prop(0)})(window.MOVEIN_PROPERTIES||[]);
+ const nuevo=q.get('nuevo')==='1',baseP=nuevo?{}:(P=>{const pid=q.get('id');return P.find(x=>x.id===pid)||prop(0)})(window.MOVEIN_PROPERTIES||[]);
+ const edits=K.LSg('cms-prop-edits',{}),savedOv=!nuevo&&baseP.id?edits[baseP.id]:null;
+ const p=savedOv?Object.assign({},baseP,savedOv):baseP;
  const id=p.id||'Nueva',tit=nuevo?'':p.titulo,mon=p.moneda||'MXN';
+ const curLang=(q.get('lang')||localStorage.getItem('movein-language')||'es').toLowerCase()==='en'?'en':'es';
+ const pubEstado=p.pubEstado||(p.publicado?'Publicado':'Borrador');
  const sec=(t,b,d)=>`<div class="cms-sec"><h3>${t}</h3>${d?`<p class="cms-mut">${d}</p>`:''}${b}</div>`;
  const fotos=nuevo?[]:(p.fotos||[]).slice(0,8);
  const T={
@@ -232,20 +237,33 @@ window.MXP['MX-SCR-603']=()=>{
  vid:sec('Video y recorrido 360°',`<div class="cms-fg">${field('URL de video (YouTube)',input('yt',p.videoYoutube||'',{ph:'https://www.youtube.com/watch?v=…'}))}${field('URL del recorrido 360°',input('v360','',{ph:'https://ejemplo.com/recorrido'}))}</div>${K.sw('Mostrar insignia «Recorrido 360°»','Aparece en la tarjeta y en la ficha.',!!p.recorrido360)}`),
  pla:sec('Planos',`<div class="cms-drop" data-modal="upload" data-write role="button" tabindex="0">⇪ Arrastra planos (PDF o imagen) o <u>elige archivos</u></div><ul class="cms-feed"><li><span class="cms-ni">▤</span><div><b>plano-nivel-1.pdf</b><small class="cms-mut">1.2 MB · Planta baja</small></div><button type="button" class="btn btn-outline btn-sm" data-rowdel="plano-nivel-1.pdf" data-write>Quitar</button></li></ul>`),
  dis:sec('Disponibilidad',`<div class="cms-fg">${field('Estado',select('estD',['Disponible','Apartada','Rentada','Vendida'],{disponible:'Disponible',apartada:'Apartada',rentada:'Rentada',vendida:'Vendida'}[p.estado]))}${field('Disponible desde',input('desde',p.disponibleDesde||'',{type:'date'}),{hint:'Para rentadas: fecha en que se libera.'})}</div>`),
- tra:sec('Traducciones',`<div class="cms-lang">${[['ES','Español · base',1],['EN','English',1],['L3','Idioma 3 · por definir',0]].map(l=>`<div class="cms-lg"><h4>${l[0]} <small>${l[1]}</small> ${K.st(l[2]?'Completo':'Pendiente')}</h4>${field('Título',input('t'+l[0],l[0]==='ES'?tit:(l[2]?(tit?'Morning light — '+(p.zona||''):''):''),{}))}${field('Descripción',area('d'+l[0],l[0]==='ES'?(p.descripcion||''):(l[2]&&tit?'Well-designed spaces with natural light in a prime location.':''),{rows:4}))}</div>`).join('')}</div>`,'El idioma 3 es una definición pendiente (PEN).'),
+ tra:sec('Traducciones',`<div class="cms-lang">${[['ES','Español · base',1],['EN','English',1],['L3','Idioma 3 · por definir',0]].map(l=>`<div class="cms-lg"><h4>${l[0]} <small>${l[1]}</small> ${K.st(l[2]?'Completo':'Pendiente')}</h4>${field('Título',input('t'+l[0],l[0]==='ES'?tit:(l[0]==='EN'?(p.tEN||(tit?'Morning light — '+(p.zona||''):'')):''),{}))}${field('Descripción',area('d'+l[0],l[0]==='ES'?(p.descripcion||''):(l[0]==='EN'?(p.dEN||(tit?'Well-designed spaces with natural light in a prime location.':'')):''),{rows:4}))}</div>`).join('')}</div>`,'El idioma 3 es una definición pendiente (PEN).'),
  seo:sec('SEO de la propiedad',`<div class="cms-fg">${field('URL amigable',input('slug',(tit||'').toLowerCase().normalize('NFD').replace(/[^\w\s-]/g,'').replace(/\s+/g,'-'),{ph:'luz-de-manana-en-polanco'}),{hint:'Solo minúsculas, números y guiones.'})}${field('Título SEO',input('mt',tit?tit+' | MOVE IN':'',{max:60}),{hint:'Máx. 60 caracteres.'})}${field('Meta descripción',area('md',tit?'Descubre esta propiedad en '+(p.zona||'')+' con MOVE IN.':'',{rows:3,max:160}),{cls:'full',hint:'Máx. 160 caracteres.'})}</div><div class="cms-serp"><small>movein.example › propiedades</small><b>${esc(tit||'Título de la propiedad')} | MOVE IN</b><p>Descubre esta propiedad en ${esc(p.zona||'tu zona')} con MOVE IN.</p></div>`),
- pub:sec('Publicación',`<div class="cms-fg">${field('Estado de publicación',select('pub',['Borrador','Publicado','Programado'],p.publicado?'Publicado':'Borrador'))}${field('Programar para',input('prog','',{type:'datetime-local'}))}</div><h4 class="cms-h4">Requisitos para publicar</h4><ul class="cms-chk-list" id="cms-reqs"></ul>`),
- his:sec('Historial de cambios',K.table({id:'hist',size:5,search:['u','a'],cols:[{k:'f',l:'Fecha'},{k:'u',l:'Persona'},{k:'a',l:'Cambio'}],rows:nuevo?[]:rows(7,i=>({f:fecha(-i*2)+' · '+K.hora(9+i,10),u:['Editor','Administrador','Moderador'][i%3],a:['Actualizó precio','Reordenó fotos','Editó descripción ES','Publicó la propiedad','Agregó traducción EN','Cambió estado a Disponible','Creó la propiedad'][i]}))}))};
+ pub:sec('Publicación',`<div class="cms-fg">${field('Estado de publicación',select('pub',['Borrador','Publicado','Programado'],pubEstado))}${field('Programar para',input('prog','',{type:'datetime-local'}))}</div><h4 class="cms-h4">Requisitos para publicar</h4><ul class="cms-chk-list" id="cms-reqs"></ul>`),
+ his:sec('Historial de cambios',K.table({id:'hist',size:5,search:['u','a'],cols:[{k:'f',l:'Fecha'},{k:'u',l:'Persona'},{k:'a',l:'Cambio'}],rows:nuevo?[]:(savedOv?[{f:(savedOv.updatedAt||'Hoy')+' · local',u:'Editor (tú)',a:'Guardó cambios ('+pubEstado+')'}]:[]).concat(rows(7,i=>({f:fecha(-i*2)+' · '+K.hora(9+i,10),u:['Editor','Administrador','Moderador'][i%3],a:['Actualizó precio','Reordenó fotos','Editó descripción ES','Publicó la propiedad','Agregó traducción EN','Cambió estado a Disponible','Creó la propiedad'][i]})))}))};
  const tabs=[['gen','General'],['precio','Precio y operación'],['ubi','Ubicación'],['car','Características'],['ame','Amenidades'],['med','Medios'],['vid','Video/360'],['pla','Planos'],['dis','Disponibilidad'],['tra','Traducciones'],['seo','SEO'],['pub','Publicación'],['his','Historial']];
- return SH({n:'603',nav:'602',title:nuevo?'Nueva propiedad':esc(tit),crumb:`<a href="${href('602')}">Propiedades</a><span>›</span><span>${nuevo?'Nueva':id}</span>`,sub:nuevo?'Completa los datos y publica cuando esté lista.':`${id} · ${esc(p.zona||'')} · ${K.st(p.publicado?'Publicado':'Borrador')}`,skeleton:'form',
-  actions:(nuevo?'':btn('Vista previa',{go:'107'}))+btn('Guardar borrador',{id:'cms-draft',w:1})+btn('Publicar',{cls:'btn-primary',id:'cms-pub',w:1}),
+ const prevCtrl=nuevo?'':`<label class="cms-prevlang" title="Idioma de vista previa"><span class="sr">Idioma de vista previa</span><select id="cms-plang" aria-label="Idioma de vista previa"><option value="es" ${curLang==='es'?'selected':''}>ES</option><option value="en" ${curLang==='en'?'selected':''}>EN</option></select></label><a class="btn btn-outline" id="cms-prevbtn" href="MX-SCR-107.html?id=${encodeURIComponent(id)}&lang=${curLang}">Vista previa</a>`;
+ return SH({n:'603',nav:'602',title:nuevo?'Nueva propiedad':esc(tit),crumb:`<a href="${href('602')}">Propiedades</a><span>›</span><span>${nuevo?'Nueva':id}</span>`,sub:nuevo?'Completa los datos y publica cuando esté lista.':`<span id="cms-subid">${id} · ${esc(p.zona||'')} · ${K.st(pubEstado)}${savedOv?' · <span class="cms-mut">cambios guardados localmente</span>':''}</span>`,skeleton:'form',
+  actions:prevCtrl+btn('Guardar borrador',{id:'cms-draft',w:1})+btn('Publicar',{cls:'btn-primary cm-btn-red',id:'cms-pub',w:1}),
   body:()=>`<form id="cms-pf" novalidate>${K.card('',K.tabs('pr',tabs.map(t=>({k:t[0],l:t[1],html:T[t[0]]})),{aria:'Secciones de la propiedad'}).replace('data-tabs="pr"','data-tabs="pr" data-hash="1"'))}</form>`,
   after:()=>{
    const f=document.getElementById('cms-pf'),gv=n=>(f.elements[n]||{}).value||'';
+   const pl=document.getElementById('cms-plang'),pb=document.getElementById('cms-prevbtn');
+   if(pl&&pb)pl.onchange=()=>{pb.href='MX-SCR-107.html?id='+encodeURIComponent(id)+'&lang='+encodeURIComponent(pl.value);localStorage.setItem('movein-language',pl.value)};
    const reqs=()=>{const n=f.querySelectorAll('.cms-mi:not(.add)').length;const r=[['Título (8–80 caracteres)',gv('titulo').trim().length>=8],['Descripción (40+ caracteres)',gv('desc').trim().length>=40],['Precio válido',+gv('precio').replace(/[, ]/g,'')>0],['Al menos 5 fotos ('+n+')',n>=5],['Zona seleccionada',!!gv('zona')],['Traducción EN completa',gv('tEN').trim().length>0]];return r};
    const paint=()=>{document.getElementById('cms-reqs').innerHTML=reqs().map(r=>`<li class="${r[1]?'ok':'no'}"><span aria-hidden="true">${r[1]?'✔':'○'}</span>${r[0]}</li>`).join('')};
    const mark=()=>{document.querySelectorAll('[data-tabs="pr"] .cms-tl [role=tab]').forEach(b=>{const k=b.dataset.tab.split(':')[1],pn=document.getElementById('pn-pr-'+k),bad=pn&&pn.querySelector('.cms-f.bad');let e=b.querySelector('.cms-tbadge');if(bad&&!e){b.insertAdjacentHTML('beforeend','<em class="cms-tbadge" title="Hay campos con errores">!</em>')}else if(!bad&&e)e.remove()})};
-   const submit=pub=>{let ok=true;f.querySelectorAll('.cms-tp').forEach(pn=>{const need=pub||pn.id==='pn-pr-gen';if(need&&!K.validate(pn))ok=false;else if(!need){pn.querySelectorAll('.cms-f.bad').forEach(x=>x.classList.remove('bad'))}});mark();const first=f.querySelector('.cms-f.bad');if(first){const pn=first.closest('.cms-tp');document.querySelector(`[data-tab="pr:${pn.id.replace('pn-pr-','')}"]`).click();first.querySelector('input,select,textarea').focus();window.toast('Revisa los campos marcados en las pestañas con «!»');return}if(pub&&!reqs().every(r=>r[1])){document.querySelector('[data-tab="pr:pub"]').click();window.toast('Aún faltan requisitos para publicar');return}window.toast(pub?'Propiedad publicada · visible en el sitio':'Borrador guardado')};
+   const persist=pub=>{
+    const key=nuevo?('MI-NEW-'+String(Date.now()).slice(-4)):id;
+    const all=K.LSg('cms-prop-edits',{});
+    const stLbl=pub?'Publicado':'Borrador';
+    all[key]={id:key,titulo:gv('titulo').trim()||tit,tipoInmueble:gv('tipoI'),descripcion:gv('desc').trim(),tipo:gv('op')==='Renta'?'renta':'venta',precio:+gv('precio').replace(/[, ]/g,'')||p.precio||0,moneda:gv('mon')||mon,paisNombre:gv('pais')||p.paisNombre,zona:gv('zona')||p.zona,colonia:gv('col'),recamaras:+gv('rec')||p.recamaras,banos:+gv('ban')||p.banos,m2:+gv('m2')||p.m2,tEN:gv('tEN').trim(),dEN:gv('dEN').trim(),publicado:!!pub,pubEstado:stLbl,updatedAt:'Hoy'};
+    K.LSs('cms-prop-edits',all);
+    const h1=document.querySelector('#cms-main h1'),subEl=document.getElementById('cms-subid');
+    if(h1&&all[key].titulo)h1.textContent=all[key].titulo;
+    if(subEl)subEl.innerHTML=`${esc(key)} · ${esc(all[key].zona||'')} · ${K.st(stLbl)} · <span class="cms-mut">guardado en este navegador</span>`;
+   };
+   const submit=pub=>{let ok=true;f.querySelectorAll('.cms-tp').forEach(pn=>{const need=pub||pn.id==='pn-pr-gen';if(need&&!K.validate(pn))ok=false;else if(!need){pn.querySelectorAll('.cms-f.bad').forEach(x=>x.classList.remove('bad'))}});mark();const first=f.querySelector('.cms-f.bad');if(first){const pn=first.closest('.cms-tp');document.querySelector(`[data-tab="pr:${pn.id.replace('pn-pr-','')}"]`).click();first.querySelector('input,select,textarea').focus();window.toast('Revisa los campos marcados en las pestañas con «!»');return}if(pub&&!reqs().every(r=>r[1])){document.querySelector('[data-tab="pr:pub"]').click();window.toast('Aún faltan requisitos para publicar');return}persist(pub);window.toast(pub?'Propiedad publicada y guardada · sobrevive al recargar':'Borrador guardado en este navegador')};
    f.addEventListener('submit',e=>{e.preventDefault();submit(false)});document.getElementById('cms-draft').onclick=()=>submit(false);document.getElementById('cms-pub').onclick=()=>submit(true);
    f.addEventListener('input',()=>{paint();setTimeout(mark,0)});f.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){const fig=b.closest('.cms-mi'),g=fig.parentNode,d=+b.dataset.mv;if(d<0&&fig.previousElementSibling)g.insertBefore(fig,fig.previousElementSibling);else if(d>0&&fig.nextElementSibling&&!fig.nextElementSibling.classList.contains('add'))g.insertBefore(fig.nextElementSibling,fig);g.querySelectorAll('.cms-mi:not(.add)').forEach((m,i)=>{const bg=m.querySelector('.cms-b');if(i===0&&!bg)m.insertAdjacentHTML('afterbegin','<span class="cms-b ok">Portada</span>');if(i>0&&bg)bg.remove()});window.toast('Orden de fotos actualizado')}});
    paint();
@@ -447,21 +465,62 @@ window.MXP['MX-SCR-625']=()=>SH({n:'625',title:'Configuración general',sub:'Mar
 (function(){
 const K=window.CMSK,{btn,card,st,esc,rows,prop,fecha,href,field,input,select,area}=K;
 const SH=o=>K.shell(Object.assign({id:'MX-SCR-'+o.n},o));
-/* 626 */
-const DS=[['prop','Propiedades','Catálogo completo con estado, precio y traducciones.',['ID','Título','Zona','Operación','Precio','Moneda','Estado','Idiomas','Actualizado'],34],['lead','Clientes y leads','Consultas con origen y estado de envío a HubSpot. Contiene datos personales.',['Folio','Persona','Correo','Teléfono','Propiedad','Origen','Estado','HubSpot','Fecha'],window.MX_LEADS.all().length],['op','Operaciones','Visitas, mandatos y cierres por periodo.',['Folio','Tipo','Propiedad','Asesor','Estado','Fecha'],56]];
-const HX=rows(6,i=>({f:fecha(-i)+' · '+K.hora(11-i%5,10),c:DS[i%3][1],fm:i%2?'Excel (.xlsx)':'CSV',n:[34,128,56][i%3],e:i===3?'Error':'Listo'}));
-window.MXP['MX-SCR-626']=()=>SH({n:'626',title:'Exportación de datos',sub:'Propiedades, clientes/leads y operaciones a CSV o Excel.',skeleton:'cards',
+/* 626 · QA-14: descarga CSV real vía Blob y registro persistente en localStorage */
+const DS=[['prop','Propiedades','Catálogo completo con estado, precio y traducciones.',['ID','Título','Zona','Operación','Precio','Moneda','Estado','Idiomas','Actualizado'],(window.MOVEIN_PROPERTIES||[]).length||34],['lead','Clientes y leads','Consultas con origen y estado de envío a HubSpot. Contiene datos personales.',['Folio','Persona','Correo','Teléfono','Propiedad','Origen','Estado','HubSpot','Fecha'],window.MX_LEADS.all().length],['op','Operaciones','Visitas, mandatos y cierres por periodo.',['Folio','Tipo','Propiedad','Asesor','Estado','Fecha'],K.solicitudes().length]];
+const csvEsc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const buildCsv=(kind,cols)=>{
+ let data=[];
+ if(kind==='prop'){data=(window.MOVEIN_PROPERTIES||[]).map(p=>({ID:p.id,'Título':p.titulo,Zona:p.zona,'Operación':p.tipo==='renta'?'Renta':'Venta',Precio:p.precio,Moneda:p.moneda||'MXN',Estado:p.publicado===false?'Borrador':'Publicado',Idiomas:'ES/EN',Actualizado:'2026-12-09'}))}
+ else if(kind==='lead'){data=window.MX_LEADS.all().map(l=>({Folio:l.id,Persona:l.c,Correo:l.em,'Teléfono':'+52 55 0000 0000',Propiedad:l.p,Origen:l.o,Estado:l.e,HubSpot:l.h,Fecha:l.f}))}
+ else{data=K.solicitudes().map(s=>({Folio:s.i,Tipo:'Moderación / Mandato',Propiedad:s.t,Asesor:s.own,Estado:s.e,Fecha:fecha(s.env)}))}
+ const hdr=cols.map(csvEsc).join(',');
+ const body=data.map(r=>cols.map(c=>csvEsc(r[c]??'')).join(',')).join('\r\n');
+ return {csv:'\uFEFF'+hdr+'\r\n'+body,count:data.length};
+};
+const triggerCsv=(kind,cols,name)=>{
+ const {csv,count}=buildCsv(kind,cols);
+ try{
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='movein-'+kind+'-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(e){}
+ return count;
+};
+const HX0=rows(6,i=>({k:DS[i%3][0],f:fecha(-i)+' · '+K.hora(11-i%5,10),c:DS[i%3][1],fm:i%2?'CSV':'CSV',n:[34,window.MX_LEADS.all().length,K.solicitudes().length][i%3],e:i===3?'Error':'Listo'}));
+const hxAll=()=>{const sv=K.LSg('cms-exports',[]);return (Array.isArray(sv)?sv:[]).concat(HX0)};
+window.MXP['MX-SCR-626']=()=>SH({n:'626',title:'Exportación de datos',sub:'Propiedades, clientes/leads y operaciones a CSV descargable.',skeleton:'cards',
  empty:{i:'⇩',t:'Sin exportaciones',d:'Genera la primera exportación desde los conjuntos de datos.'},
- body:()=>`<div class="cms-note">🔒 Las exportaciones con datos personales quedan registradas en Auditoría y los archivos se eliminan a los 7 días.</div><div class="cms-g3">${DS.map(d=>K.card('',K.form(`<h2 class="cms-h2">${d[1]}</h2><p class="cms-mut">${d[2]}</p><fieldset class="cms-fs"><legend>Campos</legend>${d[3].map(c=>`<label class="cms-chk"><input type="checkbox" name="c" checked data-write>${c}</label>`).join('')}</fieldset>${field('Formato',select('fm'+d[0],['CSV','Excel (.xlsx)']))}${field('Periodo',select('pr'+d[0],['Todo','Últimos 30 días','Este año']))}<p class="cms-mut">${d[4]} registros aproximados</p><button class="btn btn-primary" type="submit" data-write>Generar exportación</button>`,'Exportación de «'+d[1]+'» en proceso · te avisaremos al terminar'))).join('')}</div>${K.card('Exportaciones recientes',K.table({id:'hx',size:5,search:['c'],cols:[{k:'f',l:'Fecha'},{k:'c',l:'Conjunto'},{k:'fm',l:'Formato'},{k:'n',l:'Registros'},{k:'e',l:'Estado',r:r=>st(r.e)}],rows:HX,actions:r=>r.e==='Listo'?btn('Descargar',{sm:1,toast:'Descarga iniciada',w:1}):btn('Reintentar',{sm:1,toast:'Exportación reintentada',w:1})}),{cls:'flush'})}`,
- after:()=>{document.querySelectorAll('.cms-g3 form').forEach(f=>f.addEventListener('submit',e=>{if(!f.querySelector('input[name=c]:checked')){e.stopImmediatePropagation();e.preventDefault();window.toast('Selecciona al menos un campo para exportar')}},true))}});
+ body:()=>`<div class="cms-note">🔒 Las exportaciones con datos personales quedan registradas en Auditoría y generan un archivo CSV real descargable desde este navegador.</div><div class="cms-g3">${DS.map(d=>K.card('',`<form novalidate data-exp="${d[0]}" data-expname="${esc(d[1])}"><h2 class="cms-h2">${d[1]}</h2><p class="cms-mut">${d[2]}</p><fieldset class="cms-fs"><legend>Campos</legend>${d[3].map(c=>`<label class="cms-chk"><input type="checkbox" name="c" value="${esc(c)}" checked data-write>${c}</label>`).join('')}</fieldset>${field('Formato',select('fm'+d[0],['CSV (.csv)','Excel compatible (.csv)']))}${field('Periodo',select('pr'+d[0],['Todo','Últimos 30 días','Este año']))}<p class="cms-mut">${d[4]} registros listos para exportar</p><button class="btn btn-primary cm-btn-red" type="submit" data-write>Descargar CSV</button></form>`)).join('')}</div>${K.card('Exportaciones recientes',K.table({id:'hx',size:5,search:['c'],cols:[{k:'f',l:'Fecha'},{k:'c',l:'Conjunto'},{k:'fm',l:'Formato'},{k:'n',l:'Registros'},{k:'e',l:'Estado',r:r=>st(r.e)}],rows:hxAll(),actions:r=>r.e==='Listo'?`<button type="button" class="btn btn-outline btn-sm" data-dlcsv="${r.k||'prop'}" data-write>Descargar CSV</button>`:`<button type="button" class="btn btn-outline btn-sm" data-dlcsv="${r.k||'prop'}" data-write>Reintentar</button>`}),{cls:'flush'})}`,
+ after:()=>{
+  document.querySelectorAll('form[data-exp]').forEach(f=>f.addEventListener('submit',e=>{
+   e.preventDefault();
+   const cols=[...f.querySelectorAll('input[name=c]:checked')].map(i=>i.value);
+   if(!cols.length){window.toast('Selecciona al menos un campo para exportar');return}
+   const kind=f.dataset.exp,name=f.dataset.expname;
+   const cnt=triggerCsv(kind,cols,name);
+   const sv=K.LSg('cms-exports',[]);const arr=Array.isArray(sv)?sv:[];
+   arr.unshift({k:kind,f:'Hoy · '+new Date().toTimeString().slice(0,5),c:name,fm:'CSV',n:cnt,e:'Listo'});
+   K.LSs('cms-exports',arr.slice(0,15));
+   window.toast('CSV descargado · '+name+' ('+cnt+' registros)');
+   K.rerender();
+  }));
+  document.getElementById('cms-main').addEventListener('click',e=>{
+   const b=e.target.closest('[data-dlcsv]');if(!b)return;
+   const d=DS.find(x=>x[0]===b.dataset.dlcsv)||DS[0];
+   const cnt=triggerCsv(d[0],d[3],d[1]);
+   window.toast('CSV descargado · '+d[1]+' ('+cnt+' registros)');
+  });
+ }});
 /* 628 */
 const TA=['Acceso','Rectificación','Cancelación','Oposición'];
-const AR=rows(12,i=>({i,f:'ARCO-'+(310-i),t:TA[i%4],p:'Persona solicitante '+String(i+1).padStart(2,'0'),d:fecha(-i*2),v:fecha(20-i*2),e:['Pendiente','En revisión','Resuelta','Pendiente','Resuelta','En revisión'][i%6]}));
+const AR0=rows(12,i=>({i,f:'ARCO-'+(310-i),t:TA[i%4],p:'Persona solicitante '+String(i+1).padStart(2,'0'),d:fecha(-i*2),v:fecha(20-i*2),e:['Pendiente','En revisión','Resuelta','Pendiente','Resuelta','En revisión'][i%6]}));
+const arAll=()=>{const sv=K.LSg('mi-arco-receipts',[]);const extra=Array.isArray(sv)?sv.map((r,idx)=>({i:100+idx,f:r.folio,t:r.derecho,p:'Titular ('+(r.mailMask||'verificado')+')',d:r.fecha||'Hoy',v:'En 20 días hábiles',e:'En revisión'})):[];return extra.concat(AR0)};
+const AR=arAll();
 const CO=rows(14,i=>({i,p:'Persona usuaria '+String(i+1).padStart(2,'0'),t:['Aviso de privacidad','Comunicaciones de marketing','Cookies analíticas','Compartir con aliados'][i%4],ver:'v'+(2-i%2)+'.0',f:fecha(-i*3),e:i%5===4?'Retirado':'Otorgado'}));
-window.MXP['MX-SCR-628']=()=>SH({n:'628',title:'Privacidad: ARCO y consentimientos',sub:'Solicitudes de Acceso, Rectificación, Cancelación y Oposición, y registro de consentimientos.',skeleton:'table',actions:btn('Exportar registro',{go:'626'}),
+window.MXP['MX-SCR-628']=()=>{const curAR=arAll();return SH({n:'628',title:'Privacidad: ARCO y consentimientos',sub:'Solicitudes de Acceso, Rectificación, Cancelación y Oposición, y registro de consentimientos.',skeleton:'table',actions:btn('Exportar registro',{go:'626'}),
  empty:{i:'🔒',t:'Sin solicitudes ARCO',d:'Las solicitudes llegarán desde el formulario público de derechos ARCO.'},
- body:()=>`<div class="cms-kpis four">${[{l:'Abiertas',v:AR.filter(x=>x.e!=='Resuelta').length,go:'628'},{l:'Por vencer · 5 días',v:2,go:'628',warn:1,d:'Plazo legal: 20 días hábiles'},{l:'Resueltas · 30 días',v:AR.filter(x=>x.e==='Resuelta').length,go:'628'},{l:'Consentimientos retirados',v:CO.filter(x=>x.e==='Retirado').length,go:'628'}].map(K.kpi).join('')}</div>`+K.tabs('pv',[{k:'a',l:'Solicitudes ARCO',badge:AR.length,html:K.table({id:'arco',size:7,ph:'Buscar folio o solicitante…',search:['f','p'],filters:[{k:'t',l:'Derecho',opts:TA},{k:'e',l:'Estado',opts:['Pendiente','En revisión','Resuelta']}],cols:[{k:'f',l:'Folio',r:r=>`<b>${r.f}</b>`},{k:'t',l:'Derecho'},{k:'p',l:'Solicitante'},{k:'d',l:'Recibida'},{k:'v',l:'Vence'},{k:'e',l:'Estado',r:r=>st(r.e)}],rows:AR,actions:r=>btn('Atender',{sm:1,modal:'arcod',arg:r._i,w:r.e==='Resuelta'?0:1})})},{k:'c',l:'Consentimientos',badge:CO.length,html:K.table({id:'cons',size:7,search:['p','t'],filters:[{k:'t',l:'Tipo',opts:['Aviso de privacidad','Comunicaciones de marketing','Cookies analíticas','Compartir con aliados']},{k:'e',l:'Estado',opts:['Otorgado','Retirado']}],cols:[{k:'p',l:'Persona'},{k:'t',l:'Consentimiento'},{k:'ver',l:'Versión'},{k:'f',l:'Fecha'},{k:'e',l:'Estado',r:r=>st(r.e==='Otorgado'?'Activo':'Rechazado').replace('Rechazado','Retirado')}],rows:CO,actions:r=>btn('Historial',{sm:1,modal:'conh',arg:r._i})})}])});
-K.reg('arcod',i=>{const r=AR[+i];return {drawer:1,title:r.f+' · '+r.t,body:`<div class="cms-kv"><span>Solicitante</span><b>${r.p}</b><span>Contacto</span><b>contacto@ejemplo.com</b><span>Recibida</span><b>${r.d}</b><span>Vence</span><b>${r.v}</b><span>Estado</span>${st(r.e)}</div><h4 class="cms-h4">Línea de tiempo</h4><ol class="cms-tl2"><li class="ok">Solicitud recibida · ${r.d}</li><li class="ok">Identidad verificada</li><li class="${r.e==='Resuelta'?'ok':''}">Datos localizados</li><li class="${r.e==='Resuelta'?'ok':''}">Respuesta enviada</li></ol>${r.e==='Resuelta'?'':field('Respuesta a la persona',area('rs','',{req:1,min:20,rows:4}),{req:1,hint:'Se enviará por correo.'})}`,actions:r.e==='Resuelta'?[{l:'Cerrar'}]:[{l:'Solicitar más datos',toast:'Solicitud de información enviada',validate:false},{l:'Resolver',cls:'btn-primary',toast:'Solicitud '+r.f+' resuelta'}]}});
+ body:()=>`<div class="cms-kpis four">${[{l:'Abiertas',v:curAR.filter(x=>x.e!=='Resuelta').length,go:'628'},{l:'Por vencer · 5 días',v:2,go:'628',warn:1,d:'Plazo legal: 20 días hábiles'},{l:'Resueltas · 30 días',v:curAR.filter(x=>x.e==='Resuelta').length,go:'628'},{l:'Consentimientos retirados',v:CO.filter(x=>x.e==='Retirado').length,go:'628'}].map(K.kpi).join('')}</div>`+K.tabs('pv',[{k:'a',l:'Solicitudes ARCO',badge:curAR.length,html:K.table({id:'arco',size:7,ph:'Buscar folio o solicitante…',search:['f','p'],filters:[{k:'t',l:'Derecho',opts:TA},{k:'e',l:'Estado',opts:['Pendiente','En revisión','Resuelta']}],cols:[{k:'f',l:'Folio',r:r=>`<b>${r.f}</b>`},{k:'t',l:'Derecho'},{k:'p',l:'Solicitante'},{k:'d',l:'Recibida'},{k:'v',l:'Vence'},{k:'e',l:'Estado',r:r=>st(r.e)}],rows:curAR,actions:r=>btn('Atender',{sm:1,modal:'arcod',arg:r._i,w:r.e==='Resuelta'?0:1})})},{k:'c',l:'Consentimientos',badge:CO.length,html:K.table({id:'cons',size:7,search:['p','t'],filters:[{k:'t',l:'Tipo',opts:['Aviso de privacidad','Comunicaciones de marketing','Cookies analíticas','Compartir con aliados']},{k:'e',l:'Estado',opts:['Otorgado','Retirado']}],cols:[{k:'p',l:'Persona'},{k:'t',l:'Consentimiento'},{k:'ver',l:'Versión'},{k:'f',l:'Fecha'},{k:'e',l:'Estado',r:r=>st(r.e==='Otorgado'?'Activo':'Rechazado').replace('Rechazado','Retirado')}],rows:CO,actions:r=>btn('Historial',{sm:1,modal:'conh',arg:r._i})})}])})};
+K.reg('arcod',i=>{const curAR=arAll(),r=curAR[+i]||curAR[0];return {drawer:1,title:r.f+' · '+r.t,body:`<div class="cms-kv"><span>Solicitante</span><b>${r.p}</b><span>Contacto</span><b>contacto@ejemplo.com</b><span>Recibida</span><b>${r.d}</b><span>Vence</span><b>${r.v}</b><span>Estado</span>${st(r.e)}</div><h4 class="cms-h4">Línea de tiempo</h4><ol class="cms-tl2"><li class="ok">Solicitud recibida · ${r.d}</li><li class="ok">Identidad verificada</li><li class="${r.e==='Resuelta'?'ok':''}">Datos localizados</li><li class="${r.e==='Resuelta'?'ok':''}">Respuesta enviada</li></ol>${r.e==='Resuelta'?'':field('Respuesta a la persona',area('rs','',{req:1,min:20,rows:4}),{req:1,hint:'Se enviará por correo.'})}`,actions:r.e==='Resuelta'?[{l:'Cerrar'}]:[{l:'Solicitar más datos',toast:'Solicitud de información enviada',validate:false},{l:'Resolver',cls:'btn-primary',toast:'Solicitud '+r.f+' resuelta'}]}});
 K.reg('conh',i=>({title:'Historial · '+CO[+i].p,size:'sm',body:`<ul class="cms-feed">${[['Otorgado','v2.0'],['Otorgado','v1.0']].map((x,j)=>`<li><span class="cms-ni">✔</span><div><b>${CO[+i].t} · ${x[1]}</b><small class="cms-mut">${x[0]} · ${fecha(-j*60-5)}</small></div></li>`).join('')}</ul>`,actions:[{l:'Cerrar'}]}));
 /* 629 */
 const FAC=['Ubicación','Precio vs. mercado','Estado del inmueble','Documentación legal','Seguridad','Servicios cercanos','Conectividad','Calidad de fotos','Transparencia','Amenidades'];

@@ -73,20 +73,100 @@ window.CU = window.CU || {};
 
   /* ---------- Utilidades ---------- */
   C.state = () => { let s = q().get('estado') || 'normal'; return s === 'sin-permisos' ? 'sinpermiso' : s; };
+  /* Destino tras autenticar (?next= o ?returnTo=, solo rutas locales MX-SCR-... sin redirección abierta) */
+  C.nextUrl = (fallback = 'MX-SCR-301.html') => {
+    const raw = (q().get('next') || q().get('returnTo') || '').trim();
+    if (raw && /^MX-SCR-\d{3}\.html(\?[^\s#]*)?(#[^\s]*)?$/i.test(raw)) return raw;
+    return fallback;
+  };
+  C.nextParam = () => {
+    const raw = (q().get('next') || q().get('returnTo') || '').trim();
+    return raw && /^MX-SCR-\d{3}\.html(\?[^\s#]*)?(#[^\s]*)?$/i.test(raw) ? '?next=' + encodeURIComponent(raw) : '';
+  };
+  /* Próxima visita del cliente desde localStorage (vi-solicitudes de visitas.js) o respaldo realista */
+  C.nextVisit = () => {
+    const list = rd('vi-solicitudes', []);
+    const vis = Array.isArray(list) ? list.filter(x => x && x.tipo === 'visita').slice(-1)[0] : null;
+    if (vis) {
+      const p = C.prop(vis.pid) || C.prop('MI-DO-030') || {};
+      let days = 2, dayNum = '11', mon = 'DIC', wk = 'vie';
+      if (vis.fecha) {
+        const dt = new Date(vis.fecha + 'T12:00:00');
+        if (!isNaN(dt)) {
+          const today = new Date(); today.setHours(0, 0, 0, 0);
+          days = Math.max(0, Math.round((dt - today) / 864e5));
+          dayNum = String(dt.getDate());
+          mon = dt.toLocaleDateString('es-MX', { month: 'short' }).replace('.', '').toUpperCase();
+          wk = dt.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', '');
+        }
+      }
+      return { p, titulo: vis.propiedad || p.titulo || 'Propiedad seleccionada', fecha: vis.fechaTxt || 'Próxima fecha confirmada', hora: vis.hora || '10:00', zona: vis.tz || (p.pais === 'DO' ? 'hora de Punta Cana' : 'hora de CDMX'), folio: vis.folio || 'VIS-DEMO', estado: 'Confirmada', days, dayNum, mon, wk, real: true };
+    }
+    const p = C.prop('MI-DO-030') || P()[0] || {};
+    return { p, titulo: p.titulo || 'Penthouse con piscina privada', fecha: 'Vie 11 dic', hora: '10:00 a. m.', zona: p.pais === 'DO' ? 'hora de Punta Cana (GMT-4)' : 'hora de CDMX (GMT-6)', folio: 'VIS-0311', estado: 'Confirmada', days: 2, dayNum: '11', mon: 'DIC', wk: 'vie', real: false };
+  };
+  /* Precio con la moneda de cada propiedad (US$, RD$, MX$) vía money() de app.js; el periodo solo en renta. */
   C.money = p => {
+    const per = p.tipo === 'renta' ? ' /mes' : '';
+    if (typeof window.money === 'function') return window.money(p) + per;
     const c = p.moneda || 'MXN', n = Math.round(p.precio).toLocaleString('es-MX');
-    return (c === 'USD' ? 'US$' : c === 'DOP' ? 'RD$' : '$') + n + (c === 'MXN' ? ' MXN' : '') + (p.tipo === 'renta' ? ' /mes' : '');
+    return (c === 'USD' ? 'US$' : c === 'DOP' ? 'RD$' : 'MX$') + n + per;
   };
   C.photo = (p, i = 0) => '../' + (window.fotoDe ? window.fotoDe(p, i) : (p.fotos && p.fotos[i]) || p.imagen);
   C.prop = id => P().find(p => p.id === id);
-  /* Propiedades de ejemplo para la cuenta: 9 en venta + 3 en renta, la mayoría de Punta Cana (como la referencia). */
+
+  /* ---------- Favoritos (QA-11) ----------
+     Dos almacenes: «mi-favs» es el del visitante (este dispositivo, sin cuenta) y «cu-saved» el de la cuenta.
+     Al iniciar sesión, las favoritas del dispositivo se suman a la cuenta sin duplicados y, mientras la sesión
+     sigue abierta, ambos almacenes son espejo (los corazones de búsqueda y ficha escriben en «mi-favs»).
+     Al cerrar sesión el dispositivo vuelve a quedar vacío y la cuenta conserva lo suyo.
+     ?falla=guardar simula un fallo de guardado para revisar la reversión. */
+  const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const wr = (k, v) => { if (/[?&]falla=guardar\b/.test(location.search)) throw new Error('fallo simulado'); localStorage.setItem(k, JSON.stringify(v)); };
+  const uniq = a => [...new Set((Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x))];
+  C.uniq = uniq;
+  /* Historial de ejemplo de la cuenta demo: 9 en venta + 3 en renta, la mayoría de Punta Cana (referencia 3/5). */
   C.SAVED_IDS = ['MI-DO-030', 'MI-DO-029', 'MI-DO-033', 'MI-DO-032', 'MI-DO-028', 'MI-DO-034', 'MI-DO-025', 'MI-DO-027', 'MI-1001', 'MI-DO-031', 'MI-DO-026', 'MI-1002'];
-  C.savedList = () => {
-    let ids; try { ids = JSON.parse(localStorage.getItem('cu-saved')); } catch (e) { ids = null; }
-    if (!Array.isArray(ids)) ids = C.SAVED_IDS.slice();
-    return ids.map(C.prop).filter(Boolean);
+  try {
+    /* El visitante empieza sin favoritas: se retira la siembra de muestra que app.js ponía en «mi-favs». */
+    if (localStorage.getItem('mi-favs-v') !== '2') {
+      const viejo = (window.MOVEIN_PROPERTIES || []).slice(24, 36).map(p => p.id).join(), act = rd('mi-favs', null);
+      if (act === null || (Array.isArray(act) && act.join() === viejo && localStorage.getItem('cu-sesion') !== '1')) localStorage.setItem('mi-favs', '[]');
+      localStorage.setItem('mi-favs-v', '2');
+    }
+    if (localStorage.getItem('mi-favs') === null) localStorage.setItem('mi-favs', '[]');
+  } catch (e) { }
+  C.session = () => { try { return localStorage.getItem('cu-sesion') === '1'; } catch (e) { return false; } };
+  C.deviceFavs = () => uniq(rd('mi-favs', [])).filter(id => C.prop(id));
+  /* Inicia sesión: suma las favoritas del dispositivo a la cuenta (las nuevas al final = más recientes). Devuelve cuántas se sumaron. */
+  C.login = () => {
+    const prev = rd('cu-saved', null), acc = uniq(Array.isArray(prev) ? prev : C.SAVED_IDS), nuevas = C.deviceFavs().filter(id => !acc.includes(id)), all = acc.concat(nuevas);
+    try { localStorage.setItem('cu-saved', JSON.stringify(all)); localStorage.setItem('mi-favs', JSON.stringify(all)); localStorage.setItem('cu-sesion', '1'); } catch (e) { return 0; }
+    return nuevas.length;
   };
-  C.setSaved = ids => localStorage.setItem('cu-saved', JSON.stringify(ids));
+  C.syncSaved = () => { if (!C.session()) return; const dev = rd('mi-favs', null); if (Array.isArray(dev)) try { localStorage.setItem('cu-saved', JSON.stringify(uniq(dev))); } catch (e) { } };
+  C.logout = () => { C.syncSaved(); try { localStorage.setItem('mi-favs', '[]'); localStorage.removeItem('cu-sesion'); localStorage.removeItem('movein-compare'); } catch (e) { } };
+  C.savedIds = () => { C.syncSaved(); const a = rd('cu-saved', null); return uniq(Array.isArray(a) ? a : C.SAVED_IDS).filter(id => C.prop(id)); };
+  C.savedList = () => C.savedIds().map(C.prop);
+  C.isSaved = id => C.savedIds().includes(id);
+  /* Escribe la cuenta (y el espejo del dispositivo con sesión). Lanza si el navegador no deja guardar. */
+  C.setSaved = ids => { const a = uniq(ids); wr('cu-saved', a); if (C.session()) wr('mi-favs', a); };
+  /* Corazón optimista: pinta al instante, guarda y, si falla, revierte el botón y avisa. */
+  C.paintHeart = (b, on) => {
+    if (!b) return; const t = b.dataset.t || 'la propiedad';
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', (on ? 'Quitar de guardadas: ' : 'Guardar: ') + t);
+    const s = b.querySelector('svg'); if (s) s.classList.toggle('fill', on);
+  };
+  C.toggleSaved = (id, btn, force) => new Promise(res => {
+    const before = C.savedIds(), on = force != null ? force : !before.includes(id);
+    C.paintHeart(btn, on);
+    setTimeout(() => {
+      try { C.setSaved(on ? before.filter(x => x !== id).concat(id) : before.filter(x => x !== id)); res(on); }
+      catch (e) { C.paintHeart(btn, !on); say('No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo.'); res(null); }
+    }, 260);
+  });
+  C.cmpSet = ids => { try { localStorage.setItem('movein-compare', JSON.stringify(uniq(ids).slice(0, 4))); return true; } catch (e) { say('Tu navegador no deja guardar la comparación'); return false; } };
   C.unread = () => { let n = localStorage.getItem('cu-unread'); return n === null ? 3 : +n; };
 
   /* ---------- Navegación del cliente (referencia 3/5 y 4/5) ---------- */
@@ -113,7 +193,10 @@ window.CU = window.CU || {};
   /* ---------- Shell del área de cliente ---------- */
   C.shell = o => {
     const st = C.state(), id = document.body.dataset.screen, active = o.active || sameGroup[id] || id;
+    C.onSaved = null; C.onSelClear = null; C.sel = null;
     const title = o.title; document.title = `${title} · MOVE IN`;
+    /* El área de cliente es la cuenta con sesión: si se entra sin sesión (enlace directo), se inicia y se migran las favoritas. */
+    if (!C.session()) { const n = C.login(); if (n > 0) try { sessionStorage.setItem('cu-migr', n); } catch (e) { } }
     const un = C.unread();
     let body;
     const home = 'MX-SCR-301';
@@ -136,21 +219,31 @@ window.CU = window.CU || {};
       <nav class="cu-tabbar" aria-label="Navegación principal">${tabs}</nav></div>`;
     const l = $('[data-cu-lang]'); if (l) l.value = localStorage.getItem('movein-language') || 'es';
     if ((st === 'normal' || st === 'offline') && o.after) o.after();
+    let mg = 0; try { mg = +sessionStorage.getItem('cu-migr') || 0; } catch (e) { }
+    if (mg && id !== 'MX-SCR-302') { setTimeout(() => say(`Sumamos ${mg} favorita${mg > 1 ? 's' : ''} de este dispositivo a tu cuenta`), 400); try { sessionStorage.removeItem('cu-migr'); } catch (e) { } }
   };
+  /* Barra de selección para comparar (2–4 fichas elegidas por la persona). */
+  C.selBar = sel => `<div class="cu-selbar" role="region" aria-label="Comparar propiedades" ${sel.size ? '' : 'hidden'}><span class="cu-selc"><b>${sel.size}</b> de 4</span><span class="cu-selh">${sel.size < 2 ? 'Elige al menos 2 para comparar' : 'Listas para comparar lado a lado'}</span><button class="btn btn-ghost btn-sm" type="button" data-selclear>Cancelar</button><button class="btn btn-primary btn-sm" type="button" data-selgo ${sel.size < 2 ? 'disabled' : ''}>${ic('swap')}Comparar</button></div>`;
+  C.selGo = sel => { if (sel.size < 2) return say('Elige al menos 2 propiedades para comparar'); if (C.cmpSet([...sel])) location.href = 'MX-SCR-115.html'; };
+  C.selToggle = (sel, id, input) => { if (input.checked && sel.size >= 4) { input.checked = false; say('Puedes comparar hasta 4 propiedades'); return false; } input.checked ? sel.add(id) : sel.delete(id); return true; };
   C.empty = (i, t, d, cta = '', kind = '') => `<div class="cu-empty ${kind}" role="status"><div class="cu-empty-i">${ic(i)}</div><h2>${t}</h2><p>${d}</p><div class="cu-empty-a">${cta}</div></div>`;
   C.btn = (l, o = {}) => `<button class="btn ${o.cls || 'btn-outline'} ${o.sm ? 'btn-sm' : ''}" type="button" ${o.go ? `data-go="${o.go}"` : ''} ${o.toast ? `data-toast="${o.toast}"` : ''} ${o.modal ? `data-modal="${o.modal}"` : ''} ${o.w ? 'data-w' : ''} ${o.aria ? `aria-label="${o.aria}"` : ''}>${o.ic ? ic(o.ic) : ''}${l}</button>`;
 
   /* ---------- Tarjeta de propiedad (referencia 3/5) ---------- */
-  const scoreBox = s => `<div class="cu-score" title="MOVE IN Score ${s}"><b>${s}</b><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 6c5-5 10-5 16 0s11 5 16 0" fill="none" stroke="#FF3131" stroke-width="2.200" stroke-linecap="round"/></svg><small>MOVE IN SCORE</small></div>`;
+  /* Foto primero (4:3): insignia en píldora arriba a la izquierda, corazón arriba a la derecha, casilla de comparar abajo;
+     debajo título, zona, 2–3 atributos y precio con su moneda. Sin botones dentro de enlaces. */
   C.card = (p, o = {}) => {
-    const sel = p.select ? '<span class="cu-sel">MOVE IN SELECT <svg viewBox="0 0 24 24" width="11" height="11" fill="#FFC53D"><path d="m12 2 2.900 6.300 6.800.7-5.100 4.600 1.500 6.800L12 17l-6.100 3.400 1.500-6.800L2.300 9l6.800-.7Z"/></svg></span>' : (p.nuevo ? '<span class="cu-sel cu-new">Nuevo</span>' : (p.precioAnterior ? '<span class="cu-sel cu-new">Bajó de precio</span>' : ''));
-    const heart = o.noHeart ? '' : `<button class="cu-heart on" data-cu-heart="${p.id}" aria-label="Quitar de guardadas: ${esc(p.titulo)}" aria-pressed="true" data-w>${ic('heart', 'fill')}</button>`;
+    const sel = p.select ? '<span class="cu-sel">MOVE IN SELECT <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="m12 2 2.900 6.300 6.800.7-5.100 4.600 1.500 6.800L12 17l-6.100 3.400 1.500-6.800L2.300 9l6.800-.7Z"/></svg></span>' : (p.nuevo ? '<span class="cu-sel cu-new">Nuevo</span>' : (p.precioAnterior ? '<span class="cu-sel cu-new">Bajó de precio</span>' : ''));
+    const on = o.noHeart ? false : (o.saved != null ? o.saved : C.isSaved(p.id));
+    const heart = o.noHeart ? '' : `<button class="cu-heart ${on ? 'on' : ''}" type="button" data-cu-heart="${p.id}" data-t="${esc(p.titulo)}" aria-label="${on ? 'Quitar de guardadas' : 'Guardar'}: ${esc(p.titulo)}" aria-pressed="${on}" data-w>${ic('heart', on ? 'fill' : '')}</button>`;
+    const pick = o.pick ? `<label class="cu-pick" title="Elegir para comparar"><input type="checkbox" data-pick="${p.id}" ${o.pick.has(p.id) ? 'checked' : ''} aria-label="Comparar ${esc(p.titulo)}"><span>${ic('check')}Comparar</span></label>` : '';
     const photos = [0, 1, 2].map(i => C.photo(p, i));
-    return `<article class="cu-card ${o.row ? 'row' : ''}" data-id="${p.id}" data-tipo="${p.tipo}">
-      <div class="cu-card-img"><a href="MX-SCR-107.html?id=${p.id}" aria-label="Ver ${esc(p.titulo)}"><img src="${photos[0]}" data-ph='${JSON.stringify(photos)}' data-i="0" alt="${esc(p.titulo)}" loading="lazy"></a>${sel}${heart}
-        <button class="cu-arrow l" data-cu-slide="-1" aria-label="Foto anterior">${ic('left')}</button><button class="cu-arrow r" data-cu-slide="1" aria-label="Foto siguiente">${ic('right')}</button></div>
-      <div class="cu-card-b"><div class="cu-card-t"><a href="MX-SCR-107.html?id=${p.id}"><h3>${esc(p.titulo)}</h3></a><p class="cu-loc">${esc(p.zona)}, ${p.pais === 'DO' ? 'R. Dominicana' : 'México'}</p><p class="cu-price">${C.money(p)}</p></div>${scoreBox(p.score)}
-      <div class="cu-facts"><span>${ic('bed')}<b>${p.recamaras}</b></span><span>${ic('bath')}<b>${p.banos}</b></span><span>${ic('area')}<b>${p.m2} m²</b></span></div>${o.extra || ''}</div></article>`;
+    const attrs = [p.tipo === 'renta' ? 'Renta' : 'Venta', p.recamaras ? `${p.recamaras} rec.` : '', p.banos ? `${p.banos} baños` : '', p.m2 ? `${p.m2} m²` : ''].filter(Boolean).slice(0, 4);
+    return `<article class="cu-card ${o.row ? 'row' : ''} ${o.pick && o.pick.has(p.id) ? 'picked' : ''}" data-id="${p.id}" data-tipo="${p.tipo}">
+      <div class="cu-card-img"><a href="MX-SCR-107.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${photos[0]}" data-ph='${JSON.stringify(photos)}' data-i="0" alt="" loading="lazy"></a>${sel}${heart}${pick}
+        <button class="cu-arrow l" type="button" data-cu-slide="-1" aria-label="Foto anterior de ${esc(p.titulo)}">${ic('left')}</button><button class="cu-arrow r" type="button" data-cu-slide="1" aria-label="Foto siguiente de ${esc(p.titulo)}">${ic('right')}</button></div>
+      <div class="cu-card-b"><div class="cu-card-t"><a href="MX-SCR-107.html?id=${p.id}"><h3>${esc(p.titulo)}</h3></a><span class="cu-scorep" title="MOVE IN Score">${p.score}</span></div><p class="cu-loc">${esc(p.zona)}, ${p.pais === 'DO' ? 'R. Dominicana' : 'México'}</p>
+      <p class="cu-facts">${attrs.map(a => `<span>${a}</span>`).join('')}</p><p class="cu-price"><b>${C.money(p).replace(/ \/mes$/, '')}</b>${p.tipo === 'renta' ? ' <small>/mes</small>' : ''}</p>${o.extra || ''}</div></article>`;
   };
 
   /* ---------- Formularios y validación (auth, perfil, modales) ---------- */
@@ -189,6 +282,14 @@ window.CU = window.CU || {};
     if ((n = t.closest('[data-cu-slide]'))) {
       const img = $('img', n.closest('.cu-card-img')), ph = JSON.parse(img.dataset.ph); let i = (+img.dataset.i + +n.dataset.cuSlide + ph.length) % ph.length; img.dataset.i = i; img.src = ph[i]; return;
     }
+    if ((n = t.closest('[data-cu-heart]'))) {
+      e.preventDefault(); if (n.dataset.busy) return; n.dataset.busy = '1'; const id = n.dataset.cuHeart;
+      C.toggleSaved(id, n).then(on => { delete n.dataset.busy; if (on === null) return; if (C.onSaved) C.onSaved(id, on, n); else say(on ? 'Guardada en tu cuenta' : 'Quitada de tus guardadas'); });
+      return;
+    }
+    if ((n = t.closest('[data-logout]'))) { C.logout(); location.href = 'MX-SCR-101.html'; return; }
+    if ((n = t.closest('[data-selclear]'))) { if (C.onSelClear) C.onSelClear(); return; }
+    if ((n = t.closest('[data-selgo]'))) { if (C.sel) C.selGo(C.sel); return; }
   }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('cu-menu'); });
   document.addEventListener('input', e => {
@@ -205,7 +306,7 @@ window.CU = window.CU || {};
     if (f.closest('.cu-auth.cu-off')) { say('Sin conexión · no se puede enviar ahora'); return; }
     if (!C.validate(f)) return;
     const b = $('[type=submit]', f); if (b) C.busy(b, f.dataset.busy || 'Procesando…');
-    const dest = f.dataset.dest; setTimeout(() => { if (dest) location.href = dest; else if (f.dataset.done) { C.done(f); } }, 900);
+    const dest = f.dataset.dest; setTimeout(() => { if (f.dataset.authLogin === '1') C.login(); if (dest) location.href = dest; else if (f.dataset.done) { C.done(f); } }, 900);
   });
   C.done = f => { const d = f.dataset.done; if (d && C.doneFn[d]) C.doneFn[d](f); };
   C.doneFn = {};
@@ -234,17 +335,18 @@ window.CU = window.CU || {};
   /* 201 · Iniciar sesión */
   MXP['MX-SCR-201'] = () => C.auth({
     title: 'Iniciar sesión', quote: 'Tus favoritas, tus visitas y tu Concierge, en un solo lugar.',
-    body: st => `<h1>Inicia sesión</h1><p class="cu-lead">Accede a tus propiedades guardadas, y visitas.</p>
+    body: st => { const nf = C.session() ? 0 : C.deviceFavs().length, next = C.nextUrl('MX-SCR-301.html'), np = C.nextParam(); return `<span class="cu-demopill">${ic('info')} Entorno de demostración · acceso simulado</span><h1>Inicia sesión</h1><p class="cu-lead">Accede a tus propiedades guardadas y a tus visitas.${np ? ' Al entrar volverás a la página donde estabas.' : ''}</p>
       ${st === 'error' ? banner('<b>No pudimos iniciar sesión.</b> El correo o la contraseña no coinciden. Te quedan 3 intentos antes de bloquear el acceso por 15 minutos.') : ''}
+      ${nf && st !== 'error' ? `<div class="cu-banner ok" role="status">${ic('heart')}<span><b>Tus ${nf} favorita${nf > 1 ? 's' : ''} de este dispositivo se sumarán a tu cuenta</b> al entrar, sin duplicar las que ya tengas.</span></div>` : ''}
       <div class="cu-seg" role="tablist" aria-label="Método de acceso"><button type="button" class="on" role="tab" aria-selected="true" data-cu-m="pw">Contraseña</button><button type="button" role="tab" aria-selected="false" data-cu-m="magic">Enlace mágico</button></div>
-      <form data-cu-form data-dest="MX-SCR-301.html" data-busy="Ingresando…" id="f-pw" novalidate>
+      <form data-cu-form data-auth-login="1" data-dest="${esc(next)}" data-busy="Ingresando…" id="f-pw" novalidate>
         ${C.fld('Correo electrónico', 'email', { type: 'email', ph: 'contacto@ejemplo.com', req: 1, kind: 'email', ac: 'email', ic: 'mail', val: st === 'normal' || st === 'vacio' || st === 'offline' ? '' : 'contacto@ejemplo.com' })}
         ${C.fld('Contraseña', 'password', { type: 'password', ph: 'Tu contraseña', req: 1, ac: 'current-password', pw: 1, ic: 'lock' })}
         <div class="cu-row"><label class="cu-chk"><input type="checkbox" checked> <span>Recordarme en este equipo</span></label><a href="MX-SCR-203.html" class="cu-lnk">¿Olvidaste tu contraseña?</a></div>
-        <button class="btn btn-primary cu-full" type="submit" data-w>Iniciar sesión</button></form>
-      <form data-cu-form data-done="magic" id="f-magic" hidden novalidate><p class="cu-hint">Te enviamos un enlace de un solo uso: no necesitas contraseña.</p>${C.fld('Correo electrónico', 'memail', { type: 'email', ph: 'contacto@ejemplo.com', req: 1, kind: 'email', ic: 'mail' })}<button class="btn btn-primary cu-full" type="submit" data-w>Enviarme el enlace</button></form>
-      <div id="magic-ok" hidden class="cu-okbox">${ic('mail')}<h2>Revisa tu correo</h2><p>Enviamos un enlace de acceso a <b>contacto@ejemplo.com</b>. Caduca en 15 minutos.</p><a class="btn btn-primary" href="MX-SCR-301.html">Abrir enlace de ejemplo</a><button class="btn btn-ghost" type="button" data-toast="Reenviamos el enlace · revisa tu bandeja">Reenviar enlace</button></div>
-      ${social}<p class="cu-alt">¿Aún no tienes cuenta? <a href="MX-SCR-202.html" class="cu-lnk">Crear cuenta</a></p>`,
+        <button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Iniciar sesión</button></form>
+      <form data-cu-form data-done="magic" id="f-magic" hidden novalidate><p class="cu-hint">Te enviamos un enlace de un solo uso: no necesitas contraseña.</p>${C.fld('Correo electrónico', 'memail', { type: 'email', ph: 'contacto@ejemplo.com', req: 1, kind: 'email', ic: 'mail' })}<button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Enviarme el enlace</button></form>
+      <div id="magic-ok" hidden class="cu-okbox">${ic('mail')}<h2>Revisa tu correo</h2><p>Enviamos un enlace de acceso a <b>contacto@ejemplo.com</b>. Caduca en 15 minutos y solo sirve una vez.</p><a class="btn btn-primary cu-cta-red" href="${esc(next)}" onclick="window.CU&&CU.login()">Abrir enlace de ejemplo</a><button class="btn btn-ghost" type="button" data-toast="Reenviamos el enlace · revisa tu bandeja">Reenviar enlace</button></div>
+      ${social}<p class="cu-alt">¿Aún no tienes cuenta? <a href="MX-SCR-202.html${np}" class="cu-lnk">Crear cuenta</a></p>`; },
     err: f => C.setErr(f, { password: 'Revisa tu contraseña e inténtalo de nuevo.' }),
     after: () => {
       $$('[data-cu-m]').forEach(b => b.onclick = () => { const m = b.dataset.cuM; $$('[data-cu-m]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); $('#f-pw').hidden = m !== 'pw'; $('#f-magic').hidden = m !== 'magic'; $('#magic-ok').hidden = true; });
@@ -255,17 +357,17 @@ window.CU = window.CU || {};
   /* 202 · Registro */
   MXP['MX-SCR-202'] = () => C.auth({
     title: 'Crear cuenta', quote: 'Guarda propiedades, agenda visitas y sigue tu Journey.',
-    body: st => `<h1>Crea tu cuenta</h1><p class="cu-lead">Es gratis y tarda menos de un minuto. Tu Concierge te contactará solo si lo pides.</p>
+    body: st => { const np = C.nextParam(); return `<span class="cu-demopill">${ic('info')} Entorno de demostración · registro simulado</span><h1>Crea tu cuenta</h1><p class="cu-lead">Es gratis y tarda menos de un minuto. Tu Concierge te contactará solo si lo pides.</p>
       ${st === 'error' ? banner('<b>Este correo ya tiene una cuenta.</b> Inicia sesión o recupera tu contraseña.') : ''}
-      <form data-cu-form data-dest="MX-SCR-205.html" data-busy="Creando cuenta…" novalidate>
+      <form data-cu-form data-auth-login="1" data-dest="MX-SCR-205.html${np}" data-busy="Creando cuenta…" novalidate>
         <div class="cu-2f">${C.fld('Nombre', 'nombre', { req: 1, ph: 'Tu nombre', ac: 'given-name', min: 2 })}${C.fld('Apellido', 'apellido', { req: 1, ph: 'Tu apellido', ac: 'family-name', min: 2 })}</div>
         ${C.fld('Correo electrónico', 'email', { type: 'email', req: 1, kind: 'email', ph: 'contacto@ejemplo.com', ic: 'mail', ac: 'email', val: st === 'error' ? 'contacto@ejemplo.com' : null })}
         ${C.fld('Teléfono (opcional)', 'tel', { type: 'tel', kind: 'tel', ph: '+52 55 0000 0000', ic: 'phone', ac: 'tel', hint: 'Solo para coordinar visitas. Puedes cambiarlo después.' })}
         <div class="cu-f"><label>Busco</label><div class="cu-pills" role="group" aria-label="Qué buscas"><button type="button" class="on" data-pill>Comprar</button><button type="button" data-pill>Rentar</button><button type="button" data-pill>Invertir</button></div></div>
         ${C.fld('Contraseña', 'password', { type: 'password', req: 1, pw: 1, strength: 1, ph: 'Crea una contraseña', ac: 'new-password', ic: 'lock' })}${C.meter()}
         <div class="cu-f"><label class="cu-chk"><input type="checkbox" name="terms" data-req> <span>Acepto los <a class="cu-lnk" href="MX-SCR-124.html">Términos</a> y el <a class="cu-lnk" href="MX-SCR-123.html">Aviso de privacidad</a>.</span></label><small class="cu-err" role="alert"></small></div>
-        <button class="btn btn-primary cu-full" type="submit" data-w>Crear cuenta</button></form>
-      ${social}<p class="cu-alt">¿Ya tienes cuenta? <a href="MX-SCR-201.html" class="cu-lnk">Inicia sesión</a></p>`,
+        <button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Crear cuenta</button></form>
+      ${social}<p class="cu-alt">¿Ya tienes cuenta? <a href="MX-SCR-201.html${np}" class="cu-lnk">Inicia sesión</a></p>`; },
     err: f => C.setErr(f, { email: 'Ya existe una cuenta con este correo.' }),
     after: () => $$('[data-pill]').forEach(b => b.onclick = () => { $$('[data-pill]').forEach(x => x.classList.toggle('on', x === b)); })
   });
@@ -273,31 +375,35 @@ window.CU = window.CU || {};
   /* 203 · Recuperar contraseña */
   MXP['MX-SCR-203'] = () => C.auth({
     title: 'Recuperar contraseña', quote: 'Recuperar tu acceso toma un minuto.',
-    body: st => `<a class="cu-back" href="MX-SCR-201.html">${ic('left')} Volver a iniciar sesión</a><div id="rec-form"><h1>Recupera tu contraseña</h1><p class="cu-lead">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.</p>
+    body: st => `<a class="cu-back" href="MX-SCR-201.html">${ic('left')} Volver a iniciar sesión</a><span class="cu-demopill">${ic('info')} Entorno de demostración · sin envío de correo real</span><div id="rec-form"><h1>Recupera tu contraseña</h1><p class="cu-lead">Escribe el correo de tu cuenta y te enviaremos un enlace de un solo uso para crear una contraseña nueva.</p>
       ${st === 'error' ? banner('<b>No pudimos enviar el correo.</b> Hubo un problema temporal con el servicio de correo. Inténtalo de nuevo en unos minutos.') : ''}
-      <form data-cu-form data-done="rec" novalidate>${C.fld('Correo electrónico', 'email', { type: 'email', req: 1, kind: 'email', ph: 'contacto@ejemplo.com', ic: 'mail', ac: 'email', val: st === 'error' ? 'contacto@ejemplo.com' : null })}<button class="btn btn-primary cu-full" type="submit" data-w>Enviar enlace</button></form></div>
-      <div id="rec-ok" class="cu-okbox" hidden>${ic('mail')}<h2>Revisa tu correo</h2><p>Si <b>contacto@ejemplo.com</b> tiene una cuenta, recibirás un enlace en unos minutos. Caduca en 30 minutos.</p><a class="btn btn-primary" href="MX-SCR-204.html">Abrir enlace de ejemplo</a><button class="btn btn-ghost" type="button" data-toast="Reenviamos el correo">Reenviar correo</button><a class="cu-lnk" href="MX-SCR-201.html">Volver a iniciar sesión</a></div>`,
+      <form data-cu-form data-done="rec" novalidate>${C.fld('Correo electrónico', 'email', { type: 'email', req: 1, kind: 'email', ph: 'contacto@ejemplo.com', ic: 'mail', ac: 'email', val: st === 'error' ? 'contacto@ejemplo.com' : null })}<button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Enviar enlace</button></form></div>
+      <div id="rec-ok" class="cu-okbox" hidden>${ic('mail')}<h2>Revisa tu correo</h2><p>Si <b>contacto@ejemplo.com</b> tiene una cuenta, recibirás un enlace en unos minutos. Caduca en 30 minutos y es de un solo uso.</p><a class="btn btn-primary cu-cta-red" href="MX-SCR-204.html">Abrir enlace de ejemplo</a><a class="btn btn-outline" href="MX-SCR-204.html?estado=usado">Ver ejemplo de enlace ya usado</a><button class="btn btn-ghost" type="button" data-toast="Reenviamos el correo">Reenviar correo</button><a class="cu-lnk" href="MX-SCR-201.html">Volver a iniciar sesión</a></div>`,
     after: () => { C.doneFn.rec = () => { $('#rec-form').hidden = true; $('#rec-ok').hidden = false; }; }
   });
 
   /* 204 · Restablecer contraseña */
   MXP['MX-SCR-204'] = () => C.auth({
     title: 'Restablecer contraseña', quote: 'Elige una contraseña segura y listo.',
-    body: st => st === 'error'
-      ? `<div class="cu-lockbox">${ic('clock')}<h1>El enlace venció</h1><p>Por seguridad, los enlaces para restablecer la contraseña duran 30 minutos y solo funcionan una vez. Solicita uno nuevo.</p><a class="btn btn-primary" href="MX-SCR-203.html">Solicitar enlace nuevo</a><a class="btn btn-outline" href="MX-SCR-201.html">Volver a iniciar sesión</a></div>`
-      : `<div id="rst-form"><h1>Crea una contraseña nueva</h1><p class="cu-lead">Para la cuenta <b>contacto@ejemplo.com</b>. Úsala solo en MOVE IN.</p>
-      <form data-cu-form data-done="rst" novalidate>${C.fld('Contraseña nueva', 'password', { type: 'password', req: 1, pw: 1, strength: 1, ac: 'new-password', ic: 'lock', ph: 'Mínimo 8 caracteres' })}${C.meter()}${C.fld('Confirma la contraseña', 'password2', { type: 'password', req: 1, pw: 1, match: '#f-password', ac: 'new-password', ic: 'lock', ph: 'Repite la contraseña' })}<button class="btn btn-primary cu-full" type="submit" data-w>Guardar contraseña</button></form></div>
-      <div id="rst-ok" class="cu-okbox" hidden>${ic('check2')}<h2>Contraseña actualizada</h2><p>Cerramos tus otras sesiones por seguridad. Ya puedes iniciar sesión con tu contraseña nueva.</p><a class="btn btn-primary" href="MX-SCR-201.html">Ir a iniciar sesión</a></div>`,
+    body: st => {
+      if (st === 'error' || st === 'expirado' || st === 'usado' || st === 'invalido') {
+        const used = st === 'usado', inv = st === 'invalido';
+        return `<div class="cu-lockbox">${ic(inv ? 'alert' : 'clock')}<h1>${used ? 'Este enlace ya fue utilizado' : inv ? 'El enlace no es válido' : 'El enlace venció'}</h1><p>${used ? 'Por seguridad, cada enlace para restablecer contraseña funciona una sola vez. Si necesitas cambiarla de nuevo, solicita otro.' : inv ? 'El enlace está incompleto o alterado. Solicita uno nuevo desde la pantalla de recuperación.' : 'Por seguridad, los enlaces para restablecer la contraseña duran 30 minutos y solo funcionan una vez. Solicita uno nuevo.'}</p><a class="btn btn-primary cu-cta-red" href="MX-SCR-203.html">Solicitar enlace nuevo</a><a class="btn btn-outline" href="MX-SCR-201.html">Volver a iniciar sesión</a></div>`;
+      }
+      return `<span class="cu-demopill">${ic('info')} Enlace de recuperación · válido 30 min · un solo uso</span><div id="rst-form"><h1>Crea una contraseña nueva</h1><p class="cu-lead">Para la cuenta <b>contacto@ejemplo.com</b>. Úsala solo en MOVE IN.</p>
+      <form data-cu-form data-done="rst" novalidate>${C.fld('Contraseña nueva', 'password', { type: 'password', req: 1, pw: 1, strength: 1, ac: 'new-password', ic: 'lock', ph: 'Mínimo 8 caracteres' })}${C.meter()}${C.fld('Confirma la contraseña', 'password2', { type: 'password', req: 1, pw: 1, match: '#f-password', ac: 'new-password', ic: 'lock', ph: 'Repite la contraseña' })}<button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Guardar contraseña</button></form></div>
+      <div id="rst-ok" class="cu-okbox" hidden>${ic('check2')}<h2>Contraseña actualizada</h2><p>Cerramos tus otras sesiones por seguridad y marcamos este enlace como usado. Ya puedes iniciar sesión con tu contraseña nueva.</p><a class="btn btn-primary cu-cta-red" href="MX-SCR-201.html">Ir a iniciar sesión</a></div>`;
+    },
     after: () => { C.doneFn.rst = () => { $('#rst-form').hidden = true; $('#rst-ok').hidden = false; }; }
   });
 
   /* 205 · Verificación de correo / 2FA */
   MXP['MX-SCR-205'] = () => C.auth({
     title: 'Verificación en dos pasos', quote: 'Un paso más para proteger tu cuenta.',
-    body: st => { const bo = q().get('rol') === 'backoffice'; return `<a class="cu-back" href="MX-SCR-201.html">${ic('left')} Cancelar</a><h1>Verifica tu identidad</h1><p class="cu-lead">Escribe el código de 6 dígitos que enviamos a <b>c•••••@ejemplo.com</b>. ${bo ? 'Por seguridad, el acceso al backoffice siempre lo pide.' : 'Confirma tu correo para activar la cuenta.'}</p>
+    body: st => { const bo = q().get('rol') === 'backoffice', dest = bo ? C.nextUrl('MX-SCR-601.html') : C.nextUrl('MX-SCR-301.html'); return `<a class="cu-back" href="MX-SCR-201.html${C.nextParam()}">${ic('left')} Cancelar</a><span class="cu-demopill">${ic('shield')} Verificación demostrativa · cualquier código de 6 dígitos</span><h1>Verifica tu identidad</h1><p class="cu-lead">Escribe el código de 6 dígitos que enviamos a <b>c•••••@ejemplo.com</b>. ${bo ? 'Por seguridad, el acceso al backoffice siempre lo pide.' : 'Confirma tu correo para activar la cuenta.'}</p>
       ${st === 'error' ? banner('<b>El código no es correcto o ya venció.</b> Revisa los dígitos o pide uno nuevo.') : ''}
-      <form data-cu-form data-dest="${bo ? 'MX-SCR-601.html' : 'MX-SCR-301.html'}" data-busy="Verificando…" novalidate id="f-otp"><div class="cu-otp" role="group" aria-label="Código de 6 dígitos">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Dígito ${i + 1}" autocomplete="${i ? 'off' : 'one-time-code'}" ${st === 'error' ? 'aria-invalid="true" class="bad"' : ''} value="${st === 'error' ? '1234 56'.replace(' ', '')[i] : ''}">`).join('')}</div><small class="cu-err" id="otp-err" role="alert"></small>
-      <button class="btn btn-primary cu-full" type="submit" data-w>Verificar y continuar</button></form>
+      <form data-cu-form data-dest="${esc(dest)}" data-busy="Verificando…" novalidate id="f-otp"><div class="cu-otp" role="group" aria-label="Código de 6 dígitos">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Dígito ${i + 1}" autocomplete="${i ? 'off' : 'one-time-code'}" ${st === 'error' ? 'aria-invalid="true" class="bad"' : ''} value="${st === 'error' ? '1234 56'.replace(' ', '')[i] : ''}">`).join('')}</div><small class="cu-err" id="otp-err" role="alert"></small>
+      <button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Verificar y continuar</button></form>
       <p class="cu-alt"><span id="otp-t">Puedes pedir otro código en <b>0:30</b></span> <button class="cu-lnk cu-lb" id="otp-re" data-toast="Enviamos un código nuevo" hidden type="button">Reenviar código</button></p>
       <p class="cu-alt"><button class="cu-lnk cu-lb" type="button" data-toast="Método alternativo: app autenticadora (demostración)">Usar otro método</button> · <a class="cu-lnk" href="MX-SCR-121.html">No recibí el código</a></p>`; },
     after: () => {
@@ -322,16 +428,19 @@ window.CU = window.CU || {};
   /* 206 · Invitación aceptada */
   MXP['MX-SCR-206'] = () => C.auth({
     title: 'Acepta tu invitación', quote: 'Te invitaron a formar parte de MOVE IN.',
-    body: st => { const interno = q().get('rol') === 'interno'; return st === 'error'
-      ? `<div class="cu-lockbox">${ic('clock')}<h1>Esta invitación venció</h1><p>Las invitaciones son válidas por 7 días. Pide a quien te invitó que envíe una nueva; tu información no se perdió.</p><a class="btn btn-primary" href="MX-SCR-121.html">Contactar a MOVE IN</a><a class="btn btn-outline" href="MX-SCR-201.html">Ya tengo cuenta</a></div>`
-      : `<h1>Te invitaron a MOVE IN</h1><p class="cu-lead">Crea tu contraseña para activar tu acceso como <b>${interno ? 'usuario interno (Asesor)' : 'Propietario'}</b>.</p>
+    body: st => { const interno = q().get('rol') === 'interno';
+      if (st === 'error' || st === 'expirado' || st === 'usado') {
+        const used = st === 'usado';
+        return `<div class="cu-lockbox">${ic('clock')}<h1>${used ? 'Esta invitación ya fue aceptada' : 'Esta invitación venció'}</h1><p>${used ? 'Tu cuenta ya está activa con este correo. Inicia sesión o recupera tu contraseña si no la recuerdas.' : 'Las invitaciones son válidas por 7 días. Pide a quien te invitó que envíe una nueva; tu información no se perdió.'}</p><a class="btn btn-primary cu-cta-red" href="${used ? 'MX-SCR-201.html' : 'MX-SCR-121.html'}">${used ? 'Iniciar sesión' : 'Contactar a MOVE IN'}</a><a class="btn btn-outline" href="${used ? 'MX-SCR-203.html' : 'MX-SCR-201.html'}">${used ? 'Recuperar contraseña' : 'Ya tengo cuenta'}</a></div>`;
+      }
+      return `<span class="cu-demopill">${ic('info')} Invitación demostrativa · vence en 3 días</span><h1>Te invitaron a MOVE IN</h1><p class="cu-lead">Crea tu contraseña para activar tu acceso como <b>${interno ? 'usuario interno (Asesor)' : 'Propietario'}</b>.</p>
       <div class="cu-invite"><span class="cu-av cu-av-lg" aria-hidden="true">${interno ? 'EQ' : 'MV'}</span><div><b>${interno ? 'Administración de MOVE IN' : 'Equipo de Propietarios MOVE IN'}</b><small>te invitó el 5 dic · vence en 3 días</small></div><span class="badge ${interno ? 'info' : 'ok'}">${interno ? 'Asesor' : 'Propietario'}</span></div>
       <form data-cu-form data-dest="${interno ? 'MX-SCR-601.html' : 'MX-SCR-401.html'}" data-busy="Activando acceso…" novalidate>
         ${C.fld('Correo de la invitación', 'email', { type: 'email', val: 'contacto@ejemplo.com', ro: 1, ic: 'mail', hint: 'No se puede cambiar: está ligado a la invitación.' })}
         ${C.fld('Nombre completo', 'nombre', { req: 1, min: 3, ph: 'Tu nombre y apellido', ac: 'name' })}
         ${C.fld('Contraseña', 'password', { type: 'password', req: 1, pw: 1, strength: 1, ac: 'new-password', ic: 'lock', ph: 'Crea una contraseña' })}${C.meter()}
         <div class="cu-f"><label class="cu-chk"><input type="checkbox" data-req> <span>Acepto los <a class="cu-lnk" href="MX-SCR-124.html">Términos</a> y el <a class="cu-lnk" href="MX-SCR-123.html">Aviso de privacidad</a>.</span></label><small class="cu-err" role="alert"></small></div>
-        <button class="btn btn-primary cu-full" type="submit" data-w>Aceptar invitación y entrar</button></form><p class="cu-alt">¿No esperabas esta invitación? <a class="cu-lnk" href="MX-SCR-121.html">Avísanos</a></p>`; }
+        <button class="btn btn-primary cu-cta-red cu-full" type="submit" data-w>Aceptar invitación y entrar</button></form><p class="cu-alt">¿No esperabas esta invitación? <a class="cu-lnk" href="MX-SCR-121.html">Avísanos</a></p>`; }
   });
 })(window.CU);
 
@@ -343,62 +452,79 @@ window.CU = window.CU || {};
   const { $, $$, ic, esc, say } = C;
   const K = () => window.K || window.MXK;
   C.COLS = [
-    { id: 'c1', n: 'Villas frente al mar', d: 'Casas con vista y acceso a playa en Punta Cana.', ids: ['MI-DO-030', 'MI-DO-029', 'MI-DO-034', 'MI-DO-033'], share: 2, upd: 'hace 2 días' },
+    { id: 'c1', n: 'Villas frente al mar', d: 'Casas con vista y acceso a playa en Punta Cana.', ids: ['MI-DO-030', 'MI-DO-029', 'MI-DO-034', 'MI-DO-033'], share: 0, upd: 'hace 2 días' },
     { id: 'c2', n: 'Para rentar en Ciudad de México', d: 'Opciones amuebladas cerca del trabajo.', ids: ['MI-1002', 'MI-DO-031', 'MI-DO-026'], share: 0, upd: 'hace 5 días' },
-    { id: 'c3', n: 'Inversión Punta Cana', d: 'Unidades con buena renta vacacional.', ids: ['MI-DO-025', 'MI-DO-027', 'MI-DO-028', 'MI-DO-032'], share: 1, upd: 'hace 1 semana' },
+    { id: 'c3', n: 'Inversión Punta Cana', d: 'Unidades con buena renta vacacional.', ids: ['MI-DO-025', 'MI-DO-027', 'MI-DO-028', 'MI-DO-032'], share: 0, upd: 'hace 1 semana' },
     { id: 'c4', n: 'Favoritas para decidir', d: 'Mis finalistas para comparar con mi Concierge.', ids: ['MI-DO-030', 'MI-1001', 'MI-DO-032'], share: 1, upd: 'ayer' }
   ];
   const usd = p => p.moneda === 'USD' ? p.precio : p.moneda === 'DOP' ? p.precio / 59 : p.precio / 18;
 
-  /* Modal: agregar a colección */
-  const kreg = () => {
-    const k = K(); if (!k || k._cuReg) return; k._cuReg = 1;
-    k.reg('cu-addcol', () => ({
-      title: 'Agregar a una colección',
-      body: `<p class="cu-hint" style="margin:0 0 12px">Las colecciones te ayudan a comparar y compartir con quien decide contigo.</p><div class="cu-colpick">${C.COLS.map(c => `<label class="cu-chk"><input type="checkbox" ${c.ids.includes(C._pick) ? 'checked' : ''}> <span><b>${esc(c.n)}</b><small>${c.ids.length} propiedades</small></span></label>`).join('')}</div>`,
-      actions: [{ l: 'Cancelar' }, { l: 'Guardar', cls: 'btn-primary', toast: 'Propiedad agregada a tus colecciones' }, { l: 'Nueva colección', cls: 'btn-ghost', go: 'MX-SCR-303.html' }]
-    }));
+  /* Diálogo: agregar a colecciones (se guarda de verdad; C.dialog y C.cols se definen más abajo) */
+  C.addColDlg = id => {
+    const cols = C.cols(), p = C.prop(id);
+    C.dialog({
+      title: 'Agregar a una colección', ok: 'Guardar', validate: false,
+      body: `<p class="cu-hint" style="margin:0 0 12px">«${esc(p ? p.titulo : 'Propiedad')}». Tus colecciones son privadas hasta que decidas compartirlas.</p><div class="cu-colpick">${cols.map(c => `<label class="cu-chk"><input type="checkbox" value="${c.id}" ${c.ids.includes(id) ? 'checked' : ''}> <span><b>${esc(c.n)}</b><small>${c.ids.length} propiedades · ${c.people.length || c.link ? 'Compartida' : 'Privada'}</small></span></label>`).join('')}</div><p style="margin:14px 0 0"><a class="cu-lnk" href="MX-SCR-303.html">Crear una colección nueva</a></p>`,
+      onOk: m => {
+        let n = 0; $$('.cu-colpick input', m).forEach(i => { const c = cols.find(x => x.id === i.value), has = c.ids.includes(id); if (i.checked && !has) { c.ids.push(id); c.upd = 'ahora'; n++; } if (!i.checked && has) { c.ids = c.ids.filter(x => x !== id); c.upd = 'ahora'; } });
+        try { C.setCols(cols); } catch (e) { say('No pudimos guardar el cambio. Inténtalo de nuevo.'); return false; }
+        say(n ? `Agregada a ${n} colección${n > 1 ? 'es' : ''}` : 'Colecciones actualizadas');
+      }
+    });
   };
+  /* Sugerencias para el estado vacío: verificadas y bien calificadas, de ambos mercados. */
+  C.suggest = (n = 4) => { const s = C.savedIds(), a = (window.MOVEIN_PROPERTIES || []).filter(p => p.publicado !== false && !s.includes(p.id)); return [...a.filter(p => p.pais === 'DO'), ...a.filter(p => p.pais !== 'DO')].sort((x, y) => (y.select ? 1 : 0) - (x.select ? 1 : 0) || y.score - x.score).filter((p, i, arr) => arr.findIndex(q => q.pais === p.pais) === i || i < n + 2).slice(0, n); };
+  C.emptySaved = () => `<div class="cu-empty cu-empty-saved" role="status"><div class="cu-empty-i">${ic('heart')}</div><h2>Aún no guardas propiedades</h2><p>Toca el corazón en cualquier propiedad para guardarla aquí. Después podrás elegir de 2 a 4 y compararlas lado a lado.</p><div class="cu-empty-a"><a class="btn btn-primary cu-red" href="MX-SCR-103.html">${ic('search')}Explorar propiedades</a></div></div>
+    <section class="cu-suggest" aria-labelledby="cu-sug-h"><div class="cu-sech"><h2 id="cu-sug-h">Para empezar, estas tienen el MOVE IN Score más alto</h2><a class="cu-link" href="MX-SCR-103.html">Ver todas</a></div><div class="cu-grid cu-grid4">${C.suggest(4).map(p => C.card(p, { saved: false })).join('')}</div></section>`;
 
   MXP['MX-SCR-302'] = () => {
-    kreg();
-    let tab = q302('tipo'), sort = 'rec', view = 'grid', shown = 6, ids = C.savedList().map(p => p.id);
+    let tab = q302('tipo'), sort = 'rec', view = 'grid', shown = 8, undo = null; const sel = new Set();
     function q302(k) { const v = new URLSearchParams(location.search).get(k); return v === 'venta' || v === 'renta' ? v : 'todo'; }
     const items = () => {
-      let a = ids.map(C.prop).filter(Boolean); const all = a;
-      const f = tab === 'todo' ? a : a.filter(p => p.tipo === tab);
-      const s = [...f]; if (sort === 'asc') s.sort((x, y) => usd(x) - usd(y)); else if (sort === 'desc') s.sort((x, y) => usd(y) - usd(x)); else if (sort === 'score') s.sort((x, y) => y.score - x.score);
+      const all = C.savedList(), f = tab === 'todo' ? all : all.filter(p => p.tipo === tab);
+      const s = f.slice().reverse(); /* más recientes primero: las últimas guardadas van al final del almacén */
+      if (sort === 'asc') s.sort((x, y) => usd(x) - usd(y)); else if (sort === 'desc') s.sort((x, y) => usd(y) - usd(x)); else if (sort === 'score') s.sort((x, y) => y.score - x.score);
       return { all, f: s };
     };
-    const extra = p => `<div class="cu-card-act"><button class="btn btn-outline btn-sm" data-addcol="${p.id}" data-w>${ic('folder')}Agregar a colección</button><button class="btn btn-ghost btn-sm" data-go="MX-SCR-115" >${ic('swap')}Comparar</button></div>`;
+    const extra = p => `<div class="cu-card-act"><button class="cu-textbtn" type="button" data-addcol="${p.id}" data-w>${ic('folder')}Agregar a colección</button></div>`;
+    const migrNote = () => { let n = 0; try { n = +sessionStorage.getItem('cu-migr') || 0; sessionStorage.removeItem('cu-migr'); } catch (e) { } return n ? `<div class="cu-note" role="status">${ic('check2')}<span><b>Sumamos ${n} favorita${n > 1 ? 's' : ''} de este dispositivo a tu cuenta.</b> Aparecen primero en «Más recientes»; no se duplicó ninguna.</span></div>` : ''; };
+    let migr = migrNote();
     const body = () => {
       const { all, f } = items(), n = { todo: all.length, venta: all.filter(p => p.tipo === 'venta').length, renta: all.filter(p => p.tipo === 'renta').length };
+      [...sel].forEach(id => { if (!all.some(p => p.id === id)) sel.delete(id); });
       const vis = f.slice(0, shown);
-      return `<div class="cu-bar"><div class="cu-tabs" role="tablist" aria-label="Filtrar guardadas">${[['todo', 'Todas'], ['venta', 'Comprar'], ['renta', 'Rentar']].map(([k, l]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-t="${k}">${l} (${n[k]})</button>`).join('')}</div>
+      const und = undo ? `<div class="cu-undo" role="status">${ic('check')}<span>Quitaste «${esc(undo.titulo)}» de tus guardadas</span><button type="button" class="cu-textbtn" data-undo>Deshacer</button></div>` : '';
+      if (!all.length) return migr + und + C.emptySaved();
+      return `${migr}${und}<div class="cu-bar"><div class="cu-tabs" role="tablist" aria-label="Filtrar guardadas">${[['todo', 'Todas'], ['venta', 'Comprar'], ['renta', 'Rentar']].map(([k, l]) => `<button role="tab" type="button" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-t="${k}">${l} <span class="cu-tabn">${n[k]}</span></button>`).join('')}</div>
         <div class="cu-ctl"><label class="cu-sort"><span>Ordenar por:</span><select data-sort aria-label="Ordenar"><option value="rec">Más recientes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="score">MOVE IN Score</option></select></label>
-        <div class="cu-view" role="group" aria-label="Vista"><button class="${view === 'grid' ? 'on' : ''}" data-v="grid" aria-label="Cuadrícula" aria-pressed="${view === 'grid'}">${ic('grid')}</button><button class="${view === 'list' ? 'on' : ''}" data-v="list" aria-label="Lista" aria-pressed="${view === 'list'}">${ic('list')}</button></div></div></div>
-        ${all.length === 0 ? C.empty('heart', 'Aún no guardas propiedades', 'Toca el corazón en cualquier ficha para guardarla aquí y compararla después.', C.btn('Explorar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' })) : f.length === 0 ? C.empty('search', 'No hay propiedades en esta pestaña', 'Cambia de pestaña o explora más propiedades para guardar.', C.btn('Explorar', { cls: 'btn-primary', go: 'MX-SCR-103' })) :
-        `<div class="${view === 'grid' ? 'cu-grid' : 'cu-list'}">${vis.map(p => C.card(p, { row: view === 'list', extra: view === 'list' ? extra(p) : '' })).join('')}</div>
-        <div class="cu-more"><span>Mostrando ${vis.length} de ${f.length} propiedades guardadas</span>${vis.length < f.length ? '<button class="btn btn-outline" data-more>Cargar más</button>' : ''}</div>`}`;
+        <div class="cu-view" role="group" aria-label="Vista"><button type="button" class="${view === 'grid' ? 'on' : ''}" data-v="grid" aria-label="Cuadrícula" aria-pressed="${view === 'grid'}">${ic('grid')}</button><button type="button" class="${view === 'list' ? 'on' : ''}" data-v="list" aria-label="Lista" aria-pressed="${view === 'list'}">${ic('list')}</button></div></div></div>
+        ${f.length === 0 ? C.empty('search', tab === 'venta' ? 'No guardas propiedades en venta' : 'No guardas propiedades en renta', 'Cambia de pestaña o explora para guardar más.', `<a class="btn btn-outline" href="MX-SCR-103.html${tab === 'renta' ? '?tipo=renta' : ''}">Explorar ${tab === 'renta' ? 'rentas' : 'ventas'}</a>`) :
+        `<div class="${view === 'grid' ? 'cu-grid' : 'cu-list'} ${sel.size ? 'cu-picking' : ''}">${vis.map(p => C.card(p, { row: view === 'list', saved: true, pick: sel, extra: extra(p) })).join('')}</div>
+        <div class="cu-more"><span>Mostrando ${vis.length} de ${f.length}</span>${vis.length < f.length ? '<button type="button" class="btn btn-outline" data-more>Cargar más</button>' : ''}</div>`}${C.selBar(sel)}`;
     };
     C.shell({
-      title: 'Mis propiedades guardadas', skeleton: 'cards', active: 'MX-SCR-302', cls: 'cu-saved',
-      sub: '', empty: { i: 'heart', t: 'Aún no guardas propiedades', d: 'Toca el corazón en cualquier ficha para guardarla aquí y compararla después.', cta: C.btn('Explorar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' }) },
+      title: 'Propiedades guardadas', skeleton: 'cards', active: 'MX-SCR-302', cls: 'cu-saved',
+      sub: 'Tu lista en la cuenta. Elige de 2 a 4 con «Comparar» para verlas lado a lado.',
+      empty: { i: 'heart', t: 'Aún no guardas propiedades', d: 'Toca el corazón en cualquier propiedad para guardarla aquí y compararla después.', cta: `<a class="btn btn-primary cu-red" href="MX-SCR-103.html">Explorar propiedades</a>` },
       body: () => `<div id="cu-saved">${body()}</div>`,
       after: () => {
-        const root = $('#cu-saved'), draw = () => { root.innerHTML = body(); const s = $('[data-sort]', root); if (s) s.value = sort; };
+        const root = $('#cu-saved'), draw = () => { root.innerHTML = body(); migr = ''; const s = $('[data-sort]', root); if (s) s.value = sort; };
+        const updSel = () => { const b = $('.cu-selbar', root); if (b) b.outerHTML = C.selBar(sel); const g = $('.cu-grid,.cu-list', root); if (g) g.classList.toggle('cu-picking', sel.size > 0); $$('.cu-card', root).forEach(c => c.classList.toggle('picked', sel.has(c.dataset.id))); };
+        C.sel = sel; C.onSelClear = () => { sel.clear(); $$('[data-pick]', root).forEach(i => i.checked = false); updSel(); };
+        C.onSaved = (id, on) => { if (!on) { undo = C.prop(id); sel.delete(id); } else undo = null; draw(); if (on) say('Guardada en tu cuenta'); };
+        migr = ''; /* la nota de migración se ve una vez */
         root.addEventListener('click', e => {
           let n;
-          if ((n = e.target.closest('[data-t]'))) { tab = n.dataset.t; shown = 6; draw(); }
+          if ((n = e.target.closest('[data-t]'))) { tab = n.dataset.t; shown = 8; draw(); }
           else if ((n = e.target.closest('[data-v]'))) { view = n.dataset.v; draw(); }
-          else if (e.target.closest('[data-more]')) { shown += 6; draw(); say('Mostramos más propiedades guardadas'); }
-          else if ((n = e.target.closest('[data-addcol]'))) { C._pick = n.dataset.addcol; K().modal('cu-addcol'); }
-          else if ((n = e.target.closest('[data-cu-heart]'))) {
-            if (document.querySelector('.cu-offmode')) return; const id = n.dataset.cuHeart, p = C.prop(id);
-            ids = ids.filter(x => x !== id); C.setSaved(ids); draw(); say(`Quitaste «${p ? p.titulo : 'la propiedad'}» de tus guardadas`);
-          }
+          else if (e.target.closest('[data-more]')) { shown += 8; draw(); }
+          else if ((n = e.target.closest('[data-addcol]'))) C.addColDlg(n.dataset.addcol);
+          else if (e.target.closest('[data-undo]') && undo) { const p = undo; C.toggleSaved(p.id, null, true).then(r => { if (r) { undo = null; draw(); say('Restaurada en tus guardadas'); } }); }
         });
-        root.addEventListener('change', e => { if (e.target.matches('[data-sort]')) { sort = e.target.value; draw(); } });
+        root.addEventListener('change', e => {
+          if (e.target.matches('[data-sort]')) { sort = e.target.value; draw(); }
+          else if (e.target.matches('[data-pick]')) { C.selToggle(sel, e.target.dataset.pick, e.target); updSel(); }
+        });
       }
     });
   };
@@ -407,33 +533,51 @@ window.CU = window.CU || {};
   const STG = [
     { n: 'Búsqueda', ic: 'home', s: 'En progreso', eb: 'ETAPA ACTUAL', t: 'Afina tu búsqueda', d: 'Guarda y compara propiedades. Tu Concierge ajusta las opciones a tu presupuesto y zona.', b: ['Ver guardadas', 'MX-SCR-302'], tip: 'Guarda al menos 5 propiedades para que podamos recomendarte mejor.' },
     { n: 'Visita', ic: 'calendar', s: 'Próximo paso', eb: 'PRÓXIMO PASO', t: 'Agenda tu visita', d: 'Conoce en persona esta propiedad y recibe asesoría personalizada de tu Property Concierge.', b: ['Agendar visita', 'MX-SCR-113'], tip: 'Las visitas en la mañana suelen tener mejor disponibilidad. Te recomiendo agendar con al menos 24 horas de anticipación.' },
-    { n: 'Decisión', ic: 'check2', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Toma tu decisión', d: 'Compara tus finalistas lado a lado: precio, ubicación, MOVE IN Score y costos de mantenimiento.', b: ['Comparar propiedades', 'MX-SCR-115'], tip: 'Pide a tu Concierge un resumen de pros y contras de cada finalista.' },
+    { n: 'Decisión', ic: 'check2', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Toma tu decisión', d: 'Compara tus finalistas lado a lado: precio, ubicación, MOVE IN Score y costos de mantenimiento.', b: ['Elegir y comparar', 'MX-SCR-302'], tip: 'Pide a tu Concierge un resumen de pros y contras de cada finalista.' },
     { n: 'Oferta', ic: 'doc', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Haz tu oferta', d: 'Tu Concierge prepara contigo la oferta y la presenta al propietario o a su representante.', b: ['Hablar con mi Concierge', 'MX-SCR-112'], tip: 'Ten a la mano tu presupuesto máximo y la forma de pago que prefieres.' },
     { n: 'Documentación', ic: 'docok', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Reúne tu documentación', d: 'Sube tus documentos de forma segura; solo tú y tu Concierge pueden verlos.', b: ['Ver mis documentos', 'MX-SCR-310'], tip: 'Con tu identificación y comprobante de domicilio vigentes avanzas más rápido.' },
     { n: 'Closing', ic: 'handshake', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Cierre y firma', d: 'Coordinamos la firma, el pago y la entrega de llaves con todas las partes.', b: ['Hablar con mi Concierge', 'MX-SCR-112'], tip: 'Reserva medio día completo para la firma.' },
     { n: 'MOVE IN Care', ic: 'care', s: 'Pendiente', eb: 'MÁS ADELANTE', t: 'Acompañamiento MOVE IN Care', d: 'Te ayudamos con servicios, mudanza y mantenimiento después de tu llegada.', b: ['Conocer MOVE IN Care', 'MX-SCR-112'], tip: 'Pregunta por los paquetes de bienvenida para tu primer mes.' }
   ];
   const ACT = [
-    ['calendar', 'Visita agendada', 'Penthouse con piscina privada · vie 11 dic, 10:00 AM', 'Hace 2 días', 'MX-SCR-306'],
-    ['heart', 'Propiedad guardada', 'Residencia frente a la laguna · Vista Cana', 'Hace 5 días', 'MX-SCR-302'],
-    ['search', 'Búsqueda guardada', 'Casas en Punta Cana · hasta US$450,000', 'Hace 1 semana', 'MX-SCR-305'],
-    
-    ['user', 'Cuenta creada', 'Bienvenido a MOVE IN', 'Hace 2 semanas', 'MX-SCR-312']
+    { wk: 'Vie', day: '11', st: 'is-next', badge: 'Próxima', bcls: 'ok', ic: 'calendar', t: 'Visita agendada', d: 'Penthouse con piscina privada · 10:00 AM · con tu Concierge', time: 'En 2 días', go: 'MX-SCR-306', pid: 'MI-DO-030' },
+    { wk: 'Mar', day: '8', st: 'is-active', badge: 'Guardada', bcls: '', ic: 'heart', t: 'Propiedad guardada', d: 'Residencia frente a la laguna · Vista Cana', time: 'Hace 2 días', go: 'MX-SCR-302', pid: 'MI-DO-029' },
+    { wk: 'Vie', day: '4', st: '', badge: 'Alerta', bcls: 'info', ic: 'search', t: 'Búsqueda guardada', d: 'Casas en Punta Cana · hasta US$450,000 · 3 nuevas', time: 'Hace 5 días', go: 'MX-SCR-305', pid: 'MI-DO-034' },
+    { wk: 'Lun', day: '30', st: '', badge: 'Verificado', bcls: 'ok', ic: 'docok', t: 'Identificación verificada', d: 'Documento aprobado para avanzar a oferta', time: 'Hace 1 semana', go: 'MX-SCR-310', pid: '' },
+    { wk: 'Jue', day: '26', st: '', badge: 'Inicio', bcls: '', ic: 'user', t: 'Cuenta creada', d: 'Bienvenido a MOVE IN · Property Concierge asignado', time: 'Hace 2 semanas', go: 'MX-SCR-312', pid: '' }
   ];
+  /* Pendientes del cliente (datos de ejemplo, coherentes con 306 y 310) */
+  const PEND = [['docok', 'Sube tu constancia fiscal vigente', 'MX-SCR-310'], ['clock', 'Tu comprobante de ingresos está en revisión', 'MX-SCR-310'], ['swap', 'Compara tus finalistas antes de la visita', 'MX-SCR-302']];
   MXP['MX-SCR-307'] = () => {
-    const p = C.prop('MI-DO-030') || {}, cur = 1; let sel = cur, more = false;
+    const nv = C.nextVisit(), p = nv.p || C.prop('MI-DO-030') || {}, cur = 1; let sel = cur, more = false;
     const stepper = () => `<div class="cu-steps" role="tablist" aria-label="Etapas de tu Journey">${STG.map((s, i) => `<button class="cu-step ${i < cur ? 'done' : ''} ${i === 0 ? 'cur' : ''} ${i === cur ? 'next' : ''} ${i === sel ? 'sel' : ''}" role="tab" aria-selected="${i === sel}" data-st="${i}"><span class="cu-dot">${ic(s.ic)}</span><b>${s.n}</b><small class="${i <= cur ? 'hl' : ''}">${s.s}</small></button>`).join('')}</div>`;
     const nextCard = () => { const s = STG[sel]; return `<section class="cu-jcard"><h2>${sel === cur ? 'Tu siguiente paso' : sel < cur ? 'Etapa actual' : 'Etapa ' + (sel + 1) + ' de 7'}</h2>
       <div class="cu-next"><a class="cu-next-img" href="MX-SCR-107.html?id=${p.id}"><img src="${C.photo(p, 0)}" alt="${esc(p.titulo || '')}"></a>
       <div class="cu-next-b"><small class="cu-eb">${s.eb}</small><h3>${s.t}</h3><p>${s.d}</p><p class="cu-pl">${ic('pin')}<span><b>${esc(p.titulo || '')}</b><br>${esc(p.zona || '')}, ${esc(p.paisNombre || '')}</span></p>
-        <button class="btn btn-primary cu-cta" data-go="${s.b[1]}">${ic(sel === 1 ? 'calendar' : 'right')}${s.b[0]}</button><button class="btn btn-outline cu-cta2" data-go="MX-SCR-112">${ic('chat')}Hablar con mi Concierge</button></div></div>
+        <button class="btn btn-primary cu-cta-red cu-cta" data-go="${s.b[1]}">${ic(sel === 1 ? 'calendar' : 'right')}${s.b[0]}</button><button class="btn btn-outline cu-cta2" data-go="MX-SCR-112">${ic('chat')}Hablar con mi Concierge</button></div></div>
       <div class="cu-tip"><span class="cu-tip-i">${ic('bulb')}</span><div><b>Consejo de tu Concierge</b><p>${s.tip}</p></div></div></section>`; };
     const sums = [['search', 'Propiedades vistas', 8, 'MX-SCR-103', 'r'], ['heart', 'Propiedades guardadas', C.savedList().length, 'MX-SCR-302', 'r'], ['calendar', 'Visitas agendadas', 1, 'MX-SCR-306', 'o'], ['docok', 'Ofertas realizadas', 0, 'MX-SCR-112', 'v'], ['key', 'Cierres completados', 0, 'MX-SCR-112', 'b']];
-    const act = () => `<section class="cu-jcard cu-acts"><h2>Actividad reciente</h2><ul class="cu-tl">${ACT.slice(0, more ? 5 : 2).map(a => `<li><span class="cu-tl-i">${ic(a[0])}</span><a href="${a[4]}.html"><b>${a[1]}</b><small>${a[2]}</small></a><time>${a[3]}</time>${ic('right', 'cu-chev')}</li>`).join('')}</ul><button class="cu-link cu-all" data-all>${more ? 'Ver menos' : 'Ver toda la actividad'} ${ic(more ? 'down' : 'down', more ? 'flip' : '')}</button></section>`;
+    const tlItem = a => {
+      const tp = a.pid ? C.prop(a.pid) : null;
+      const thumb = tp ? `<img class="mx-tl-thumb" src="${C.photo(tp, 0)}" alt="" loading="lazy">` : `<span class="mx-tl-thumb cu-tl-icbox">${ic(a.ic)}</span>`;
+      return `<div class="mx-tl-item ${a.st}"><div class="mx-tl-rail"><div class="mx-tl-day"><small>${a.wk}</small>${a.day}</div><span class="mx-tl-line" aria-hidden="true"></span></div>
+        <a class="mx-tl-card cu-tl-link" href="${a.go}.html">${thumb}<div class="cu-tl-body"><div class="cu-tl-top"><b>${esc(a.t)}</b><span class="badge ${a.bcls}">${esc(a.badge)}</span></div><p>${esc(a.d)}</p><time>${esc(a.time)}</time></div><span class="mx-sec-arrow" aria-hidden="true">${ic('right')}</span></a></div>`;
+    };
+    const act = () => `<section class="cu-jcard cu-acts"><div class="cu-sech"><h2>Hitos y actividad reciente</h2><span class="cu-hint">${ACT.length} eventos en tu proceso</span></div><div class="mx-timeline">${ACT.slice(0, more ? ACT.length : 3).map(tlItem).join('')}</div><button class="cu-link cu-all" type="button" data-all>${more ? 'Ver menos' : 'Ver toda la actividad'} ${ic('down', more ? 'flip' : '')}</button></section>`;
+    const countCard = `<a class="mx-countdown-card cu-count" href="MX-SCR-306.html">
+      <div class="cu-count-b"><div class="cu-count-top"><small class="cu-eb">PRÓXIMA VISITA</small><span class="badge ok">${esc(nv.estado)}</span></div>
+        <h3>${esc(nv.titulo)}</h3><p>${esc(nv.fecha)} · ${esc(nv.hora)} · ${esc(nv.zona)}</p>
+        <div class="cu-count-meta"><span>${ic('user')} Responsable: <b>Property Concierge</b></span><span>${ic('clock')} ${PEND.length} pendientes previos</span></div></div>
+      <div class="mx-cal-badge" aria-label="${nv.days === 0 ? 'Hoy' : 'Faltan ' + nv.days + ' días'}"><span class="mx-cal-badge-top">${nv.days === 0 ? 'HOY' : 'EN'}</span><span class="mx-cal-badge-num">${nv.days === 0 ? nv.dayNum : nv.days}</span><span class="mx-cal-badge-sub">${nv.days === 0 ? nv.mon : (nv.days === 1 ? 'DÍA' : 'DÍAS')}</span></div></a>`;
     C.shell({
       title: 'Mi Journey', sub: 'Sigue el progreso de tu camino para encontrar tu propiedad ideal.', skeleton: 'journey', cls: 'cu-journey',
-      empty: { i: 'route', t: 'Tu Journey empieza con tu primera búsqueda', d: 'Cuando guardes propiedades y agendes visitas, verás aquí en qué etapa vas y cuál es el siguiente paso.', cta: C.btn('Buscar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' }) },
+      empty: { i: 'route', t: 'Tu Journey empieza con tu primera búsqueda', d: 'Cuando guardes propiedades y agendes visitas, verás aquí en qué etapa vas y cuál es el siguiente paso.', cta: C.btn('Buscar propiedades', { cls: 'btn-primary cu-cta-red', go: 'MX-SCR-102' }) },
       body: () => `<section class="cu-jcard cu-stepcard" id="cu-stepper">${stepper()}</section>
+        <section class="cu-proc" aria-label="Mi proceso">
+          ${countCard}
+          <div class="cu-proc-c"><small class="cu-eb">PENDIENTES · ${PEND.length}</small><ul class="cu-pend">${PEND.map(x => `<li><a href="${x[2]}.html">${ic(x[0])}<span>${x[1]}</span>${ic('right', 'cu-chev')}</a></li>`).join('')}</ul></div>
+          <div class="cu-proc-c"><small class="cu-eb">RESPONSABLE</small><div class="cu-proc-r"><span class="cu-av cu-av-lg" aria-hidden="true">PC</span><span><b>Tu Property Concierge</b><em>Responde de 9:00 a 18:00 · lun a sáb</em></span></div><a class="btn btn-outline btn-sm cu-full2" href="MX-SCR-112.html">${ic('chat')}Escribir a mi Concierge</a></div>
+        </section>
         <div class="cu-jgrid"><div id="cu-nextw">${nextCard()}</div>
         <section class="cu-jcard"><h2>Resumen de tu Journey</h2><ul class="cu-sum">${sums.map(s => `<li><a href="${s[3]}.html"><span class="cu-sum-i ${s[4]}">${ic(s[0])}</span><span>${s[1]}</span><b>${s[2]}</b></a></li>`).join('')}</ul>
         <div class="cu-hands"><span>${ic('shield')}</span><div><b>Estás en buenas manos</b><p>Tu Concierge y nuestro equipo están contigo en cada paso del proceso.</p></div></div></section></div>
@@ -463,27 +607,30 @@ window.CU = window.CU || {};
     const f = $('input,select,textarea,button', m.querySelector('.mx-dialog-b')) || $('[data-ok]', m); if (f) f.focus();
     return m;
   };
-  C.cols = () => { try { const a = JSON.parse(localStorage.getItem('cu-cols')); if (Array.isArray(a)) return a; } catch (e) { } return C.COLS.map(c => ({ ...c, ids: c.ids.slice() })); };
-  C.setCols = a => localStorage.setItem('cu-cols', JSON.stringify(a));
+  /* Colecciones: privadas por defecto. Compartir es explícito (invitar a alguien o activar el enlace) y revocable. */
+  const PPL = [['AM', 'Persona invitada A', 'Puede comentar'], ['JR', 'Persona invitada B', 'Puede ver'], ['LC', 'Persona invitada C', 'Puede ver']];
+  const norm = c => ({ ...c, ids: C.uniq(c.ids), people: Array.isArray(c.people) ? c.people : PPL.slice(0, c.share || 0).map(x => ({ i: x[0], n: x[1], p: x[2] })), link: !!c.link });
+  C.cols = () => { try { const a = JSON.parse(localStorage.getItem('cu-cols')); if (Array.isArray(a)) return a.map(norm); } catch (e) { } return C.COLS.map(norm); };
+  C.setCols = a => localStorage.setItem('cu-cols', JSON.stringify(a.map(c => ({ ...c, share: c.people.length }))));
   const mosaic = c => { const ps = c.ids.map(C.prop).filter(Boolean).slice(0, 4); return `<div class="cu-mos m${Math.max(1, ps.length)}">${ps.map(p => `<img src="${C.photo(p, 0)}" alt="" loading="lazy">`).join('') || `<div class="cu-mos-e">${ic('folder')}</div>`}</div>`; };
-  const avs = n => n ? `<span class="cu-avs">${['AM', 'JR', 'LC'].slice(0, n).map(x => `<i>${x}</i>`).join('')}</span><small>Compartida con ${n}</small>` : `<small>${ic('lock')} Privada</small>`;
+  const avs = c => c.people.length ? `<span class="cu-avs">${c.people.map(x => `<i>${esc(x.i)}</i>`).join('')}</span><small>Compartida con ${c.people.length}${c.link ? ' · enlace activo' : ''}</small>` : c.link ? `<small>${ic('link')} Enlace activo · solo lectura</small>` : `<small>${ic('lock')} Privada · solo tú</small>`;
   const newColField = (v = '') => `${C.fld('Nombre de la colección', 'cname', { req: 1, min: 3, val: v, ph: 'Ej. Opciones para mudarme en marzo' })}<div class="cu-f"><label for="f-cdesc">Descripción (opcional)</label><div class="cu-inp"><input id="f-cdesc" name="cdesc" placeholder="Para qué la usarás"></div></div>`;
 
   /* ---------- 301 · Dashboard ---------- */
   MXP['MX-SCR-301'] = () => {
-    const rec = ['MI-DO-029', 'MI-DO-034', 'MI-1001'].map(C.prop).filter(Boolean), v = C.prop('MI-DO-030') || {};
-    const kp = [['heart', 'Propiedades guardadas', C.savedList().length, '+3 esta semana', 'MX-SCR-302'], ['calendar', 'Visita próxima', 1, 'vie 11 dic · 10:00', 'MX-SCR-306'], ['bell', 'Alertas activas', 3, '2 coincidencias nuevas', 'MX-SCR-305'], ['user', 'Tu asesor', 'Contacto', 'Solicita orientación', 'MX-SCR-112']];
+    const rec = ['MI-DO-029', 'MI-DO-034', 'MI-1001'].map(C.prop).filter(Boolean), nv = C.nextVisit(), v = nv.p || C.prop('MI-DO-030') || {};
+    const kp = [['heart', 'Propiedades guardadas', C.savedList().length, '+3 esta semana', 'MX-SCR-302'], ['calendar', 'Visita próxima', 1, `${nv.fecha} · ${nv.hora}`, 'MX-SCR-306'], ['bell', 'Alertas activas', 3, '2 coincidencias nuevas', 'MX-SCR-305'], ['user', 'Tu asesor', 'Contacto', 'Solicita orientación', 'MX-SCR-112']];
     C.shell({
       title: 'Hola, bienvenido de nuevo', sub: 'Esto es lo que pasa con tu búsqueda hoy.', skeleton: 'dash', cls: 'cu-dash',
-      actions: C.btn('Buscar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102', ic: 'search' }),
-      empty: { i: 'home', t: 'Empieza tu búsqueda', d: 'Guarda propiedades, agenda visitas y habla con tu Concierge desde aquí. Tu actividad aparecerá en este dashboard.', cta: C.btn('Explorar propiedades', { cls: 'btn-primary', go: 'MX-SCR-102' }) },
+      actions: C.btn('Buscar propiedades', { cls: 'btn-primary cu-cta-red', go: 'MX-SCR-102', ic: 'search' }),
+      empty: { i: 'home', t: 'Empieza tu búsqueda', d: 'Guarda propiedades, agenda visitas y habla con tu Concierge desde aquí. Tu actividad aparecerá en este dashboard.', cta: C.btn('Explorar propiedades', { cls: 'btn-primary cu-cta-red', go: 'MX-SCR-102' }) },
       body: () => `<div class="cu-kpis">${kp.map(k => `<a class="cu-kpi" href="${k[4]}.html"><span class="cu-kpi-i">${ic(k[0])}</span><span><small>${k[1]}</small><b>${k[2]}</b><em>${k[3]}</em></span></a>`).join('')}</div>
       <div class="cu-dgrid"><section class="cu-jcard"><h2>Tu Journey</h2><div class="cu-mini"><div class="cu-mini-t"><b>Etapa 2 de 7 · Visita</b><a class="cu-link" href="MX-SCR-307.html">Ver Mi Journey</a></div><div class="cu-prog" role="progressbar" aria-valuenow="29" aria-valuemin="0" aria-valuemax="100"><i style="width:29%"></i></div>
         <div class="cu-mini-s"><span class="done">${ic('check')}Búsqueda</span><span class="cur">${ic('calendar')}Visita</span><span>Decisión</span><span>Oferta</span><span>Documentación</span><span>Closing</span><span>Care</span></div></div>
-        <div class="cu-todo"><span class="cu-tip-i">${ic('calendar')}</span><div><b>Siguiente paso: agenda tu visita</b><p>Tu Concierge ya tiene horarios disponibles para ${esc(v.titulo || 'tu propiedad favorita')}.</p></div><button class="btn btn-primary btn-sm" data-go="MX-SCR-113">Agendar visita</button></div></section>
-      <section class="cu-jcard"><h2>Próxima visita</h2><div class="cu-visit"><div class="cu-vdate"><small>DIC</small><b>11</b><small>vie</small></div><div><b>${esc(v.titulo || '')}</b><p>${esc(v.zona || '')} · 10:00 AM · con tu Concierge</p><span class="badge ok">Confirmada</span></div></div>
+        <div class="cu-todo"><span class="cu-tip-i">${ic('calendar')}</span><div><b>Siguiente paso: agenda tu visita</b><p>Tu Concierge ya tiene horarios disponibles para ${esc(v.titulo || 'tu propiedad favorita')}.</p></div><button class="btn btn-primary cu-cta-red btn-sm" data-go="MX-SCR-113">Agendar visita</button></div></section>
+      <section class="cu-jcard"><h2>Próxima visita</h2><div class="cu-visit"><div class="mx-cal-badge"><span class="mx-cal-badge-top">${esc(nv.mon)}</span><span class="mx-cal-badge-num">${esc(nv.dayNum)}</span><span class="mx-cal-badge-sub">${esc(nv.wk)}</span></div><div><b>${esc(nv.titulo)}</b><p>${esc(nv.hora)} · ${esc(nv.zona)} · con tu Concierge</p><span class="badge ok">${esc(nv.estado)}</span></div></div>
         <div class="cu-vact"><button class="btn btn-outline btn-sm" data-go="MX-SCR-306" data-w>Reprogramar</button><button class="btn btn-outline btn-sm" data-toast="Abrimos la ubicación en tu app de mapas">${ic('pin')}Cómo llegar</button><button class="btn btn-ghost btn-sm" data-go="MX-SCR-306">Ver visitas y citas</button></div></section></div>
-      <section class="cu-jcard cu-recs"><div class="cu-sech"><h2>Recomendadas para ti</h2><a class="cu-link" href="MX-SCR-103.html">Ver más propiedades</a></div><div class="cu-grid">${rec.map(p => C.card(p, { noHeart: 1 })).join('')}</div></section>
+      <section class="cu-jcard cu-recs"><div class="cu-sech"><h2>Recomendadas para ti</h2><a class="cu-link" href="MX-SCR-103.html">Ver más propiedades</a></div><div class="cu-grid">${rec.map(p => C.card(p)).join('')}</div></section>
       <div class="cu-dgrid3"><section class="cu-jcard"><div class="cu-sech"><h2>Búsquedas con novedades</h2><a class="cu-link" href="MX-SCR-305.html">Ver todas</a></div>
         ${[['Casas en Punta Cana hasta US$450,000', 3], ['Rentas amuebladas en Condesa', 1]].map(s => `<a class="cu-li" href="MX-SCR-305.html"><span class="cu-sum-i r">${ic('search')}</span><span><b>${s[0]}</b><small>${s[1]} propiedades nuevas</small></span>${ic('right', 'cu-chev')}</a>`).join('')}</section>
       <section class="cu-jcard"><div class="cu-sech"><h2>Mis colecciones</h2><a class="cu-link" href="MX-SCR-303.html">Ver todas</a></div>
@@ -494,60 +641,82 @@ window.CU = window.CU || {};
   /* ---------- 303 · Mis colecciones ---------- */
   MXP['MX-SCR-303'] = () => {
     let cols = C.cols();
-    const body = () => cols.length ? `<div class="cu-grid cu-cols">${cols.map(c => `<article class="cu-col" data-c="${c.id}"><a href="MX-SCR-304.html?id=${c.id}" class="cu-col-img" aria-label="Abrir ${esc(c.n)}">${mosaic(c)}</a>
-      <div class="cu-col-b"><a href="MX-SCR-304.html?id=${c.id}"><h3>${esc(c.n)}</h3></a><p>${esc(c.d || '')}</p><div class="cu-col-m"><span>${c.ids.length} propiedades · ${c.upd || 'hoy'}</span></div><div class="cu-col-s">${avs(c.share)}</div>
-      <div class="cu-col-a"><button class="btn btn-ghost btn-sm" data-share="${c.id}">${ic('share')}Compartir</button><button class="btn btn-ghost btn-sm" data-ren="${c.id}" aria-label="Renombrar ${esc(c.n)}">${ic('edit')}</button><button class="btn btn-ghost btn-sm" data-del="${c.id}" aria-label="Eliminar ${esc(c.n)}">${ic('trash')}</button></div></div></article>`).join('')}</div>`
-      : C.empty('folder', 'Aún no tienes colecciones', 'Crea una colección para agrupar propiedades, compararlas y compartirlas con quien decide contigo.', C.btn('Crear mi primera colección', { cls: 'btn-primary', modal: '', ic: 'plus' }).replace('data-modal=""', 'data-new'));
+    const body = () => cols.length ? `<div class="cu-grid cu-cols">${cols.map(c => `<article class="cu-col" data-c="${c.id}"><a href="MX-SCR-304.html?id=${c.id}" class="cu-col-img" tabindex="-1" aria-hidden="true">${mosaic(c)}</a>
+      <div class="cu-col-b"><a href="MX-SCR-304.html?id=${c.id}"><h3>${esc(c.n)}</h3></a><p>${esc(c.d || '')}</p><div class="cu-col-m"><span>${c.ids.length} propiedad${c.ids.length === 1 ? '' : 'es'} · ${c.upd || 'hoy'}</span></div><div class="cu-col-s">${avs(c)}</div>
+      <div class="cu-col-a"><button type="button" class="btn btn-ghost btn-sm" data-share="${c.id}">${ic('share')}${c.people.length || c.link ? 'Gestionar acceso' : 'Compartir'}</button><button type="button" class="btn btn-ghost btn-sm" data-ren="${c.id}" aria-label="Renombrar ${esc(c.n)}">${ic('edit')}</button><button type="button" class="btn btn-ghost btn-sm" data-del="${c.id}" aria-label="Eliminar ${esc(c.n)}">${ic('trash')}</button></div></div></article>`).join('')}</div>`
+      : C.empty('folder', 'Aún no tienes colecciones', 'Crea una colección para agrupar propiedades, compararlas y, si quieres, compartirlas con quien decide contigo. Son privadas hasta que tú decidas.', `<button type="button" class="btn btn-primary" data-new>${ic('plus')}Crear mi primera colección</button>`);
     C.shell({
-      title: 'Mi colección', sub: 'Agrupa propiedades para compararlas o compartirlas.', skeleton: 'cards', active: 'MX-SCR-303',
-      actions: `<button class="btn btn-primary" data-new data-w>${ic('plus')}Nueva colección</button>`,
+      title: 'Mis colecciones', sub: 'Agrupa propiedades para compararlas. Son privadas hasta que decidas compartirlas.', skeleton: 'cards', active: 'MX-SCR-303',
+      actions: `<button type="button" class="btn btn-primary" data-new data-w>${ic('plus')}Nueva colección</button>`,
       empty: { i: 'folder', t: 'Aún no tienes colecciones', d: 'Crea una colección para agrupar propiedades, compararlas y compartirlas con quien decide contigo.', cta: C.btn('Ir a propiedades guardadas', { cls: 'btn-primary', go: 'MX-SCR-302' }) },
       body: () => `<div id="cu-cols">${body()}</div>`,
       after: () => {
         const root = $('#cu-cols'), draw = () => { root.innerHTML = body(); };
         document.querySelector('.cu-main').addEventListener('click', e => {
           let n;
-          if (e.target.closest('[data-new]')) C.dialog({ title: 'Nueva colección', body: newColField(), ok: 'Crear colección', onOk: m => { cols.unshift({ id: 'c' + Date.now(), n: $('[name=cname]', m).value.trim(), d: $('[name=cdesc]', m).value.trim(), ids: [], share: 0, upd: 'ahora' }); C.setCols(cols); draw(); say('Colección creada'); } });
+          if (e.target.closest('[data-new]')) C.dialog({ title: 'Nueva colección', body: newColField() + `<p class="cu-hint">${ic('lock')} Será privada: solo tú la ves hasta que la compartas.</p>`, ok: 'Crear colección', onOk: m => { cols.unshift({ id: 'c' + Date.now(), n: $('[name=cname]', m).value.trim(), d: $('[name=cdesc]', m).value.trim(), ids: [], people: [], link: false, upd: 'ahora' }); C.setCols(cols); draw(); say('Colección privada creada'); } });
           else if ((n = e.target.closest('[data-ren]'))) { const c = cols.find(x => x.id === n.dataset.ren); C.dialog({ title: 'Renombrar colección', body: newColField(c.n), ok: 'Guardar', onOk: m => { c.n = $('[name=cname]', m).value.trim(); C.setCols(cols); draw(); say('Nombre actualizado'); } }); }
-          else if ((n = e.target.closest('[data-del]'))) { const c = cols.find(x => x.id === n.dataset.del); C.dialog({ title: '¿Eliminar colección?', body: `<p>Se eliminará <b>${esc(c.n)}</b>. Las ${c.ids.length} propiedades siguen en tus guardadas y quienes la veían perderán el acceso.</p>`, ok: 'Eliminar colección', danger: 1, validate: false, onOk: () => { cols = cols.filter(x => x.id !== c.id); C.setCols(cols); draw(); say('Colección eliminada'); } }); }
-          else if ((n = e.target.closest('[data-share]'))) C.shareDlg(cols.find(x => x.id === n.dataset.share));
+          else if ((n = e.target.closest('[data-del]'))) { const c = cols.find(x => x.id === n.dataset.del); C.dialog({ title: '¿Eliminar colección?', body: `<p>Se eliminará <b>${esc(c.n)}</b>. Las ${c.ids.length} propiedades siguen en tus guardadas${c.people.length || c.link ? ' y quienes la veían pierden el acceso' : ''}.</p>`, ok: 'Eliminar colección', danger: 1, validate: false, onOk: () => { cols = cols.filter(x => x.id !== c.id); C.setCols(cols); draw(); say('Colección eliminada'); } }); }
+          else if ((n = e.target.closest('[data-share]'))) C.shareDlg(cols.find(x => x.id === n.dataset.share), cols, draw);
         });
       }
     });
   };
-  C.shareDlg = c => C.dialog({
-    title: `Compartir «${esc(c.n)}»`, ok: 'Enviar invitación',
-    body: `<div class="cu-share"><div class="cu-f"><label>Enlace para ver la colección</label><div class="cu-copy"><input readonly value="https://movein.ejemplo.com/c/${c.id}-x7k2" aria-label="Enlace"><button class="btn btn-outline btn-sm" type="button" data-toast="Enlace copiado al portapapeles">${ic('link')}Copiar</button></div><small class="cu-hint">Quien tenga el enlace puede ver, pero no editar.</small></div>
-      ${C.fld('Invitar por correo', 'invmail', { type: 'email', kind: 'email', req: 1, ph: 'contacto@ejemplo.com', ic: 'mail' })}<div class="cu-f"><label for="f-perm">Permiso</label><div class="cu-inp"><select id="f-perm" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px"><option>Puede ver</option><option>Puede comentar</option><option>Puede editar</option></select></div></div>
-      <div class="cu-ppl"><b>Tienen acceso</b>${c.share ? ['AM', 'JR'].slice(0, c.share).map((x, i) => `<div><span class="cu-av">${x}</span><span>${['Persona invitada A', 'Persona invitada B'][i]}<small>${['Puede comentar', 'Puede ver'][i]}</small></span></div>`).join('') : '<small class="cu-hint">Solo tú. Invita a alguien para decidir en conjunto.</small>'}</div></div>`,
-    onOk: () => say('Invitación enviada a contacto@ejemplo.com')
-  });
+  /* Compartir: explícito (invitar o activar enlace) y revocable (quitar acceso o desactivar enlace). Cambios inmediatos y guardados. */
+  C.shareDlg = (c, cols, onChange) => {
+    const save = () => { try { C.setCols(cols); } catch (e) { say('No pudimos guardar el cambio'); } if (onChange) onChange(); };
+    const inner = () => `<div class="cu-share"><p class="cu-shst ${c.people.length || c.link ? 'on' : ''}">${ic(c.people.length || c.link ? 'eye' : 'lock')}<span>${c.people.length || c.link ? `<b>Compartida.</b> ${c.people.length ? `${c.people.length} persona${c.people.length > 1 ? 's' : ''} con acceso` : ''}${c.people.length && c.link ? ' · ' : ''}${c.link ? 'enlace activo' : ''}` : '<b>Privada · solo tú.</b> Nadie más puede ver esta colección.'}</span></p>
+      <div class="cu-f"><label class="cu-sw cu-swrow"><input type="checkbox" role="switch" data-lnk ${c.link ? 'checked' : ''}><i></i><span><b>Enlace para ver</b><small>Quien tenga el enlace puede ver, pero no editar. Puedes revocarlo en cualquier momento.</small></span></label>
+      ${c.link ? `<div class="cu-copy"><input readonly value="https://movein.ejemplo.com/c/${esc(c.id)}-x7k2" aria-label="Enlace de la colección"><button class="btn btn-outline btn-sm" type="button" data-copylnk>${ic('link')}Copiar</button><button class="btn btn-ghost btn-sm cu-revbtn" type="button" data-revlnk>Revocar enlace</button></div>` : `<div style="margin-top:6px"><button class="btn btn-outline btn-sm" type="button" data-createlnk>${ic('link')}Crear enlace para compartir</button></div>`}</div>
+      ${C.fld('Invitar por correo', 'invmail', { type: 'email', kind: 'email', ph: 'contacto@ejemplo.com', ic: 'mail' })}<div class="cu-f"><label for="f-perm">Permiso</label><div class="cu-inp"><select id="f-perm" name="perm" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px"><option>Puede ver</option><option>Puede comentar</option></select></div></div>
+      <div class="cu-ppl"><b>Tienen acceso</b><div><span class="cu-av">CE</span><span>Tú<small>Propietaria de la colección</small></span></div>${c.people.map((x, i) => `<div><span class="cu-av">${esc(x.i)}</span><span>${esc(x.n)}<small>${esc(x.p)}</small></span><button type="button" class="btn btn-ghost btn-sm" data-revoke="${i}" aria-label="Quitar acceso a ${esc(x.n)}">Quitar acceso</button></div>`).join('')}</div></div>`;
+    const m = C.dialog({
+      title: `Compartir «${esc(c.n)}»`, ok: 'Enviar invitación', body: `<div data-shbox>${inner()}</div>`,
+      onOk: dm => { const i = $('[name=invmail]', dm), v = (i.value || '').trim(); if (!v) { C.setErr(dm, { invmail: 'Escribe un correo para invitar o cierra el diálogo.' }); i.focus(); return false; } if (!C.validate(dm)) return false; const k = c.people.length % 3; c.people.push({ i: PPL[k][0], n: v, p: $('[name=perm]', dm).value }); c.upd = 'ahora'; save(); say(`Invitación enviada a ${v}`); }
+    });
+    const box = $('[data-shbox]', m), redraw = () => { box.innerHTML = inner(); };
+    m.addEventListener('change', e => { if (e.target.matches('[data-lnk]')) { c.link = e.target.checked; save(); redraw(); say(c.link ? 'Enlace creado · solo lectura' : 'Enlace revocado · ya no funciona'); } });
+    m.addEventListener('click', e => {
+      const b = e.target.closest('[data-revoke]');
+      if (b) { const x = c.people[+b.dataset.revoke]; c.people.splice(+b.dataset.revoke, 1); save(); redraw(); say(`Quitaste el acceso a ${x.n}`); return; }
+      if (e.target.closest('[data-createlnk]')) { c.link = true; save(); redraw(); say('Enlace creado · solo lectura'); return; }
+      if (e.target.closest('[data-revlnk]')) { c.link = false; save(); redraw(); say('Enlace revocado · la colección dejó de ser accesible por enlace'); return; }
+      if (e.target.closest('[data-copylnk]')) { const u = `https://movein.ejemplo.com/c/${c.id}-x7k2`; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).catch(() => {}); say('Enlace copiado al portapapeles'); }
+    });
+    return m;
+  };
 
   /* ---------- 304 · Detalle de colección ---------- */
   MXP['MX-SCR-304'] = () => {
-    let cols = C.cols(); const id = new URLSearchParams(location.search).get('id') || 'c1'; let c = cols.find(x => x.id === id) || cols[0] || { id: 'c1', n: 'Colección', ids: [], share: 0 };
+    let cols = C.cols(); const id = new URLSearchParams(location.search).get('id') || 'c1'; let c = cols.find(x => x.id === id) || cols[0] || { id: 'c1', n: 'Colección', ids: [], people: [], link: false };
+    const sel = new Set();
     const ps = () => c.ids.map(C.prop).filter(Boolean);
-    const body = () => { const a = ps(); const rm = p => `<div class="cu-card-act"><button class="btn btn-ghost btn-sm" data-rm="${p.id}" data-w>${ic('x')}Quitar de la colección</button></div>`;
-      if (!a.length) return C.empty('folder', 'Esta colección está vacía', 'Agrega propiedades desde tus guardadas para compararlas y compartirlas.', C.btn('Ir a guardadas', { cls: 'btn-primary', go: 'MX-SCR-302' }));
+    const body = () => { const a = ps(); const rm = p => `<div class="cu-card-act"><button type="button" class="cu-textbtn" data-rm="${p.id}" data-w>${ic('x')}Quitar de la colección</button></div>`;
+      if (!a.length) return C.empty('folder', 'Esta colección está vacía', 'Agrega propiedades desde tus guardadas con «Agregar a colección».', C.btn('Ir a guardadas', { cls: 'btn-primary', go: 'MX-SCR-302' }));
       const avg = Math.round(a.reduce((s, p) => s + p.score, 0) / a.length);
-      return `<div class="cu-strip"><span><small>Propiedades</small><b>${a.length}</b></span><span><small>MOVE IN Score promedio</small><b>${avg}</b></span><span><small>Colaboradores</small><b>${c.share + 1}</b></span><span><small>Última actualización</small><b>${c.upd || 'hoy'}</b></span></div>
-      <div class="cu-grid">${a.map(p => C.card(p, { noHeart: 1, extra: rm(p) })).join('')}</div>
+      return `<div class="cu-strip"><span><small>Propiedades</small><b>${a.length}</b></span><span><small>MOVE IN Score promedio</small><b>${avg}</b></span><span><small>Acceso</small><b>${c.people.length ? c.people.length + 1 + ' personas' : c.link ? 'Enlace' : 'Privada'}</b></span><span><small>Última actualización</small><b>${c.upd || 'hoy'}</b></span></div>
+      <div class="cu-grid ${sel.size ? 'cu-picking' : ''}">${a.map(p => C.card(p, { pick: sel, extra: rm(p) })).join('')}</div>
       <div class="cu-dgrid3 cu-notes"><section class="cu-jcard" style="grid-column:span 2"><h2>Notas de la colección</h2><textarea class="cu-ta" data-notes aria-label="Notas" placeholder="Anota pendientes: preguntas para tu Concierge, presupuesto, zonas…">Preguntar por cuota de mantenimiento y si incluye acceso a la playa.</textarea><small class="cu-hint" id="cu-sv">Se guarda automáticamente.</small></section>
-      <section class="cu-jcard"><h2>Comentarios</h2>${c.share ? `<div class="cu-li"><span class="cu-av">AM</span><span><b>Persona invitada A</b><small>Me gusta la segunda, ¿podemos visitarla juntos?</small></span><time>ayer</time></div>` : '<p class="cu-hint">Comparte la colección para recibir comentarios.</p>'}<div class="cu-copy" style="margin-top:12px"><input placeholder="Escribe un comentario" aria-label="Comentario" data-cm><button class="btn btn-primary btn-sm" data-send data-w>Enviar</button></div></section></div>`; };
+      <section class="cu-jcard"><h2>Comentarios</h2>${c.people.length ? `<div class="cu-li"><span class="cu-av">${esc(c.people[0].i)}</span><span><b>${esc(c.people[0].n)}</b><small>Me gusta la segunda, ¿podemos visitarla juntos?</small></span><time>ayer</time></div>` : '<p class="cu-hint">Comparte la colección con alguien para recibir comentarios.</p>'}<div class="cu-copy" style="margin-top:12px"><input placeholder="Escribe un comentario" aria-label="Comentario" data-cm><button type="button" class="btn btn-primary btn-sm" data-send data-w>Enviar</button></div></section></div>${C.selBar(sel)}`; };
     C.shell({
       title: c.n, sub: c.d || 'Propiedades de esta colección y quién puede verla.', skeleton: 'cards', active: 'MX-SCR-303',
-      actions: `<button class="btn btn-outline" data-go="MX-SCR-115">${ic('swap')}Comparar</button><button class="btn btn-outline" data-ren data-w>${ic('edit')}Editar</button><button class="btn btn-primary" data-share>${ic('share')}Compartir</button>`,
+      actions: `<button type="button" class="btn btn-outline" data-cmpall>${ic('swap')}Comparar</button><button type="button" class="btn btn-outline" data-ren data-w>${ic('edit')}Editar</button><button type="button" class="btn btn-primary" data-share>${ic('share')}${c.people.length || c.link ? 'Gestionar acceso' : 'Compartir'}</button>`,
       empty: { i: 'folder', t: 'Esta colección está vacía', d: 'Agrega propiedades desde tus guardadas para compararlas y compartirlas.', cta: C.btn('Ir a guardadas', { cls: 'btn-primary', go: 'MX-SCR-302' }) },
       body: () => `<a class="cu-back" href="MX-SCR-303.html">${ic('left')} Mis colecciones</a><div id="cu-det">${body()}</div>`,
       after: () => {
-        const root = $('#cu-det'), main = $('.cu-main');
+        const root = $('#cu-det'), main = $('.cu-main'), draw = () => { root.innerHTML = body(); };
+        const updSel = () => { const b = $('.cu-selbar', root); if (b) b.outerHTML = C.selBar(sel); const g = $('.cu-grid', root); if (g) g.classList.toggle('cu-picking', sel.size > 0); $$('.cu-card', root).forEach(x => x.classList.toggle('picked', sel.has(x.dataset.id))); };
+        C.sel = sel; C.onSelClear = () => { sel.clear(); draw(); };
+        C.onSaved = (pid, on) => say(on ? 'Guardada en tu cuenta' : 'Quitada de tus guardadas · sigue en esta colección');
         main.addEventListener('click', e => {
           let n;
-          if (e.target.closest('.cu-head [data-share]')) C.shareDlg(c);
+          if (e.target.closest('.cu-head [data-share]')) C.shareDlg(c, cols, () => { const b = $('.cu-head [data-share]'); if (b) b.innerHTML = ic('share') + (c.people.length || c.link ? 'Gestionar acceso' : 'Compartir'); draw(); });
+          else if (e.target.closest('.cu-head [data-cmpall]')) { const a = ps(); if (a.length >= 2 && a.length <= 4) { if (C.cmpSet(a.map(p => p.id))) location.href = 'MX-SCR-115.html'; } else if (a.length > 4) { say('Elige de 2 a 4 propiedades con «Comparar» en cada foto'); root.querySelector('.cu-grid').classList.add('cu-picking'); const f = $('[data-pick]', root); if (f) f.focus(); } else say('Agrega al menos 2 propiedades para comparar'); }
           else if (e.target.closest('.cu-head [data-ren]')) C.dialog({ title: 'Editar colección', body: `${C.fld('Nombre', 'cname', { req: 1, min: 3, val: c.n })}`, ok: 'Guardar', onOk: m => { c.n = $('[name=cname]', m).value.trim(); C.setCols(cols); $('.cu-head h1').textContent = c.n; say('Colección actualizada'); } });
-          else if ((n = e.target.closest('[data-rm]'))) { c.ids = c.ids.filter(x => x !== n.dataset.rm); C.setCols(cols); root.innerHTML = body(); say('Propiedad quitada de la colección'); }
+          else if ((n = e.target.closest('[data-rm]'))) { c.ids = c.ids.filter(x => x !== n.dataset.rm); sel.delete(n.dataset.rm); c.upd = 'ahora'; C.setCols(cols); draw(); say('Propiedad quitada de la colección'); }
           else if (e.target.closest('[data-send]')) { const i = $('[data-cm]'); if (!i.value.trim()) { i.focus(); return; } i.value = ''; say('Comentario enviado'); }
         });
+        main.addEventListener('change', e => { if (e.target.matches('[data-pick]')) { C.selToggle(sel, e.target.dataset.pick, e.target); updSel(); } });
         main.addEventListener('input', e => { if (e.target.matches('[data-notes]')) { const s = $('#cu-sv'); s.textContent = 'Guardando…'; clearTimeout(C._t); C._t = setTimeout(() => s && (s.textContent = 'Guardado hace un momento'), 700); } });
       }
     });
@@ -688,25 +857,37 @@ window.CU = window.CU || {};
     C.shell({
       title: 'Mi perfil', sub: 'Tus datos de contacto y preferencias de búsqueda.', skeleton: 'form',
       empty: { i: 'user', t: 'Completa tu perfil', d: 'Agrega tus datos y preferencias para recibir mejores recomendaciones de tu Concierge.', cta: `<button class="btn btn-primary" onclick="location.search=''">Completar perfil</button>` },
-      body: () => `<p class="cu-intro">${ic('info')}<span>Los datos mostrados son de ejemplo; se guardan solo al pulsar «Guardar cambios».</span></p>
+      body: () => `<div class="cu-seg cu-pfseg" role="tablist" aria-label="Vista del perfil"><button type="button" role="tab" class="on" aria-selected="true" data-pv="priv">${ic('lock')}Mis datos · privado</button><button type="button" role="tab" aria-selected="false" data-pv="pub">${ic('eye')}Cómo me ve mi Concierge</button></div>
+      <div id="cu-pub" hidden></div>
       <form id="cu-pf" novalidate class="cu-pgrid"><aside class="cu-pside"><div class="cu-bigav" aria-hidden="true">CE</div><b>Cliente de Ejemplo</b><small>Miembro desde nov 2026</small><button class="btn btn-outline btn-sm" type="button" data-toast="Elige una foto de tu equipo (demostración)" data-w>${ic('camera')}Cambiar foto</button>
-        <ul class="cu-ver"><li class="ok">${ic('check2')}Correo verificado</li><li>${ic('clock')}Teléfono sin verificar <button class="cu-link" type="button" data-toast="Enviamos un código por SMS al +52 55 0000 0000" data-w>Verificar</button></li><li class="ok">${ic('check2')}Identidad en revisión</li></ul></aside>
-      <div class="cu-pmain"><section class="cu-jcard"><h2>Datos personales</h2><div class="cu-2f">${C.fld('Nombre', 'nombre', { req: 1, min: 2, val: 'Cliente' })}${C.fld('Apellido', 'apellido', { req: 1, min: 2, val: 'de Ejemplo' })}</div>
+        <ul class="cu-ver"><li class="ok">${ic('check2')}Correo verificado</li><li>${ic('clock')}Teléfono sin verificar <button class="cu-link" type="button" data-toast="Enviamos un código por SMS al +52 55 0000 0000" data-w>Verificar</button></li><li>${ic('clock')}Identidad en revisión</li></ul><button type="button" class="btn btn-ghost btn-sm cu-out" data-logout>${ic('key')}Cerrar sesión</button></aside>
+      <div class="cu-pmain"><p class="cu-intro">${ic('info')}<span>Datos de ejemplo. Se guardan solo al pulsar «Guardar cambios».</span></p><section class="cu-jcard"><div class="cu-sech"><h2>Datos personales</h2><span class="cu-vis">${ic('lock')}Privado</span></div><p class="cu-hint cu-vh">No se muestran a propietarios ni a otros usuarios. Tu Concierge asignado los usa solo para coordinar visitas.</p><div class="cu-2f">${C.fld('Nombre', 'nombre', { req: 1, min: 2, val: 'Cliente' })}${C.fld('Apellido', 'apellido', { req: 1, min: 2, val: 'de Ejemplo' })}</div>
         ${C.fld('Correo electrónico', 'email', { type: 'email', kind: 'email', req: 1, val: 'contacto@ejemplo.com', ic: 'mail' })}${C.fld('Teléfono', 'tel', { type: 'tel', kind: 'tel', val: '+52 55 0000 0000', ic: 'phone', hint: 'Solo para coordinar visitas.' })}
         <div class="cu-f"><label for="f-pais">País de residencia</label><div class="cu-inp"><select id="f-pais" style="padding-left:14px;height:46px;width:100%;border:1px solid var(--input);border-radius:12px"><option>México</option><option>República Dominicana</option><option>Estados Unidos</option><option>Otro</option></select></div></div></section>
-      <section class="cu-jcard"><h2>Preferencias de búsqueda</h2><div class="cu-f"><label>Operación</label><div class="cu-pills" data-multi>${chip(['Comprar', 'Rentar', 'Invertir'], ['Comprar'])}</div></div>
+      <section class="cu-jcard"><div class="cu-sech"><h2>Preferencias de búsqueda</h2><span class="cu-vis on">${ic('eye')}Lo ve tu Concierge</span></div><div class="cu-f"><label>Operación</label><div class="cu-pills" data-multi>${chip(['Comprar', 'Rentar', 'Invertir'], ['Comprar'])}</div></div>
         <div class="cu-f"><label>Tipo de inmueble</label><div class="cu-pills" data-multi>${chip(['Casa', 'Departamento', 'Villa', 'Terreno'], ['Casa', 'Villa'])}</div></div>
         <div class="cu-f"><label>Zonas de interés</label><div class="cu-pills" data-multi>${chip(['Punta Cana', 'Bávaro', 'Polanco', 'Condesa', 'Santo Domingo'], ['Punta Cana', 'Bávaro'])}</div></div>
         <div class="cu-2f">${C.fld('Presupuesto mínimo (USD)', 'pmin', { val: '150,000', ac: 'off' })}${C.fld('Presupuesto máximo (USD)', 'pmax', { val: '450,000' })}</div>
         <div class="cu-f"><label>Recámaras mínimas</label><div class="cu-pills" data-single>${['1', '2', '3', '4+'].map(x => `<button type="button" class="${x === '3' ? 'on' : ''}" data-chip>${x}</button>`).join('')}</div></div></section>
-      <section class="cu-jcard"><h2>Cómo prefieres que te contacte tu Concierge</h2><div class="cu-pills" data-single>${['WhatsApp', 'Correo', 'Llamada'].map(x => `<button type="button" class="${x === 'WhatsApp' ? 'on' : ''}" data-chip>${x}</button>`).join('')}</div><p class="cu-hint" style="margin-top:10px">Horario preferido: lunes a viernes, 9:00–18:00 (hora local).</p></section></div>
+      <section class="cu-jcard"><div class="cu-sech"><h2>Cómo prefieres que te contacte tu Concierge</h2><span class="cu-vis on">${ic('eye')}Lo ve tu Concierge</span></div><div class="cu-pills" data-single>${['WhatsApp', 'Correo', 'Llamada'].map(x => `<button type="button" class="${x === 'WhatsApp' ? 'on' : ''}" data-chip>${x}</button>`).join('')}</div><p class="cu-hint" style="margin-top:10px">Horario preferido: lunes a viernes, 9:00–18:00 (hora local).</p></section></div>
       <div class="cu-savebar" id="cu-sb" hidden><span>Tienes cambios sin guardar</span><button class="btn btn-outline" type="button" data-discard>Descartar</button><button class="btn btn-primary" type="submit" data-w>Guardar cambios</button></div></form>`,
       after: () => {
         const f = $('#cu-pf'), sb = $('#cu-sb'), dirty = () => { sb.hidden = false; };
+        try {
+          const sv = JSON.parse(localStorage.getItem('cu-perfil') || 'null');
+          if (sv && typeof sv === 'object') ['nombre', 'apellido', 'email', 'tel', 'pmin', 'pmax'].forEach(k => { const el = $(`[name="${k}"]`, f); if (el && sv[k] != null) el.value = sv[k]; });
+        } catch (e) { }
         f.addEventListener('input', dirty);
         f.addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const box = b.parentElement; if (box.hasAttribute('data-single')) $$('[data-chip]', box).forEach(x => x.classList.toggle('on', x === b)); else b.classList.toggle('on'); dirty(); });
         f.addEventListener('click', e => { if (e.target.closest('[data-discard]')) location.reload(); });
-        f.addEventListener('submit', e => { e.preventDefault(); if (!C.validate(f)) return; sb.hidden = true; say('Perfil actualizado'); });
+        f.addEventListener('submit', e => { e.preventDefault(); if (!C.validate(f)) return; const o = {}; ['nombre', 'apellido', 'email', 'tel', 'pmin', 'pmax'].forEach(k => { const el = $(`[name="${k}"]`, f); if (el) o[k] = el.value.trim(); }); try { localStorage.setItem('cu-perfil', JSON.stringify(o)); } catch (err) { } sb.hidden = true; say('Perfil actualizado y guardado'); });
+        /* Vista pública (lo que ve el Concierge) frente a la privada (lo que solo ves tú): se arma con lo que hay en el formulario. */
+        const ons = i => $$('.cu-pills', f)[i] ? $$('.cu-pills', f)[i].querySelectorAll('.on') : [], txt = l => [...l].map(b => b.textContent).join(', ') || 'Sin indicar';
+        const usd = v => { const n = +String(v || '').replace(/[^\d]/g, ''); return !n ? '—' : typeof window.moneyAmt === 'function' ? window.moneyAmt({ moneda: 'USD' }, n) : 'US$' + n.toLocaleString('en-US'); };
+        const pub = () => `<section class="cu-jcard cu-pubcard"><div class="cu-pub-h"><span class="cu-bigav" aria-hidden="true">${esc(($('[name=nombre]', f).value[0] || 'C') + ($('[name=apellido]', f).value[0] || 'E')).toUpperCase()}</span><div><b>${esc($('[name=nombre]', f).value)} ${esc($('[name=apellido]', f).value)}</b><small>Cliente desde nov 2026 · correo verificado</small></div><span class="cu-vis on">${ic('eye')}Vista de tu Concierge</span></div>
+          <dl class="cu-dl"><div><dt>Busca</dt><dd>${esc(txt(ons(0)))} · ${esc(txt(ons(1)))}</dd></div><div><dt>Zonas</dt><dd>${esc(txt(ons(2)))}</dd></div><div><dt>Presupuesto</dt><dd>${usd($('[name=pmin]', f).value)} – ${usd($('[name=pmax]', f).value)}</dd></div><div><dt>Recámaras mínimas</dt><dd>${esc(txt(ons(3)))}</dd></div><div><dt>Contacto preferido</dt><dd>${esc(txt(ons(4)))} · lun a vie, 9:00–18:00</dd></div></dl>
+          <p class="cu-intro">${ic('lock')}<span>No se comparten tu correo, tu teléfono ni tus documentos. Los propietarios solo ven tu nombre cuando agendas una visita.</span></p></section>`;
+        $$('[data-pv]').forEach(b => b.onclick = () => { const v = b.dataset.pv; $$('[data-pv]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); f.hidden = v === 'pub'; const pb = $('#cu-pub'); pb.hidden = v !== 'pub'; if (v === 'pub') pb.innerHTML = pub(); });
       }
     });
   };
@@ -726,11 +907,13 @@ window.CU = window.CU || {};
       <section class="cu-jcard" id="priv"><h2>Privacidad</h2><ul class="cu-prefs"><li><span><b>Compartir mi actividad con mi Concierge</b><small>Le permite recomendarte mejor según lo que guardas y visitas.</small></span>${sw('p1', 1, 'Compartir actividad')}</li><li><span><b>Recomendaciones personalizadas</b><small>Usamos tus búsquedas para sugerirte propiedades.</small></span>${sw('p2', 1, 'Recomendaciones')}</li><li><span><b>Marketing por correo</b><small>Novedades y promociones; puedes darte de baja cuando quieras.</small></span>${sw('p3', 0, 'Marketing')}</li></ul>
         <div class="cu-btnrow"><button class="btn btn-outline" data-toast="Preparamos tu archivo; te avisaremos por correo cuando esté listo" data-w>${ic('download')}Descargar mis datos</button><a class="btn btn-outline" href="MX-SCR-125.html">Ejercer derechos ARCO</a><a class="btn btn-ghost" href="MX-SCR-123.html">Aviso de privacidad</a></div></section>
       <section class="cu-jcard" id="seg"><h2>Seguridad</h2><ul class="cu-prefs"><li><span><b>Contraseña</b><small>Cambiada hace 3 meses</small></span><button class="btn btn-outline btn-sm" data-pw data-w>Cambiar contraseña</button></li><li><span><b>Verificación en dos pasos</b><small>Pide un código al iniciar sesión en equipos nuevos.</small></span>${sw('s2', 1, 'Verificación en dos pasos')}</li></ul>
-        <h3 class="cu-h3">Sesiones activas</h3><ul class="cu-ses"><li><span class="cu-sum-i b">${ic('globe')}</span><span><b>Este equipo · Chrome en Windows</b><small>Ciudad de México · activa ahora</small></span><span class="badge ok">Actual</span></li><li><span class="cu-sum-i r">${ic('phone')}</span><span><b>iPhone · app MOVE IN</b><small>Punta Cana · hace 2 días</small></span><button class="btn btn-ghost btn-sm" data-toast="Sesión cerrada en iPhone" data-w>Cerrar sesión</button></li></ul></section>
+        <h3 class="cu-h3">Sesiones activas</h3><ul class="cu-ses"><li><span class="cu-sum-i b">${ic('globe')}</span><span><b>Este equipo · Chrome en Windows</b><small>Ciudad de México · activa ahora</small></span><span class="badge ok">Actual</span></li><li><span class="cu-sum-i r">${ic('phone')}</span><span><b>iPhone · app MOVE IN</b><small>Punta Cana · hace 2 días</small></span><button class="btn btn-ghost btn-sm" data-toast="Sesión cerrada en iPhone" data-w>Cerrar sesión</button></li></ul><p class="cu-hint">Al cerrar sesión en este equipo, tus guardadas siguen en tu cuenta y este dispositivo queda sin favoritas.</p><button type="button" class="btn btn-outline btn-sm" data-logout>${ic('key')}Cerrar sesión en este equipo</button></section>
       <section class="cu-jcard cu-danger-z" id="baja"><h2>Eliminar cuenta</h2><p>Se eliminarán tu perfil, guardadas, colecciones, documentos y conversaciones. Tienes 30 días para arrepentirte iniciando sesión. Esta acción no se puede deshacer pasado ese plazo.</p><button class="btn cu-danger" data-del data-w>Eliminar mi cuenta</button></section></div></div>`,
       after: () => {
         const main = $('.cu-main');
-        main.addEventListener('change', e => { if (e.target.matches('[data-set]')) say('Preferencia guardada'); });
+        let prefs = {}; try { prefs = JSON.parse(localStorage.getItem('cu-prefs') || '{}') || {}; } catch (e) { prefs = {}; }
+        $$('[data-set]', main).forEach(el => { if (prefs[el.dataset.set] != null) el.checked = !!prefs[el.dataset.set]; });
+        main.addEventListener('change', e => { if (e.target.matches('[data-set]')) { prefs[e.target.dataset.set] = e.target.checked; try { localStorage.setItem('cu-prefs', JSON.stringify(prefs)); } catch (err) { } say('Preferencia guardada'); } });
         main.addEventListener('click', e => {
           if (e.target.closest('[data-save-lang]')) { const l = $('#f-lang').value === 'English' ? 'en' : 'es'; localStorage.setItem('movein-language', l); localStorage.setItem('movein-currency', $('#f-cur').value); say('Idioma y moneda guardados'); }
           else if (e.target.closest('[data-pw]')) C.dialog({ title: 'Cambiar contraseña', ok: 'Actualizar contraseña', body: `<form novalidate onsubmit="return false">${C.fld('Contraseña actual', 'cur', { type: 'password', req: 1, pw: 1 })}${C.fld('Contraseña nueva', 'password', { type: 'password', req: 1, pw: 1, strength: 1 })}${C.meter()}${C.fld('Confirma la contraseña nueva', 'pw2', { type: 'password', req: 1, pw: 1, match: '#f-password' })}</form>`, onOk: () => say('Contraseña actualizada · cerramos tus otras sesiones') });
