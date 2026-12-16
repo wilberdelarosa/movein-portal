@@ -53,16 +53,16 @@ Estado al 15-dic-2026: ✅ cumple el criterio · 🟡 parcial · ⬜ pendiente. 
 
 | # | Componente | Dónde está | Criterio de aceptación (resumen) | Estado |
 |---|---|---|---|---|
-| 1 | Search launcher | `xSearch`/`bindSearch` (explorar.js), 101/103 | País, operación y zona visibles; recupera consulta al volver | 🟡 |
-| 2 | Autocomplete de zona | `bindSearch` | Agrupado por mercado; tildes y alias RD/MX; flechas/Enter/Escape | 🟡 |
+| 1 | Search launcher | `xSearch`/`bindSearch` (explorar.js), 101/103 | País, operación y zona visibles; recupera consulta al volver | ✅ |
+| 2 | Autocomplete de zona | `bindSearch` | Agrupado por mercado; tildes y alias RD/MX; flechas/Enter/Escape | ✅ |
 | 3 | Selector de intención | hero 101, 112 | Comprar/Rentar (Invertir por validar); comprar sin «/mes» | 🟡 |
-| 4 | Panel de filtros | 105 (`r105`) | Borrador, Aplicar, Limpiar, contador; rango invertido no guarda | 🟡 |
-| 5 | Chips de filtro | `xChips`/`bindChips` | Activo/inactivo/removible; lector anuncia estado y conteo | 🟡 |
-| 6 | Control Lista / Mapa | `.xp-fab`, `#xp-tm`, 104 | Cambiar de vista no resetea filtros ni país | 🟡 |
+| 4 | Panel de filtros | 105 (`r105`) | Borrador, Aplicar, Limpiar, contador; rango invertido no guarda | ✅ |
+| 5 | Chips de filtro | `xChips`/`bindChips` | Activo/inactivo/removible; lector anuncia estado y conteo | ✅ |
+| 6 | Control Lista / Mapa | `.xp-fab`, `#xp-tm`, 104 | Cambiar de vista no resetea filtros ni país (QA-09: vista y posición en la URL) | ✅ |
 | 7 | Pin de precio y clúster | `xMapL` | Botón semántico; seleccionado visible; puntos en densidad alta; ubicación aproximada | ✅ |
-| 8 | Hoja inferior y «Buscar zona» | 104, `#xp-area` (103) | Dos alturas; el CTA usa los límites reales del mapa (`map.inView`) | ✅ 103 · 🟡 104 |
+| 8 | Hoja inferior y «Buscar zona» | 104, `#xp-area` (103) | Dos alturas; el CTA usa los límites reales del mapa (`map.inView`) | ✅ |
 | 9 | Tarjeta de inmueble | `xCard`, `.cu-card` | Imagen, operación, precio/periodo, zona, 2–3 atributos; sin botón dentro de enlace | 🟡 |
-| 10 | Carrusel de colección | `.xp-rail` | Sin autoplay; botones accesibles | 🟡 |
+| 10 | Carrusel de colección | `.xp-rail` | Sin autoplay; botones accesibles | ✅ |
 | 11 | Favorito | `.xp-fav`, `.cu-fav`, `.fi-fav` | `aria-pressed`; revertir si falla; sin duplicados | 🟡 |
 | 12 | Colección y compartir | 303/304 | Privada por defecto; compartir explícito y revocable | 🟡 |
 | 13 | Comparador | 115 | 2–4 fichas; no inventar faltantes; moneda explícita | 🟡 (QA-11) |
