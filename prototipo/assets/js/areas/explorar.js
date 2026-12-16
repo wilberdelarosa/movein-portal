@@ -196,7 +196,52 @@ function worldSvg(c,items){var m=c.m,W=c.W,H=c.H,P=function(a){return proj(c,a[0
  }
  return s+'</svg>'}
 
-function xMap(host,o){o=o||{};var m=o.market||mkt(),c=mapCfg(m),st={s:1,tx:0,ty:0},items=o.items||[],sel=o.selected||null,hov=null,mode=o.mode||'price',draw=false,area=null,ready=false;
+/* ---------- Mapa real (Leaflet + teselas): misma API que el mapa estilizado; el SVG queda como respaldo sin Leaflet ---------- */
+function xMapL(host,o){var m=o.market||mkt(),items=o.items||[],sel=o.selected||null,hov=null,mode=o.mode||'price',draw=false,area=null,ready=false,prog=0;
+ host.classList.add('xp-map','xp-map-l');host.innerHTML='<div class="xp-lmap"></div><div class="xp-pins"></div><div class="xp-drawbox" hidden></div>';
+ var el=$q('.xp-lmap',host),pins=$q('.xp-pins',host),dbox=$q('.xp-drawbox',host),center=[(m.latMax+m.lat0)/2,(m.lon1+m.lonMin)/2];
+ var map=L.map(el,{zoomControl:false,scrollWheelZoom:!o.noWheel,zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:110,minZoom:9,maxZoom:18,maxBounds:[[m.lat0-.5,m.lonMin-.6],[m.latMax+.5,m.lon1+.6]],maxBoundsViscosity:.8}).setView(center,11);
+ mxTileLayer().addTo(map);map.attributionControl.setPrefix(false);
+ function vp(){return {w:host.clientWidth||1,h:host.clientHeight||1}}
+ function pad(){var p=o.pad||{};return {t:p.t||0,r:p.r||0,b:p.b||0,l:p.l||0}}
+ function pxy(q){var a=map.latLngToContainerPoint([q.lat,q.lon]);return [a.x,a.y]}
+ function quiet(f){prog++;try{f()}finally{setTimeout(function(){prog--},350)}}
+ function fit(list){list=list&&list.length?list:items;var p=pad();if(!list.length){quiet(function(){map.setView(center,11,{animate:false})});return}
+  var pl=list;if(pl.length>8&&!o.fitAll){var best=null,bn=-1;pl.forEach(function(q){var n=pl.filter(function(r){return Math.abs(r.lat-q.lat)<.05&&Math.abs(r.lon-q.lon)<.06}).length;if(n>bn){bn=n;best=q}});pl=pl.filter(function(r){return Math.abs(r.lat-best.lat)<.05&&Math.abs(r.lon-best.lon)<.06})}
+  var b=L.latLngBounds(pl.map(function(q){return [q.lat,q.lon]}));
+  quiet(function(){map.fitBounds(b,{paddingTopLeft:[p.l+40,p.t+60],paddingBottomRight:[p.r+64,p.b+30],maxZoom:pl.length<3?14.5:13.5,animate:false})})}
+ function inArea(a){var r=area;if(!r)return true;var ll=map.containerPointToLatLng(a);return r.contains(ll)}
+ function draw_(){var v=vp();if(v.w<10)return;
+  var list=items.slice().sort(function(a,b){return (a.id===sel?-1:b.id===sel?1:0)||((b.select?1:0)-(a.select?1:0))||((b.score||0)-(a.score||0))}),boxes=[],H='';
+  list.forEach(function(p){var a=pxy(p);if(a[0]<-80||a[0]>v.w+80||a[1]<-60||a[1]>v.h+60)return;if(area&&!inArea(a))return;
+   var txt=mode==='yield'&&p.tipo==='venta'?fmt1(inv(p).yield)+'%':priceShort(p),w=Math.round(txt.length*7.4+22),h=30,bx=a[0]-w/2,by=a[1]-h-10,hit=false,isSel=p.id===sel||p.id===hov;
+   if(!isSel)for(var k=0;k<boxes.length;k++){var b=boxes[k];if(bx<b[0]+b[2]+4&&bx+w+4>b[0]&&by<b[1]+b[3]+4&&by+h+4>b[1]){hit=true;break}}
+   if(hit){H+='<button class="xp-dot" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"></button>';return}
+   boxes.push([bx,by,w,h]);
+   H+='<button class="xp-pin'+(isSel?' is-sel':'')+(mode==='yield'?' y'+(inv(p).yield>=8?' hi':''):'')+(p.select?' is-select':'')+'" style="left:'+a[0].toFixed(0)+'px;top:'+a[1].toFixed(0)+'px;z-index:'+(isSel?9:1)+'" data-id="'+p.id+'" aria-label="'+esc(p.titulo)+', '+priceFull(p)+'"><span class="xp-pill">'+txt+'</span><i class="xp-pt"></i></button>'});
+  pins.innerHTML=H}
+ map.on('move zoom viewreset resize',draw_);
+ map.on('moveend',function(){if(!prog&&ready&&o.onMove)o.onMove()});
+ var dstart=null;
+ host.addEventListener('pointerdown',function(e){if(!draw||e.target.closest('.xp-pin,.xp-dot,button,a'))return;var r=host.getBoundingClientRect();dstart=[e.clientX-r.left,e.clientY-r.top];dbox.hidden=false;host.setPointerCapture(e.pointerId);e.stopPropagation()},true);
+ host.addEventListener('pointermove',function(e){if(!dstart)return;var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;dbox.style.cssText='left:'+Math.min(x,dstart[0])+'px;top:'+Math.min(y,dstart[1])+'px;width:'+Math.abs(x-dstart[0])+'px;height:'+Math.abs(y-dstart[1])+'px'});
+ host.addEventListener('pointerup',function(e){if(!dstart)return;var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=[Math.min(x,dstart[0]),Math.min(y,dstart[1]),Math.max(x,dstart[0]),Math.max(y,dstart[1])];dstart=null;dbox.hidden=true;draw=false;host.classList.remove('is-draw');map.dragging.enable();
+  if(a[2]-a[0]>20&&a[3]-a[1]>20){area=L.latLngBounds(map.containerPointToLatLng([a[0],a[3]]),map.containerPointToLatLng([a[2],a[1]]));if(o.onArea)o.onArea(items.filter(function(p){return area.contains([p.lat,p.lon])}))}draw_()});
+ pins.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(!b)return;sel=b.dataset.id;draw_();if(o.onSelect)o.onSelect(sel,pxy(items.filter(function(p){return p.id===sel})[0]))});
+ pins.addEventListener('mouseover',function(e){var b=e.target.closest('[data-id]');if(b&&o.onHover)o.onHover(b.dataset.id)});
+ function boot(){if(!ready&&vp().w>10){ready=true;map.invalidateSize();fit()}}
+ if(window.ResizeObserver)new ResizeObserver(function(){if(!ready)boot();else{map.invalidateSize({pan:false});draw_()}}).observe(host);
+ setTimeout(boot,0);
+ var api={zoom:function(f){map.setZoom(map.getZoom()+(f>1?1:-1))},fit:fit,redraw:draw_,
+  set:function(list,keep){items=list;if(!keep)area=null;if(sel&&!items.some(function(p){return p.id===sel}))sel=null;draw_()},
+  select:function(id,center){sel=id;if(center){var p=items.filter(function(q){return q.id===id})[0];if(p){var pp=pad(),pt=map.latLngToContainerPoint([p.lat,p.lon]),v=vp(),cx=pp.l+(v.w-pp.l-pp.r)/2,cy=pp.t+(v.h-pp.t-pp.b)/2;quiet(function(){map.panBy([pt.x-cx,pt.y-cy],{animate:true,duration:.35})})}}draw_()},
+  hover:function(id){hov=id;draw_()},
+  startDraw:function(){draw=!draw;host.classList.toggle('is-draw',draw);if(draw)map.dragging.disable();else map.dragging.enable();return draw},clearArea:function(){area=null;draw_()},hasArea:function(){return !!area},
+  setMode:function(x){mode=x;draw_()},setPad:function(p){o.pad=p},pxy:pxy,sel:function(){return sel},leaflet:map,
+  inView:function(list){var p=pad(),v=vp(),b=L.latLngBounds(map.containerPointToLatLng([p.l,v.h-p.b]),map.containerPointToLatLng([v.w-p.r,p.t]));return (list||items).filter(function(q){return b.contains([q.lat,q.lon])})}};
+ return api}
+
+function xMap(host,o){o=o||{};if(window.L)return xMapL(host,o);var m=o.market||mkt(),c=mapCfg(m),st={s:1,tx:0,ty:0},items=o.items||[],sel=o.selected||null,hov=null,mode=o.mode||'price',draw=false,area=null,ready=false;
  host.classList.add('xp-map');host.innerHTML='<div class="xp-world" style="width:'+c.W+'px;height:'+c.H+'px">'+worldSvg(c,items)+'</div><div class="xp-lbls"></div><div class="xp-pins"></div><div class="xp-drawbox" hidden></div>';
  var world=$q('.xp-world',host),lbl=$q('.xp-lbls',host),pins=$q('.xp-pins',host),dbox=$q('.xp-drawbox',host);
  function vp(){return {w:host.clientWidth||1,h:host.clientHeight||1}}
@@ -351,7 +396,7 @@ function r103CatalogoDev(){
  form.onsubmit=function(e){e.preventDefault();var p=new URLSearchParams({'catalogo-dev':'1'});keys.forEach(function(k){var v=form.elements[k].value.trim();if(v)p.set(k,v)});location.search=p.toString()};
  $q('#cat-map-toggle').onclick=function(){var off=$q('.xp-sp3').classList.toggle('no-map');this.textContent=off?'Mostrar mapa':'Ocultar mapa';if(map)setTimeout(function(){map.invalidateSize()},50)};
  $q('#cat-mobile').onclick=function(){var on=$q('.xp-sp3').classList.toggle('show-map');this.textContent=on?'Lista':'Mapa';if(map)setTimeout(function(){map.invalidateSize()},50)};
- if(window.L){map=L.map('cat-map',{scrollWheelZoom:false}).setView([19.43,-99.13],10);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);layer=L.layerGroup().addTo(map)}else $q('#cat-map').textContent='Mapa no disponible.';
+ if(window.L){map=L.map('cat-map',{scrollWheelZoom:false}).setView([19.43,-99.13],10);mxTileLayer().addTo(map);layer=L.layerGroup().addTo(map)}else $q('#cat-map').textContent='Mapa no disponible.';
  var q=new URLSearchParams({limite:'24',pagina:String(page)});keys.forEach(function(k){if(params.has(k)&&params.get(k)!=='')q.set(k,params.get(k))});var serial=++seq;
  fetch('http://127.0.0.1:3001/api/propiedades?'+q).then(function(r){if(!r.ok)throw Error(r.status===400?'Revisa los filtros indicados.':'No se pudo cargar el catálogo.');return r.json()}).then(function(d){if(serial!==seq)return;var rows=d.propiedades;if(!Array.isArray(rows))throw Error('Respuesta inválida.');$q('#cat-count').textContent=rows.length===1?'1 propiedad en esta página':rows.length+' propiedades en esta página';$q('#cat-status').textContent=rows.length?'':'No hay propiedades para estos filtros.';
   $q('#cat-grid').innerHTML=rows.map(function(p){var price=p.precio===null?'Precio a consultar':money(p)+(p.periodo_precio==='mensual'?' / mes':'');var im=p.fotos&&p.fotos[0]?'<img src="http://127.0.0.1:3001/api/medios/'+encodeURIComponent(p.fotos[0].id)+'" alt="'+esc(p.fotos[0].alternativo||'Fotografía de la propiedad')+'" loading="lazy">':'';var href='MX-SCR-107.html?'+new URLSearchParams({'catalogo-dev':'1',id:p.codigo,origen:location.search});return '<article class="xp-card v-grid"><div class="xp-ph">'+(im||'<span class="cat-empty">Sin fotografía disponible</span>')+'</div><div class="xp-cb"><div class="xp-cb-l"><h3><a href="'+esc(href)+'">'+esc(p.titulo)+'</a></h3><div class="xp-price"><b>'+price+'</b></div><p class="xp-sp">'+esc(p.recamaras)+' hab · '+esc(p.banos)+' baños · '+esc(p.m2_construidos)+' m²</p><p class="xp-loc">'+esc(p.zona||'Zona no disponible')+' · '+esc(p.pais)+'</p></div></div></article>'}).join('');
@@ -377,7 +422,7 @@ function r103(){if(Q().get('catalogo-dev')==='1'&&['localhost','127.0.0.1'].inde
  s.sub.push(paint);
  map=xMap($q('#xp-map'),{items:[],fitMin:.62,pad:{t:60,r:70,b:60,l:40},onSelect:function(pid){prev(pid);var c=$q('.xp-card[data-id="'+pid+'"]');$$q('.xp-card.is-sel').forEach(function(e){e.classList.remove('is-sel')});if(c){c.classList.add('is-sel');c.scrollIntoView({behavior:'smooth',block:'center'})}},onMove:function(){$q('#xp-area').hidden=false},onArea:function(l){if(l){say(l.length+' propiedades en el área dibujada');$q('#xp-count').textContent=l.length+' propiedades en el área dibujada'}}});
  bindCtl($q('.xp-ctl'),map,function(){return s.list()},function(){paint(false)});
- $q('#xp-area').onclick=function(){this.hidden=true;say('Resultados actualizados para esta zona');var c=$q('#xp-count');c.textContent=s.list().length+' propiedades en esta zona del mapa'};
+ $q('#xp-area').onclick=function(){this.hidden=true;var all=s.list(),vis=map.inView?map.inView(all):all,c=$q('#xp-count'),g=$q('#xp-grid');c.textContent=vis.length===1?'1 propiedad en esta zona del mapa':vis.length+' propiedades en esta zona del mapa';g.innerHTML=vis.length?vis.map(function(p){return xCard(p,{v:'grid',sel:false})}).join(''):'<div class="xp-span">'+xBlock('vacio',{q:Fq(s.F)})+'</div>';bindClear(document,s);$$q('.xp-card',g).forEach(function(k){k.onmouseenter=function(){map.hover(k.dataset.id)};k.onmouseleave=function(){map.hover(null)}});map.set(vis,true);say(vis.length?vis.length+' propiedades en esta zona del mapa':'No hay propiedades en esta zona del mapa')};
  bindSearch($q('.xp-search'),function(){return s.F},function(G,fit){s.set(G,fit)},s.m);
  $q('.xp-sort').onchange=function(){s.sort=this.value;paint(false)};
  $q('#xp-tm').onclick=function(){mapOn=!mapOn;$q('.xp-sp3').classList.toggle('no-map',!mapOn);this.querySelector('span').textContent=mapOn?'Ocultar mapa':'Mostrar mapa'};

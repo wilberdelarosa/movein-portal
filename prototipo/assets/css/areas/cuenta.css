@@ -209,3 +209,12 @@
 
 /* GB-9 · sin desborde horizontal en móvil (311): pestañas de notificaciones desplazables dentro del panel */
 @media(max-width:900px){.cu-bar>.cu-tabs,.cu-bar>.cu-ctl{min-width:0;max-width:100%}.cu-bar>.cu-tabs{overflow-x:auto}}
+
+/* Tarjetas de propiedad del área de cliente: planas como en la búsqueda (foto redondeada, sin caja ni sombra) */
+.cu-grid .cu-card{background:none;box-shadow:none;border-radius:0;overflow:visible}
+.cu-grid .cu-card:hover{box-shadow:none}
+.cu-grid .cu-card-img{border-radius:14px}
+.cu-grid .cu-card-b{padding:12px 2px 4px}
+/* Insignia sobre la foto en el área de cliente: misma píldora blanca que la búsqueda */
+.cu-sel{background:#fff;color:#111;border-radius:999px;box-shadow:0 1px 4px #00000029}
+.cu-sel svg{color:var(--move-red)}

@@ -70,6 +70,9 @@
   .pub-top .pub-portal { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .72rem; padding: 4px 10px; }
   .pub-top .pub-top-r { flex: none; margin-left: auto; }
 
+  /* Ficha 107 en tableta: barra fija de contacto a todo el ancho, alineada con el contenido */
+  body:not([data-screen="MX-SCR-108"]) .fi-bottom { max-width: none; padding-left: max(14px, calc(50% - 380px)); padding-right: max(14px, calc(50% - 380px)); }
+
   /* Pie: bloques separados y enlaces con área táctil suficiente */
   .footer { display: grid; gap: 6px; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); }
   .footer a { display: inline-block; padding: 10px 0; margin-right: 14px; }

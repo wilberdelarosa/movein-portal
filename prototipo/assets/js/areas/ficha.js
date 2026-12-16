@@ -98,7 +98,34 @@ window.MXP = window.MXP || {};
   const documentos = p => [['Ficha técnica', 'PDF · 1.2 MB'], ['Plano de distribución', 'PDF · 640 KB'], p.tipo === 'venta' ? ['Condiciones de compra', 'PDF · 310 KB'] : ['Condiciones de renta', 'PDF · 280 KB'], ['Reglamento de la comunidad', 'PDF · 410 KB']];
 
   /* ---------- Mapa y plano ilustrativos (SVG, sin dependencias de red) ---------- */
+  /* ---------- Mapa real (Leaflet + OpenStreetMap) con zona aproximada; el SVG ilustrado queda como respaldo sin conexión ---------- */
   function mapSvg(p, opt = {}) {
+    if (!window.L || !isFinite(p.lat) || !isFinite(p.lon)) return mapIlustrado(p, opt);
+    return `<div class="fi-lmap" data-lat="${p.lat}" data-lon="${p.lon}" role="region" aria-label="Mapa de la zona aproximada de ${esc(p.zona)}">${mapIlustrado(p, opt)}</div>`;
+  }
+  function montarMapas(root) {
+    if (!window.L) return;
+    root.querySelectorAll('.fi-lmap:not([data-on])').forEach(el => {
+      if (!el.isConnected || el.offsetWidth < 10) return;
+      el.dataset.on = '1';
+      const ll = [+el.dataset.lat, +el.dataset.lon], touch = matchMedia('(pointer:coarse)').matches || el.offsetWidth < 240;
+      const fb = el.innerHTML; el.innerHTML = '';
+      const m = L.map(el, { zoomControl: !touch, scrollWheelZoom: false, dragging: !touch, touchZoom: !touch, doubleClickZoom: !touch, boxZoom: false, keyboard: !touch, attributionControl: true }).setView(ll, 14);
+      if (m.zoomControl) m.zoomControl.setPosition('topright');
+      m.attributionControl.setPrefix(false);
+      let errs = 0; const t = mxTileLayer().addTo(m);
+      t.on('tileerror', () => { if (++errs === 4) { m.remove(); delete el.dataset.on; el.classList.add('fi-lmap-off'); el.innerHTML = fb; } });
+      L.circle(ll, { radius: 420, color: '#FF3131', weight: 1.5, fillColor: '#FF3131', fillOpacity: .14 }).addTo(m);
+      L.marker(ll, { icon: L.divIcon({ className: 'fi-home', html: '<span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>', iconSize: [44, 44], iconAnchor: [22, 22] }), keyboard: false, interactive: false }).addTo(m);
+      if (window.ResizeObserver) new ResizeObserver(() => m.invalidateSize()).observe(el);
+    });
+  }
+  if (window.MutationObserver) {
+    let q = 0; const go = () => { q = 0; montarMapas(document); };
+    new MutationObserver(() => { if (!q) q = requestAnimationFrame(go); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'open'] });
+    addEventListener('load', go);
+  }
+  function mapIlustrado(p, opt = {}) {
     const h = hash(p.id), sea = p.pais === 'DO', rot = h % 3;
     const pts = opt.pins ? cercanos(p).slice(0, 4).map((c, i) => { const a = (i * 1.7 + h % 5) * 1.1; return [50 + Math.cos(a) * (22 + i * 5), 50 + Math.sin(a) * (20 + i * 4), c[0], c[1]]; }) : [];
     return `<svg class="fi-mapsvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de ubicación aproximada de ${esc(p.zona)}"><rect width="400" height="260" fill="#eef0ea"/>

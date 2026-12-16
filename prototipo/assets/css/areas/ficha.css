@@ -227,3 +227,12 @@ body.fi-lbbody{background:#0b0b0b}.fi-lb{min-height:100vh;display:flex;flex-dire
 .fi-vsample .fi-ring small{display:none}.fi-vsample .fi-ring b{font-size:30px}
 .fi-favhd p{display:block}.fi-favhd p .fi-ic{margin-right:6px;vertical-align:-2px}
 .fi-lbh>.fi-lbx{z-index:5}.fi-lbh{position:relative}
+
+/* Mapa real de la ficha (Leaflet): ocupa el hueco del mapa ilustrado; círculo de zona aproximada y casa al centro */
+.fi-lmap{position:absolute;inset:0;z-index:0;isolation:isolate;background:#eef0ec}
+.fi-lmap.fi-lmap-off{background:none}
+.fi-lmap .leaflet-control-attribution{font:400 10px/1.4 var(--font-sans);background:#ffffffd9;border-radius:6px 0 0 0;padding:2px 6px}
+.fi-lmap .leaflet-control-zoom{border:0;box-shadow:0 2px 10px #0000002e;border-radius:10px;overflow:hidden}
+.fi-lmap .leaflet-control-zoom a{width:34px;height:34px;line-height:34px;color:#111}
+.fi-home span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#000;box-shadow:0 0 0 4px #fff,0 6px 16px #0000004d}
+.fi-bigmap .fi-approx,.fi-minimap .fi-approx{z-index:2}

@@ -280,7 +280,7 @@ window.MXP = window.MXP || {};
     const el = qs('#pub-map'); if (!el || !window.L) return;
     const c = [+W.lat, +W.lon];
     MAP = L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView(c, 14);
-    const t = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(MAP);
+    const t = mxTileLayer().addTo(MAP);
     t.on('tileload', () => { const fb = qs('.pub-map-fb', el); if (fb) fb.remove(); });
     const icon = L.divIcon({ className: 'pub-pinic', html: ico.pin, iconSize: [38, 38], iconAnchor: [19, 36] });
     MK = L.marker(c, { draggable: true, icon, keyboard: true, title: 'Pin de la propiedad' }).addTo(MAP);
