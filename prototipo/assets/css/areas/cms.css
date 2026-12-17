@@ -171,3 +171,28 @@ code{background:var(--muted);padding:2px 6px;border-radius:6px;font-size:.8125re
 @media(max-width:1100px){#cms-vp{position:static}}@media(max-width:640px){.cms-fac label{grid-template-columns:110px 1fr 22px}}
 #cms-vp .cms-savebar,.cms-card .cms-savebar{position:static}
 @media(max-width:640px){.cms-hr{grid-template-columns:1fr auto 1fr}.cms-hr>b{grid-column:1/-1}.cms-hr input.cms-in{min-width:0;padding:0 6px}}
+
+.cms-scroll-hint{display:none}
+@media(max-width:640px){.cms-scroll-hint{display:block;font-size:.8rem;color:#555;margin:0 0 10px}.cms-tl{scrollbar-width:thin;scrollbar-color:#777 #eee}.cms-tl::-webkit-scrollbar{height:5px}.cms-tl::-webkit-scrollbar-thumb{background:#888;border-radius:5px}}
+
+/* Ronda F · 390 px: títulos de tarjeta y acciones sin cortes; KPI impar a todo el ancho */
+@media(max-width:640px){.cms-card-h{flex-wrap:wrap;padding:14px 16px 0}.cms-card-h h2{flex:1 1 12rem;min-width:0}.cms-card-h .btn,.cms-hact .btn{white-space:nowrap}.cms-hact .btn{flex:1 1 auto}.cms-kpis:not(.four)>:last-child:nth-child(odd){grid-column:1/-1}.cms-state h2{overflow-wrap:anywhere}}
+
+/* ── Elevación cohesiva MOVE IN + correcciones menores 604, 607, 608, 614 ── */
+.cms .btn{border-radius:999px}
+.cms-card,.cms-kpi,.cms-t{border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.cms-prevlang select{height:40px;border:1px solid var(--input);border-radius:999px;padding:0 12px;background:#fff;font:600 .8rem var(--font-display);cursor:pointer}
+.cms-g2>*,.cms-g2e>*,.cms-g3>*{min-width:0}
+.cms-lm figcaption b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+  .cms-map.tall{height:280px}
+  .cms-lib{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));padding:12px;gap:10px}
+}
+@media(max-width:640px){
+  .cms-tbar{padding:12px;gap:8px}
+  .cms-fsel{flex:1 1 140px;min-width:0}
+  .cms-fsel select{width:100%}
+  .cms-t td{overflow-wrap:anywhere;word-break:break-word}
+  .cms-thumb{min-width:0;max-width:100%}
+  .cms-note{font-size:.82rem;line-height:1.45}
+}

@@ -1,1 +1,1 @@
-{ "name": "movein-herramientas", "private": true, "type": "module", "dependencies": { "puppeteer-core": "^23.0.0" } }
+{"name":"movein-herramientas","private":true,"type":"module","dependencies":{"puppeteer-core":"^26.2.0"}}

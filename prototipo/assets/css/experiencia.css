@@ -1,0 +1,374 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   MOVE IN · capa de experiencia v2 (patrones Airbnb 2025/2026 adaptados a MOVE IN)
+   1. Rojo MOVE IN (#FF3131 / #E3221F AA) en un único CTA de conversión por vista,
+      con degradado luminoso, brillo que sigue al cursor y respuesta táctil.
+   2. Superficies flotantes (buscador, chips táctiles, barras vidrio, tarjetas
+      sin caja foto-primero 4:3, pines píldora, hojas de 24 px).
+   3. Primitivas compartidas: línea de tiempo vertical, tarjeta de cuenta regresiva,
+      botón circular de sección y tarjetas de desempeño/consejos.
+   4. Movimiento con propósito dentro de prefers-reduced-motion: no-preference.
+   Se carga después de las áreas y antes de movil.css.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --mx-red-hi: #FF453A;
+  --mx-red: #E3221F;
+  --mx-red-deep: #C3121A;
+  --mx-cta: linear-gradient(125deg, #FF3B30 0%, #E3221F 48%, #C8141A 100%);
+  --mx-shadow-pill: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 12px rgba(0, 0, 0, .08);
+  --mx-shadow-float: 0 2px 6px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .12);
+  --mx-shadow-lift: 0 4px 12px rgba(0, 0, 0, .08), 0 16px 38px rgba(0, 0, 0, .16);
+  --mx-glass: rgba(255, 255, 255, .88);
+  --mx-glass-strong: rgba(255, 255, 255, .94);
+  --mx-ease: cubic-bezier(.2, .8, .2, 1);
+  --mx-grain: url("../img/grano.svg");
+}
+
+/* ── 1 · Acciones que convierten, en rojo MOVE IN ─────────────────────────── */
+.xp-s-go,
+.xp-btn.red,
+.pub-btn-red,
+.vi-send,
+.cn-cta,
+.fi-black[data-fi="visita"],
+.fi-cta-red,
+.cu-cta-red,
+.vi-cta-red,
+.pub-cta-red,
+.cm-btn-red,
+a.fi-black[href^="MX-SCR-113"],
+a.btn-primary[href^="MX-SCR-113"],
+.btn-primary[data-go="MX-SCR-113"],
+.mk-splash-go {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mx-cta);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 1px 2px rgba(195, 18, 26, .24), 0 8px 20px -6px rgba(227, 34, 31, .52);
+  transition: box-shadow .25s var(--mx-ease), transform .18s var(--mx-ease), scale .12s ease, filter .25s;
+}
+.xp-s-go::after,
+.xp-btn.red::after,
+.pub-btn-red::after,
+.vi-send::after,
+.cn-cta::after,
+.fi-black[data-fi="visita"]::after,
+.fi-cta-red::after,
+.cu-cta-red::after,
+.vi-cta-red::after,
+.pub-cta-red::after,
+.cm-btn-red::after,
+a.fi-black[href^="MX-SCR-113"]::after,
+a.btn-primary[href^="MX-SCR-113"]::after,
+.btn-primary[data-go="MX-SCR-113"]::after,
+.mk-splash-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at var(--mx-x, 50%) var(--mx-y, 50%), rgba(255, 255, 255, .32) 0, rgba(255, 255, 255, 0) 58%);
+  opacity: 0;
+  transition: opacity .28s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .xp-s-go:hover, .xp-btn.red:hover, .pub-btn-red:hover, .vi-send:hover, .cn-cta:hover,
+  .fi-black[data-fi="visita"]:hover, .fi-cta-red:hover, .cu-cta-red:hover, .vi-cta-red:hover,
+  .pub-cta-red:hover, .cm-btn-red:hover, a.fi-black[href^="MX-SCR-113"]:hover,
+  a.btn-primary[href^="MX-SCR-113"]:hover, .btn-primary[data-go="MX-SCR-113"]:hover, .mk-splash-go:hover {
+    background: var(--mx-cta);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 2px 6px rgba(195, 18, 26, .28), 0 12px 28px -6px rgba(227, 34, 31, .64);
+  }
+  .xp-s-go:hover::after, .xp-btn.red:hover::after, .pub-btn-red:hover::after, .vi-send:hover::after, .cn-cta:hover::after,
+  .fi-black[data-fi="visita"]:hover::after, .fi-cta-red:hover::after, .cu-cta-red:hover::after, .vi-cta-red:hover::after,
+  .pub-cta-red:hover::after, .cm-btn-red:hover::after, a.fi-black[href^="MX-SCR-113"]:hover::after,
+  a.btn-primary[href^="MX-SCR-113"]:hover::after, .btn-primary[data-go="MX-SCR-113"]:hover::after, .mk-splash-go:hover::after { opacity: 1; }
+}
+.xp-s-go svg, .xp-s-go .xp-i { color: #fff; }
+
+/* El rojo también marca dónde estás: pestaña activa y estados elegidos */
+.cu-tabbar a.on, .xp-tabs a.on { color: var(--move-red-text); }
+.cu-tabbar a.on svg, .xp-nav-i.on svg, .xp-tabs a.on svg { color: var(--move-red-text); }
+.fi-tabs [aria-selected="true"], .cu-tabs .on { text-decoration-color: var(--move-red); }
+
+/* ── 2 · Superficies que flotan: sombras en capas, píldoras y vidrio ─────── */
+.xp-search, .xp-s, .mk-search {
+  box-shadow: var(--mx-shadow-float);
+  border: 1px solid rgba(0, 0, 0, .08);
+  transition: box-shadow .25s var(--mx-ease), border-color .2s;
+}
+.xp-search:hover, .xp-s:hover { border-color: rgba(0, 0, 0, .14); }
+.xp-search:focus-within, .xp-s:focus-within { box-shadow: var(--mx-shadow-lift); border-color: rgba(0, 0, 0, .18); }
+
+.xp-nav.is-solid, .mx-top, .cu-top, .pub-top, .fi-top {
+  background: var(--mx-glass);
+  -webkit-backdrop-filter: saturate(1.7) blur(16px);
+  backdrop-filter: saturate(1.7) blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+}
+.fi-bottom, .cu-tabbar, .xp-tabs {
+  background: var(--mx-glass-strong);
+  -webkit-backdrop-filter: saturate(1.8) blur(18px);
+  backdrop-filter: saturate(1.8) blur(18px);
+}
+.fi-sticky, .fi-price-card, .detail-sticky .price-card, .fi-card {
+  box-shadow: var(--mx-shadow-float);
+  border-color: rgba(0, 0, 0, .08);
+}
+
+/* Precios y contadores siempre con números tabulares alineados */
+.xp-price, .xp-ov b, .xp-pill, .fi-price, .cu-price, .vi-price, .xp-score b, .fi-score-n, .xp-kpi b, .xp-stat b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 3 · Fotos: corazón translúcido y píldoras limpias sobre fotografía ──── */
+.xp-fav svg, .cu-fav svg, .fi-fav svg, .xp-heart svg, .cu-heart svg {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .42));
+}
+.xp-heart, .cu-heart {
+  transition: transform .18s var(--mx-ease), color .2s;
+}
+
+/* ── 4 · Primitivas compartidas inspiradas en Airbnb 2025/2026 ───────────── */
+/* Botón circular de sección (→) junto a títulos de carruseles/bloques */
+.mx-sec-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, .06);
+  flex: none;
+  transition: background-color .18s, transform .18s var(--mx-ease);
+}
+.mx-sec-arrow:hover { background: #e6e6e6; transform: translateX(2px); }
+
+/* Tarjeta flotante de cuenta regresiva / próxima cita (patrón ios-01) */
+.mx-countdown-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, .07);
+  box-shadow: var(--mx-shadow-pill);
+}
+.mx-cal-badge {
+  width: 68px;
+  height: 72px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+}
+.mx-cal-badge-top {
+  width: 100%;
+  background: #f7f7f7;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+  font: 700 9px/1.6 var(--font-display);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #555;
+  text-align: center;
+  padding: 2px 4px;
+}
+.mx-cal-badge-num {
+  font: 800 1.65rem/1.05 var(--font-display);
+  color: var(--move-red-text);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.mx-cal-badge-sub {
+  font: 600 9px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #666;
+  margin-bottom: 3px;
+}
+
+/* Línea de tiempo vertical con badge de día (patrón fall26-01 / fall26-05) */
+.mx-timeline {
+  display: grid;
+  gap: 14px;
+  position: relative;
+}
+.mx-tl-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  position: relative;
+}
+.mx-tl-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mx-tl-day {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f4f4f4;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 700 .78rem/1 var(--font-display);
+  flex: none;
+  border: 1px solid rgba(0, 0, 0, .06);
+}
+.mx-tl-day small {
+  font: 600 9px/1 var(--font-sans);
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+.mx-tl-item.is-active .mx-tl-day {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+.mx-tl-item.is-active .mx-tl-day small { color: rgba(255, 255, 255, .75); }
+.mx-tl-item.is-next .mx-tl-day {
+  background: var(--move-pink);
+  color: var(--move-red-text);
+  border-color: var(--move-pink-border);
+}
+.mx-tl-line {
+  width: 2px;
+  flex: 1;
+  min-height: 16px;
+  background: #ebebeb;
+  border-radius: 2px;
+}
+.mx-tl-item:last-child .mx-tl-line { display: none; }
+.mx-tl-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .07);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: var(--mx-shadow-pill);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.mx-tl-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex: none;
+  background: #f0f0f0;
+}
+
+/* Tarjeta de consejo/rendimiento (patrón fall26-04) */
+.mx-insight-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .07);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--mx-shadow-pill);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ── 5 · Textura de grano en el hero y las secciones oscuras ─────────────── */
+.xp-hero, .xp-mapband .xp-mb-t, .mk-splash, .xp-cta2 {
+  position: relative;
+}
+.xp-hero::before, .xp-mapband .xp-mb-t::before, .xp-cta2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--mx-grain);
+  opacity: .14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}
+.xp-hero > *, .xp-mapband .xp-mb-t > *, .xp-cta2 > * { position: relative; z-index: 2; }
+
+/* ── 6 · Movimiento ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .xp-btn, .fi-btn, .mk-btn, .pub-btn, .cu-tabbar a, .xp-s-go, .vi-send, .chip, .xp-chip, .xp-cats a {
+    transition-property: scale, transform, background-color, color, box-shadow, border-color, opacity, filter;
+    transition-duration: .14s, .22s, .2s, .2s, .25s, .2s, .2s, .25s;
+  }
+  .btn:active, .xp-btn:active, .fi-btn:active, .mk-btn:active, .pub-btn:active,
+  .cu-tabbar a:active, .xp-s-go:active, .vi-send:active, .chip:active, .xp-chip:active, .xp-cats a:active { scale: .97; }
+
+  @media (hover: hover) {
+    .xp-ph img, .cu-card-img img { transition: scale .55s var(--mx-ease); }
+    .xp-card:hover .xp-ph img, .cu-card:hover .cu-card-img img { scale: 1.04; }
+  }
+
+  .mx-pop { animation: mx-pop .45s var(--mx-ease); }
+  @keyframes mx-pop { 0% { scale: 1 } 35% { scale: 1.32 } 65% { scale: .92 } 100% { scale: 1 } }
+
+  .mx-rv { opacity: 0; translate: 0 20px; transition: opacity .65s var(--mx-ease), translate .65s var(--mx-ease); transition-delay: var(--mx-d, 0s); }
+  .mx-rv.is-in { opacity: 1; translate: none; }
+
+  .xp-hero-in > * { animation: mx-rise .75s var(--mx-ease) both; }
+  .xp-hero-in > :nth-child(2) { animation-delay: .07s; }
+  .xp-hero-in > :nth-child(3) { animation-delay: .14s; }
+  .xp-hero-in > :nth-child(4) { animation-delay: .22s; }
+  .xp-hero-in > :nth-child(5) { animation-delay: .3s; }
+  @keyframes mx-rise { from { opacity: 0; translate: 0 24px } }
+
+  .toast { animation: mx-drop .35s var(--mx-ease); }
+  @keyframes mx-drop { from { opacity: 0; translate: 0 -14px } }
+
+  .xp-pin.is-sel .xp-pill { animation: mx-pin .32s var(--mx-ease); }
+  @keyframes mx-pin { 0% { scale: 1 } 55% { scale: 1.18 } 100% { scale: 1.1 } }
+}
+.capture-mode .mx-rv { opacity: 1; translate: none; transition: none; }
+
+/* ── 7 · Splash 001: el logo se arma (move + in + pin que cae sobre la i) ─── */
+.mk-alogo { width: min(300px, 68vw); height: auto; overflow: visible; }
+.mk-alogo g { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-alogo .lt { animation: mx-letter .7s var(--mx-ease) both; }
+  .mk-alogo .l1 { animation-delay: .05s } .mk-alogo .l2 { animation-delay: .12s }
+  .mk-alogo .l3 { animation-delay: .19s } .mk-alogo .l4 { animation-delay: .26s }
+  .mk-alogo .li { animation: mx-stem .55s .5s var(--mx-ease) both; transform-origin: 50% 100%; }
+  .mk-alogo .ln { animation: mx-slide .6s .62s var(--mx-ease) both; }
+  .mk-alogo .lpin { transform-box: fill-box; transform-origin: 50% 100%; animation: mx-drop-pin .9s .95s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .mk-alogo .lring { transform-box: fill-box; transform-origin: 50% 50%; animation: mx-ring 1.8s 1.7s ease-out infinite; }
+  .mk-splash-tag, .mk-splash-status { animation: mx-rise .7s 1.5s var(--mx-ease) both; }
+  .mk-splash-bar { animation: mx-rise .6s 1.2s var(--mx-ease) both; }
+  @keyframes mx-letter { from { opacity: 0; transform: translateY(38%) scale(.9) } }
+  @keyframes mx-stem { from { transform: scaleY(0) } }
+  @keyframes mx-slide { from { opacity: 0; transform: translateX(-18px) } }
+  @keyframes mx-drop-pin {
+    0% { opacity: 0; transform: translateY(-260%) scaleY(1.15) }
+    55% { opacity: 1; transform: translateY(0) scaleY(.82) scaleX(1.12) }
+    72% { transform: translateY(-18%) scaleY(1.04) }
+    100% { transform: none }
+  }
+  @keyframes mx-ring { 0% { opacity: .55; transform: scale(.4) } 100% { opacity: 0; transform: scale(2.6) } }
+}
+.mk-splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--mx-grain);
+  opacity: .08;
+  pointer-events: none;
+}

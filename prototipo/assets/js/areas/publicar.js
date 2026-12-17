@@ -9,7 +9,14 @@ window.MXP = window.MXP || {};
   const qs = (s, r) => (r || document).querySelector(s);
   const qsa = (s, r) => [...(r || document).querySelectorAll(s)];
   const ESTADO = () => { const e = Q.get('estado') || 'normal'; return e === 'sinpermiso' ? 'sin-permisos' : e; };
-  const money = (n, cur) => { try { return new Intl.NumberFormat('es-MX', { style: 'currency', currency: cur || 'MXN', currencyDisplay: 'code', maximumFractionDigits: 0 }).format(n).replace(/\s/g, ' '); } catch (e) { return (cur || '') + ' ' + n; } };
+  const money = (n, cur) => {
+    const c = cur || 'MXN';
+    if (typeof window.moneyAmt === 'function') return window.moneyAmt({ moneda: c }, n);
+    try {
+      const sym = c === 'USD' ? 'US$' : c === 'DOP' ? 'RD$' : 'MX$';
+      return sym + Math.round(+n || 0).toLocaleString('es-MX');
+    } catch (e) { return c + ' ' + n; }
+  };
   const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const say = m => (window.toast ? window.toast(m) : null);
   const LOGO = c => `<img class="brand-logo" src="../assets/logo/MOVE-IN-redondeado-${c || 'color'}.svg" alt="MOVE IN">`;
@@ -126,14 +133,13 @@ window.MXP = window.MXP || {};
       const a = b.dataset.act;
       if (a === 'notif') modal(`<h2>Avisos</h2><ul class="pub-notes"><li>${I('cal')}<div><b>Mandato por vencer</b><p>Villa en Cap Cana vence en 27 días. Renuévalo para mantenerla publicada.</p><a href="MX-SCR-405.html">Renovar mandato</a></div></li><li>${I('chat')}<div><b>Observación del moderador</b><p>Solicitud SOL-2037: falta la planta arquitectónica.</p><a href="MX-SCR-403.html?id=SOL-2037">Responder</a></div></li></ul>`, { label: 'Avisos' });
       else if (a === 'menu') modal(`<h2>Propietaria A</h2><p class="pub-muted">contacto@ejemplo.com</p><div class="pub-stack"><a class="pub-btn pub-btn-line" href="MX-SCR-407.html">Mi perfil</a><a class="pub-btn pub-btn-line" href="MX-SCR-406.html">Documentos privados</a><button class="pub-btn pub-btn-dark" data-close onclick="toast('Sesión cerrada (demostración)');setTimeout(()=>location.href='MX-SCR-119.html',900)">Cerrar sesión</button></div>`, { label: 'Cuenta' });
-      else if (a === 'ayuda') modal(`<h2>Escribe a tu contacto en MOVE IN</h2><p class="pub-muted">Respondemos en horario laboral (lunes a viernes, 9:00–18:00).</p><div class="pub-stack"><a class="pub-btn pub-btn-dark" href="#" data-act="wa">${I('wa')} WhatsApp · +52 55 0000 0000</a><a class="pub-btn pub-btn-line" href="#" data-act="mail">contacto@ejemplo.com</a></div>`, { label: 'Ayuda' });
-      else if (a === 'wa' || a === 'mail') { e.preventDefault(); say(a === 'wa' ? 'Abriendo WhatsApp (demostración)' : 'Abriendo correo (demostración)'); }
+      else if (a === 'ayuda') modal(`<h2>Contacta con MOVE IN</h2><p class="pub-muted">Completa el formulario para solicitar ayuda con tu propiedad.</p><div class="pub-stack"><a class="pub-btn pub-btn-dark" href="MX-SCR-112.html">Ir al formulario de contacto</a></div>`, { label: 'Ayuda' });
     });
   }
   function ownerClicks() {}
 
   /* helper de tarjeta de propiedad compacta */
-  const thumb = (r, cls) => `<img class="pub-thumb ${cls || ''}" src="${foto(r.p, 0)}" alt="${esc(r.titulo)}">`;
+  const thumb = (r, cls) => `<img class="pub-thumb ${cls || ''}" src="${(r.fotos && r.fotos[0]) || foto(r.p, 0)}" alt="${esc(r.titulo)}">`;
 
   /* ═════ MX-SCR-119 · Landing «Publica tu propiedad» ═════ */
   window.MXP['MX-SCR-119'] = () => {
@@ -142,10 +148,9 @@ window.MXP = window.MXP || {};
     const nav = window.publicNav ? window.publicNav() : '';
     const mxp = pick('MX', 1), dop = pick('DO', 3), mxp2 = pick('MX', 4);
     const steps = [
-      ['Cuéntanos de tu propiedad', 'Un asistente de 7 pasos: datos, ubicación con pin, características, fotos, documentos y mandato. Puedes guardar y continuar después.', 'home'],
-      ['Moderación de MOVE IN', 'Nuestro equipo compara lo que envías con tus documentos privados. Si falta algo, te pedimos cambios con observaciones claras.', 'shield'],
-      ['Publicamos tu anuncio', 'Al aprobarse, tu propiedad aparece en el mapa y en búsquedas, con tu Property Concierge para atender visitas.', 'eye'],
-      ['Sigues el desempeño', 'Consulta vistas, guardados y contactos. Te avisamos antes de que venza tu mandato para renovarlo.', 'grid']
+      ['Cuéntanos de tu propiedad', 'Completa el asistente guiado con datos, ubicación aproximada en mapa, fotos y vigencia. Guarda tu borrador en cualquier paso.', 'home'],
+      ['Verificación humana MOVE IN', 'Nuestro equipo revisa los datos y documentos privados en ~2 días hábiles para asegurar un catálogo confiable y transparente.', 'shield'],
+      ['Publicamos y acompañamos', 'Tu propiedad sale al mapa con tu Property Concierge asignado para filtrar consultas, coordinar visitas y mostrarte desempeño.', 'eye']
     ];
     const faq = [
       ['¿Cuánto tarda la revisión?', 'En promedio 2 días hábiles. Verás cada cambio de estado en tu portal y por correo.'],
@@ -157,54 +162,67 @@ window.MXP = window.MXP || {};
     const sample = (p, tag) => `<a class="pub-sample" href="MX-SCR-107.html?id=${p.id}"><img src="${foto(p, 0)}" alt="${esc(p.titulo)}"><b>${money(p.precio, p.moneda)}${p.tipo === 'renta' ? ' / mes' : ''}</b><span>${esc(p.zona)} · ${esc(p.paisNombre)}</span><i>${tag}</i></a>`;
     const content = st === 'normal' ? `
       <section class="pub-hero">
-        <div class="pub-hero-txt"><p class="pub-eyebrow">PARA PROPIETARIOS</p><h1>Publica tu propiedad con respaldo de MOVE IN</h1><p class="pub-lead">Envía tu solicitud en minutos, nosotros la revisamos y la mostramos a compradores e inquilinos verificados en México y Punta Cana.</p>
-          <div class="pub-cta-row"><a class="pub-btn pub-btn-red pub-btn-lg" href="MX-SCR-402.html">Publicar mi propiedad ${I('arrow')}</a><a class="pub-btn pub-btn-line pub-btn-lg" href="MX-SCR-401.html">Ya tengo cuenta · Ver mis solicitudes</a></div>
-          <ul class="pub-trust"><li>${I('shield')} Documentos privados protegidos</li><li>${I('clock')} Revisión en ~2 días hábiles</li><li>${I('check')} Sin costo por enviar</li></ul></div>
+        <div class="pub-hero-txt"><p class="pub-eyebrow">PARA PROPIETARIOS · MÉXICO Y PUNTA CANA</p><h1>Publica tu propiedad con respaldo de MOVE IN</h1><p class="pub-lead">Envía tu solicitud en minutos, nosotros la verificamos y la mostramos a compradores e inquilinos reales con acompañamiento de principio a fin.</p>
+          <div class="pub-cta-row"><a class="pub-btn pub-btn-red pub-btn-pill pub-btn-lg" href="MX-SCR-402.html">Publica tu propiedad ${I('arrow')}</a><a class="pub-btn pub-btn-line pub-btn-pill pub-btn-lg" href="MX-SCR-401.html">Ya tengo cuenta · Ver panel</a></div>
+          <ul class="pub-trust"><li>${I('shield')} Documentos privados cifrados</li><li>${I('clock')} Revisión en ~2 días hábiles</li><li>${I('check')} Sin costo por enviar</li></ul></div>
         <div class="pub-hero-vis" aria-hidden="false">${sample(dop, 'Cap Cana · publicada')}${sample(mxp, 'CDMX · publicada')}<div class="pub-float"><span class="pub-dot-ok"></span><div><b>Solicitud aprobada</b><small>Tu anuncio ya está en el mapa</small></div></div></div>
       </section>
-      <section class="pub-sec" id="proceso"><div class="pub-sec-h"><p class="pub-eyebrow">PROCESO</p><h2>Así funciona la moderación</h2><p>Cada propiedad pasa por una revisión humana antes de salir publicada. Es lo que mantiene el catálogo confiable.</p></div>
-        <ol class="pub-steps">${steps.map((s, i) => `<li><span class="pub-step-n">${i + 1}</span>${I(s[2], 'pub-step-i')}<h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></section>
+      <section class="pub-sec" id="proceso"><div class="pub-sec-h"><p class="pub-eyebrow">CÓMO FUNCIONA</p><h2>Tres pasos claros hasta publicar</h2><p>Cada propiedad pasa por una revisión humana antes de salir publicada. Es lo que mantiene el catálogo confiable.</p></div>
+        <ol class="pub-steps pub-steps-3">${steps.map((s, i) => `<li><span class="pub-step-n">0${i + 1}</span>${I(s[2], 'pub-step-i')}<h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></section>
       <section class="pub-sec pub-split"><div><p class="pub-eyebrow">ESTADOS CLAROS</p><h2>Siempre sabes en qué punto está tu solicitud</h2><p>Desde el borrador hasta la publicación, cada estado tiene un significado y una siguiente acción.</p>
           <div class="pub-flow">${['borrador', 'revision', 'cambios', 'aprobada', 'publicada'].map(k => badge(k)).join('<span class="pub-sep"></span>')}</div>
           <ul class="pub-checks"><li>${I('check')} Observaciones del moderador con respuesta directa</li><li>${I('check')} Aviso 30 días antes de que venza el mandato</li><li>${I('check')} Despublicación automática si el mandato vence</li></ul></div>
-        <div class="pub-card pub-mini"><div class="pub-mini-h"><b>Solicitud SOL-2037</b>${badge('cambios')}</div><p class="pub-muted">Roma Norte · Renta</p><div class="pub-quote">${I('chat')}<p><b>Moderador:</b> Falta la planta arquitectónica y una foto de la cocina. Súbelas y reenviamos a revisión.</p></div><a class="pub-btn pub-btn-dark pub-btn-sm" href="MX-SCR-403.html?id=SOL-2037">Ver detalle de solicitud</a></div></section>
+        <div class="pub-card pub-mini"><div class="pub-mini-h"><b>Solicitud SOL-2037</b>${badge('cambios')}</div><p class="pub-muted">Roma Norte · Renta</p><div class="pub-quote">${I('chat')}<p><b>Moderador:</b> Falta la planta arquitectónica y una foto de la cocina. Súbelas y reenviamos a revisión.</p></div><a class="pub-btn pub-btn-dark pub-btn-pill pub-btn-sm" href="MX-SCR-403.html?id=SOL-2037">Ver detalle de solicitud</a></div></section>
       <section class="pub-sec"><div class="pub-sec-h"><p class="pub-eyebrow">TENDRÁS A LA MANO</p><h2>Lo que necesitas para enviar tu solicitud</h2></div>
         <div class="pub-req">${[['home', 'Datos de la propiedad', 'Tipo, operación, precio en la moneda del país, superficie y amenidades.'], ['img', 'Mínimo 5 fotos', 'Luz natural, horizontales y de buena calidad. Puedes añadir video o recorrido.'], ['lock', 'Documentos privados', 'Escritura o título, identificación y comprobantes. Solo los ve el equipo autorizado.'], ['cal', 'Mandato y vigencia', 'Elige 6, 12 o 18 meses de vigencia y acepta los términos.']].map(r => `<div class="pub-card">${I(r[0], 'pub-req-i')}<h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('')}</div></section>
       <section class="pub-sec"><div class="pub-sec-h"><p class="pub-eyebrow">PROPIEDADES PUBLICADAS</p><h2>Se verán así en MOVE IN</h2></div><div class="pub-samples">${sample(mxp, 'Venta')}${sample(dop, 'Venta')}${sample(mxp2, P().length ? 'Renta' : '')}</div></section>
       <section class="pub-sec pub-faq-sec"><div class="pub-sec-h"><h2>Preguntas frecuentes</h2></div><div class="pub-faq">${faq.map((f, i) => `<details ${i === 0 ? 'open' : ''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>
-      <section class="pub-band"><div><h2>¿Listo para publicar?</h2><p>Empieza ahora y guarda tu avance. Si prefieres hablar con alguien, te acompañamos.</p></div><div class="pub-cta-row"><a class="pub-btn pub-btn-red pub-btn-lg" href="MX-SCR-402.html">Empezar solicitud</a><button class="pub-btn pub-btn-wht pub-btn-lg" data-act="ayuda">Hablar con MOVE IN</button></div></section>`
+      <section class="pub-band"><div><h2>¿Listo para publicar?</h2><p>Empieza ahora y guarda tu avance. Si prefieres hablar con alguien, te acompañamos.</p></div><div class="pub-cta-row"><a class="pub-btn pub-btn-red pub-btn-pill pub-btn-lg" href="MX-SCR-402.html">Publica tu propiedad</a><button class="pub-btn pub-btn-wht pub-btn-pill pub-btn-lg" data-act="ayuda">Hablar con MOVE IN</button></div></section>`
       : `<div class="pub-narrow">${stateBlock(st, { vacio: 'No hay contenido disponible por ahora.', cta: ['Ir al inicio', 'MX-SCR-101.html'], home: 'MX-SCR-101.html' })}</div>`;
     qs('#app').innerHTML = `${st === 'offline' ? '<div class="pub-offline" role="status">Sin conexión · mostrando contenido guardado</div>' : ''}<div class="pub-land">${nav}<main>${content}</main>${window.footer ? window.footer() : ''}</div>`;
   };
 
   /* ═════ MX-SCR-401 · Dashboard del propietario ═════ */
   window.MXP['MX-SCR-401'] = () => {
-    const rs = REQS.map(r => ({ ...r, e: estadoDe(r) }));
+    const renov = LS.get('pub-renov', {});
+    const rs = ALL().filter(r => r.owner === 'Propietaria A').map(r => ({ ...r, e: estadoDe(r), mandato: r.mandato != null ? r.mandato + (renov[r.id] || 0) : null }));
     const cnt = k => rs.filter(r => r.e === k).length;
     const aviso = rs.filter(r => r.mandato != null && r.mandato <= 30);
+    const totalVistas = rs.reduce((s, r) => s + (r.vistas || 0), 0);
+    const totalCont = rs.reduce((s, r) => s + (r.cont || 0), 0);
     const stats = [['Solicitudes', rs.length, 'MX-SCR-404.html'], ['En revisión', cnt('revision'), 'MX-SCR-404.html?f=revision'], ['Cambios solicitados', cnt('cambios'), 'MX-SCR-404.html?f=cambios'], ['Publicadas', cnt('publicada'), 'MX-SCR-404.html?f=publicada']];
+    const insights = [
+      { ic: 'eye', tag: 'Desempeño · 30 días', title: `${totalVistas.toLocaleString('es-MX')} vistas y ${totalCont} contactos`, desc: 'Tus propiedades publicadas reciben 18% más vistas que el promedio de la zona.', cta: 'Ver propiedades', href: 'MX-SCR-404.html?f=publicada', img: rs.find(x => x.e === 'publicada') },
+      { ic: 'img', tag: 'Consejo para destacar', title: 'Sube la planta arquitectónica en SOL-2037', desc: 'Los anuncios con plano y al menos 8 fotos claras reciben hasta 25% más solicitudes de visita.', cta: 'Responder', href: 'MX-SCR-403.html?id=SOL-2037', img: rs.find(x => x.id === 'SOL-2037') },
+      { ic: 'cal', tag: 'Vigencia de mandatos', title: aviso.length ? `${aviso.length} mandato${aviso.length > 1 ? 's requieren' : ' requiere'} atención` : 'Todos tus mandatos están vigentes', desc: aviso.length ? 'Renueva antes del vencimiento para no perder posicionamiento en el mapa.' : 'Te avisaremos 30 días antes de cada vencimiento.', cta: 'Gestionar', href: 'MX-SCR-405.html', img: null }
+    ];
     const inner = `
       <div class="pub-stats">${stats.map(s => `<a class="pub-stat" href="${s[2]}"><strong>${s[1]}</strong><span>${s[0]}</span></a>`).join('')}</div>
+      <section class="pub-insights" aria-label="Desempeño y consejos">
+        ${insights.map(x => `<a class="mx-insight-card pub-ins" href="${x.href}">${x.img ? `<img class="pub-ins-img" src="${(x.img.fotos && x.img.fotos[0]) || foto(x.img.p, 0)}" alt="">` : `<span class="pub-ins-ic">${I(x.ic)}</span>`}<div class="pub-ins-b"><small>${x.tag}</small><b>${x.title}</b><p>${x.desc}</p></div><span class="mx-sec-arrow" aria-hidden="true">${I('arrow')}</span></a>`).join('')}
+      </section>
       ${aviso.length ? `<div class="pub-alerts">${aviso.map(r => `<div class="pub-alert pub-alert-${r.mandato < 0 ? 'bad' : 'warn'}">${I('alert')}<div><b>${r.mandato < 0 ? 'Mandato vencido' : 'Mandato por vencer'} · ${esc(r.zona)}</b><p>${esc(r.titulo)} · ${mandatoTxt(r)}${r.mandato < 0 ? '. El anuncio fue despublicado.' : '.'}</p></div><a class="pub-btn pub-btn-dark pub-btn-sm" href="MX-SCR-405.html?id=${r.id}">Renovar</a></div>`).join('')}</div>` : ''}
       <div class="pub-grid2">
         <section class="pub-card"><div class="pub-card-h"><h2>Mis solicitudes</h2><a class="pub-link" href="MX-SCR-404.html">Ver todas</a></div>
-          <ul class="pub-list">${rs.slice(0, 5).map(r => `<li><a href="MX-SCR-403.html?id=${r.id}">${thumb(r)}<div class="pub-li-t"><b>${esc(r.titulo)}</b><span>${esc(r.zona)} · ${r.op} · ${money(r.precio, r.cur)}${r.op === 'Renta' ? '/mes' : ''}</span></div>${badge(r.e)}</a></li>`).join('')}</ul></section>
+          <ul class="pub-list">${rs.slice(0, 6).map(r => `<li><a href="MX-SCR-403.html?id=${encodeURIComponent(r.id)}">${thumb(r)}<div class="pub-li-t"><b>${esc(r.titulo)}</b><span>${esc(r.id)} · ${esc(r.zona)} · ${r.op} · ${money(r.precio, r.cur)}${r.op === 'Renta' ? '/mes' : ''}</span></div>${badge(r.e)}</a></li>`).join('')}</ul></section>
         <aside class="pub-col">
-          <section class="pub-card pub-cta-card"><h2>¿Otra propiedad?</h2><p>Envía una nueva solicitud en unos minutos. Guardamos tu avance automáticamente.</p><a class="pub-btn pub-btn-red" href="MX-SCR-402.html">${I('plus')} Nueva solicitud</a></section>
+          <section class="pub-card pub-cta-card"><h2>¿Otra propiedad?</h2><p>Envía una nueva solicitud en unos minutos. Guardamos tu avance automáticamente.</p><a class="pub-btn pub-btn-red pub-btn-pill" href="MX-SCR-402.html">${I('plus')} Nueva solicitud</a></section>
           <section class="pub-card"><h2>Actividad reciente</h2><ul class="pub-tl">
+            ${rs[0] && rs[0].enviada === 0 ? `<li><i class="pub-tl-d info"></i><div><b>Solicitud enviada</b><p>${esc(rs[0].id)} · hoy</p></div></li>` : ''}
             <li><i class="pub-tl-d warn"></i><div><b>Cambios solicitados</b><p>SOL-2037 · hace 2 días</p></div></li>
             <li><i class="pub-tl-d info"></i><div><b>Solicitud enviada</b><p>SOL-2041 · hace 3 días</p></div></li>
             <li><i class="pub-tl-d ok"></i><div><b>Propiedad publicada</b><p>SOL-2029 · Cap Cana</p></div></li></ul></section>
         </aside>
       </div>`;
-    ownerShell('401', 'Hola, Propietaria A', 'Resumen de tus solicitudes, estados y avisos de mandato.', inner, { cta: '<a class="pub-btn pub-btn-red" href="MX-SCR-402.html">' + I('plus') + ' Nueva solicitud</a>', state: { vacio: 'Aún no has enviado solicitudes. Publica tu primera propiedad.' } });
+    ownerShell('401', 'Hola, Propietaria A', 'Resumen de tus solicitudes, desempeño y avisos de mandato.', inner, { cta: '<a class="pub-btn pub-btn-red pub-btn-pill" href="MX-SCR-402.html">' + I('plus') + ' Nueva solicitud</a>', state: { vacio: 'Aún no has enviado solicitudes. Publica tu primera propiedad.' } });
   };
 
   /* ═════ MX-SCR-402 · Asistente de nueva solicitud (7 pasos) ═════ */
   const STEPS = [['Propiedad', 'home'], ['Ubicación', 'pin'], ['Características', 'grid'], ['Medios', 'img'], ['Documentos', 'lock'], ['Mandato', 'cal'], ['Revisión', 'check']];
   const AMEN = ['Piscina', 'Seguridad 24/7', 'Elevador', 'Terraza', 'Jardín', 'Gimnasio', 'Aire acondicionado', 'Cocina equipada', 'Roof garden', 'Acceso a playa', 'Casa club', 'Pet friendly'];
   const DOCS = [['escritura', 'Escritura o título de propiedad', true], ['identificacion', 'Identificación oficial del propietario', true], ['predial', 'Comprobante de predial o impuestos', true], ['plano', 'Planta arquitectónica', false]];
-  const W0 = { paso: 1, op: 'Venta', tipo: 'Casa', pais: 'MX', cur: 'MXN', titulo: '', precio: '', ciudad: '', zona: '', dir: '', lat: 19.4326, lon: -99.1332, rec: 3, ban: 2, m2: '', terreno: '', parq: 1, ano: '', amen: [], fotos: [], video: '', docs: {}, mand: 'Exclusivo', vig: 12, ini: '2026-12-15', acepto: false, veraz: false };
+  const hoyLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const W0 = { paso: 1, op: 'Venta', tipo: 'Casa', pais: 'MX', cur: 'MXN', titulo: '', precio: '', ciudad: '', zona: '', dir: '', lat: 19.4326, lon: -99.1332, rec: 3, ban: 2, m2: '', terreno: '', parq: 1, ano: '', amen: [], fotos: [], video: '', docs: {}, mand: 'Exclusivo', vig: 12, ini: hoyLocal(), acepto: false, veraz: false };
   const MONEDAS = { MX: ['MXN'], DO: ['USD', 'DOP'] };
   const CIUDADES = { MX: ['Ciudad de México', 'Guadalajara', 'Monterrey', 'Querétaro'], DO: ['Punta Cana', 'Cap Cana', 'Bávaro', 'Santo Domingo'] };
   const ZONAS = { MX: ['Polanco', 'Roma Norte', 'Condesa', 'Lomas de Chapultepec', 'Coyoacán'], DO: ['Cap Cana', 'Vista Cana', 'Bávaro', 'Punta Cana Village'] };
@@ -217,10 +235,10 @@ window.MXP = window.MXP || {};
     const e = {}; const num = v => v !== '' && v != null && !isNaN(+v) && +v > 0;
     if (n === 1) { if (!W.titulo.trim() || W.titulo.trim().length < 10) e.titulo = 'Escribe un título de al menos 10 caracteres.'; if (!num(W.precio)) e.precio = 'Indica un precio mayor a cero.'; }
     if (n === 2) { if (!W.ciudad) e.ciudad = 'Elige la ciudad.'; if (!W.zona) e.zona = 'Elige la zona o colonia.'; if (!W.dir.trim()) e.dir = 'Indica calle y número aproximado (no se publica completa).'; }
-    if (n === 3) { if (!num(W.m2)) e.m2 = 'Indica los m² de construcción.'; if (W.ano && (+W.ano < 1900 || +W.ano > 2027)) e.ano = 'Año entre 1900 y 2027.'; if (!(+W.rec >= 0)) e.rec = 'Valor no válido.'; }
+    if (n === 3) { if (!num(W.m2)) e.m2 = 'Indica los m² de construcción.'; if (W.ano && (+W.ano < 1900 || +W.ano > new Date().getFullYear() + 1)) e.ano = `Año entre 1900 y ${new Date().getFullYear() + 1}.`; if (!(+W.rec >= 0)) e.rec = 'Valor no válido.'; }
     if (n === 4) { if (W.fotos.length < 5) e.fotos = `Sube al menos 5 fotos (llevas ${W.fotos.length}).`; if (W.video && !/^https?:\/\//i.test(W.video)) e.video = 'El enlace debe empezar con https://'; }
     if (n === 5) { DOCS.filter(d => d[2]).forEach(d => { if (!W.docs[d[0]]) e['d_' + d[0]] = 'Documento requerido.'; }); }
-    if (n === 6) { if (!W.ini) e.ini = 'Elige la fecha de inicio.'; if (!W.acepto) e.acepto = 'Debes aceptar los términos del mandato.'; }
+    if (n === 6) { if (!W.ini || W.ini < hoyLocal()) e.ini = 'Elige una fecha de inicio de hoy en adelante.'; if (!W.acepto) e.acepto = 'Debes aceptar los términos del mandato.'; }
     if (n === 7) { if (!W.veraz) e.veraz = 'Confirma que la información es veraz.'; }
     return e;
   }
@@ -250,7 +268,7 @@ window.MXP = window.MXP || {};
       <div class="pub-docs">${DOCS.map(d => { const f = W.docs[d[0]]; return `<div class="pub-doc ${ERR['d_' + d[0]] ? 'err' : ''} ${f ? 'ok' : ''}">${I(f ? 'check' : 'doc', 'pub-doc-i')}<div><b>${d[1]}${d[2] ? '' : ' <em>(opcional)</em>'}</b><span>${f ? esc(f) : ERR['d_' + d[0]] ? `<span class="pub-err">${ERR['d_' + d[0]]}</span>` : 'PDF, JPG o PNG · máx. 10 MB'}</span></div>${f ? `<button type="button" class="pub-btn pub-btn-line pub-btn-sm" data-doc="${d[0]}" data-a="del">Quitar</button>` : `<button type="button" class="pub-btn pub-btn-dark pub-btn-sm" data-doc="${d[0]}" data-a="add">Subir</button>`}</div>`; }).join('')}</div>`;
     if (n === 6) return `<h2>Mandato y vigencia</h2><p class="pub-muted">Define el acuerdo con MOVE IN para promocionar tu propiedad.</p>
       <div class="pub-row"><div class="pub-f"><label>Tipo de mandato</label>${seg('mand', [['Exclusivo'], ['No exclusivo']])}<small>${W.mand === 'Exclusivo' ? 'Solo MOVE IN promociona la propiedad. Mejor visibilidad.' : 'Puedes trabajar con otros intermediarios.'}</small></div><div class="pub-f"><label>Vigencia</label>${seg('vig', [[6, '6 meses'], [12, '12 meses'], [18, '18 meses']])}</div></div>
-      ${fld('ini', 'Fecha de inicio', inp('ini', 'date', '', 'min="2026-12-09"'))}
+      ${fld('ini', 'Fecha de inicio', inp('ini', 'date', '', `min="${hoyLocal()}"`))}
       <div class="pub-alert pub-alert-info">${I('clock')}<div><b>Vence el ${(() => { const d = new Date(W.ini + 'T00:00:00'); d.setMonth(d.getMonth() + +W.vig); return isNaN(d) ? '—' : fdate(d); })()}</b><p>Te avisamos 30 días antes. Si vence sin renovar, el anuncio se despublica automáticamente.</p></div></div>
       <label class="pub-check ${ERR.acepto ? 'err' : ''}"><input type="checkbox" data-k="acepto" ${W.acepto ? 'checked' : ''}><span>Acepto los términos del mandato y el <a href="MX-SCR-124.html" class="pub-link">aviso de privacidad</a>.</span></label>${ERR.acepto ? `<small class="pub-err" role="alert">${I('alert')} ${ERR.acepto}</small>` : ''}`;
     const row = (l, v, s) => `<div class="pub-sum-r"><span>${l}</span><b>${v || '—'}</b><button type="button" class="pub-link" data-go="${s}">Editar</button></div>`;
@@ -280,7 +298,7 @@ window.MXP = window.MXP || {};
     const el = qs('#pub-map'); if (!el || !window.L) return;
     const c = [+W.lat, +W.lon];
     MAP = L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView(c, 14);
-    const t = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(MAP);
+    const t = mxTileLayer().addTo(MAP);
     t.on('tileload', () => { const fb = qs('.pub-map-fb', el); if (fb) fb.remove(); });
     const icon = L.divIcon({ className: 'pub-pinic', html: ico.pin, iconSize: [38, 38], iconAnchor: [19, 36] });
     MK = L.marker(c, { draggable: true, icon, keyboard: true, title: 'Pin de la propiedad' }).addTo(MAP);
@@ -290,10 +308,47 @@ window.MXP = window.MXP || {};
     setTimeout(() => MAP.invalidateSize(), 120);
   }
   function wizardSuccess() {
-    const id = 'SOL-2045';
-    LS.set('pub-enviada', { id, t: W.titulo });
-    localStorage.removeItem('pub-borrador');
-    qs('#pub-slot').innerHTML = `<div class="pub-card pub-ok"><span class="pub-ok-i">${ico.check}</span><h2>Solicitud enviada</h2><p>Recibimos <b>${id}</b>. Nuestro equipo la revisará en ~2 días hábiles y te avisaremos por correo y en tu portal.</p><ol class="pub-tl pub-tl-h"><li><i class="pub-tl-d ok"></i><div><b>Enviada</b><p>Hoy</p></div></li><li><i class="pub-tl-d"></i><div><b>En revisión</b><p>1–2 días</p></div></li><li><i class="pub-tl-d"></i><div><b>Publicación</b><p>Tras aprobación</p></div></li></ol><div class="pub-cta-row" style="justify-content:center"><a class="pub-btn pub-btn-dark" href="MX-SCR-403.html?id=${id}">Ver estado de mi solicitud</a><a class="pub-btn pub-btn-line" href="MX-SCR-401.html">Ir al resumen</a></div></div>`;
+    // QA-07: persiste folio, datos y nombres de adjuntos reales en localStorage («mi-owner-sols»)
+    const savedList = LS.get('mi-owner-sols', []);
+    const list = Array.isArray(savedList) ? savedList : [];
+    const folioId = 'SOL-' + String(2050 + list.length + (Date.now() % 40));
+    const docList = Object.entries(W.docs || {}).map(([k, v]) => {
+      const def = DOCS.find(d => d[0] === k);
+      return { k, label: def ? def[1] : k, file: String(v) };
+    });
+    const rec = {
+      id: folioId,
+      pais: W.pais || 'MX',
+      cur: W.cur || (W.pais === 'DO' ? 'USD' : 'MXN'),
+      op: W.op || 'Venta',
+      tipo: W.tipo || 'Casa',
+      precio: +W.precio || 0,
+      zona: W.zona || 'Roma Norte',
+      ciudad: W.ciudad || (W.pais === 'DO' ? 'Punta Cana' : 'Ciudad de México'),
+      rec: +W.rec || 0,
+      ban: +W.ban || 0,
+      m2: +W.m2 || 0,
+      titulo: (W.titulo || '').trim() || `${W.tipo} en ${W.zona || 'tu zona'}`,
+      fotos: Array.isArray(W.fotos) ? W.fotos.slice() : [],
+      docs: docList,
+      mand: W.mand || 'Exclusivo',
+      vig: +W.vig || 12,
+      ini: W.ini || hoyLocal(),
+      estado: 'revision',
+      enviada: 0,
+      mandato: null,
+      owner: 'Propietaria A'
+    };
+    list.unshift(rec);
+    LS.set('mi-owner-sols', list);
+    LS.set('pub-enviada', { id: rec.id, t: rec.titulo, z: rec.zona, op: rec.op, precio: rec.precio, cur: rec.cur });
+    LS.set('pub-hilo-' + rec.id, [{ w: 'sys', t: `Solicitud ${rec.id} enviada con ${rec.fotos.length} fotos y ${docList.length} documentos`, d: 0 }]);
+    W = Object.assign({}, W0);
+    save();
+    qs('#pub-slot').innerHTML = `<div class="pub-card pub-ok"><span class="pub-ok-i">${ico.check}</span><p class="pub-eyebrow">SOLICITUD REGISTRADA · ENTORNO DEMO</p><h2>Folio ${esc(rec.id)} en revisión</h2><p>Guardamos <b>${esc(rec.titulo)}</b> (${esc(rec.zona)} · ${esc(rec.op)} · ${money(rec.precio, rec.cur)}) junto con sus ${rec.fotos.length} fotos y ${docList.length} documentos adjuntos en este navegador.</p>
+      ${docList.length ? `<ul class="pub-ok-docs">${docList.map(d => `<li>${I('doc')}<span><b>${esc(d.label)}</b> · ${esc(d.file)}</span></li>`).join('')}</ul>` : ''}
+      <div class="pub-cta-row" style="justify-content:center"><a class="pub-btn pub-btn-red pub-btn-pill" href="MX-SCR-403.html?id=${encodeURIComponent(rec.id)}">Ver detalle de ${esc(rec.id)}</a><a class="pub-btn pub-btn-line pub-btn-pill" href="MX-SCR-401.html">Ir al resumen</a><a class="pub-btn pub-btn-ghost pub-btn-pill" href="MX-SCR-611.html?id=${encodeURIComponent(rec.id)}">Ver en Moderación</a></div></div>`;
+    say(`Solicitud ${rec.id} guardada · visible en panel, detalle y moderación`);
     window.scrollTo(0, 0);
   }
   function bindWizard() {
@@ -317,7 +372,7 @@ window.MXP = window.MXP || {};
       if (t.dataset.go) return go(+t.dataset.go);
       if (t.dataset.wz === 'back') return go(W.paso - 1);
       if (t.dataset.wz === 'draft') { save(); return say('Borrador guardado · lo encontrarás en Mis propiedades'); }
-      if (t.dataset.wz === 'next') { ERR = validar(W.paso); if (Object.keys(ERR).length) { renderWizard(); return; } if (W.paso === 7) return wizardSuccess(); go(W.paso + 1); }
+      if (t.dataset.wz === 'next') { ERR = validar(W.paso); if (Object.keys(ERR).length) { renderWizard(); return; } if (W.paso === 7) { for (let n = 1; n < 7; n++) { const errors = validar(n); if (Object.keys(errors).length) { W.paso = n; ERR = errors; save(); renderWizard(); return; } } return wizardSuccess(); } go(W.paso + 1); }
     });
     qs('#pub-slot').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); qs('[data-wz=next]').click(); } });
     document.addEventListener('click', e => { const g = e.target.closest('.pub-stepper [data-go]'); });
@@ -338,7 +393,23 @@ window.MXP = window.MXP || {};
     { id: 'SOL-2030', k: 10, pais: 'DO', cur: 'DOP', op: 'Renta', precio: 85000, zona: 'Punta Cana Village', ciudad: 'Punta Cana', rec: 2, ban: 2, m2: 92, estado: 'rechazada', enviada: -21, mandato: null, vig: 6, owner: 'Propietario E' }
   ];
   EXTRA.forEach(r => { r.p = pick(r.pais, r.k); r.titulo = TIT[r.id] || r.p.titulo; });
-  const ALL = () => { const a = REQS.concat(EXTRA); const e = LS.get('pub-enviada', null); if (e && !a.find(x => x.id === e.id)) a.unshift({ id: e.id, k: 0, pais: 'MX', cur: 'MXN', op: 'Venta', precio: +(LS.get('pub-borrador', {}).precio || 0) || 4500000, zona: 'Roma Norte', ciudad: 'Ciudad de México', rec: 3, ban: 2, m2: 120, estado: 'revision', enviada: 0, mandato: null, vig: 12, owner: 'Propietaria A', p: pick('MX', 0), titulo: e.t || pick('MX', 0).titulo }); return a; };
+  const ALL = () => {
+    const a = REQS.concat(EXTRA);
+    const saved = LS.get('mi-owner-sols', []);
+    if (Array.isArray(saved) && saved.length) {
+      saved.slice().reverse().forEach(s => {
+        if (s && s.id && !a.find(x => x.id === s.id)) {
+          a.unshift({ ...s, k: 0, p: pick(s.pais || 'MX', 0) });
+        }
+      });
+    }
+    const e = LS.get('pub-enviada', null);
+    if (e && e.id && !a.find(x => x.id === e.id)) {
+      const b = LS.get('pub-borrador', {});
+      a.unshift({ id: e.id, k: 0, pais: b.pais || 'MX', cur: e.cur || b.cur || 'MXN', op: e.op || b.op || 'Venta', precio: +(e.precio || b.precio || 0) || 4500000, zona: e.z || b.zona || 'Roma Norte', ciudad: b.ciudad || 'Ciudad de México', rec: +b.rec || 3, ban: +b.ban || 2, m2: +b.m2 || 120, estado: 'revision', enviada: 0, mandato: null, vig: +b.vig || 12, owner: 'Propietaria A', p: pick(b.pais || 'MX', 0), titulo: e.t || b.titulo || pick('MX', 0).titulo });
+    }
+    return a;
+  };
   const findReq = () => { const id = Q.get('id'); const a = ALL(); return a.find(r => r.id === id) || a[0]; };
   const ago = n => n == null ? '—' : n === 0 ? 'Hoy' : `Hace ${-n} ${-n === 1 ? 'día' : 'días'}`;
   const eff = r => estadoDe(r);
@@ -361,11 +432,13 @@ window.MXP = window.MXP || {};
     const r = findReq(), e = eff(r); const H = hilo(r.id) || defHilo(r);
     const obs = H.filter(x => x.w === 'mod').slice(-1)[0];
     const pasos = [['Enviada', 1], ['En revisión', e === 'borrador' ? 0 : 1], ['Decisión', ['aprobada', 'publicada', 'rechazada', 'cambios'].includes(e) ? 1 : 0], ['Publicada', e === 'publicada' ? 1 : 0]];
+    const adjList = Array.isArray(r.docs) && r.docs.length ? r.docs : [{ label: 'Escritura / título', file: 'escritura.pdf' }, { label: 'Identificación oficial', file: 'identificacion.pdf' }, { label: 'Comprobante de predial', file: 'predial.pdf' }];
     const inner = `
       <a class="pub-link pub-back" href="MX-SCR-404.html">← Volver a mis propiedades</a>
       <div class="pub-det">
         <div class="pub-col">
-          <section class="pub-card pub-sumcard"><img class="pub-det-img" src="${foto(r.p, 0)}" alt="${esc(r.titulo)}"><div class="pub-det-t"><div class="pub-mini-h"><span class="pub-muted">${r.id} · ${r.op}</span>${badge(e)}</div><h2>${esc(r.titulo)}</h2><p class="pub-muted">${esc(r.zona)}, ${esc(r.ciudad)} · ${r.rec} rec · ${r.ban} baños · ${r.m2} m²</p><b class="pub-pv-p">${precioTxt(r)}</b></div></section>
+          <section class="pub-card pub-sumcard"><img class="pub-det-img" src="${(r.fotos && r.fotos[0]) || foto(r.p, 0)}" alt="${esc(r.titulo)}"><div class="pub-det-t"><div class="pub-mini-h"><span class="pub-muted">${esc(r.id)} · ${esc(r.op)}</span>${badge(e)}</div><h2>${esc(r.titulo)}</h2><p class="pub-muted">${esc(r.zona)}, ${esc(r.ciudad)} · ${r.rec} rec · ${r.ban} baños · ${r.m2} m²</p><b class="pub-pv-p">${precioTxt(r)}</b></div></section>
+          <section class="pub-card"><h2>Documentos adjuntos (${adjList.length})</h2><div class="pub-docs">${adjList.map(d => `<div class="pub-doc ok">${I('lock', 'pub-doc-i')}<div><b>${esc(d.label)}</b><span>${esc(d.file)} · privado, solo moderación</span></div></div>`).join('')}</div></section>
           <section class="pub-card"><h2>Historial y observaciones</h2><ol class="pub-hilo" id="pub-hilo">${H.map(x => `<li class="${x.w}"><i class="pub-tl-d ${x.w === 'mod' ? 'warn' : x.w === 'own' ? 'info' : 'ok'}"></i><div><b>${x.w === 'mod' ? esc(x.who || 'Moderación MOVE IN') : x.w === 'own' ? 'Tú · Propietaria A' : esc(x.t)}</b>${x.w === 'sys' ? '' : `<p class="pub-bub ${x.w}">${esc(x.t)}</p>`}<small>${ago(x.d)}</small></div></li>`).join('')}</ol></section>
         </div>
         <aside class="pub-col">
@@ -388,10 +461,11 @@ window.MXP = window.MXP || {};
 
   /* ═════ MX-SCR-404 · Mis propiedades ═════ */
   window.MXP['MX-SCR-404'] = () => {
-    const f = Q.get('f') || 'todas'; const all = ALL().filter(r => r.owner === 'Propietaria A').map(r => ({ ...r, e: eff(r) }));
+    const f = Q.get('f') || 'todas', renov = LS.get('pub-renov', {});
+    const all = ALL().filter(r => r.owner === 'Propietaria A').map(r => ({ ...r, e: eff(r), mandato: r.mandato != null ? r.mandato + (renov[r.id] || 0) : null }));
     const c = k => all.filter(r => r.e === k).length;
     const list = f === 'todas' ? all : all.filter(r => r.e === f);
-    const card = r => `<article class="pub-pc"><a href="${ruta(r, 403)}" class="pub-pc-img"><img src="${foto(r.p, 0)}" alt="${esc(r.titulo)}">${badge(r.e)}</a><div class="pub-pc-b"><p class="pub-muted">${esc(r.zona)} · ${r.op}</p><h3><a href="${ruta(r, 403)}">${esc(r.titulo)}</a></h3><b class="pub-pv-p">${precioTxt(r)}</b>
+    const card = r => `<article class="pub-pc"><a href="${ruta(r, 403)}" class="pub-pc-img"><img src="${(r.fotos && r.fotos[0]) || foto(r.p, 0)}" alt="${esc(r.titulo)}">${badge(r.e)}</a><div class="pub-pc-b"><p class="pub-muted">${esc(r.id)} · ${esc(r.zona)} · ${r.op}</p><h3><a href="${ruta(r, 403)}">${esc(r.titulo)}</a></h3><b class="pub-pv-p">${precioTxt(r)}</b>
       <div class="pub-mand pub-m-${mandatoCls(r)}">${I('cal')}<span>${mandatoTxt(r)}</span></div>
       ${r.vistas ? `<div class="pub-perf"><div><b>${r.vistas.toLocaleString('es-MX')}</b><span>Vistas</span></div><div><b>${r.guard}</b><span>Guardados</span></div><div><b>${r.cont}</b><span>Contactos</span></div></div><small class="pub-muted">Últimos 30 días</small>` : '<small class="pub-muted">El desempeño aparece al publicarse.</small>'}
       <div class="pub-pc-a"><a class="pub-btn pub-btn-line pub-btn-sm" href="${ruta(r, 403)}">Ver solicitud</a>${r.mandato != null && r.mandato <= 30 ? `<a class="pub-btn pub-btn-dark pub-btn-sm" href="${ruta(r, 405)}">Renovar</a>` : r.e === 'publicada' ? `<a class="pub-btn pub-btn-line pub-btn-sm" href="MX-SCR-107.html?id=${r.p.id}">Ver anuncio</a>` : ''}</div></div></article>`;
@@ -420,7 +494,7 @@ window.MXP = window.MXP || {};
       qsa('[data-pk]').forEach(b => b.onclick = () => { r = pubs.find(x => x.id === b.dataset.pk); draw(); });
       qsa('[data-vg]').forEach(b => b.onclick = () => { vig = +b.dataset.vg; draw(); });
       qs('#rn-ok').onchange = e => { acepto = e.target.checked; qs('#rn-e').hidden = acepto; };
-      qs('#rn-go').onclick = () => { if (!acepto) { qs('#rn-e').hidden = false; qs('#rn-ok').focus(); return; } const d = decisiones(); r.mandato = 0 + Math.round((new Date(fin(vig).replace(/\./g, '')) - HOY) / 864e5) || r.mandato; hecho = true; say('Mandato renovado'); draw(); window.scrollTo(0, 0); };
+      qs('#rn-go').onclick = () => { if (!acepto) { qs('#rn-e').hidden = false; qs('#rn-ok').focus(); return; } const renov = LS.get('pub-renov', {}); renov[r.id] = (renov[r.id] || 0) + (r.mandato < 0 ? -r.mandato : 0) + vig * 30; LS.set('pub-renov', renov); r.mandato = Math.max(r.mandato, 0) + vig * 30; hecho = true; say('Mandato renovado y guardado'); draw(); window.scrollTo(0, 0); };
       qs('#rn-ask').onclick = () => qs('[data-act=ayuda]').click();
     };
     ownerShell('405', 'Renovar mandato', 'Mantén tu propiedad publicada renovando la vigencia antes de que venza.', '<div id="pub-slot"></div>', { state: { vacio: 'No tienes mandatos activos que renovar.', cta: ['Ver mis propiedades', 'MX-SCR-404.html'] } });
@@ -477,15 +551,11 @@ window.MXP = window.MXP || {};
   /* ───────── shell CMS (610–613) ───────── */
   const CMSNAV = [['601', 'Panel', 'grid'], ['610', 'Moderación', 'shield'], ['612', 'Mandatos', 'cal'], ['613', 'Propietarios', 'user'], ['614', 'Leads', 'chat'], ['617', 'HubSpot', 'doc']];
   function cmsShell(id, title, sub, inner, opts) {
-    opts = opts || {}; const st = ESTADO(); const act = opts.active || id;
+    opts = opts || {};
     document.body.classList.add('pub-body');
-    const body = st === 'normal' ? inner : stateBlock(st, Object.assign({ home: 'MX-SCR-601.html', cta: ['Ir al panel', 'MX-SCR-601.html'] }, opts.state || {}));
-    const nav = CMSNAV.map(n => `<a class="pub-nav-i ${n[0] === act ? 'on' : ''}" href="MX-SCR-${n[0]}.html" ${n[0] === act ? 'aria-current="page"' : ''}>${I(n[2])}<span>${n[1]}</span></a>`).join('');
-    qs('#app').innerHTML = `${st === 'offline' ? '<div class="pub-offline" role="status">Sin conexión · datos en caché</div>' : ''}<div class="pub-cms">
-      <header class="pub-top"><a class="pub-logo" href="MX-SCR-601.html" aria-label="MOVE IN CMS">${LOGO()}</a><span class="pub-portal pub-portal-k">CMS Studio</span><div class="pub-top-r"><span class="pub-role">Editor · Asesor 1</span><button class="pub-avatar" data-act="menu" aria-label="Cuenta">E1</button></div></header>
-      <aside class="pub-side"><nav>${nav}</nav></aside>
-      <nav class="pub-cmsnav" aria-label="Secciones CMS">${nav}</nav>
-      <main class="pub-main pub-main-w"><div class="pub-head"><div><p class="pub-eyebrow">${opts.eyebrow || 'Moderación y mandatos'}</p><h1>${title}</h1>${sub ? `<p class="pub-sub">${sub}</p>` : ''}</div><div class="pub-head-r">${st === 'normal' && opts.cta ? opts.cta : ''}</div></div>${body}</main></div>`;
+    window.CMSK.shell({id:'MX-SCR-'+id, nav:opts.active || id, title, sub,
+      actions:opts.cta || '', body:()=>inner,
+      empty:{i:'▦',t:(opts.state && opts.state.vacio) || 'No hay información disponible',d:''}});
   }
   const slaBadge = r => { const e = eff(r); if (e !== 'revision') return '<span class="pub-muted">—</span>'; const d = -r.enviada; return d >= 3 ? '<span class="pub-badge pub-b-bad">Fuera de SLA</span>' : d >= 2 ? '<span class="pub-badge pub-b-warn">Vence hoy</span>' : '<span class="pub-badge pub-b-ok">En tiempo</span>'; };
 
@@ -506,14 +576,14 @@ window.MXP = window.MXP || {};
   /* ═════ MX-SCR-611 · Revisión de solicitud ═════ */
   window.MXP['MX-SCR-611'] = () => {
     const r = findReq(), e = eff(r);
-    const cmp = [['Tipo / operación', `Casa · ${r.op}`, 'Escritura: inmueble habitacional', 1], ['Titular', 'Propietaria A', 'Escritura a nombre de Propietaria A', 1], ['Ubicación', `${r.zona}, ${r.ciudad}`, `Predial: ${r.zona}`, 1], ['Superficie construida', `${r.m2} m²`, `Escritura: ${r.m2 + (r.id.endsWith('7') ? 18 : 0)} m²`, !r.id.endsWith('7')], ['Precio solicitado', precioTxt(r), 'Dentro del rango de zona', 1], ['Fotos', '8 cargadas (mín. 5)', 'Calidad aceptable', 1], ['Vigencia solicitada', `${r.vig} meses · exclusivo`, 'Acorde a política', 1]];
+    const cmp = [['Tipo / operación', `${r.tipo || 'Casa'} · ${r.op}`, 'Escritura: inmueble habitacional', 1], ['Titular', r.owner || 'Propietaria A', `Escritura a nombre de ${r.owner || 'Propietaria A'}`, 1], ['Ubicación', `${r.zona}, ${r.ciudad}`, `Predial: ${r.zona}`, 1], ['Superficie construida', `${r.m2} m²`, `Escritura: ${r.m2 + (r.id.endsWith('7') ? 18 : 0)} m²`, !r.id.endsWith('7')], ['Precio solicitado', precioTxt(r), 'Dentro del rango de zona', 1], ['Fotos', `${(r.fotos && r.fotos.length) || 8} cargadas (mín. 5)`, 'Calidad aceptable', 1], ['Vigencia solicitada', `${r.vig} meses · ${(r.mand || 'exclusivo').toLowerCase()}`, 'Acorde a política', 1]];
     const diffs = cmp.filter(x => !x[3]).length;
-    const docs = [['Escritura / título', 'escritura.pdf'], ['Identificación oficial', 'identificacion.pdf'], ['Predial', 'predial.pdf']];
+    const docs = Array.isArray(r.docs) && r.docs.length ? r.docs.map(d => [d.label, d.file]) : [['Escritura / título', 'escritura.pdf'], ['Identificación oficial', 'identificacion.pdf'], ['Predial', 'predial.pdf']];
     const dec = LS.get('pub-chk-' + r.id, { a: false, b: false, c: false });
     const hist = (hilo(r.id) || defHilo(r)).map(x => `<li><i class="pub-tl-d ${x.w === 'mod' ? 'warn' : x.w === 'own' ? 'info' : 'ok'}"></i><div><b>${x.w === 'mod' ? 'Moderación' : x.w === 'own' ? 'Propietaria A' : x.t}</b>${x.w === 'sys' ? '' : `<p>${esc(x.t)}</p>`}<small>${ago(x.d)}</small></div></li>`).join('');
     const inner = `<a class="pub-link pub-back" href="MX-SCR-610.html">← Volver a la cola</a>
       <div class="pub-det pub-det-w"><div class="pub-col">
-        <section class="pub-card pub-sumcard"><img class="pub-det-img" src="${foto(r.p, 0)}" alt="${esc(r.titulo)}"><div class="pub-det-t"><div class="pub-mini-h"><span class="pub-muted">${r.id} · enviada ${ago(r.enviada).toLowerCase()}</span><span id="pub-st">${badge(e)}</span></div><h2>${esc(r.titulo)}</h2><p class="pub-muted">${esc(r.owner)} · ${esc(r.zona)}, ${esc(r.ciudad)}</p><b class="pub-pv-p">${precioTxt(r)}</b></div></section>
+        <section class="pub-card pub-sumcard"><img class="pub-det-img" src="${(r.fotos && r.fotos[0]) || foto(r.p, 0)}" alt="${esc(r.titulo)}"><div class="pub-det-t"><div class="pub-mini-h"><span class="pub-muted">${esc(r.id)} · enviada ${ago(r.enviada).toLowerCase()}</span><span id="pub-st">${badge(e)}</span></div><h2>${esc(r.titulo)}</h2><p class="pub-muted">${esc(r.owner)} · ${esc(r.zona)}, ${esc(r.ciudad)}</p><b class="pub-pv-p">${precioTxt(r)}</b></div></section>
         <section class="pub-card"><div class="pub-card-h"><h2>Comparar con documentos</h2>${diffs ? `<span class="pub-badge pub-b-warn">${diffs} diferencia</span>` : '<span class="pub-badge pub-b-ok">Sin diferencias</span>'}</div>${tbl([['Campo', '1.2fr'], ['Enviado por el propietario', '1.4fr'], ['Verificación', '1.6fr'], ['', '.4fr']], cmp.map(x => [`<b>${x[0]}</b>`, esc(x[1]), esc(x[2]), x[3] ? `<span class="pub-okc">${ico.check}</span>` : `<span class="pub-warnc">${ico.alert}</span>`]), 'pub-tbl-sm')}</section>
         <section class="pub-card"><h2>Documentos privados</h2><div class="pub-docs">${docs.map((d, i) => `<div class="pub-doc ok">${I('doc', 'pub-doc-i')}<div><b>${d[0]}</b><span>${d[1]} · acceso registrado en bitácora</span></div><button class="pub-btn pub-btn-line pub-btn-sm" data-vd="${i}">Abrir</button></div>`).join('')}</div></section>
         <section class="pub-card"><h2>Historial</h2><ol class="pub-tl">${hist}</ol></section>
@@ -564,7 +634,7 @@ window.MXP = window.MXP || {};
     const ficha = o => { const rs = ALL().filter(r => r.owner === o[0]).slice(0, 4); modal(`<p class="pub-eyebrow">Ficha de propietario</p><h2>${o[0]}</h2><p class="pub-muted">contacto@ejemplo.com · +52 55 0000 0000</p>
       <div class="pub-perf pub-perf-l"><div><b>${o[2]}</b><span>Solicitudes</span></div><div><b>${o[3]}</b><span>Publicadas</span></div><div><b>${o[4] === 'Por vencer' ? 1 : 0}</b><span>Por vencer</span></div></div>
       <h3>Solicitudes</h3>${rs.length ? `<ul class="pub-list">${rs.map(r => `<li><a href="${ruta(r, 611)}">${thumb(r)}<div class="pub-li-t"><b>${esc(r.titulo)}</b><span>${r.id} · ${precioTxt(r)}</span></div>${badge(eff(r))}</a></li>`).join('')}</ul>` : '<p class="pub-muted">Sin solicitudes registradas en esta demostración.</p>'}
-      <div class="pub-stack"><button class="pub-btn pub-btn-dark" data-close onclick="toast('Mensaje enviado al propietario (demostración)')">Enviar mensaje</button><a class="pub-btn pub-btn-line" href="MX-SCR-612.html">Ver mandatos</a></div>`, { drawer: true, label: 'Ficha de propietario' }); };
+      <div class="pub-stack"><a class="pub-btn pub-btn-line" href="MX-SCR-612.html">Ver mandatos</a></div>`, { drawer: true, label: 'Ficha de propietario' }); };
     qsa('[data-fo]').forEach(b => b.onclick = () => ficha(OW[+b.dataset.fo]));
     if (Q.get('ficha') != null) ficha(OW[+Q.get('ficha')] || OW[0]);
   };

@@ -69,6 +69,7 @@ body.mx-lock{overflow:hidden}
 .mx-cellp{display:flex;align-items:center;gap:var(--space-3)}.mx-cellp small{display:block;color:var(--muted-foreground)}
 /* modal / drawer */
 .mx-modal{position:fixed;inset:0;z-index:var(--z-overlay);display:grid;place-items:center}.mx-modal-bg{position:absolute;inset:0;background:#000a}
+body.mx-lock .toast{display:none}
 .mx-dialog{position:relative;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--background);border-radius:18px;box-shadow:var(--shadow-lg)}
 .mx-dialog-h{display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--border)}.mx-dialog-h h2{font:700 var(--text-xl)/1.2 var(--font-display);margin:0}
 .mx-dialog-b{padding:var(--space-5);overflow:auto}.mx-dialog-f{display:flex;justify-content:flex-end;gap:var(--space-2);padding:var(--space-4) var(--space-5);border-top:1px solid var(--border)}

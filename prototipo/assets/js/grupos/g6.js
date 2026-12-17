@@ -3,7 +3,14 @@
 window.MXP = window.MXP || {};
 (function(K){
 const {badge,st,btn,kpis,card,empty,field,input,select,table,rows,prop,fecha,tabs,$,$$}=K;
-const SH=o=>K.shell('admin',o);
+const SH=o=>{
+ const id=K.sc().id;
+ if(window.CMSK && ['MX-SCR-610','MX-SCR-611','MX-SCR-612','MX-SCR-613','MX-SCR-615'].includes(id)){
+  const after=o.after;
+  return window.CMSK.shell({...o,id,nav:id==='MX-SCR-611'?'610':undefined,crumb:o.crumbs,after:()=>{K.mountTables();K.mountTabs();if(after)after()}});
+ }
+ return K.shell('admin',o);
+};
 const ROLES=['Administrador','Editor','Moderador','Asesor'];
 const ZONAS=['Polanco','Condesa','Roma Norte','Coyoacán','Lomas','Punta Cana','Cap Cana','Bávaro'];
 /** Botón «Nuevo» estándar para cabeceras de CRUD. */
@@ -57,7 +64,7 @@ MXP['MX-SCR-603']=()=>{
  SH({skeleton:'detail',title:nu?'Nueva propiedad':(p.titulo||'Propiedad'),sub:'Propiedad · crear/editar (13 pestañas) · '+(nu?'borrador nuevo':p.id),crumbs:'<a href="MX-SCR-602.html">Propiedades</a>',actions:(nu?st('borrador'):st(p.publicado?'publicado':'borrador'))+btn('Vista previa',{go:'MX-SCR-107'}),
  body:()=>`<form id="pf" class="card mx-card" novalidate onsubmit="event.preventDefault()">${K.tabs('ptabs',T.map(t=>({k:t[0],l:t[1],html:t[2]})))}</form>`,
  after:()=>{
-  const pf=$('#pf');if(window.L&&$('#adm-map')){const m=L.map('adm-map',{scrollWheelZoom:false}).setView([p.lat||19.43,p.lon||-99.19],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.marker([p.lat||19.43,p.lon||-99.19],{draggable:true}).addTo(m);document.addEventListener('click',e=>{if(e.target.closest('[data-tab="ubi"]'))setTimeout(()=>m.invalidateSize(),50)})}
+  const pf=$('#pf');if(window.L&&$('#adm-map')){const m=L.map('adm-map',{scrollWheelZoom:false}).setView([p.lat||19.43,p.lon||-99.19],13);mxTileLayer().addTo(m);L.marker([p.lat||19.43,p.lon||-99.19],{draggable:true}).addTo(m);document.addEventListener('click',e=>{if(e.target.closest('[data-tab="ubi"]'))setTimeout(()=>m.invalidateSize(),50)})}
   pf.addEventListener('click',e=>{const mv=e.target.closest('[data-mv]');if(mv){const fg=mv.closest('figure'),d=+mv.dataset.mv;d<0&&fg.previousElementSibling?fg.parentNode.insertBefore(fg,fg.previousElementSibling):d>0&&fg.nextElementSibling&&fg.parentNode.insertBefore(fg.nextElementSibling,fg);toast('Orden de medios actualizado')}
    if(e.target.closest('[data-publish]')){const ok=K.validate(pf);$$('.mx-tabbar [data-tab]',pf).forEach(b=>{const bad=$$('.invalid',$(`[data-panel="${b.dataset.tab}"]`,pf)).length;let tb=$('.mx-tb',b);if(tb)tb.remove();if(bad)b.insertAdjacentHTML('beforeend',` <span class="mx-tb err">!</span>`)});
     const box=$('#pub-err');if(!ok){const n=$$('.invalid',pf).length;box.hidden=false;box.innerHTML=`<b>No se puede publicar:</b> ${n} campo(s) obligatorio(s) con error. Revisa las pestañas marcadas con «!».`;const first=$('.invalid',pf);const pan=first.closest('[data-panel]');$(`[data-tab="${pan.dataset.panel}"]`,pf).click();setTimeout(()=>{const i=$('input,textarea',first);i&&i.focus()},30);toast('Faltan campos obligatorios')}else{box.hidden=true;toast('Validaciones correctas · propiedad publicada')}}})}})};
@@ -103,7 +110,7 @@ MXP['MX-SCR-607']=()=>{
  SH({skeleton:'table',title:'Zonas',sub:'',actions:nuevo('Nueva zona','zona'),
  empty:{i:'⌖',t:'Aún no hay zonas',d:'Define zonas para las páginas SEO y los filtros.',cta:nuevo('Nueva zona','zona')},
  body:()=>`<div class="mx-2col"><div>${table({id:'zonas',rows:rows(Z.length,i=>Z[i]),size:6,search:['n'],filters:[{k:'p',l:'País',opts:['México','República Dominicana']},{k:'e',l:'Estado',opts:['Activa','Borrador']}],cols:[{k:'n',l:'Zona',r:r=>`<b>${r.n}</b>`},{k:'p',l:'País'},{k:'c',l:'Geometría'},{k:'pr',l:'Propiedades'},{k:'e',l:'Estado',r:r=>st(r.e==='Activa'?'activo':'borrador')}],actions:r=>btn('Editar',{sm:1,modal:'zona'})})}</div><div class="card mx-card"><h2 class="mx-h2">Mapa de zonas</h2><div id="zmap" class="mx-minimap tall"></div><p class="muted"><span class="mx-lg busy"></span> Polígono (límites) <span class="mx-lg" style="background:var(--foreground)"></span> Centro + radio. Dibuja un polígono o fija el centro y el radio.</p><details class="mx-alt"><summary>Ver zonas como lista</summary><ul>${Z.map(z=>`<li>${z.n} · ${z.c} · ${z.e}</li>`).join('')}</ul></details></div></div>`,
- after:()=>{if(window.L&&$('#zmap')){const m=L.map('zmap').setView([19.41,-99.18],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.polygon([[19.435,-99.215],[19.435,-99.19],[19.418,-99.19],[19.418,-99.215]],{color:'#D91A1A'}).addTo(m).bindTooltip('Polanco');L.circle([19.411,-99.174],{radius:900,color:'#000'}).addTo(m).bindTooltip('Condesa')}}});
+ after:()=>{if(window.L&&$('#zmap')){const m=L.map('zmap').setView([19.41,-99.18],11);mxTileLayer().addTo(m);L.polygon([[19.435,-99.215],[19.435,-99.19],[19.418,-99.19],[19.418,-99.215]],{color:'#D91A1A'}).addTo(m).bindTooltip('Polanco');L.circle([19.411,-99.174],{radius:900,color:'#000'}).addTo(m).bindTooltip('Condesa')}}});
  K.reg('zona',{title:'Zona',body:K.field('Nombre',input('n','',{req:1}),{req:1})+K.field('País',select('p',['México','República Dominicana']))+K.field('Geometría',select('g',['Polígono','Centro + radio']))+K.field('Radio (m)',input('r','900',{type:'number'}))+K.field('Slug SEO',input('s','',{ph:'polanco'})),actions:[{l:'Cancelar'},{l:'Guardar zona',cls:'btn-primary',validate:1,toast:'Zona guardada'}]})};
 
 /* ---- 608 Países y monedas ---- */
@@ -149,7 +156,7 @@ MXP['MX-SCR-613']=()=>{
  SH({skeleton:'table',title:'Propietarios',sub:'',actions:nuevo('Invitar propietario','inv'),
  empty:{i:'👤',t:'Sin propietarios',d:'Se registran al enviar su primera solicitud.',cta:nuevo('Invitar propietario','inv')},
  body:()=>table({id:'own',size:7,rows:rows(10,i=>({n:'Propietario '+String.fromCharCode(65+i),e:`contacto${i+1}@ejemplo.com`,t:'+52 55 0000 00'+String(10+i),p:1+i%4,s:i%4+1,a:['Activo','Activo','Invitado','Activo'][i%4]})),search:['n','e'],filters:[{k:'a',l:'Estado',opts:['Activo','Invitado']}],cols:[{k:'n',l:'Propietario',r:r=>`<div class="mx-cellp">${K.avatar(r.n.slice(-1))}<div><b>${r.n}</b><small>${r.e}</small></div></div>`},{k:'t',l:'Teléfono'},{k:'p',l:'Propiedades'},{k:'s',l:'Solicitudes'},{k:'a',l:'Estado',r:r=>st(r.a==='Activo'?'activo':'pendiente')}],actions:r=>btn('Ver ficha',{sm:1,modal:'ficha'})})});
- K.reg('ficha',{title:'Ficha del propietario',side:1,body:`<div class="mx-pubprof"><span class="mx-av lg">A</span><div><h3>Propietario A</h3><p class="muted">contacto1@ejemplo.com · +52 55 0000 0010</p></div></div>${K.tabs('fp',[{k:'p',l:'Propiedades',html:[24,25].map(i=>`<div class="mx-li">${K.thumb(prop(i))}<div><b>${prop(i).titulo}</b><p class="muted">${prop(i).zona}</p></div>${st('publicado')}</div>`).join('')},{k:'s',l:'Solicitudes',html:'<div class="mx-li"><div><b>SOL-2041</b><p class="muted">En revisión</p></div>'+btn('Revisar',{sm:1,go:'MX-SCR-611'})+'</div>'},{k:'d',l:'Documentos',html:'<p class="muted">3 documentos privados · todos verificados</p>'}])}`,actions:[{l:'Cerrar'},{l:'Enviar mensaje',cls:'btn-primary',toast:'Mensaje enviado'}]});
+ K.reg('ficha',{title:'Ficha del propietario',side:1,body:`<div class="mx-pubprof"><span class="mx-av lg">A</span><div><h3>Propietario A</h3><p class="muted">contacto1@ejemplo.com · +52 55 0000 0010</p></div></div>${K.tabs('fp',[{k:'p',l:'Propiedades',html:[24,25].map(i=>`<div class="mx-li">${K.thumb(prop(i))}<div><b>${prop(i).titulo}</b><p class="muted">${prop(i).zona}</p></div>${st('publicado')}</div>`).join('')},{k:'s',l:'Solicitudes',html:'<div class="mx-li"><div><b>SOL-2041</b><p class="muted">En revisión</p></div>'+btn('Revisar',{sm:1,go:'MX-SCR-611'})+'</div>'},{k:'d',l:'Documentos',html:'<p class="muted">3 documentos privados · todos verificados</p>'}])}`,actions:[{l:'Cerrar'}]});
  K.reg('inv',{title:'Invitar propietario',body:K.field('Correo',input('e','',{req:1,type:'email',ph:'contacto@ejemplo.com'}),{req:1})+K.field('Nombre o razón social',input('n','',{req:1}),{req:1}),actions:[{l:'Cancelar'},{l:'Enviar invitación',cls:'btn-primary',validate:1,toast:'Invitación enviada'}]})};
 
 /* ---- 614 Leads ---- */

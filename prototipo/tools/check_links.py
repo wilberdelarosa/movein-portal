@@ -6,7 +6,7 @@ from urllib.parse import urlparse, unquote
 import json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTER = Path('/data/workspace/movein/fuentes/investigacion/inventario-maestro-pantallas.md')
+MASTER = ROOT.parent / 'docs/diseno/inventario-pantallas.yaml'
 errors = []
 checked = 0
 

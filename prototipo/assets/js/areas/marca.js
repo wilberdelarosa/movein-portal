@@ -51,7 +51,7 @@ window.MXP = window.MXP || {};
     return `<header class="mk-head ${opts.min ? 'mk-head-min' : ''}">
       <a class="mk-head-logo" href="MX-SCR-101.html" aria-label="MOVE IN · inicio">${L()}</a>
       ${opts.min ? '' : `<nav class="mk-head-links" aria-label="Principal">${navlink('MX-SCR-103.html', 'Comprar')}${navlink('MX-SCR-103.html?tipo=renta', 'Rentar')}${navlink('MX-SCR-119.html', 'Vender')}${navlink('MX-SCR-119.html', 'Publicar propiedad')}</nav>
-      <div class="mk-head-right"><a class="mk-head-a" href="MX-SCR-116.html">${ic('heart', 18)}<span>Guardadas</span></a><a class="mk-head-a" href="MX-SCR-308.html">${ic('chat', 18)}<span>Mensajes</span></a><button class="mk-avatar" aria-label="Abrir perfil" onclick="location.href='MX-SCR-312.html'">M</button></div>`}
+      <div class="mk-head-right"><a class="mk-head-a" href="MX-SCR-116.html">${ic('heart', 18)}<span>Guardadas</span></a><button class="mk-avatar" aria-label="Abrir perfil" onclick="location.href='MX-SCR-312.html'">M</button></div>`}
     </header>`;
   }
   const foot = () => `<footer class="mk-foot"><span>© MOVE IN · Datos de ejemplo</span><span><a href="MX-SCR-123.html">Privacidad</a><a href="MX-SCR-124.html">Términos</a><a href="MX-SCR-125.html">ARCO</a></span></footer>`;
@@ -70,8 +70,10 @@ window.MXP = window.MXP || {};
   };
   function stateCard(id, st, over = {}) {
     const g = Object.assign({}, GEN[st] || GEN.error, over);
+    const kindCls = st === 'error' || st === 'sinpermiso' ? 'is-red' : st === 'offline' ? 'is-off' : 'is-empty';
+    const tagTxt = st === 'error' ? 'Error temporal' : st === 'sinpermiso' ? 'Acceso restringido' : st === 'offline' ? 'Sin conexión' : 'Sin resultados';
     const act = g.a[1] === 'reload' ? `<button class="mk-btn mk-btn-dark" onclick="location.search=location.search.replace(/([?&])estado=[^&]*&?/,'$1').replace(/[?&]$/,'')">${esc(g.a[0])}</button>` : `<a class="mk-btn mk-btn-dark" href="${g.a[1]}">${esc(g.a[0])}</a>`;
-    mount(id, `<main class="mk-state" role="status" aria-live="polite"><div class="mk-state-ic ${st === 'error' || st === 'sinpermiso' ? 'is-red' : ''}">${ic(g.i, 34)}</div><h1>${esc(g.t)}</h1><p>${esc(g.d)}</p><div class="mk-row">${act}<a class="mk-btn mk-btn-light" href="MX-SCR-101.html">Ir al inicio</a></div></main>`);
+    mount(id, `<main class="mk-state" role="status" aria-live="polite"><div class="mk-sheet-card"><div class="mk-state-ic ${kindCls}">${ic(g.i, 32)}</div><span class="mk-state-tag ${kindCls}">${tagTxt}</span><h1>${esc(g.t)}</h1><p>${esc(g.d)}</p><div class="mk-row">${act}<a class="mk-btn mk-btn-light" href="MX-SCR-101.html">Ir al inicio</a></div></div></main>`);
   }
   const sk = (cls = '') => `<i class="mk-sk ${cls}"></i>`;
 
@@ -109,17 +111,17 @@ window.MXP = window.MXP || {};
 
   /* ═══════════ 001 · Splash PWA ═══════════ */
   const splashBody = (id, mode) => {
-    const chips = [['$18,500 MXN', 6, 12], ['US$ 215,000', 78, 18], ['$5.2 M MXN', 14, 70], ['$24,678 MXN', 70, 74], ['US$ 149,000', 40, 86]];
+    const country = localStorage.getItem('movein-country') === 'DO' ? 'República Dominicana · USD' : 'México · Español · MXN';
     mount(id, `<main class="mk-splash ${mode === 'carga' ? 'is-indet' : ''}" aria-busy="${mode !== 'ok'}">
-      <div class="mk-splash-bg" aria-hidden="true">${chips.map(c => `<span class="mk-splash-chip" style="left:${c[1]}%;top:${c[2]}%">${c[0]}</span>`).join('')}</div>
-      <div class="mk-splash-c"><div class="mk-splash-logo">${L()}</div>
-        <div class="mk-splash-bar" role="progressbar" aria-label="Cargando MOVE IN" aria-valuemin="0" aria-valuemax="100" ${mode === 'carga' ? '' : 'aria-valuenow="100"'}><i></i></div>
+      <div class="mk-splash-bg" aria-hidden="true"></div>
+      <div class="mk-splash-c"><div class="mk-splash-logo"><svg class="mk-alogo" role="img" aria-label="MOVE IN" xmlns="http://www.w3.org/2000/svg" width="856" height="290" viewBox="54 365 856 290" version="1.1"><g class="lt l1"><path d="M91 942Q91 929 104 929H122Q135 929 137 949C168 916 229 913 259 953Q261 956 264 953C282 933 306 924 330 924C381 924 411 958 411 1009V1105Q411 1122 394 1122H373Q356 1122 356 1105V1018C356 990 343 972 318 972C294 972 279 990 279 1018V1105Q279 1122 262 1122H240Q223 1122 223 1105V1018C223 990 209 972 185 972C161 972 147 990 147 1018V1105Q147 1122 130 1122H108Q91 1122 91 1105Z" transform="translate(84.8 490) scale(.683 .680) translate(-67.5 -813) translate(67.5 813) scale(0.9703125 0.9696969696969697) translate(-91 -924)" fill-rule="evenodd" fill="#000000" /></g><g class="lt l2"><path d="M485 813C546 813 590 854 590 911.5C590 969 546 1010 485 1010C424 1010 380 969 380 911.5C380 854 424 813 485 813ZM485 859.5C455 859.5 434 881 434 911.5C434 942 455 963.5 485 963.5C515 963.5 536.5 942 536.5 911.5C536.5 881 515 859.5 485 859.5Z" transform="translate(84.8 490) scale(.683 .680) translate(-67.5 -813) " fill-rule="evenodd" fill="#000000" /></g><g class="lt l3"><path d="M608 944Q602 929 619 929H650Q663 929 668 941L708 1049Q711 1057 714 1049L754 941Q759 929 772 929H802Q819 929 813 944L742 1113Q738 1122 729 1122H692Q682 1122 678 1113Z" transform="translate(84.8 490) scale(.683 .680) translate(-67.5 -813) translate(563 818) scale(0.967741935483871 0.9689119170984456) translate(-602 -929)" fill-rule="evenodd" fill="#000000" /></g><g class="lt l4"><path d="M791 1025C791 967 835 924 896 924C958 924 1001 970 1001 1031Q1001 1042 990 1042H846C853 1069 872 1082 897 1082C915 1082 929 1076 939 1066Q943 1062 950 1062H985Q997 1062 992 1072C975 1105 940 1127 896 1127C836 1127 791 1085 791 1025ZM847 1006H947C940 982 922 969 897 969C872 969 855 983 847 1006Z" transform="translate(84.8 490) scale(.683 .680) translate(-67.5 -813) translate(746 813) scale(0.9714285714285714 0.9704433497536946) translate(-791 -924)" fill-rule="evenodd" fill="#000000" /></g><g class="li"><rect fill="#FF3131" x="705" y="493" width="30.55" height="128" rx="8" fill-rule="evenodd" /></g><g class="ln"><path fill="#FF3131" d="M1099 942Q1099 929 1112 929H1130Q1143 929 1146 950C1162 933 1185 924 1210 924C1260 924 1291 958 1291 1009V1105Q1291 1122 1274 1122H1252Q1235 1122 1235 1105V1018C1235 990 1222 972 1197 972C1172 972 1155 990 1155 1018V1105Q1155 1122 1138 1122H1116Q1099 1122 1099 1105Z" transform="translate(84.8 490) scale(.683 .680) translate(-67.5 -813) translate(1044.5 813) scale(0.9713541666666666 0.9696969696969697) translate(-1099 -924)" fill-rule="evenodd" /></g><g class="lring"><circle cx="715.75" cy="426" r="22" fill="none" stroke="#FF3131" stroke-width="4"/></g><g class="lpin"><path fill="#FF3232" d="M715.75 395C733 395 747 409 747 426C747 440 728 468 717.5 481.5Q715.75 484 714 481.5C703.5 468 684.5 440 684.5 426C684.5 409 698.5 395 715.75 395ZM729.25 426A13.5 13.5 0 1 0 702.25 426A13.5 13.5 0 1 0 729.25 426Z" fill-rule="evenodd" /></g></svg></div>
         <p class="mk-splash-tag">Tu próximo hogar empieza aquí</p>
-        <p class="mk-splash-status" id="mk-sp-st">${mode === 'carga' ? 'Preparando tu mapa…' : 'Cargando propiedades…'}</p>
-        <a class="mk-btn mk-btn-dark mk-splash-go" id="mk-sp-go" href="MX-SCR-101.html">Comenzar</a>
-        <a class="mk-link" href="MX-SCR-009.html">${ic('globe', 16)} México · Español</a></div>
-      <p class="mk-splash-ver">Versión 1.0 · Datos de ejemplo</p></main>`, { bare: true, foot: false });
-    if (mode === 'ok') setTimeout(() => { const s = $('#mk-sp-st'); if (s) s.textContent = 'Todo listo'; }, 2300);
+        <div class="mk-splash-bar" role="progressbar" aria-label="Cargando MOVE IN" aria-valuemin="0" aria-valuemax="100" ${mode === 'carga' ? '' : 'aria-valuenow="100"'}><i></i></div>
+        <p class="mk-splash-status" id="mk-sp-st">${mode === 'carga' ? 'Preparando tu mapa…' : 'México y Punta Cana · propiedades verificadas'}</p>
+        <a class="mk-btn mk-splash-go" id="mk-sp-go" href="MX-SCR-101.html">Comenzar ${ic('arrow', 18)}</a>
+        <a class="mk-splash-reg" href="MX-SCR-009.html">${ic('globe', 15)} ${esc(country)}</a></div>
+      <p class="mk-splash-ver">MOVE IN · v1.0 · Datos de ejemplo</p></main>`, { bare: true, foot: false });
+    if (mode === 'ok') setTimeout(() => { const s = $('#mk-sp-st'); if (s) s.textContent = 'Todo listo para explorar'; }, 1600);
   };
   reg('MX-SCR-001', {
     title: 'Splash de carga',
@@ -137,7 +139,6 @@ window.MXP = window.MXP || {};
     ['Carrusel de tarjetas (Explorar)', 'Panel inferior del mapa: 4 tarjetas horizontales.', 'MX-SCR-102.html', `<div class="mk-skrow">${skCard()}${skCard()}${skCard()}</div>`],
     ['Resultados con mapa', 'Lista de 2 columnas y lienzo de mapa.', 'MX-SCR-103.html', `<div class="mk-split"><div class="mk-skgrid">${skCard()}${skCard()}${skCard()}${skCard()}</div><div class="mk-sk mk-sk-map"></div></div>`],
     ['Ficha de propiedad', 'Galería 1+4, título y panel de contacto.', 'MX-SCR-107.html', `<div class="mk-skficha"><div class="mk-sk mk-sk-gal"></div><div><div class="mk-sk mk-sk-l w80"></div><div class="mk-sk mk-sk-l w60"></div><div class="mk-sk mk-sk-l w90"></div></div><div class="mk-sk mk-sk-panel"></div></div>`],
-    ['Mensajes (3 paneles)', 'Conversaciones, hilo y detalle de la propiedad.', 'MX-SCR-308.html', `<div class="mk-skmsg"><div>${[1, 2, 3, 4].map(() => '<div class="mk-skli"><i class="mk-sk mk-sk-av"></i><div><i class="mk-sk mk-sk-l w60"></i><i class="mk-sk mk-sk-l w90"></i></div></div>').join('')}</div><div><i class="mk-sk mk-sk-bub l"></i><i class="mk-sk mk-sk-bub r"></i><i class="mk-sk mk-sk-bub l"></i></div><div class="mk-sk mk-sk-panel"></div></div>`],
     ['Mi Journey y tablas', 'Etapas, tarjetas de avance y filas de tabla.', 'MX-SCR-307.html', `<div class="mk-skjr">${[1, 2, 3, 4, 5, 6, 7].map(() => '<i class="mk-sk mk-sk-dot"></i>').join('')}</div><div class="mk-skt">${[1, 2, 3].map(() => '<div><i class="mk-sk mk-sk-l w30"></i><i class="mk-sk mk-sk-l w50"></i><i class="mk-sk mk-sk-l w20"></i></div>').join('')}</div>`],
   ];
   reg('MX-SCR-002', {
@@ -176,10 +177,10 @@ window.MXP = window.MXP || {};
   reg('MX-SCR-004', {
     title: 'Error 500',
     normal: id => {
-      mount(id, `<main class="mk-page mk-center-page"><div class="mk-state-ic is-red">${ic('tool', 34)}</div><span class="mk-eyebrow">Error 500</span><h1 class="mk-h1">Tuvimos un problema temporal</h1><p class="mk-lead">No fue tu culpa. Nuestro equipo ya fue notificado y estamos trabajando para restablecer el servicio.</p>
-      <div class="mk-row"><button class="mk-btn mk-btn-dark" id="mk-retry"><span class="mk-btn-t">Reintentar</span></button><a class="mk-btn mk-btn-light" href="MX-SCR-101.html">Ir al inicio</a></div><p class="mk-muted" id="mk-retry-n" aria-live="polite"></p>
-      <div class="mk-2col"><section class="mk-panel"><h2>Estado del servicio</h2><ul class="mk-status">${[['Búsqueda y mapa', 'Operativo', 'ok'], ['Fichas de propiedad', 'Operativo', 'ok'], ['Mensajes y concierge', 'Degradado', 'warn'], ['Agendar visitas', 'En revisión', 'warn']].map(r => `<li><span class="mk-dot ${r[2]}"></span><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul></section>
-      <section class="mk-panel"><h2>Datos para soporte</h2><dl class="mk-dl"><dt>Referencia</dt><dd><code>${ref500}</code></dd><dt>Hora</dt><dd>9 dic 2026 · 10:42 h (CDMX)</dd></dl><div class="mk-row left"><button class="mk-btn mk-btn-light mk-btn-sm" id="mk-copy">${ic('copy', 16)} Copiar referencia</button><a class="mk-btn mk-btn-ghost mk-btn-sm" href="MX-SCR-120.html">Contactar a MOVE IN</a></div></section></div></main>`);
+      mount(id, `<main class="mk-page mk-center-page"><div class="mk-sheet-card mk-sheet-wide"><div class="mk-state-ic is-red">${ic('tool', 32)}</div><span class="mk-state-tag is-red">Error 500 · Servicio temporalmente interrumpido</span><h1 class="mk-h1">Tuvimos un problema temporal</h1><p class="mk-lead">No fue tu culpa. Nuestro equipo ya fue notificado y estamos trabajando para restablecer el servicio.</p>
+      <div class="mk-row"><button class="mk-btn mk-btn-dark" id="mk-retry"><span class="mk-btn-t">Reintentar</span></button><a class="mk-btn mk-btn-light" href="MX-SCR-101.html">Ir al inicio</a></div><p class="mk-muted" id="mk-retry-n" aria-live="polite"></p></div>
+      <div class="mk-2col"><section class="mk-panel"><h2>Estado del servicio</h2><ul class="mk-status">${[['Búsqueda y mapa', 'Operativo', 'ok'], ['Fichas de propiedad', 'Operativo', 'ok'], ['Agendar visitas', 'En revisión', 'warn']].map(r => `<li><span class="mk-dot ${r[2]}"></span><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul></section>
+      <section class="mk-panel"><h2>Datos para soporte</h2><dl class="mk-dl"><dt>Referencia</dt><dd><code>${ref500}</code></dd><dt>Hora</dt><dd>9 dic 2026 · 10:42 h (CDMX)</dd></dl><div class="mk-row left"><button class="mk-btn mk-btn-light mk-btn-sm" id="mk-copy">${ic('copy', 16)} Copiar referencia</button><a class="mk-btn mk-btn-ghost mk-btn-sm" href="MX-SCR-121.html">Contactar a MOVE IN</a></div></section></div></main>`);
       let n = 0;
       $('#mk-copy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(ref500).catch(() => {}); say('Referencia copiada'); };
       $('#mk-retry').onclick = e => { const b = e.currentTarget; b.classList.add('is-load'); b.disabled = true; setTimeout(() => { b.classList.remove('is-load'); b.disabled = false; n++; $('#mk-retry-n').textContent = `Intento ${n}: el servicio aún no responde. Probaremos de nuevo en unos minutos.`; say('Seguimos con el problema, intenta más tarde'); }, 1300); };
@@ -194,10 +195,10 @@ window.MXP = window.MXP || {};
       const ids = JSON.parse(localStorage.getItem('mi-favs') || '[]'); const all = props();
       let fav = ids.map(i => all.find(p => p.id === i)).filter(Boolean).slice(0, 3); if (fav.length < 3) fav = fav.concat(all.filter(p => !fav.includes(p)).slice(24, 24 + 3 - fav.length));
       mount(id, `<div class="mk-offbar" role="status">${ic('wifioff', 18)}<span>Sin conexión · los cambios se sincronizarán cuando vuelvas a estar en línea</span></div>
-      <main class="mk-page mk-center-page"><div class="mk-state-ic">${ic('wifioff', 34)}</div><span class="mk-eyebrow">Modo sin conexión</span><h1 class="mk-h1">Sin conexión por ahora</h1><p class="mk-lead">No pudimos conectar con MOVE IN. Algunas funciones siguen disponibles en este dispositivo.</p>
-      <div class="mk-row"><button class="mk-btn mk-btn-dark" id="mk-recon"><span class="mk-btn-t">Reintentar conexión</span></button><a class="mk-btn mk-btn-light" href="MX-SCR-116.html">Ver propiedades guardadas</a></div><p class="mk-muted" id="mk-recon-m" aria-live="polite"></p></main>
+      <main class="mk-page mk-center-page"><div class="mk-sheet-card mk-sheet-wide"><div class="mk-state-ic is-off">${ic('wifioff', 32)}</div><span class="mk-state-tag is-off">Modo sin conexión</span><h1 class="mk-h1">Sin conexión por ahora</h1><p class="mk-lead">No pudimos conectar con MOVE IN. Tus propiedades guardadas siguen disponibles en este dispositivo.</p>
+      <div class="mk-row"><button class="mk-btn mk-btn-dark" id="mk-recon"><span class="mk-btn-t">Reintentar conexión</span></button><a class="mk-btn mk-btn-light" href="MX-SCR-116.html">Ver propiedades guardadas</a></div><p class="mk-muted" id="mk-recon-m" aria-live="polite"></p></div></main>
       <section class="mk-page mk-sec"><div class="mk-sec-h"><h2>Disponible sin conexión</h2><span class="mk-muted">Guardado en este dispositivo</span></div><div class="mk-cards mk-cards-3">${fav.map(mkCard).join('')}</div>
-      <div class="mk-2col mk-avail"><div class="mk-panel"><h3>${ic('check', 18, 'ok')} Puedes</h3><ul><li>Ver tus propiedades guardadas</li><li>Releer conversaciones ya cargadas</li><li>Revisar tus visitas agendadas</li></ul></div><div class="mk-panel"><h3>${ic('wifioff', 18, 'off')} Necesita conexión</h3><ul><li>Mapa y búsqueda de zonas</li><li>Enviar mensajes al concierge</li><li>Agendar o cambiar una visita</li></ul></div></div></section>`);
+      <div class="mk-2col mk-avail"><div class="mk-panel"><h3>${ic('check', 18, 'ok')} Puedes</h3><ul><li>Ver tus propiedades guardadas</li><li>Revisar tus visitas agendadas</li></ul></div><div class="mk-panel"><h3>${ic('wifioff', 18, 'off')} Necesita conexión</h3><ul><li>Mapa y búsqueda de zonas</li><li>Agendar o cambiar una visita</li></ul></div></div></section>`);
       $('#mk-recon').onclick = e => { const b = e.currentTarget; b.classList.add('is-load'); b.disabled = true; setTimeout(() => { b.classList.remove('is-load'); b.disabled = false; if (navigator.onLine) { say('Conexión restablecida'); setTimeout(() => location.href = 'MX-SCR-101.html', 600); } else { $('#mk-recon-m').textContent = 'Seguimos sin conexión. Revisa tu Wi‑Fi o datos móviles.'; say('Seguimos sin conexión'); } }, 1100); };
     },
     carga: id => mount(id, `<main class="mk-page mk-center-page" aria-busy="true"><i class="mk-sk mk-sk-circ"></i><i class="mk-sk mk-sk-h"></i><div class="mk-cards mk-cards-3">${[1, 2, 3].map(skCard).join('')}</div></main>`),
@@ -240,7 +241,7 @@ window.MXP = window.MXP || {};
       <div class="mk-scrim" id="mk-scrim"></div>
       <section class="mk-sheet" id="mk-sheet" role="dialog" aria-modal="true" aria-labelledby="mk-sh-t"><span class="mk-grab" aria-hidden="true"></span><button class="mk-x mk-sheet-x" id="mk-sh-x" aria-label="Cerrar">${ic('close', 20)}</button>
         <div class="mk-sheet-top"><img class="mk-appic lg" src="../assets/img/icon.svg" alt="MOVE IN"><div><h1 id="mk-sh-t">Lleva MOVE IN contigo</h1><p>Abre la app en un toque, retoma tu búsqueda y recibe avisos de tus visitas.</p></div></div>
-        <ul class="mk-benefits"><li>${ic('search', 20)}<span><b>Más rápida</b>Carga al instante, incluso con señal baja.</span></li><li>${ic('heart', 20)}<span><b>Tus guardadas</b>Consúltalas sin conexión.</span></li><li>${ic('bell', 20)}<span><b>Avisos</b>Recordatorios de visitas y mensajes.</span></li></ul>
+        <ul class="mk-benefits"><li>${ic('search', 20)}<span><b>Más rápida</b>Carga al instante, incluso con señal baja.</span></li><li>${ic('heart', 20)}<span><b>Tus guardadas</b>Consúltalas sin conexión.</span></li><li>${ic('bell', 20)}<span><b>Avisos</b>Recordatorios de visitas.</span></li></ul>
         <div class="mk-tabs" role="tablist" aria-label="Plataforma">${[['android', 'Android'], ['iphone', 'iPhone'], ['escritorio', 'Escritorio']].map(t => `<button role="tab" class="mk-tab ${t[0] === tab0 ? 'on' : ''}" data-t="${t[0]}" aria-selected="${t[0] === tab0}">${t[1]}</button>`).join('')}</div>
         <ol class="mk-isteps" id="mk-isteps"></ol>
         <div class="mk-row"><button class="mk-btn mk-btn-dark" id="mk-inst">${ic('download', 18)} Instalar aplicación</button><button class="mk-btn mk-btn-light" id="mk-later">Ahora no</button></div>
